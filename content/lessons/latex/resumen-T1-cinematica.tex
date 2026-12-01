@@ -1,0 +1,307 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{webclases-lesson}
+\hypersetup{pdftitle={T1 - Cinematica rectilinea: resumen en una pagina}, pdfauthor={Web Clases Rocedg}}
+
+% Ajustes propios del resumen (los mismos que el resumen de T0): A4 apaisado,
+% sin pie y cajas compactas. El .sty no se toca.
+\geometry{landscape,left=7mm,right=7mm,top=6mm,bottom=6mm}
+\pagestyle{empty}
+\linespread{1.0}
+\setlength{\parskip}{0.15em}
+\setlength{\tabcolsep}{0.3em}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\setlist[itemize]{leftmargin=0.9em,topsep=0.05em,itemsep=0em,parsep=0em,label=\textcolor{Muted}{\textbullet}}
+
+% Un color por grupo: posicion (azul), MRU (verde), MRUA y vertical (violeta),
+% graficas (ambar).
+\tcbset{sumbox/.style n args={3}{enhanced,colback=#1,colframe=#2!32,
+  borderline west={2.2pt}{0pt}{#2},boxrule=0.35pt,arc=2mm,
+  left=2.0mm,right=1.6mm,top=0.9mm,bottom=1.0mm,before skip=0pt,after skip=1.5mm,
+  fontupper=\small,
+  before upper={\raggedright\textbf{\textcolor{#2!80!black}{#3}}\par\vspace{0.15em}}}}
+\newtcolorbox{posbox}[1]{sumbox={BlueSoft}{BrandBlue}{#1}}
+\newtcolorbox{mrubox}[1]{sumbox={GreenSoft}{GreenLine}{#1}}
+\newtcolorbox{mruabox}[1]{sumbox={ToolSoft}{ToolLine}{#1}}
+\newtcolorbox{graphbox}[1]{sumbox={AmberSoft}{AmberLine}{#1}}
+\newcommand{\grouptag}[3]{\tcbox[on line,colback=#1,colframe=#2!40,boxrule=0.35pt,arc=1.5mm,
+  left=1.2mm,right=1.2mm,top=0.3mm,bottom=0.3mm]{\footnotesize\bfseries\textcolor{#2!80!black}{#3}}}
+\newcommand{\lbl}[1]{\textbf{\textcolor{Ink}{#1}}\enspace}
+\newcommand{\ojo}[1]{\textcolor{RedLine!80!black}{\textbf{#1}}}
+% Formula clave enmarcada en blanco, con el color del grupo.
+\newcommand{\kf}[2]{\tcbox[on line,colback=white,colframe=#1!50,boxrule=0.45pt,arc=1.2mm,
+  left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm]{$\displaystyle #2$}}
+% Tabla etiqueta -> formula a todo el ancho.
+\newenvironment{rows}{\par\noindent\tabularx{\linewidth}{@{}>{\bfseries}l@{\enspace}>{\raggedright\arraybackslash}X@{}}}{\endtabularx\par}
+\newcommand{\no}{\textcolor{RedLine}{\ensuremath{\times}}}
+
+\begin{document}
+\shorthandoff{<>}
+\color{Ink}
+
+% Cabecera
+{\Large\bfseries\textcolor{Ink}{T1 \textperiodcentered\ Cinem\'atica rectil\'inea: resumen en una p\'agina}}%
+\hfill
+\grouptag{BlueSoft}{BrandBlue}{Posici\'on}\,%
+\grouptag{GreenSoft}{GreenLine}{MRU}\,%
+\grouptag{ToolSoft}{ToolLine}{MRUA y vertical}\,%
+\grouptag{AmberSoft}{AmberLine}{Gr\'aficas}\quad
+{\small\bfseries\textcolor{BrandBlueDark}{Lecci\'on T1 \textperiodcentered\ v0.4}}\enspace
+{\small\textcolor{Muted}{1.\textordmasculine\ Bachillerato}}\par
+\vspace{0.2em}{\color{BrandBlue}\hrule height 0.8pt}\vspace{0.45em}
+
+\noindent
+% ===================== Columna 1: posicion y MRU =====================
+\begin{minipage}[t]{0.322\linewidth}
+\vspace{0pt}
+\begin{posbox}{1 \textperiodcentered\ Eje, posici\'on y desplazamiento}
+\textcolor{Muted}{Fija una vez:} origen $x=0$ \textperiodcentered\ sentido $+$ \textperiodcentered\ reloj $t=0$\par
+\centering
+\begin{tikzpicture}[x=.72cm,y=1cm,font=\footnotesize]
+\draw[axis] (-1.3,0)--(9.3,0) node[below left=-1pt] {$x$ (m)};
+\foreach \x in {0,2,5,8} \draw (\x,.06)--(\x,-.06) node[below] {$\x$};
+\node[below,text=Muted] at (-0.9,-.02) {$x<0$};
+\draw[BrandBlueDark,thick] (0,-.06)--(0,.12);
+\node[above,BrandBlueDark,inner sep=1pt] at (0,.12) {origen};
+\draw[vector] (2,.38)--(8,.38) node[midway,above=-1pt] {ida};
+\draw[vectoramber] (8,.8)--(5,.8) node[midway,above=-1pt] {vuelta};
+\end{tikzpicture}\par\vspace{0.1em}
+\kf{BrandBlue}{\Delta x=x_f-x_i}\enspace
+\kf{BrandBlue}{v_{\mathrm{med}}=\frac{\Delta x}{\Delta t}}\enspace
+\kf{BrandBlue}{\text{rapidez media}=\frac{d}{\Delta t}}\par
+\raggedright
+\begin{rows}
+$\Delta x$ & solo extremos, con signo\\
+$d$ & suma de todos los tramos, siempre $\ge0$\\
+Ej. & $2\to8\to5\units{m}$, $6{,}00\units{s}$: $\Delta x=+3{,}00\units{m}$, $d=9{,}00\units{m}$\\
+ & $v_{\mathrm{med}}=+0{,}500\mps$, rapidez media $1{,}50\mps$\\
+\end{rows}
+\end{posbox}
+
+\begin{posbox}{2 \textperiodcentered\ Velocidad y aceleraci\'on}
+\kf{BrandBlue}{v=\frac{dx}{dt}}\enspace
+\kf{BrandBlue}{a=\frac{dv}{dt}}\enspace
+rapidez $=|v|$\enspace
+\textcolor{Muted}{($v$ = pendiente, \ojo{no} $x/t$)}\par\vspace{0.15em}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $a>0$ & $a<0$\\
+\midrule
+$v>0$ \textcolor{Muted}{(hacia $+x$)} & rapidez \textcolor{GreenLine!80!black}{$\uparrow$} & rapidez \textcolor{RedLine}{$\downarrow$} frena\\
+$v<0$ \textcolor{Muted}{(hacia $-x$)} & rapidez \textcolor{RedLine}{$\downarrow$} frena & rapidez \textcolor{GreenLine!80!black}{$\uparrow$}\\
+\bottomrule
+\end{tabular}
+\end{posbox}
+
+\begin{mrubox}{3 \textperiodcentered\ MRU: $a=0$}
+\begin{minipage}[c]{0.43\linewidth}
+\raggedright
+\kf{GreenLine}{x=x_0+v\,t}\par\vspace{0.2em}
+\textcolor{Muted}{datos:} $x_0$, $v$\par\vspace{0.2em}
+\textcolor{Muted}{sale en $t_0$:}\par
+$x=x_0+v\,(t-t_0)$
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\linewidth}
+\centering
+\begin{tikzpicture}[x=.62cm,y=.62cm,font=\footnotesize]
+\draw[axis] (0,0)--(2.6,0) node[below left=-1pt] {$t$};
+\draw[axis] (0,0)--(0,2.2) node[left] {$x$};
+\draw[BrandBlue,thick] (0,.5)--(2.4,1.94);
+\node[left] at (0,.5) {$x_0$};
+\draw[guide] (.8,.98)--(1.8,.98)--(1.8,1.58);
+\node[below,inner sep=1pt] at (1.3,.98) {$\Delta t$};
+\node[right,inner sep=1pt] at (1.8,1.28) {$\Delta x$};
+\node[GreenLine!70!black,anchor=west] at (.15,2.55) {pend.\ $=v$};
+\end{tikzpicture}\hspace{0.6em}%
+\begin{tikzpicture}[x=.62cm,y=.62cm,font=\footnotesize]
+\fill[GreenLine!22] (.4,0) rectangle (2,1.3);
+\draw[axis] (0,0)--(2.6,0) node[below left=-1pt] {$t$};
+\draw[axis] (0,0)--(0,2.2) node[left] {$v$};
+\draw[BrandBlue,thick] (0,1.3)--(2.4,1.3);
+\node[left] at (0,1.3) {$v$};
+\node at (1.2,.6) {$\Delta x$};
+\node[GreenLine!70!black,anchor=west] at (.15,2.55) {\'area $=v\,\Delta t$};
+\end{tikzpicture}
+\end{minipage}
+\end{mrubox}
+
+\begin{mrubox}{4 \textperiodcentered\ Encuentros y alcances}
+\begin{minipage}[c]{0.46\linewidth}
+\raggedright
+\textcolor{Muted}{mismo origen, eje y reloj}\par
+\kf{GreenLine}{x_A(t)=x_B(t)}\par
+$\downarrow$\enspace despeja $t$\par
+$\downarrow$\enspace \ojo{\textquestiondown$t$ posterior a las salidas?}\par
+$\downarrow$\enspace sustituye: posici\'on
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
+\centering
+\begin{tikzpicture}[x=.098cm,y=.0275cm,font=\footnotesize]
+\draw[axis] (0,0)--(36,0) node[below left=-1pt] {$t$};
+\draw[axis] (0,-25)--(0,50) node[left] {$x$};
+\foreach \t in {10,20,30} \draw (\t,0)--(\t,-2) node[below,inner sep=1pt] {$\t$};
+\foreach \p in {-20,20,40} \draw (0,\p)--(-.7,\p) node[left,inner sep=1pt] {$\p$};
+\draw[BrandBlue,thick,domain=0:30] plot(\x,{-20+2*\x});
+\draw[GreenLine!70!black,dashed,thick,domain=0:30] plot(\x,{40-\x});
+\draw[guide] (20,0)--(20,20);
+\fill[RedLine] (20,20) circle[x radius=.8,y radius=2.9];
+\node[right,inner sep=1pt] at (30,40) {A};
+\node[right,inner sep=1pt] at (30,10) {B};
+\end{tikzpicture}
+\end{minipage}\par\vspace{0.15em}
+\begin{rows}
+Ej. & $-20+2t=40-t\ \Rightarrow\ t=20{,}0\units{s}$, $x=20{,}0\units{m}$\\
+Retardo & $x_A=3t$, $x_B=5\,(t-8)$ si $t\ge8\units{s}$ $\Rightarrow$ $t=20{,}0\units{s}$, $x=60{,}0\units{m}$\\
+$t<0$ & o antes de una salida: no hay encuentro\\
+\end{rows}
+\end{mrubox}
+\end{minipage}\hfill
+% ===================== Columna 2: MRUA y movimiento vertical =====================
+\begin{minipage}[t]{0.322\linewidth}
+\vspace{0pt}
+\begin{mruabox}{5 \textperiodcentered\ MRUA: $a$ constante}
+\centering
+\kf{ToolLine}{x(t)=x_0+v_0\,t+\tfrac12\,a\,t^2}\enspace
+\kf{ToolLine}{v(t)=\frac{dx}{dt}=v_0+a\,t}\par
+\raggedright
+\textcolor{Muted}{datos:} $x_0$, $v_0$, $a$\enspace\textperiodcentered\enspace
+\textcolor{Muted}{$v$ se deriva}\enspace\textperiodcentered\enspace
+\textcolor{Muted}{sale en $t_0$:} $t\to t-t_0$\par\vspace{0.1em}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+T\'ermino & En la gr\'afica $x(t)$\\
+\midrule
+$x_0$ & corte con el eje vertical\\
+$v_0\,t$ & pendiente en $t=0$ (signo = sentido inicial)\\
+$\tfrac12a\,t^2$ & curvatura: $a>0\ \cup$\quad $a<0\ \cap$\\
+\bottomrule
+\end{tabularx}\par
+\begin{rows}
+Ej. & $x=4+8t-2t^2$: $x_0=4\units{m}$, $v_0=8\mps$, \ojo{$\tfrac12a=-2$} $\Rightarrow a=-4\mpss$\\
+ & $v=8-4t=0\ \Rightarrow\ t=2{,}00\units{s}$, $x=12{,}0\units{m}$ (giro)\\
+\end{rows}
+\end{mruabox}
+
+\begin{mruabox}{6 \textperiodcentered\ Qu\'e se le pregunta a la ecuaci\'on}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\toprule
+\textquestiondown D\'onde est\'a en $t_1$? & $x(t_1)$\\
+\textquestiondown Qu\'e velocidad lleva en $t_1$? & $v(t_1)$\\
+\textquestiondown Cu\'ando pasa por $x_1$? & $x(t)=x_1$\\
+$\bigstar$ \textquestiondown Cu\'ando se para? \textquestiondown Altura m\'axima? & $v(t)=0\ \to\ x(t)$\\
+$\bigstar$ \textquestiondown Cu\'ando llega al suelo? & $y(t)=0\ \to\ v(t)$\\
+\textquestiondown Cu\'ando y d\'onde se encuentran? & $x_A(t)=x_B(t)$\\
+\bottomrule
+\end{tabularx}\par
+\ojo{Parar:} $v=0$\enspace$\ne$\enspace\ojo{origen o suelo:} $x=0$\par\vspace{0.2em}
+\kf{ToolLine}{At^2+Bt+C=0\ \Rightarrow\ t=\frac{-B\pm\sqrt{B^2-4AC}}{2A}}\par\vspace{0.1em}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+$B^2-4AC<0$ & $=0$ & $>0$\\
+nunca llega & una vez (giro) & dos instantes (sube y baja)\\
+\end{tabular}\par
+\textcolor{Muted}{descarta} $t<0$ \textcolor{Muted}{y fuera del tramo}\enspace\textperiodcentered\enspace
+$C=0$: $t\,(At+B)=0$
+\end{mruabox}
+
+\begin{mruabox}{7 \textperiodcentered\ Movimiento vertical y ca\'ida libre}
+\begin{minipage}[c]{0.28\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=.115cm,font=\footnotesize]
+\fill[Muted!25] (-.55,-1.2) rectangle (.95,0);
+\draw[Ink!70] (-.55,0)--(.95,0);
+\draw[axis] (-.35,0)--(-.35,22) node[left] {$+y$};
+\node[left,inner sep=1pt] at (-.35,0) {$0$};
+\draw[guide] (-.35,1.5)--(.1,1.5);
+\node[left,inner sep=1pt] at (-.35,1.5) {$1{,}5$};
+\draw[guide] (-.35,18)--(.1,18);
+\node[left,inner sep=1pt] at (-.35,18) {$18{,}0$};
+\fill[BrandBlue] (.15,1.5) circle (2pt);
+\fill[BrandBlue] (.15,18) circle (2pt);
+\node[right,inner sep=2pt] at (.18,18) {$v=0$};
+\draw[vector] (.15,2.6)--(.15,9) node[midway,right=-1pt] {$v_0$};
+\draw[vectorred] (.75,13)--(.75,7.5) node[midway,right=-1pt] {$\vec g$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.7\linewidth}
+\raggedright
+\kf{ToolLine}{+y\uparrow:\ a=-g=-9{,}81\mpss}\par\vspace{0.1em}
+$+y\downarrow$: $a=+g$\enspace \textcolor{Muted}{(el eje pone el signo)}\par\vspace{0.2em}
+\textcolor{Muted}{Ej.} $y_0=1{,}50\units{m}$, $v_0=+18{,}0\mps$:\par
+$y=1{,}5+18t-4{,}905\,t^2$\par
+$v=18-9{,}81\,t$
+\end{minipage}\par\vspace{0.15em}
+\begin{rows}
+Altura m\'ax. & $v=0\ \Rightarrow\ t=1{,}83\units{s}$, $y=18{,}0\units{m}$\\
+Suelo & $y=0\ \Rightarrow\ t=3{,}75\units{s}$ \textcolor{Muted}{($-0{,}0815\units{s}$ \no)}, $v=-18{,}8\mps$\\
+Simetr\'ia & altura de salida en $2\cdot1{,}83=3{,}67\units{s}$, $v=-18{,}0\mps$\\
+Arriba & $v=0$, pero $a=-9{,}81\mpss\ne0$\\
+\end{rows}
+\end{mruabox}
+\end{minipage}\hfill
+% ===================== Columna 3: graficas y errores =====================
+\begin{minipage}[t]{0.322\linewidth}
+\vspace{0pt}
+\begin{graphbox}{8 \textperiodcentered\ Lo que cuentan las gr\'aficas}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+$x$--$t$ & pendiente $=v$;\enspace m\'ax./m\'in. $=$ cambio de sentido\\
+$v$--$t$ & pendiente $=a$;\enspace \'area con signo $=\Delta x$\\
+$a$--$t$ & \'area $=\Delta v$ (falta $v_0$ para tener $v$)\\
+\bottomrule
+\end{tabularx}\par\vspace{0.2em}
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  q/.style={draw=AmberLine!60,fill=white,rounded corners=1.5mm,minimum width=6mm,minimum height=4.5mm}]
+\node[q] (x) at (0,0) {$x$};
+\node[q] (v) at (2.3,0) {$v$};
+\node[q] (a) at (4.6,0) {$a$};
+\draw[-{Latex[length=1.6mm]},BrandBlue,thick] ([yshift=.8mm]x.east)--([yshift=.8mm]v.west) node[midway,above] {pendiente};
+\draw[-{Latex[length=1.6mm]},BrandBlue,thick] ([yshift=.8mm]v.east)--([yshift=.8mm]a.west) node[midway,above] {pendiente};
+\draw[-{Latex[length=1.6mm]},GreenLine!80!black,thick] ([yshift=-.8mm]v.west)--([yshift=-.8mm]x.east) node[midway,below] {\'area $+x_0$};
+\draw[-{Latex[length=1.6mm]},GreenLine!80!black,thick] ([yshift=-.8mm]a.west)--([yshift=-.8mm]v.east) node[midway,below] {\'area $+v_0$};
+\end{tikzpicture}\par\vspace{0.25em}
+\raggedright
+\textcolor{Muted}{Ej.} $v=4-2t$ (SI), $x_0=0$, $0\le t\le4\units{s}$ \textcolor{Muted}{(mismo reloj)}\par
+\centering
+\begin{tikzpicture}[x=.44cm,y=.24cm,font=\footnotesize]
+\draw[axis] (0,0)--(4.8,0) node[below left=-1pt] {$t$};
+\draw[axis] (0,0)--(0,5.6) node[left] {$x$};
+\draw[BrandBlue,thick,domain=0:4,samples=50] plot(\x,{4*\x-\x*\x});
+\draw[guide] (2,0)--(2,4);
+\node[left,inner sep=1pt] at (0,4) {$4$};
+\node[below,inner sep=1pt] at (2,0) {$2$};
+\node[below,inner sep=1pt] at (4,0) {$4$};
+\node[above,inner sep=1pt] at (2,4) {m\'ax};
+\end{tikzpicture}\hspace{0.8em}%
+\begin{tikzpicture}[x=.44cm,y=.24cm,font=\footnotesize]
+\fill[GreenLine!22] (0,0)--(0,4)--(2,0)--cycle;
+\fill[RedLine!22] (2,0)--(4,-4)--(4,0)--cycle;
+\draw[axis] (0,-4.6)--(0,5.6) node[left] {$v$};
+\draw[axis] (0,0)--(4.8,0) node[below left=-1pt] {$t$};
+\draw[BrandBlue,thick] (0,4)--(4,-4);
+\draw[guide] (2,-4.6)--(2,4.6);
+\node[left,inner sep=1pt] at (0,4) {$4$};
+\node[left,inner sep=1pt] at (0,-4) {$-4$};
+\node[GreenLine!60!black] at (.65,1.2) {$+4$};
+\node[RedLine!80!black] at (3.35,-1.2) {$-4$};
+\end{tikzpicture}\hspace{0.8em}%
+\begin{tikzpicture}[x=.44cm,y=.24cm,font=\footnotesize]
+\draw[axis] (0,-4.6)--(0,5.6) node[left] {$a$};
+\draw[axis] (0,0)--(4.8,0) node[below left=-1pt] {$t$};
+\draw[BrandBlue,thick] (0,-2)--(4,-2);
+\draw[guide] (2,-4.6)--(2,4.6);
+\node[left,inner sep=1pt] at (0,-2) {$-2$};
+\end{tikzpicture}\par
+\raggedright
+\begin{rows}
+$t=2\units{s}$ & $v=0$\enspace$\leftrightarrow$\enspace m\'aximo de $x$\\
+& $\Delta x=+4-4=0$\enspace\textperiodcentered\enspace $d=4+4=8{,}00\units{m}$\\
+& \textcolor{RedLine!80!black}{\'area bajo el eje: negativa}\\
+& pendiente de $x$ negativa $\Rightarrow v<0$ (no $a<0$)\\
+\end{rows}
+\end{graphbox}
+\end{minipage}
+\end{document}
