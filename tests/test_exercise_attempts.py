@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from app import app as flask_app
+from app import load_exercise_catalogue
 from database import db
 from models import ExerciseAttempt, ExerciseResponse, UserActivityEvent
 from services.exercise_attempt_service import (
@@ -397,7 +398,9 @@ def test_next_exercise_action_is_deterministic_and_hidden_at_topic_end():
 
     first_id = "t1_r_001"
     next_id = "t1_r_002"
-    last_id = "t6_a_012"
+    # last exercise of the catalogue (PAU blocks may follow the own bank)
+    with flask_app.app_context():
+        last_id = load_exercise_catalogue()["exercises"][-1]["id"]
 
     client.post(f"/exercise/{first_id}/start")
     with flask_app.app_context():
