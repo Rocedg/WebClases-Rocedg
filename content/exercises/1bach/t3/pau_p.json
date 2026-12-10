@@ -1,0 +1,852 @@
+{
+  "exercises": [
+    {
+      "id": "t3_pau_p_001",
+      "number": 61,
+      "version": 1,
+      "title": "Dos cabinas colgadas de una polea",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.509,
+          "unit": "m/s²",
+          "tolerance": 0.0151,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "T",
+          "label": "Tensión del cable",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2490.0,
+          "unit": "N",
+          "tolerance": 24.9,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "NA",
+          "label": "Normal en la cabina A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 452.8,
+          "unit": "N",
+          "tolerance": 4.53,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "NB",
+          "label": "Normal en la cabina B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 332.0,
+          "unit": "N",
+          "tolerance": 3.32,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_pau_p_001.svg",
+          "alt": "Polea fija con la cabina A a la izquierda y la B a la derecha, cada una con un bloque M dentro."
+        }
+      ],
+      "tags": [
+        "t3",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "polea",
+        "sistemas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2001, sèrie 4, problema P2 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la segunda ley a un sistema de dos cuerpos y a un cuerpo dentro de otro que acelera.",
+      "prerequisites": [
+        "T3: Leyes de Newton"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "sumar solo las masas de las cabinas",
+        "tomar la normal igual al peso aunque la cabina acelera"
+      ],
+      "parts_count": 4,
+      "statement_source": "Dos cabinas cuelgan de los extremos de un cable que pasa por una polea fija (ver figura). La cabina A tiene \\(180\\ \\mathrm{kg}\\) y la B \\(260\\ \\mathrm{kg}\\). Dentro de cada una hay un bloque de \\(40\\ \\mathrm{kg}\\) apoyado en el suelo de la cabina. El cable y la polea tienen masa despreciable y no hay rozamientos. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la aceleración del sistema.\n\n(b) Calcula la tensión del cable.\n\n(c) Calcula la fuerza que el suelo de la cabina A ejerce sobre su bloque.\n\n(d) Calcula la fuerza que el suelo de la cabina B ejerce sobre su bloque.",
+      "solution_source": "Masas totales: \\(m_A=220\\ \\mathrm{kg}\\) (sube) y \\(m_B=300\\ \\mathrm{kg}\\) (baja).\n\n(a) \\(a=\\dfrac{(m_B-m_A)g}{m_A+m_B}=1,51\\ \\mathrm{m/s^2}\\).\n\n(b) Para el conjunto A: \\(T-m_Ag=m_Aa\\Rightarrow T=2490\\ \\mathrm{N}\\).\n\n(c) El bloque de A sube acelerando: \\(N_A-Mg=Ma\\Rightarrow N_A=M(g+a)=453\\ \\mathrm{N}\\).\n\n(d) El bloque de B baja acelerando: \\(Mg-N_B=Ma\\Rightarrow N_B=M(g-a)=332\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t3_pau_p_002",
+      "number": 62,
+      "version": 1,
+      "title": "Tres bloques empujados en fila",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.2,
+          "unit": "m/s²",
+          "tolerance": 0.032,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "F",
+          "label": "Fuerza F",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 144.0,
+          "unit": "N",
+          "tolerance": 1.44,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "FAB",
+          "label": "Contacto A-B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 96.0,
+          "unit": "N",
+          "tolerance": 0.96,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "F2",
+          "label": "F con rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 177.9,
+          "unit": "N",
+          "tolerance": 1.78,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_pau_p_002.svg",
+          "alt": "Bloques A, B y C en fila; la fuerza F empuja A hacia la derecha."
+        }
+      ],
+      "tags": [
+        "t3",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "sistemas",
+        "contacto"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2003, sèrie 5, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aislar subsistemas para obtener fuerzas de contacto.",
+      "prerequisites": [
+        "T3: Leyes de Newton"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que F se transmite entera a C",
+        "aplicar el rozamiento a un solo bloque"
+      ],
+      "parts_count": 4,
+      "statement_source": "Tres bloques iguales A, B y C, de \\(15\\ \\mathrm{kg}\\) cada uno, están en contacto sobre un suelo horizontal. Una fuerza horizontal F empuja el bloque A (ver figura). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Sin rozamiento, la fuerza de contacto entre B y C vale \\(48\\ \\mathrm{N}\\). Calcula la aceleración del sistema.\n\n(b) En esas condiciones, calcula F.\n\n(c) Calcula la fuerza de contacto entre A y B.\n\n(d) Ahora el coeficiente de rozamiento con el suelo es \\(\\mu=0,25\\). Calcula F para que el sistema acelere a \\(1,5\\ \\mathrm{m/s^2}\\).",
+      "solution_source": "(a) Solo C: la única fuerza horizontal es la que le hace B. \\(a=F_{BC}/M=3,20\\ \\mathrm{m/s^2}\\).\n\n(b) Todo el sistema: \\(F=3Ma=144\\ \\mathrm{N}\\).\n\n(c) B y C juntos: \\(F_{AB}=2Ma=96,0\\ \\mathrm{N}\\).\n\n(d) \\(F-\\mu\\,3Mg=3Ma\\Rightarrow F=3M(a+\\mu g)=178\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t3_pau_p_003",
+      "number": 63,
+      "version": 1,
+      "title": "Péndulo cónico",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "T",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.815,
+          "unit": "N",
+          "tolerance": 0.0382,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Velocidad angular",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.043,
+          "unit": "rad/s",
+          "tolerance": 0.0504,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "F",
+          "label": "Fuerza resultante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.923,
+          "unit": "N",
+          "tolerance": 0.0292,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t3",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "circular",
+        "pendulo_conico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2006, sèrie 2, problema P2 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Descomponer la tensión en un movimiento circular horizontal.",
+      "prerequisites": [
+        "T3: Leyes de Newton"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar L como radio en vez de L·sen θ",
+        "añadir una fuerza centrípeta extra al diagrama"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una bola de \\(0,250\\ \\mathrm{kg}\\) atada a una cuerda de \\(0,60\\ \\mathrm{m}\\) gira como un péndulo cónico: describe una circunferencia horizontal y la cuerda forma \\(50^\\circ\\) con la vertical. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la tensión de la cuerda.\n\n(b) Calcula la velocidad angular de la bola.\n\n(c) Calcula el módulo de la fuerza resultante sobre la bola.",
+      "solution_source": "(a) Vertical: \\(T\\cos\\theta=mg\\Rightarrow T=3,82\\ \\mathrm{N}\\).\n\n(b) Horizontal: \\(T\\sin\\theta=m\\omega^2 L\\sin\\theta\\Rightarrow\\omega=\\sqrt{\\dfrac{g}{L\\cos\\theta}}=5,04\\ \\mathrm{rad/s}\\).\n\n(c) La resultante es horizontal y apunta al centro: \\(F=mg\\tan\\theta=2,92\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t3_pau_p_004",
+      "number": 64,
+      "version": 1,
+      "title": "Coche con remolque en una cuesta",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "reac",
+          "label": "La reacción del peso del remolque actúa sobre…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la Tierra"
+            },
+            {
+              "id": "b",
+              "label": "la carretera"
+            },
+            {
+              "id": "c",
+              "label": "el coche"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "F",
+          "label": "Fuerza de tracción",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4584.0,
+          "unit": "N",
+          "tolerance": 45.8,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "T",
+          "label": "Fuerza del enganche",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1146.0,
+          "unit": "N",
+          "tolerance": 11.5,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad a los 25 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.66,
+          "unit": "m/s",
+          "tolerance": 0.0866,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t3",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "plano_inclinado",
+        "tercera_ley"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2002, sèrie 3, problema P2 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la segunda y la tercera ley a un sistema en un plano inclinado.",
+      "prerequisites": [
+        "T3: Leyes de Newton"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "decir que la reacción del peso es la normal",
+        "olvidar la componente del peso a lo largo de la cuesta"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un coche de \\(1200\\ \\mathrm{kg}\\) arrastra un remolque de \\(400\\ \\mathrm{kg}\\) por una carretera que sube con una inclinación de \\(8^\\circ\\). Parte del reposo con aceleración constante de \\(1,5\\ \\mathrm{m/s^2}\\). Desprecia los rozamientos y usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) El remolque recibe su peso, la normal de la carretera y la fuerza del enganche. Indica sobre qué cuerpo actúa la reacción del peso del remolque.\n\n(b) Calcula la fuerza de tracción del coche.\n\n(c) Calcula la fuerza con que el coche tira del remolque.\n\n(d) Calcula la velocidad tras recorrer \\(25\\ \\mathrm{m}\\).",
+      "solution_source": "(a) El peso es la atracción de la Tierra sobre el remolque; su reacción es la atracción del remolque sobre la Tierra (actúa sobre la Tierra). La reacción de la normal actúa sobre la carretera y la del enganche sobre el coche.\n\n(b) Conjunto: \\(F-(m_c+m_r)g\\sin\\alpha=(m_c+m_r)a\\Rightarrow F=4580\\ \\mathrm{N}\\).\n\n(c) Remolque: \\(T-m_rg\\sin\\alpha=m_ra\\Rightarrow T=1150\\ \\mathrm{N}\\).\n\n(d) \\(v=\\sqrt{2ad}=8,66\\ \\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t3_pau_p_005",
+      "number": 65,
+      "version": 1,
+      "title": "Cuerda que gira en un plano vertical",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "dir",
+          "label": "Sentido de la tensión en A",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia arriba, contra el peso"
+            },
+            {
+              "id": "b",
+              "label": "hacia abajo, como el peso"
+            },
+            {
+              "id": "c",
+              "label": "horizontal"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "TA",
+          "label": "Tensión en A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.376,
+          "unit": "N",
+          "tolerance": 0.0138,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "vmin",
+          "label": "Velocidad mínima en A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.801,
+          "unit": "m/s",
+          "tolerance": 0.028,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_pau_p_005.svg",
+          "alt": "Circunferencia vertical con el centro marcado y los puntos A arriba, B a la derecha, C abajo y D a la izquierda; el cuerpo está en A."
+        }
+      ],
+      "tags": [
+        "t3",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "circular",
+        "circulo_vertical"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2000, sèrie 6, problema P2 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Plantear la ecuación radial en el punto más alto de un círculo vertical.",
+      "prerequisites": [
+        "T3: Leyes de Newton"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "poner la tensión hacia arriba en el punto más alto",
+        "restar el peso en lugar de sumarlo en A"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un cuerpo de \\(0,250\\ \\mathrm{kg}\\) atado a una cuerda de \\(0,80\\ \\mathrm{m}\\) gira en un plano vertical (ver figura). En el punto más alto, A, su velocidad es \\(3,5\\ \\mathrm{m/s}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Indica hacia dónde apunta la tensión de la cuerda cuando el cuerpo pasa por A.\n\n(b) Calcula la tensión de la cuerda en A.\n\n(c) Calcula la velocidad mínima en A para que la cuerda no se destense.",
+      "solution_source": "(a) La tensión siempre tira del cuerpo hacia el centro. En A el centro está debajo: la tensión apunta hacia abajo, igual que el peso. En B y D es horizontal hacia el centro; en C apunta hacia arriba, contraria al peso.\n\n(b) En A: \\(T+mg=m\\dfrac{v^2}{L}\\Rightarrow T=1,38\\ \\mathrm{N}\\).\n\n(c) Con \\(T=0\\): \\(mg=mv^2/L\\Rightarrow v_{min}=\\sqrt{gL}=2,80\\ \\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t3_pau_p_006",
+      "number": 66,
+      "version": 1,
+      "title": "Avión que gira en un plano horizontal",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "R",
+          "label": "Radio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1529.0,
+          "unit": "m",
+          "tolerance": 15.3,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "T",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 32.02,
+          "unit": "s",
+          "tolerance": 0.32,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "phi",
+          "label": "Inclinación de las alas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 80.54,
+          "unit": "°",
+          "tolerance": 0.805,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t3",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "circular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2004, sèrie 5, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar la fuerza centrípeta con la inclinación de una fuerza perpendicular a una superficie.",
+      "prerequisites": [
+        "T3: Leyes de Newton"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar 6g como aceleración total sumando la gravedad",
+        "confundir el ángulo de las alas con su complementario"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un avión vuela a \\(300\\ \\mathrm{m/s}\\) constantes describiendo una circunferencia horizontal. Por seguridad, su aceleración no puede superar \\(6\\) veces la de la gravedad. En ese caso límite, y con \\(g=9,81\\ \\mathrm{m/s^2}\\):\n\n(a) Calcula el radio de la trayectoria.\n\n(b) Calcula el tiempo que tarda en dar una vuelta.\n\n(c) La fuerza de sustentación es perpendicular a las alas. Calcula el ángulo que deben formar las alas con la horizontal.",
+      "solution_source": "(a) La aceleración es solo normal: \\(a_n=v^2/R=6g\\Rightarrow R=1530\\ \\mathrm{m}\\).\n\n(b) \\(T=2\\pi R/v=32,0\\ \\mathrm{s}\\).\n\n(c) Con las alas inclinadas un ángulo \\(\\varphi\\), la sustentación forma \\(\\varphi\\) con la vertical: \\(S\\cos\\varphi=mg\\), \\(S\\sin\\varphi=m\\cdot6g\\). Así \\(\\tan\\varphi=6\\Rightarrow\\varphi=80,5^\\circ\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t3_pau_p_007",
+      "number": 67,
+      "version": 1,
+      "title": "Bola que gira sostenida por un contrapeso",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "M",
+          "label": "Masa del contrapeso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.5607,
+          "unit": "kg",
+          "tolerance": 0.00561,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "th",
+          "label": "Ángulo con la vertical",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 57.65,
+          "unit": "°",
+          "tolerance": 0.576,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "T",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.01,
+          "unit": "s",
+          "tolerance": 0.0101,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t3",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "circular",
+        "pendulo_conico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2007, sèrie 2, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar equilibrio y movimiento circular a través de una misma tensión.",
+      "prerequisites": [
+        "T3: Leyes de Newton"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "igualar la tensión al peso de la bola",
+        "usar la longitud de la cuerda como radio"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una cuerda ligera pasa por un clavo liso. De un extremo cuelga, en reposo, un contrapeso de masa M. Del otro, una bola de \\(0,300\\ \\mathrm{kg}\\) gira con rapidez constante en una circunferencia horizontal de \\(0,40\\ \\mathrm{m}\\) de radio, por debajo del clavo. La tensión de la cuerda es \\(5,5\\ \\mathrm{N}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula M.\n\n(b) Calcula el ángulo que forma con la vertical el tramo de cuerda que sujeta la bola.\n\n(c) Calcula el tiempo que tarda la bola en dar una vuelta.",
+      "solution_source": "(a) El contrapeso está en reposo: \\(T=Mg\\Rightarrow M=0,561\\ \\mathrm{kg}\\).\n\n(b) Bola, vertical: \\(T\\cos\\theta=mg\\Rightarrow\\cos\\theta=0,535\\), \\(\\theta=57,6^\\circ\\).\n\n(c) Horizontal: \\(T\\sin\\theta=mv^2/r\\Rightarrow v=2,49\\ \\mathrm{m/s}\\). Periodo \\(2\\pi r/v=1,01\\ \\mathrm{s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t3_pau_p_008",
+      "number": 68,
+      "version": 1,
+      "title": "Sillas voladoras de feria",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "w",
+          "label": "Velocidad angular",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.316,
+          "unit": "rad/s",
+          "tolerance": 0.0132,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "T",
+          "label": "Tensión con la silla vacía",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 38.42,
+          "unit": "N",
+          "tolerance": 0.384,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "mu",
+          "label": "Masa máxima del usuario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 67.28,
+          "unit": "kg",
+          "tolerance": 0.673,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_pau_p_008.svg",
+          "alt": "Eje vertical con un aro horizontal de radio R; de su borde cuelga una cuerda de longitud L con una silla, inclinada 40° respecto a la vertical."
+        }
+      ],
+      "tags": [
+        "t3",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "circular",
+        "pendulo_conico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2004, sèrie 1, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Resolver un péndulo cónico cuyo punto de suspensión también gira.",
+      "prerequisites": [
+        "T3: Leyes de Newton"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar solo L·sen θ como radio y olvidar R",
+        "no restar la masa de la silla"
+      ],
+      "parts_count": 3,
+      "statement_source": "En una atracción de feria, un aro horizontal de \\(2,5\\ \\mathrm{m}\\) de radio gira con velocidad angular constante alrededor de un eje vertical que pasa por su centro. Del borde cuelgan cuerdas de \\(3,5\\ \\mathrm{m}\\) y masa despreciable, cada una con una silla de \\(3\\ \\mathrm{kg}\\) (ver figura). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad angular del aro si la cuerda de una silla vacía forma \\(40^\\circ\\) con la vertical.\n\n(b) Calcula la tensión de esa cuerda.\n\n(c) Las cuerdas aguantan como máximo \\(900\\ \\mathrm{N}\\). Si la cuerda sigue formando \\(40^\\circ\\), calcula la masa máxima de un usuario.",
+      "solution_source": "Radio de giro de la silla: \\(r=R+L\\sin\\theta=4,75\\ \\mathrm{m}\\).\n\n(a) \\(T\\cos\\theta=mg\\), \\(T\\sin\\theta=m\\omega^2r\\Rightarrow\\omega=\\sqrt{\\dfrac{g\\tan\\theta}{r}}=1,32\\ \\mathrm{rad/s}\\).\n\n(b) \\(T=\\dfrac{mg}{\\cos\\theta}=38,4\\ \\mathrm{N}\\).\n\n(c) El ángulo no depende de la masa, así que \\(T=m_{tot}g/\\cos\\theta\\). Con \\(T_{max}\\): \\(m_{tot}=70,3\\ \\mathrm{kg}\\); restando la silla, el usuario puede tener como máximo \\(67,3\\ \\mathrm{kg}\\) (peso \\(660\\ \\mathrm{N}\\)).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t3_pau_p_009",
+      "number": 69,
+      "version": 1,
+      "title": "Círculo vertical: tensiones en tres puntos",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "TA",
+          "label": "Tensión en A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 13.25,
+          "unit": "N",
+          "tolerance": 0.132,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "TC",
+          "label": "Tensión en C",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 248.7,
+          "unit": "N",
+          "tolerance": 2.49,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "vB",
+          "label": "Velocidad en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.678,
+          "unit": "m/s",
+          "tolerance": 0.0768,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "aB",
+          "label": "Aceleración total en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 34.19,
+          "unit": "m/s²",
+          "tolerance": 0.342,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_pau_p_009.svg",
+          "alt": "Circunferencia vertical con el centro marcado y los puntos A arriba, B a la derecha y C abajo; el cuerpo está en B."
+        }
+      ],
+      "tags": [
+        "t3",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "circular",
+        "circulo_vertical"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2002, sèrie 1, problema P2 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Escribir la ecuación radial en distintos puntos de un círculo vertical.",
+      "prerequisites": [
+        "T3: Leyes de Newton"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar el mismo signo para el peso en A y en C",
+        "olvidar la aceleración tangencial en B"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un cuerpo de \\(4\\ \\mathrm{kg}\\) gira en un plano vertical atado a una cuerda de \\(1,8\\ \\mathrm{m}\\) (ver figura). Pasa por el punto más alto, A, con velocidad angular \\(2,7\\ \\mathrm{rad/s}\\) y por el más bajo, C, a \\(9,71\\ \\mathrm{m/s}\\). En B, a la altura del centro, la tensión es \\(131\\ \\mathrm{N}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la tensión en A.\n\n(b) Calcula la tensión en C.\n\n(c) Calcula la velocidad del cuerpo en B.\n\n(d) Calcula el módulo de la aceleración total del cuerpo en B.",
+      "solution_source": "\\(v_A=\\omega_AL=4,86\\ \\mathrm{m/s}\\).\n\n(a) En A el peso y la tensión apuntan al centro: \\(T_A=m\\left(\\dfrac{v_A^2}{L}-g\\right)=13,2\\ \\mathrm{N}\\).\n\n(b) En C la tensión apunta al centro y el peso hacia fuera: \\(T_C=m\\left(\\dfrac{v_C^2}{L}+g\\right)=249\\ \\mathrm{N}\\).\n\n(c) En B solo la tensión es radial: \\(T_B=mv_B^2/L\\Rightarrow v_B=7,68\\ \\mathrm{m/s}\\).\n\n(d) En B, \\(a_n=T_B/m=32,8\\ \\mathrm{m/s^2}\\) y el peso da \\(a_t=g\\). \\(a=\\sqrt{a_n^2+g^2}=34,2\\ \\mathrm{m/s^2}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
