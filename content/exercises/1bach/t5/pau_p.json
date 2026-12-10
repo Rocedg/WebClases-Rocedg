@@ -1,0 +1,129 @@
+{
+  "exercises": [
+    {
+      "id": "t5_pau_p_001",
+      "number": 61,
+      "version": 1,
+      "title": "Columpio: tensión y velocidad",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a_top",
+          "label": "Aceleración en el punto más alto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.627,
+          "unit": "m/s²",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas."
+        },
+        {
+          "id": "t_top",
+          "label": "Tensión en el punto más alto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 200.9,
+          "unit": "N",
+          "tolerance": 1.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas."
+        },
+        {
+          "id": "v_bottom",
+          "label": "Velocidad en el punto más bajo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.664,
+          "unit": "m/s",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas."
+        },
+        {
+          "id": "t_max",
+          "label": "Tensión máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 334.0,
+          "unit": "N",
+          "tolerance": 1.5,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas."
+        },
+        {
+          "id": "t_max_point",
+          "label": "¿Dónde es máxima la tensión?",
+          "type": "single_choice",
+          "required": true,
+          "part": "c",
+          "options": [
+            {
+              "id": "bajo",
+              "label": "En el punto más bajo (B)"
+            },
+            {
+              "id": "alto",
+              "label": "En el punto más alto (A)"
+            },
+            {
+              "id": "igual",
+              "label": "Es igual en todos los puntos"
+            }
+          ],
+          "correct_option_id": "bajo"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_pau_p_001.svg",
+          "alt": "Columpio con la cadena de 2,00 m formando 35° con la vertical en el punto más alto A; el punto más bajo B está bajo el eje."
+        }
+      ],
+      "tags": [
+        "t5",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "energia",
+        "dinamica_circular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2005, sèrie 1, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado redactado de nuevo en castellano, datos cambiados (masas, longitud y ángulo), figura y solución propias. Misma estructura de apartados que el original."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar la conservación de la energía con la dinámica del movimiento circular en un péndulo real.",
+      "prerequisites": [
+        "T3: dinámica del movimiento circular",
+        "T5: conservación de la energía mecánica"
+      ],
+      "difficulty_reason": "Problema de selectividad: tres apartados encadenados que mezclan energía y fuerzas en dos puntos distintos de la trayectoria.",
+      "common_mistakes": [
+        "poner una aceleración centrípeta no nula en el punto más alto",
+        "usar T = mg en el punto más bajo",
+        "usar L en vez de L(1 − cos θ) como desnivel"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una niña de 23,0 kg se columpia sentada en una silla de 2,0 kg colgada de una cadena de 2,00 m, de masa despreciable. En el punto más alto de cada oscilación, la cadena forma un ángulo de 35° con la vertical. Trata a la niña y la silla como una partícula y desprecia el rozamiento. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) En el punto más alto, calcula el módulo de la aceleración del columpio y la tensión de la cadena.\n\n(b) Calcula la velocidad del columpio en el punto más bajo.\n\n(c) Calcula la tensión máxima de la cadena e indica en qué punto se produce.",
+      "solution_source": "Masa total: \\(m=23,0+2,0=25,0\\ \\mathrm{kg}\\).\n\n(a) En el punto más alto la velocidad es nula, así que no hay aceleración centrípeta: \\(a_n=v^2/L=0\\). Solo queda la componente tangencial del peso: \\[a=g\\sin 35^\\circ=9,81\\cdot 0,574=5,63\\ \\mathrm{m/s^2}\\] En la dirección de la cadena las fuerzas se equilibran: \\[T=mg\\cos 35^\\circ=25,0\\cdot 9,81\\cdot 0,819=201\\ \\mathrm{N}\\]\n\n(b) Conservación de la energía mecánica entre A y B. El desnivel es \\(h=L(1-\\cos 35^\\circ)=2,00\\cdot 0,181=0,362\\ \\mathrm{m}\\). \\[v_B=\\sqrt{2gh}=\\sqrt{2\\cdot 9,81\\cdot 0,362}=2,66\\ \\mathrm{m/s}\\]\n\n(c) La tensión es máxima en el punto más bajo B, donde la velocidad es máxima y la cadena es vertical. Allí la resultante es centrípeta: \\[T_{max}-mg=\\frac{mv_B^2}{L}\\Rightarrow T_{max}=mg(3-2\\cos 35^\\circ)=334\\ \\mathrm{N}\\]\n\nComprobación: \\(T_{max}>mg=245\\ \\mathrm{N}\\), como debe ser en el punto más bajo de una trayectoria circular.",
+      "solution_reference": "Elaboración propia; resultados contrastados numéricamente."
+    }
+  ]
+}
