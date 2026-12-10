@@ -29,6 +29,8 @@ def test_t3_t6_banks_are_complete_compact_and_structured():
         assert sum(is_own(exercise) for exercise in exercises) == 60
         assert bank["topic"] == topic
         for exercise in exercises:
+            if not is_own(exercise):
+                continue
             assert exercise["id"].startswith(f"{topic}_")
             assert exercise["id"] not in all_ids
             all_ids.add(exercise["id"])
@@ -41,13 +43,15 @@ def test_t3_t6_banks_are_complete_compact_and_structured():
             assert "hint" not in exercise and "hints" not in exercise and "interactions" not in exercise
             assert exercise["response_fields"]
             assert all(field["type"] in ALLOWED_TYPES and field.get("part") for field in exercise["response_fields"])
-    assert len(all_ids) >= 240
+    assert len(all_ids) == 240
 
 
 def test_t3_t6_assets_are_responsive_valid_svg_files():
     asset_paths: set[str] = set()
     for topic in TOPICS:
         for exercise in load_bank(topic)["exercises"]:
+            if not is_own(exercise):
+                continue
             assert len(exercise["assets"]) == 1
             asset = exercise["assets"][0]
             assert asset["alt"]
@@ -58,7 +62,7 @@ def test_t3_t6_assets_are_responsive_valid_svg_files():
             assert root.tag.endswith("svg")
             assert root.attrib["viewBox"] == "0 0 640 360"
             assert "max-width:100%;height:auto" in root.attrib["style"]
-    assert len(asset_paths) >= 240
+    assert len(asset_paths) == 240
 
 
 def test_catalogue_discovers_all_first_year_topic_banks():

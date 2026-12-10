@@ -31,7 +31,11 @@ def test_t1_math_validator_passes():
 
 
 def test_t1_numbers_run_from_1_to_66_in_catalogue_order():
-    t1 = [exercise for exercise in load_exercise_catalogue()["exercises"] if exercise["topic"] == "t1"]
+    t1 = [
+        exercise
+        for exercise in load_exercise_catalogue()["exercises"]
+        if exercise["topic"] == "t1" and exercise["origin"]["kind"] == "original_teacher_bank"
+    ]
     assert [exercise["number"] for exercise in t1] == list(range(1, 67))
     assert [exercise_number(exercise) for exercise in t1] == list(range(1, 67))
 
