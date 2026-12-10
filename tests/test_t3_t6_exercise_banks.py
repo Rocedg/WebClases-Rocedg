@@ -16,12 +16,17 @@ def load_bank(topic: str) -> dict:
     return load_topic_bank(ROOT / "content" / "exercises" / "1bach" / topic)
 
 
+def is_own(exercise: dict) -> bool:
+    """The original 60-per-topic bank; PAU-based exercises are counted apart."""
+    return exercise["origin"]["kind"] == "original_teacher_bank"
+
+
 def test_t3_t6_banks_are_complete_compact_and_structured():
     all_ids: set[str] = set()
     for topic in TOPICS:
         bank = load_bank(topic)
         exercises = bank["exercises"]
-        assert len(exercises) == 60
+        assert sum(is_own(exercise) for exercise in exercises) == 60
         assert bank["topic"] == topic
         for exercise in exercises:
             assert exercise["id"].startswith(f"{topic}_")
@@ -36,7 +41,7 @@ def test_t3_t6_banks_are_complete_compact_and_structured():
             assert "hint" not in exercise and "hints" not in exercise and "interactions" not in exercise
             assert exercise["response_fields"]
             assert all(field["type"] in ALLOWED_TYPES and field.get("part") for field in exercise["response_fields"])
-    assert len(all_ids) == 240
+    assert len(all_ids) >= 240
 
 
 def test_t3_t6_assets_are_responsive_valid_svg_files():
@@ -53,10 +58,10 @@ def test_t3_t6_assets_are_responsive_valid_svg_files():
             assert root.tag.endswith("svg")
             assert root.attrib["viewBox"] == "0 0 640 360"
             assert "max-width:100%;height:auto" in root.attrib["style"]
-    assert len(asset_paths) == 240
+    assert len(asset_paths) >= 240
 
 
 def test_catalogue_discovers_all_first_year_topic_banks():
     exercises = load_exercise_catalogue()["exercises"]
-    counts = {topic: sum(exercise["topic"] == topic for exercise in exercises) for topic in TOPICS}
+    counts = {topic: sum(exercise["topic"] == topic and is_own(exercise) for exercise in exercises) for topic in TOPICS}
     assert counts == {topic: 60 for topic in TOPICS}
