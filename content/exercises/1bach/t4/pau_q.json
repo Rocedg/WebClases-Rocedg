@@ -1,0 +1,235 @@
+{
+  "exercises": [
+    {
+      "id": "t4_pau_q_001",
+      "number": 68,
+      "version": 1,
+      "title": "Muelle colgado en un ascensor",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "la",
+          "label": "Longitud acelerando",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.984,
+          "unit": "m",
+          "tolerance": 0.00992,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "lb",
+          "label": "Longitud a velocidad constante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.909,
+          "unit": "m",
+          "tolerance": 0.00954,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t4",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "muelles"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2002, sèrie 1, qüestió Q3 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la ley de Hooke en un sistema que acelera.",
+      "prerequisites": [
+        "T4: Rozamiento y aplicaciones de las fuerzas"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "dar el alargamiento en vez de la longitud",
+        "restar la aceleración cuando el ascensor sube acelerando"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un muelle de constante \\(60\\ \\mathrm{N/m}\\) y longitud natural \\(1,50\\ \\mathrm{m}\\) cuelga del techo de un ascensor. Del otro extremo colgamos un cuerpo de \\(2,5\\ \\mathrm{kg}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la longitud del muelle si el ascensor sube acelerando a \\(1,8\\ \\mathrm{m/s^2}\\).\n\n(b) Calcula la longitud del muelle si el ascensor sube a velocidad constante.",
+      "solution_source": "(a) \\(kx-mg=ma\\Rightarrow x=\\dfrac{m(g+a)}{k}=0,484\\ \\mathrm{m}\\); \\(l=1,98\\ \\mathrm{m}\\).\n\n(b) \\(a=0\\): \\(x=mg/k=0,409\\ \\mathrm{m}\\); \\(l=1,91\\ \\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t4_pau_q_002",
+      "number": 69,
+      "version": 1,
+      "title": "Moneda sobre una plataforma giratoria",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "single_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "r",
+          "label": "Distancia máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.436,
+          "unit": "m",
+          "tolerance": 0.00436,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t4",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "rozamiento",
+        "curvas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2008, sèrie 2, qüestió Q4 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Usar el rozamiento estático como fuerza centrípeta.",
+      "prerequisites": [
+        "T4: Rozamiento y aplicaciones de las fuerzas"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "no pasar las rpm a rad/s",
+        "pensar que la masa influye en el resultado"
+      ],
+      "parts_count": 1,
+      "statement_source": "Una plataforma horizontal gira alrededor de su eje vertical a \\(90/\\pi\\) revoluciones por minuto. El coeficiente de rozamiento estático entre una moneda y la plataforma es \\(0,4\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la distancia máxima al eje a la que puede colocarse la moneda sin que deslice.",
+      "solution_source": "\\(\\omega=\\dfrac{90}{\\pi}\\cdot\\dfrac{2\\pi}{60}=3\\ \\mathrm{rad/s}\\).\n\n(a) El rozamiento estático aporta la fuerza centrípeta: \\(\\mu mg\\ge m\\omega^2r\\Rightarrow r_{max}=\\dfrac{\\mu g}{\\omega^2}=0,436\\ \\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t4_pau_q_003",
+      "number": 70,
+      "version": 1,
+      "title": "Bandeja de papel que cae: velocidad límite",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 7,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "vL",
+          "label": "Velocidad límite",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.6,
+          "unit": "m/s",
+          "tolerance": 0.08,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "Fres",
+          "label": "Fuerza resultante a velocidad límite",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "cero"
+            },
+            {
+              "id": "b",
+              "label": "igual al peso"
+            },
+            {
+              "id": "c",
+              "label": "igual al doble del peso"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "Fa",
+          "label": "Resistencia del aire",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.04905,
+          "unit": "N",
+          "tolerance": 0.000491,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_pau_q_003.svg",
+          "alt": "Gráfica v-t: la velocidad sube desde 0 y se estabiliza en 1,6 m/s a partir de unos 0,6 s."
+        }
+      ],
+      "tags": [
+        "t4",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "rozamiento",
+        "aire",
+        "graficas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2007, sèrie 2, qüestió Q3 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Interpretar la velocidad límite con la segunda ley.",
+      "prerequisites": [
+        "T4: Rozamiento y aplicaciones de las fuerzas"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que a velocidad constante la resistencia es nula",
+        "confundir velocidad límite con aceleración nula desde el inicio"
+      ],
+      "parts_count": 3,
+      "statement_source": "Para simular un paracaidista dejamos caer una bandeja de papel de \\(5\\ \\mathrm{g}\\). La gráfica muestra su velocidad en función del tiempo. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Lee en la gráfica la velocidad límite.\n\n(b) Indica cuánto vale la fuerza resultante sobre la bandeja cuando ya cae a velocidad límite.\n\n(c) Calcula la fuerza de resistencia del aire en ese tramo.",
+      "solution_source": "(a) La velocidad crece cada vez más despacio hasta estabilizarse en \\(v_L=1,6\\ \\mathrm{m/s}\\). Al principio la pendiente es la de una caída libre (\\(\\approx g\\)) y va disminuyendo porque la resistencia del aire crece con la velocidad.\n\n(b) A velocidad constante la aceleración es nula, así que la resultante es cero.\n\n(c) \\(F_{aire}=mg=0,0491\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
