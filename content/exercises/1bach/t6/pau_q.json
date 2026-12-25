@@ -1,0 +1,968 @@
+{
+  "exercises": [
+    {
+      "id": "t6_pau_q_001",
+      "number": 70,
+      "version": 1,
+      "title": "Rebote elástico: ¿qué cambia?",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 7,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "p",
+          "label": "¿Cambia el momento?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "sí, cambia de sentido"
+            },
+            {
+              "id": "b",
+              "label": "no"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "Ec",
+          "label": "¿Cambia la energía cinética?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "sí"
+            },
+            {
+              "id": "b",
+              "label": "no"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "dp",
+          "label": "Variación del momento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.377,
+          "unit": "kg·m/s",
+          "tolerance": 0.0238,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "choques",
+        "concepto"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2000, sèrie 1, qüestió Q1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Distinguir entre una magnitud vectorial y una escalar en un rebote.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "decir que el momento no cambia porque la rapidez es la misma"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una pelota de \\(0,20\\ \\mathrm{kg}\\) cae desde \\(1,8\\ \\mathrm{m}\\), choca elásticamente con el suelo y vuelve a subir a la misma altura. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Indica si el choque cambia el momento lineal de la pelota.\n\n(b) Indica si el choque cambia su energía cinética.\n\n(c) Calcula el módulo de la variación del momento lineal en el choque.",
+      "solution_source": "(a) Sí: la velocidad tiene el mismo módulo pero cambia de sentido, así que el momento cambia.\n\n(b) No: el módulo de la velocidad es el mismo, la energía cinética no cambia.\n\n(c) \\(v=\\sqrt{2gH}\\); \\(|\\Delta p|=2mv=2,38\\ \\mathrm{kg\\,m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_q_002",
+      "number": 71,
+      "version": 1,
+      "title": "Cuerpo que se parte en dos mitades",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "single_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad de la otra mitad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.5,
+          "unit": "m/s",
+          "tolerance": 0.095,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "explosion"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2000, sèrie 1, qüestió Q4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la conservación del momento a una ruptura.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "olvidar que cada trozo tiene la mitad de la masa"
+      ],
+      "parts_count": 1,
+      "statement_source": "Un cuerpo se mueve a \\(6\\ \\mathrm{m/s}\\) y se parte de golpe en dos mitades. Una sigue en la misma dirección y sentido a \\(2,5\\ \\mathrm{m/s}\\).\n\n(a) Calcula la velocidad de la otra mitad (positiva en el sentido inicial).",
+      "solution_source": "(a) \\(m\\cdot6=\\tfrac m2\\cdot2,5+\\tfrac m2\\,v\\Rightarrow v=12-2,5=9,5\\ \\mathrm{m/s}\\), en la misma dirección y sentido.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_q_003",
+      "number": 72,
+      "version": 1,
+      "title": "Explosión en un sistema aislado",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "single_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "exp",
+          "label": "En la explosión…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no varía el momento, sí la energía cinética"
+            },
+            {
+              "id": "b",
+              "label": "no varía ninguna de las dos"
+            },
+            {
+              "id": "c",
+              "label": "varía el momento, no la energía cinética"
+            },
+            {
+              "id": "d",
+              "label": "varían las dos"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "explosion",
+        "concepto"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2000, sèrie 2, qüestió Q1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Reconocer que en una explosión se conserva el momento pero no la energía cinética.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que si se conserva el momento también se conserva la energía cinética"
+      ],
+      "parts_count": 1,
+      "statement_source": "Se produce una explosión en un sistema aislado.\n\n(a) Indica qué ocurre con su momento lineal y su energía cinética.",
+      "solution_source": "(a) Al ser aislado, las fuerzas son internas y el momento lineal total no varía. La energía química se transforma en cinética, así que la energía cinética aumenta.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_q_004",
+      "number": 73,
+      "version": 1,
+      "title": "¿Choque elástico o inelástico?",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 7,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "p",
+          "label": "¿Se conserva el momento?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "sí"
+            },
+            {
+              "id": "b",
+              "label": "no"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "dK",
+          "label": "Variación de energía cinética",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -13.2,
+          "unit": "J",
+          "tolerance": 0.132,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "el",
+          "label": "Tipo de choque",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "elástico"
+            },
+            {
+              "id": "b",
+              "label": "inelástico"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "choques"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2002, sèrie 3, qüestió Q1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Comprobar las leyes de conservación en un choque con datos.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "olvidar el signo de la velocidad que rebota"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una bola de \\(4\\ \\mathrm{kg}\\) va hacia la derecha a \\(6\\ \\mathrm{m/s}\\) y choca con otra de \\(6\\ \\mathrm{kg}\\) en reposo. Después, la primera va hacia la izquierda a \\(0,6\\ \\mathrm{m/s}\\) y la segunda hacia la derecha a \\(4,4\\ \\mathrm{m/s}\\).\n\n(a) Indica si se conserva el momento lineal.\n\n(b) Calcula la variación de energía cinética del sistema.\n\n(c) Indica si el choque es elástico.",
+      "solution_source": "(a) Antes: \\(4\\cdot6=24\\ \\mathrm{kg\\,m/s}\\). Después: \\(4\\cdot(-0,6)+6\\cdot4,4=24\\ \\mathrm{kg\\,m/s}\\). Se conserva.\n\n(b) \\(E_c\\) antes \\(=72,0\\ \\mathrm{J}\\), después \\(=58,8\\ \\mathrm{J}\\): \\(\\Delta E_c=-13,2\\ \\mathrm{J}\\).\n\n(c) Se pierde energía cinética: es inelástico.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_q_005",
+      "number": 74,
+      "version": 1,
+      "title": "Patinadores que se pasan una bola",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "vA",
+          "label": "Velocidad de A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.24,
+          "unit": "m/s",
+          "tolerance": 0.0024,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "vB",
+          "label": "Velocidad de B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2222,
+          "unit": "m/s",
+          "tolerance": 0.00222,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "conservacion_momento"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2002, sèrie 2, qüestió Q1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la conservación del momento en dos interacciones sucesivas.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "olvidar sumar la masa de la bola en B"
+      ],
+      "parts_count": 2,
+      "statement_source": "Dos patinadores de \\(50\\ \\mathrm{kg}\\) cada uno están en reposo sobre una pista sin rozamiento. El patinador A lanza horizontalmente una bola de \\(4\\ \\mathrm{kg}\\) a \\(3\\ \\mathrm{m/s}\\) y el patinador B la atrapa.\n\n(a) Calcula el módulo de la velocidad final de A.\n\n(b) Calcula el módulo de la velocidad final de B.",
+      "solution_source": "(a) A y la bola parten del reposo: \\(0=m_Av_A+m_bv_b\\Rightarrow|v_A|=0,240\\ \\mathrm{m/s}\\), en sentido contrario a la bola.\n\n(b) B atrapa la bola (choque inelástico): \\(m_bv_b=(m_B+m_b)v_B\\Rightarrow v_B=0,222\\ \\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_q_006",
+      "number": 75,
+      "version": 1,
+      "title": "Proyectil que se incrusta en un bloque",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "single_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "V",
+          "label": "Velocidad del conjunto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.605,
+          "unit": "m/s",
+          "tolerance": 0.0261,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "choques"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2003, sèrie 5, qüestió Q3 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Resolver un choque perfectamente inelástico.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "no pasar los gramos a kilogramos",
+        "olvidar la masa del proyectil en el conjunto"
+      ],
+      "parts_count": 1,
+      "statement_source": "Un proyectil de \\(15\\ \\mathrm{g}\\) que va horizontalmente a \\(350\\ \\mathrm{m/s}\\) se incrusta en un bloque de \\(2,0\\ \\mathrm{kg}\\) en reposo.\n\n(a) Calcula la velocidad del conjunto justo después del impacto.",
+      "solution_source": "(a) \\(mv=(m+M)V\\Rightarrow V=2,61\\ \\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_q_007",
+      "number": 76,
+      "version": 1,
+      "title": "Choque elástico en una guía: qué se conserva",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "m2",
+          "label": "La masa de m2 es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "mayor que la de m1"
+            },
+            {
+              "id": "b",
+              "label": "igual a la de m1"
+            },
+            {
+              "id": "c",
+              "label": "menor que la de m1"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "p",
+          "label": "El momento del sistema en el choque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no varía"
+            },
+            {
+              "id": "b",
+              "label": "aumenta"
+            },
+            {
+              "id": "c",
+              "label": "disminuye"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "choques",
+        "concepto"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2005, sèrie 4, qüestió Q3 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Interpretar el resultado de un choque elástico y el alcance de la conservación del momento.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que el momento del sistema se conserva durante toda la bajada"
+      ],
+      "parts_count": 2,
+      "statement_source": "En una guía circular vertical sin rozamiento, la bola \\(m_1\\) baja desde el reposo y, en el punto más bajo, choca elásticamente con la bola \\(m_2\\), en reposo. Tras el choque, \\(m_1\\) rebota hacia atrás.\n\n(a) Indica cómo es la masa de \\(m_2\\) comparada con la de \\(m_1\\).\n\n(b) Indica qué le pasa al momento lineal del sistema de las dos bolas durante el choque.",
+      "solution_source": "(a) En un choque elástico con el blanco en reposo, \\(v_1'=\\dfrac{m_1-m_2}{m_1+m_2}v\\). Si \\(m_1\\) rebota, \\(v_1'\\) es negativa: \\(m_2\\) es mayor que \\(m_1\\).\n\n(b) Durante el choque solo importan las fuerzas internas (muy grandes y breves): el momento del sistema no varía por el choque. Antes y después sí cambia por el peso y la normal.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_q_008",
+      "number": 77,
+      "version": 1,
+      "title": "Choques en el billar",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 7,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "banda",
+          "label": "Rebote en la banda: se conserva…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el momento lineal"
+            },
+            {
+              "id": "b",
+              "label": "la energía cinética"
+            },
+            {
+              "id": "c",
+              "label": "nada"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "bolas",
+          "label": "Choque entre bolas: se conserva…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el momento lineal"
+            },
+            {
+              "id": "b",
+              "label": "la energía cinética"
+            },
+            {
+              "id": "c",
+              "label": "nada"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "f",
+          "label": "Fuerzas entre las bolas",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "mayor la de la bola que va más rápido"
+            },
+            {
+              "id": "b",
+              "label": "mayor la de la bola parada"
+            },
+            {
+              "id": "c",
+              "label": "iguales y opuestas"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "choques",
+        "concepto"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2005, sèrie 1, qüestió Q3 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Decidir qué se conserva según el sistema y el tipo de choque.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que en un rebote elástico se conserva el momento de la bola"
+      ],
+      "parts_count": 3,
+      "statement_source": "En el billar todas las bolas tienen la misma masa.\n\n(a) Una bola rebota elásticamente en una banda de la mesa. Indica qué se conserva para la bola.\n\n(b) Dos bolas chocan de forma parcialmente inelástica. Indica qué se conserva para el sistema de las dos bolas.\n\n(c) Indica cómo son las fuerzas que se ejercen entre sí dos bolas que chocan.",
+      "solution_source": "(a) Rebote elástico: la energía cinética de la bola se conserva. Su momento no, porque la banda (externa) le cambia el sentido.\n\n(b) Choque entre bolas: las fuerzas son internas y el momento del sistema se conserva; al ser parcialmente inelástico se pierde energía cinética.\n\n(c) Por la tercera ley, son iguales en módulo y dirección y de sentidos contrarios.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_q_009",
+      "number": 78,
+      "version": 1,
+      "title": "Vagones que se enganchan",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "V",
+          "label": "Velocidad del conjunto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4,
+          "unit": "m/s",
+          "tolerance": 0.024,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "Q",
+          "label": "Energía perdida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12960.0,
+          "unit": "J",
+          "tolerance": 130.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "choques"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2005, sèrie 3, qüestió Q1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Resolver un choque perfectamente inelástico y su pérdida de energía.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "suponer que se conserva la energía cinética"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un vagón de \\(1200\\ \\mathrm{kg}\\) que va a \\(6\\ \\mathrm{m/s}\\) por una vía horizontal sin rozamiento choca con otro de \\(1800\\ \\mathrm{kg}\\) parado y quedan enganchados.\n\n(a) Calcula la velocidad del conjunto.\n\n(b) Calcula la energía mecánica perdida en el choque.",
+      "solution_source": "(a) \\(V=\\dfrac{m_1v_1}{m_1+m_2}=2,40\\ \\mathrm{m/s}\\).\n\n(b) \\(\\tfrac12m_1v_1^2-\\tfrac12(m_1+m_2)V^2=13000\\ \\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_q_010",
+      "number": 79,
+      "version": 1,
+      "title": "Choque por alcance con cuerpos que se unen",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "V",
+          "label": "Velocidad del conjunto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.975,
+          "unit": "m/s",
+          "tolerance": 0.00975,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "Ec",
+          "label": "La energía cinética total…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "disminuye"
+            },
+            {
+              "id": "b",
+              "label": "aumenta"
+            },
+            {
+              "id": "c",
+              "label": "se mantiene"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "choques"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2006, sèrie 2, qüestió Q3 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la conservación del momento con los dos cuerpos en movimiento.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "restar los momentos aunque ambos van en el mismo sentido"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un cuerpo de \\(0,5\\ \\mathrm{kg}\\) se mueve en el sentido positivo del eje x a \\(1,2\\ \\mathrm{m/s}\\) y alcanza a otro de \\(0,3\\ \\mathrm{kg}\\) que va en el mismo sentido a \\(0,6\\ \\mathrm{m/s}\\). Quedan unidos.\n\n(a) Calcula la velocidad del conjunto.\n\n(b) Indica qué le pasa a la energía cinética total en el choque.",
+      "solution_source": "(a) \\(V=\\dfrac{0,5\\cdot1,2+0,3\\cdot0,6}{0,8}=0,975\\ \\mathrm{m/s}\\).\n\n(b) Es un choque perfectamente inelástico: la energía cinética total disminuye.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_q_011",
+      "number": 80,
+      "version": 1,
+      "title": "Péndulo balístico",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "imp",
+          "label": "En el impacto se conserva…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el momento del conjunto"
+            },
+            {
+              "id": "b",
+              "label": "el momento de la bala"
+            },
+            {
+              "id": "c",
+              "label": "la energía cinética"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "sub",
+          "label": "En la subida se conserva…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el momento lineal"
+            },
+            {
+              "id": "b",
+              "label": "la energía mecánica"
+            },
+            {
+              "id": "c",
+              "label": "las dos"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad de la bala",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 251.8,
+          "unit": "m/s",
+          "tolerance": 2.52,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "choques",
+        "pendulo_balistico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2007, sèrie 1, qüestió Q4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Separar las fases de un péndulo balístico según lo que se conserva.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "aplicar la conservación de la energía al impacto"
+      ],
+      "parts_count": 3,
+      "statement_source": "Para medir la velocidad de una bala de \\(10\\ \\mathrm{g}\\) se dispara contra un bloque de \\(2\\ \\mathrm{kg}\\) que cuelga del techo. La bala queda incrustada y el conjunto sube \\(8\\ \\mathrm{cm}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Indica qué se conserva durante el impacto.\n\n(b) Indica qué se conserva durante la subida del conjunto.\n\n(c) Calcula la velocidad de la bala.",
+      "solution_source": "(a) En el impacto, el momento lineal del conjunto bala-bloque (la energía cinética no, porque el choque es inelástico).\n\n(b) En la subida, la energía mecánica (el momento no, porque el peso y la tensión cambian la velocidad).\n\n(c) Subida: \\(V=\\sqrt{2gh}=1,25\\ \\mathrm{m/s}\\). Impacto: \\(mv=(m+M)V\\Rightarrow v=252\\ \\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_q_012",
+      "number": 81,
+      "version": 1,
+      "title": "Dos vagones idénticos que se unen",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "single_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "pct",
+          "label": "Porcentaje perdido",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 50.0,
+          "unit": "%",
+          "tolerance": 0.5,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "choques"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2008, sèrie 2, qüestió Q2 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Resolver un choque inelástico de forma simbólica.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que si se conserva el momento no se pierde energía"
+      ],
+      "parts_count": 1,
+      "statement_source": "Un vagón de masa M que va a velocidad v por una vía horizontal sin rozamiento choca con otro idéntico parado y quedan unidos.\n\n(a) Calcula el porcentaje de la energía cinética inicial que se pierde en el choque.",
+      "solution_source": "(a) \\(Mv=2MV\\Rightarrow V=v/2\\). Energía final \\(\\tfrac12(2M)(v/2)^2=\\tfrac14Mv^2\\), la mitad de la inicial. Se pierde el 50 %.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
