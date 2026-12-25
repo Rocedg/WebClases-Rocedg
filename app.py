@@ -19,6 +19,7 @@ from models import (
     UserResourceAccess,
     UserStudyState,
     UserTopicProgress,
+    utc_now,
 )
 from services.exercise_presentation import exercise_number, expected_answer_text, render_exercise_source, response_format_notes, response_placeholder
 from services.exercise_bank_loader import load_topic_banks
@@ -657,7 +658,7 @@ def find_tracked_resource(resource_type, resource_id):
 def store_quiz_start_time(quiz_id):
     quiz_id = str(quiz_id)
     quiz_start_times = session.get('quiz_start_times', {})
-    quiz_start_times[quiz_id] = datetime.utcnow().isoformat()
+    quiz_start_times[quiz_id] = utc_now().isoformat()
     session['quiz_start_times'] = quiz_start_times
 
 
@@ -675,7 +676,7 @@ def pop_quiz_start_time(quiz_id):
     except ValueError:
         return None, None
 
-    duration_seconds = max(0, int((datetime.utcnow() - started_at).total_seconds()))
+    duration_seconds = max(0, int((utc_now() - started_at).total_seconds()))
     return started_at, duration_seconds
 
 

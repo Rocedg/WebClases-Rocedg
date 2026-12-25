@@ -1,5 +1,4 @@
 import json
-from datetime import datetime
 
 from flask import current_app, has_app_context
 
@@ -11,6 +10,7 @@ from models import (
     UserResourceAccess,
     UserStudyState,
     UserTopicProgress,
+    utc_now,
 )
 from services.exercise_taxonomy import (
     exercise_topic_key,
@@ -93,7 +93,7 @@ def mark_topic_opened(username, topic_id, topic_title=None, last_page=None):
                 topic_id=topic_id,
                 topic_title=topic_title,
                 last_page=last_page,
-                last_opened_at=datetime.utcnow(),
+                last_opened_at=utc_now(),
                 total_time_seconds=0,
                 open_count=1,
             )
@@ -101,7 +101,7 @@ def mark_topic_opened(username, topic_id, topic_title=None, last_page=None):
         else:
             progress.topic_title = topic_title or progress.topic_title
             progress.last_page = last_page if last_page is not None else progress.last_page
-            progress.last_opened_at = datetime.utcnow()
+            progress.last_opened_at = utc_now()
             progress.open_count = (progress.open_count or 0) + 1
 
         if _commit_or_none("Topic progress could not be recorded"):
@@ -128,7 +128,7 @@ def mark_lesson_opened(username, lesson):
         state = _study_state(username)
         state.last_lesson_id = str(lesson["id"])
         state.last_lesson_title = lesson.get("title")
-        state.last_lesson_at = datetime.utcnow()
+        state.last_lesson_at = utc_now()
         state.updated_at = state.last_lesson_at
         if _commit_or_none("Last lesson could not be recorded"):
             return state
@@ -149,7 +149,7 @@ def mark_exercise_worked(username, exercise):
         state.last_exercise_topic_title = exercise_topic_title(exercise)
         state.last_exercise_type_key = exercise_type_key(exercise)
         state.last_exercise_type_title = exercise_type_title(exercise)
-        state.last_exercise_at = datetime.utcnow()
+        state.last_exercise_at = utc_now()
         state.updated_at = state.last_exercise_at
         if _commit_or_none("Last exercise context could not be recorded"):
             return state
@@ -209,7 +209,7 @@ def record_quiz_attempt(
         correct_answers=correct_answers,
         percentage=percentage,
         started_at=started_at,
-        submitted_at=datetime.utcnow(),
+        submitted_at=utc_now(),
         duration_seconds=duration_seconds,
         metadata_json=_metadata_to_json(metadata),
     )
@@ -345,7 +345,7 @@ def _backfill_study_state(username, exercises, events, attempts):
         state.last_exercise_type_title = exercise_type_title(exercise)
         state.last_exercise_at = latest_exercise_attempt.updated_at
     dates = [value for value in (state.last_lesson_at, state.last_exercise_at) if value]
-    state.updated_at = max(dates) if dates else datetime.utcnow()
+    state.updated_at = max(dates) if dates else utc_now()
     if _commit_or_none("Study state could not be backfilled"):
         return state
     return None

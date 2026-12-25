@@ -1,10 +1,11 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from database import db
 
 
 def utc_now():
-    return datetime.utcnow()
+    # Naive UTC: the DateTime columns store UTC without a timezone.
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 class User(db.Model):
