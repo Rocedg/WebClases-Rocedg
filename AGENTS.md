@@ -100,7 +100,8 @@ Physics and grading conventions (decided 2026-11-22):
   exercise unit comes preselected; the student may switch to an equivalent one
   and the grader converts (`services/exercise_units.py`). `"fixed_unit": true`
   keeps it printed when the exercise asks for a conversion. All of T0 is fixed.
-- Significant figures are never graded; the tolerance is enough.
+- Significant figures are never graded; the tolerance is enough. Function
+  answers accept coefficients rounded to three figures (0.6 % each).
 - When the question is the unit itself, use a `unit_expression` field.
 
 ## Repository State
@@ -109,7 +110,7 @@ Verified 2026-12-25; check `git branch -r` before relying on it.
 
 - `main` includes required login on `/exams` (PR #4), no hardcoded or seeded
   accounts, and a required `SECRET_KEY` outside `python app.py`.
-- Tests: 166 pass on `main` with `SECRET_KEY` set.
+- Tests: 192 pass on `main` with `SECRET_KEY` set.
 - `claude/project-thread-lhgsoc` holds a parked PAU bank spec draft.
 - `CLAUDE.md` only imports this file, which is the agent entry point. Keep the
   instructions here.

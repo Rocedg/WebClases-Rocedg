@@ -830,6 +830,11 @@ def _normalize_short_text(value):
     return re.sub(r"[^a-z0-9+<>=:-]+", " ", text).strip()
 
 
+# Rounding to three significant figures changes a coefficient by 0.5 % at most.
+# Using g = 10 instead of 9,81 changes it by 1.9 %, so that is still wrong.
+FUNCTION_ROUNDING_TOLERANCE = 0.006
+
+
 def _functions_equivalent(given, expected):
     if _normalize_function_text(given) == _normalize_function_text(expected):
         return True
@@ -837,6 +842,22 @@ def _functions_equivalent(given, expected):
     expected_tree = _safe_function_tree(expected)
     if given_tree is None or expected_tree is None:
         return False
+    given_terms = _polynomial_terms(given_tree)
+    expected_terms = _polynomial_terms(expected_tree)
+    if given_terms is not None and expected_terms is not None:
+        # Compare term by term: in 2400-10*t a wrong 10 must not hide behind the 2400.
+        return all(
+            math.isclose(
+                given_terms.get(term, 0.0),
+                expected_terms.get(term, 0.0),
+                rel_tol=FUNCTION_ROUNDING_TOLERANCE,
+                abs_tol=1e-8,
+            )
+            for term in given_terms.keys() | expected_terms.keys()
+        )
+
+    # Sines, roots...: compare values at several points.
+    tolerance = 1e-8 if expected_terms is not None else FUNCTION_ROUNDING_TOLERANCE
     variables = sorted(
         ({node.id for node in ast.walk(given_tree) if isinstance(node, ast.Name)} |
          {node.id for node in ast.walk(expected_tree) if isinstance(node, ast.Name)})
@@ -844,7 +865,7 @@ def _functions_equivalent(given, expected):
     )
     if len(variables) > 2:
         return False
-    valid_points = 0
+    pairs = []
     for sample in (-3.25, -1.5, -0.4, 0.75, 2.0, 4.5):
         values = {name: sample + index * 0.37 for index, name in enumerate(variables)}
         try:
@@ -854,10 +875,84 @@ def _functions_equivalent(given, expected):
             continue
         if not math.isfinite(left) or not math.isfinite(right):
             continue
-        valid_points += 1
-        if not math.isclose(left, right, rel_tol=1e-8, abs_tol=1e-8):
-            return False
-    return valid_points >= 3
+        pairs.append((left, right))
+    if len(pairs) < 3:
+        return False
+    margin = tolerance * max(1e-6, *(abs(right) for _, right in pairs))
+    return all(abs(left - right) <= margin for left, right in pairs)
+
+
+def _polynomial_terms(tree):
+    """Coefficients of a polynomial, or None if the expression is not one.
+
+    Each key lists the variables of a term with their exponents, so
+    "2*t^2 - 3" becomes {(("t", 2),): 2.0, (): -3.0}. Negative exponents are allowed.
+    """
+    max_terms = 60
+    max_exponent = 12
+
+    def multiply(left, right):
+        if len(left) * len(right) > max_terms ** 2:
+            raise ValueError("too many terms")
+        product = {}
+        for left_term, left_value in left.items():
+            for right_term, right_value in right.items():
+                exponents = dict(left_term)
+                for name, exponent in right_term:
+                    exponents[name] = exponents.get(name, 0) + exponent
+                term = tuple(sorted((name, exponent) for name, exponent in exponents.items() if exponent))
+                product[term] = product.get(term, 0.0) + left_value * right_value
+        if len(product) > max_terms:
+            raise ValueError("too many terms")
+        return product
+
+    def invert(terms):
+        if len(terms) != 1:
+            raise ValueError("only one term can be a divisor")
+        (term, value), = terms.items()
+        return {tuple((name, -exponent) for name, exponent in term): 1 / value}
+
+    def expand(node):
+        if isinstance(node, ast.Expression):
+            return expand(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return {(): float(node.value)}
+        if isinstance(node, ast.Name):
+            if node.id == "pi":
+                return {(): math.pi}
+            if node.id in _FUNCTION_NAMES:
+                raise ValueError("function name without argument")
+            return {((node.id, 1),): 1.0}
+        if isinstance(node, ast.UnaryOp):
+            sign = -1.0 if isinstance(node.op, ast.USub) else 1.0
+            return {term: sign * value for term, value in expand(node.operand).items()}
+        if isinstance(node, ast.BinOp):
+            left, right = expand(node.left), expand(node.right)
+            if isinstance(node.op, (ast.Add, ast.Sub)):
+                sign = -1.0 if isinstance(node.op, ast.Sub) else 1.0
+                total = dict(left)
+                for term, value in right.items():
+                    total[term] = total.get(term, 0.0) + sign * value
+                return total
+            if isinstance(node.op, ast.Mult):
+                return multiply(left, right)
+            if isinstance(node.op, ast.Div):
+                return multiply(left, invert(right))
+            if isinstance(node.op, ast.Pow) and set(right) == {()}:
+                exponent = right[()]
+                if exponent.is_integer() and abs(exponent) <= max_exponent:
+                    base = left if exponent >= 0 else invert(left)
+                    result = {(): 1.0}
+                    for _ in range(int(abs(exponent))):
+                        result = multiply(result, base)
+                    return result
+        raise ValueError("not a polynomial")
+
+    try:
+        terms = expand(tree)
+    except (ArithmeticError, ValueError):
+        return None
+    return terms if all(math.isfinite(value) for value in terms.values()) else None
 
 
 _FUNCTION_NAMES = {

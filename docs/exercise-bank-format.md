@@ -125,7 +125,7 @@ con los apartados del enunciado) y, opcionalmente, `prompt`, `input_help`,
 | `numeric` | `expected_value`, `tolerance` (absoluta), `unit`, opcional `accepted_forms`, `significant_figures`, `rounding` | Correcto si \|respuesta − esperado\| ≤ `tolerance`, o si coincide con una de `accepted_forms` (fracciones exactas, por ejemplo). Acepta coma o punto y notación científica. |
 | `vector` | `expected_components`, `tolerance`, `component_order`, `unit` | El alumno escribe `(x; y)`. Cada componente se compara con la tolerancia. |
 | `single_choice` | `options` (`[{id, label}]`), `correct_option_id` | Coincidencia exacta de la opción. |
-| `function` | `canonical_expression`, `accepted_forms`, `variable`, `domain`, `unit`, `variable_unit` | Equivalencia numérica de la expresión. Se escribe con `*` y `^`; la expresión canónica no lleva `**`, `;` ni `<`. |
+| `function` | `canonical_expression`, `accepted_forms`, `variable`, `domain`, `unit`, `variable_unit` | Expresión equivalente. En los polinomios cada coeficiente puede diferir un 0,6 % (redondeo a tres cifras: 4,91 por 4,905); usar g = 10 sigue estando mal. Se escribe con `*` y `^`; la expresión canónica no lleva `**`, `;` ni `<`. |
 | `unit_expression` | `expected_value` (la unidad), `accepted_forms`, opcional `unit_system: "base_si"` | Compara dimensiones de la unidad escrita. Solo para ejercicios que preguntan la unidad. |
 | `short_text` | `accepted_forms` | Coincidencia tras normalizar. T1 no lo usa. |
 
