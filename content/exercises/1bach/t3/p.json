@@ -509,25 +509,25 @@
     {
       "id": "t3_p_007",
       "number": 31,
-      "version": 1,
-      "title": "Misma cadena tirada desde el bloque de 2 kg",
+      "version": 2,
+      "title": "¿Desde qué bloque se tira?",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Planos, cuerdas y sistemas enlazados",
       "family": "p",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 14,
+      "difficulty": 3,
+      "estimated_minutes": 12,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
           "id": "aceleracion",
-          "label": "Aceleración",
+          "label": "Aceleración del conjunto",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.0,
+          "expected_value": 4,
           "unit": "m/s²",
           "tolerance": 0.02,
           "significant_figures": 3,
@@ -535,22 +535,56 @@
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "tension",
-          "label": "Tensión",
+          "id": "tension_1",
+          "label": "Tensión en el montaje 1",
           "type": "numeric",
           "required": true,
-          "expected_value": 8.0,
+          "expected_value": 12,
           "unit": "N",
-          "tolerance": 0.04,
+          "tolerance": 0.06,
           "significant_figures": 3,
           "part": "b",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "tension_2",
+          "label": "Tensión en el montaje 2",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8,
+          "unit": "N",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "motivo",
+          "label": "Las tensiones son distintas porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "fuerza",
+              "label": "la fuerza total sobre el conjunto cambia"
+            },
+            {
+              "id": "masa",
+              "label": "la cuerda arrastra una masa distinta"
+            },
+            {
+              "id": "aceleracion",
+              "label": "cada bloque tiene una aceleración distinta"
+            }
+          ],
+          "correct_option_id": "masa",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_p_007.svg",
-          "alt": "Comparación de extremos de aplicación."
+          "alt": "Dos montajes con el bloque A de 2 kg a la izquierda y el bloque B de 3 kg a la derecha, unidos por una cuerda. En el montaje 1 la fuerza F tira de A hacia la izquierda; en el montaje 2 tira de B hacia la derecha."
         }
       ],
       "tags": [
@@ -563,24 +597,23 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de la muestra de 8 ejercicios",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Planos, cuerdas y sistemas enlazados: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Elegir el sistema adecuado: el conjunto para la aceleración y un solo bloque para la tensión.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Planos, cuerdas y sistemas enlazados"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Nivel PAU: sistema de dos cuerpos con varios apartados encadenados.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia p"
+        "Suponer que la tensión es igual a F",
+        "Usar la masa del bloque del que se tira en lugar de la del que va detrás"
       ],
-      "parts_count": 2,
-      "statement_source": "Misma cadena tirada desde el bloque de \\(2 kg\\).\n\n(a) Calcula: Aceleración.\n(b) Calcula: Tensión.",
-      "solution_source": "\\(a=4 m/s²\\); tensión \\(8 N\\); selección: tensión cambia.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Dos bloques, A de \\(2{,}0\\,\\mathrm{kg}\\) y B de \\(3{,}0\\,\\mathrm{kg}\\), están unidos por una cuerda horizontal de masa despreciable sobre una mesa sin rozamiento. Se tira del conjunto con una fuerza horizontal \\(F=20\\,\\mathrm{N}\\) de dos maneras (ver figura): en el montaje 1, desde A hacia la izquierda; en el montaje 2, desde B hacia la derecha.\n\n(a) Calcula el módulo de la aceleración del conjunto, que es el mismo en los dos montajes.\n(b) Calcula la tensión de la cuerda en el montaje 1.\n(c) Calcula la tensión de la cuerda en el montaje 2.\n(d) Indica por qué las dos tensiones son distintas.",
+      "solution_source": "(a) Para el conjunto, la tensión es una fuerza interna: \\(F=(m_A+m_B)a\\), luego \\(a=20/5{,}0=4{,}00\\,\\mathrm{m/s^2}\\).\n(b) En el montaje 1 se aísla B, el bloque que va detrás. La única fuerza horizontal sobre él es la tensión: \\(T_1=m_Ba=3{,}0\\cdot4{,}00=12{,}0\\,\\mathrm{N}\\).\n(c) En el montaje 2 va detrás A: \\(T_2=m_Aa=2{,}0\\cdot4{,}00=8{,}00\\,\\mathrm{N}\\).\n(d) La cuerda solo tiene que acelerar el bloque que va detrás. Con la misma aceleración, a más masa arrastrada, más tensión.\n\nComprobación con el otro bloque: en el montaje 1, \\(F-T_1=20-12=8\\,\\mathrm{N}=m_Aa\\). La tensión nunca llega a 20 N, porque parte de \\(F\\) acelera el bloque del que se tira.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
@@ -805,16 +838,16 @@
     {
       "id": "t3_p_011",
       "number": 35,
-      "version": 1,
-      "title": "Bloque 3 kg en plano 30° unido a colgante 2 kg",
+      "version": 2,
+      "title": "Plano inclinado con masa colgante",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Planos, cuerdas y sistemas enlazados",
       "family": "p",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 14,
+      "difficulty": 3,
+      "estimated_minutes": 16,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
@@ -825,7 +858,7 @@
           "required": true,
           "expected_value": 0.981,
           "unit": "m/s²",
-          "tolerance": 0.01,
+          "tolerance": 0.006,
           "significant_figures": 3,
           "part": "a",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
@@ -835,18 +868,42 @@
           "label": "Tensión",
           "type": "numeric",
           "required": true,
-          "expected_value": 17.7,
+          "expected_value": 17.658,
           "unit": "N",
-          "tolerance": 0.0885,
+          "tolerance": 0.088,
           "significant_figures": 3,
           "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "rapidez",
+          "label": "Rapidez",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.252837,
+          "unit": "m/s",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "masa_equilibrio",
+          "label": "Masa de B en equilibrio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5,
+          "unit": "kg",
+          "tolerance": 0.0075,
+          "significant_figures": 3,
+          "part": "d",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_p_011.svg",
-          "alt": "Plano-polea-colgante con sentidos supuestos."
+          "alt": "Bloque A de 3 kg sobre un plano inclinado 30°, unido por una cuerda que pasa por una polea en lo alto del plano a un bloque B de 2 kg que cuelga en vertical."
         }
       ],
       "tags": [
@@ -859,83 +916,105 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de la muestra de 8 ejercicios",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Planos, cuerdas y sistemas enlazados: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Plantear la segunda ley para dos cuerpos enlazados, uno en un plano inclinado, y usar el resultado en cinemática.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Planos, cuerdas y sistemas enlazados"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Nivel PAU: cuatro apartados encadenados sobre un sistema de dos cuerpos.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia p"
+        "Decidir el sentido comparando solo las masas",
+        "Tomar la tensión igual al peso de B",
+        "Olvidar el seno en el peso de A"
       ],
-      "parts_count": 2,
-      "statement_source": "Bloque \\(3 kg\\) en plano \\(30°\\) unido a colgante \\(2 kg\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Aceleración.\n(b) Calcula: Tensión.",
-      "solution_source": "\\(a=0,981 m/s²\\) hacia el colgante; \\(T=17,7 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Un bloque A de \\(3{,}0\\,\\mathrm{kg}\\) descansa sobre un plano liso inclinado \\(30^\\circ\\). Una cuerda paralela al plano lo une, a través de una polea situada en la parte alta, a un bloque B de \\(2{,}0\\,\\mathrm{kg}\\) que cuelga en vertical (ver figura). La cuerda y la polea son ideales. El sistema se suelta desde el reposo. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el módulo de la aceleración del sistema.\n(b) Calcula la tensión de la cuerda.\n(c) Calcula la rapidez de los bloques cuando B ha bajado \\(0{,}80\\,\\mathrm{m}\\).\n(d) Calcula la masa que debería tener B para que el sistema quedara en equilibrio.",
+      "solution_source": "Tomamos como positivo el sentido en que B baja y A sube.\n\n(a) A: \\(T-m_Ag\\,\\mathrm{sen}\\,30^\\circ=m_Aa\\). B: \\(m_Bg-T=m_Ba\\). Sumando: \\(a=\\dfrac{(m_B-m_A\\,\\mathrm{sen}\\,30^\\circ)g}{m_A+m_B}=\\dfrac{(2{,}0-1{,}5)\\cdot9{,}81}{5{,}0}=0{,}981\\,\\mathrm{m/s^2}\\). Es positiva: B baja, aunque tiene menos masa que A.\n(b) De B: \\(T=m_B(g-a)=2{,}0\\,(9{,}81-0{,}981)=17{,}7\\,\\mathrm{N}\\). Con A sale lo mismo: \\(3{,}0\\cdot0{,}981+14{,}7=17{,}7\\,\\mathrm{N}\\).\n(c) Desde el reposo, \\(d=\\tfrac12at^2\\), así que \\(t=\\sqrt{2\\cdot0{,}80/0{,}981}=1{,}28\\,\\mathrm{s}\\) y \\(v=at=1{,}25\\,\\mathrm{m/s}\\).\n(d) Con \\(a=0\\): \\(m_Bg=m_Ag\\,\\mathrm{sen}\\,30^\\circ\\), luego \\(m_B=1{,}50\\,\\mathrm{kg}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_p_012",
       "number": 36,
-      "version": 1,
-      "title": "Tres bloques 1,2,3 kg tirados por 24 N",
+      "version": 2,
+      "title": "El tren que no debe romperse",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Planos, cuerdas y sistemas enlazados",
       "family": "p",
       "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 17,
+      "difficulty": 4,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "aceleracion",
-          "label": "Aceleración",
+          "id": "f_desde_c",
+          "label": "Fuerza máxima tirando de C",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.0,
-          "unit": "m/s²",
-          "tolerance": 0.02,
+          "expected_value": 30,
+          "unit": "N",
+          "tolerance": 0.15,
           "significant_figures": 3,
           "part": "a",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "t_12",
-          "label": "T 12",
+          "id": "f_desde_a",
+          "label": "Fuerza máxima tirando de A",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.0,
+          "expected_value": 18,
           "unit": "N",
-          "tolerance": 0.02,
+          "tolerance": 0.09,
           "significant_figures": 3,
           "part": "b",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "t_23",
-          "label": "T 23",
+          "id": "tension_1",
+          "label": "Tensión de la cuerda 1",
           "type": "numeric",
           "required": true,
-          "expected_value": 12.0,
+          "expected_value": 5,
           "unit": "N",
-          "tolerance": 0.06,
+          "tolerance": 0.025,
           "significant_figures": 3,
           "part": "c",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "cuerda_rota",
+          "label": "Se rompe primero…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "cuerda_1",
+              "label": "la cuerda 1"
+            },
+            {
+              "id": "cuerda_2",
+              "label": "la cuerda 2"
+            },
+            {
+              "id": "a_la_vez",
+              "label": "las dos a la vez"
+            }
+          ],
+          "correct_option_id": "cuerda_2",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_p_012.svg",
-          "alt": "Tres DCL o mapa de cortes de cuerda."
+          "alt": "Tres bloques en fila sobre una mesa: A de 1 kg, B de 2 kg y C de 3 kg, unidos por las cuerdas 1, entre A y B, y 2, entre B y C."
         }
       ],
       "tags": [
@@ -948,24 +1027,23 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de la muestra de 8 ejercicios",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Planos, cuerdas y sistemas enlazados: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Usar la tensión máxima de una cuerda como condición límite en un sistema de tres cuerpos.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Planos, cuerdas y sistemas enlazados"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Difícil: hay que decidir qué cuerda limita antes de calcular, sin que el enunciado lo indique.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia p"
+        "Igualar la fuerza aplicada a la tensión máxima",
+        "Suponer que las dos cuerdas tienen la misma tensión"
       ],
-      "parts_count": 3,
-      "statement_source": "Tres bloques \\(1,2,3 kg\\) tirados por \\(24 N\\).\n\n(a) Calcula: Aceleración.\n(b) Calcula: T 12.\n(c) Calcula: T 23.",
-      "solution_source": "\\(a=4 m/s²\\); tensiones \\(T_12=4 N\\), \\(T_23=12 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Tres bloques, A de \\(1{,}0\\,\\mathrm{kg}\\), B de \\(2{,}0\\,\\mathrm{kg}\\) y C de \\(3{,}0\\,\\mathrm{kg}\\), están en fila sobre una mesa sin rozamiento. La cuerda 1 une A con B y la cuerda 2 une B con C (ver figura). Las dos tienen masa despreciable y se rompen si su tensión supera los \\(15\\,\\mathrm{N}\\). Se tira del tren con una fuerza horizontal desde uno de los extremos.\n\n(a) Se tira de C hacia la derecha. Calcula la fuerza máxima que se puede aplicar sin romper ninguna cuerda.\n(b) Se tira de A hacia la izquierda. Calcula ahora la fuerza máxima.\n(c) Calcula la tensión de la cuerda 1 en el caso límite del apartado (a).\n(d) Se tira de C con una fuerza que crece poco a poco desde cero. Indica qué cuerda se rompe primero.",
+      "solution_source": "La cuerda más tensa es la que arrastra más masa. Ella fija la aceleración máxima, y con esa aceleración se halla la fuerza sobre todo el tren.\n\n(a) Tirando de C, la cuerda 2 arrastra A y B (3,0 kg) y la cuerda 1 solo A (1,0 kg). Manda la 2: \\(a_{max}=15/3{,}0=5{,}00\\,\\mathrm{m/s^2}\\) y \\(F_{max}=6{,}0\\cdot5{,}00=30{,}0\\,\\mathrm{N}\\).\n(b) Tirando de A, la cuerda 1 arrastra B y C (5,0 kg) y la cuerda 2 solo C (3,0 kg). Manda la 1: \\(a_{max}=15/5{,}0=3{,}00\\,\\mathrm{m/s^2}\\) y \\(F_{max}=6{,}0\\cdot3{,}00=18{,}0\\,\\mathrm{N}\\).\n(c) La cuerda 1 solo arrastra A: \\(T_1=1{,}0\\cdot5{,}00=5{,}00\\,\\mathrm{N}\\).\n(d) La 2: su tensión es siempre el triple que la de la 1 y llega antes a 15 N.\n\nConviene tirar del bloque más pesado: así las cuerdas arrastran menos masa.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {

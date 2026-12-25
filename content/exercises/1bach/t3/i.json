@@ -370,36 +370,72 @@
     {
       "id": "t3_i_006",
       "number": 54,
-      "version": 1,
-      "title": "Persona de 60 kg sobre una báscula tira de una cuerda que pasa por una polea",
+      "version": 2,
+      "title": "Subirse a uno mismo",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Integración, diagnóstico y modelización",
       "family": "i",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 5,
+      "estimated_minutes": 22,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "normal",
-          "label": "Normal",
+          "id": "tension_reposo",
+          "label": "Fuerza para estar en reposo",
           "type": "numeric",
           "required": true,
-          "expected_value": 489.0,
+          "expected_value": 392.4,
           "unit": "N",
-          "tolerance": 2.445,
+          "tolerance": 2.0,
           "significant_figures": 3,
           "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "normal",
+          "label": "Fuerza de la plataforma sobre la persona",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 196.2,
+          "unit": "N",
+          "tolerance": 0.98,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "tension_subida",
+          "label": "Fuerza para subir acelerando",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 412.4,
+          "unit": "N",
+          "tolerance": 2.1,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "masa_maxima",
+          "label": "Masa máxima de la plataforma",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 60,
+          "unit": "kg",
+          "tolerance": 0.3,
+          "significant_figures": 3,
+          "part": "d",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_i_006.svg",
-          "alt": "Persona-báscula-cuerda con sistema señalado."
+          "alt": "Una persona de pie sobre una plataforma. Del centro de la plataforma sube una cuerda que pasa por una polea fija en el techo y baja hasta las manos de la persona."
         }
       ],
       "tags": [
@@ -412,24 +448,24 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de la muestra de 8 ejercicios",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Integración, diagnóstico y modelización: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Combinar el diagrama del conjunto y el de un cuerpo cuando la misma cuerda actúa sobre los dos.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Integración, diagnóstico y modelización"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Muy difícil: la persona es a la vez quien tira y parte del sistema, una situación que la lección no trata.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia i"
+        "Contar un solo tramo de cuerda sobre el conjunto",
+        "Olvidar que la cuerda tira de la persona hacia arriba",
+        "Tomar la normal igual al peso de la persona"
       ],
-      "parts_count": 1,
-      "statement_source": "Persona de \\(60 kg\\) sobre una báscula tira de una cuerda que pasa por una polea fija; la tensión es \\(100 N\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Normal.",
-      "solution_source": "Relación \\(N+T=mg\\); lectura \\(N=489 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Una persona de \\(60\\,\\mathrm{kg}\\) está de pie sobre una plataforma de \\(20\\,\\mathrm{kg}\\). Una cuerda atada a la plataforma sube hasta una polea fija en el techo y baja hasta las manos de la persona, que tira de ella (ver figura). La cuerda y la polea son ideales, los dos tramos de cuerda son verticales y la plataforma se mantiene horizontal. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nEste ejercicio va más allá de la lección: no necesita fórmulas nuevas, pero sí dominar los diagramas de fuerzas.\n\n(a) Calcula la fuerza con que la persona debe tirar para que todo quede en reposo en el aire.\n(b) En ese caso, calcula la fuerza que la plataforma hace sobre la persona.\n(c) Calcula la fuerza con que debe tirar para subir con una aceleración de \\(0{,}50\\,\\mathrm{m/s^2}\\).\n(d) Se cambia la plataforma por otras cada vez más pesadas. Calcula la masa máxima de plataforma con la que la persona aún puede mantenerse en reposo en el aire sin despegar los pies.",
+      "solution_source": "Sea \\(M\\) la masa de la persona, \\(m\\) la de la plataforma, \\(T\\) la tensión y \\(N\\) la fuerza entre plataforma y persona. La persona tira de la cuerda hacia abajo, así que la cuerda tira de ella hacia arriba con \\(T\\). La cuerda también tira de la plataforma hacia arriba con \\(T\\).\n\n(a) Sobre el conjunto persona y plataforma actúan los dos tramos de cuerda y los pesos: \\(2T=(M+m)g\\), luego \\(T=80\\cdot9{,}81/2=392\\,\\mathrm{N}\\).\n(b) Solo la persona: \\(N+T-Mg=0\\), luego \\(N=588{,}6-392{,}4=196\\,\\mathrm{N}\\).\n(c) El conjunto acelera: \\(2T-(M+m)g=(M+m)a\\), luego \\(T=\\dfrac{80\\,(9{,}81+0{,}50)}{2}=412\\,\\mathrm{N}\\).\n(d) En reposo, \\(N=Mg-T=\\dfrac{(M-m)g}{2}\\). El contacto exige \\(N\\ge0\\), es decir, \\(m\\le M\\): como máximo \\(60{,}0\\,\\mathrm{kg}\\). Con más masa, tendría que tirar con una fuerza mayor que su propio peso y se levantaría ella.\n\nLe basta la mitad del peso total porque dos tramos de cuerda sostienen el conjunto.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
@@ -826,46 +862,72 @@
     {
       "id": "t3_i_012",
       "number": 60,
-      "version": 1,
-      "title": "Miniinvestigación cerrada",
+      "version": 2,
+      "title": "La bola que se despega del cono",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Integración, diagnóstico y modelización",
       "family": "i",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
+      "difficulty": 5,
+      "estimated_minutes": 28,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
+          "id": "tension",
+          "label": "Tensión a 1,00 m/s",
+          "type": "numeric",
           "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Elegir DCL; T, v y periodo con tolerancias"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "expected_value": 4.664521,
+          "unit": "N",
+          "tolerance": 0.023,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "normal",
+          "label": "Normal a 1,00 m/s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.730812,
+          "unit": "N",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v_despegue",
+          "label": "Rapidez de despegue",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.843443,
+          "unit": "m/s",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "angulo",
+          "label": "Ángulo con la vertical a 2,50 m/s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 39.72019,
+          "unit": "°",
+          "tolerance": 0.3,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_i_012.svg",
-          "alt": "Péndulo, vista lateral y superior."
+          "alt": "Cono con el vértice arriba visto de lado. Una bola apoyada en la superficie cuelga del vértice con una cuerda de 1,20 m. La superficie forma 30° con el eje vertical y la bola gira alrededor del eje."
         }
       ],
       "tags": [
@@ -878,24 +940,24 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de la muestra de 8 ejercicios",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Integración, diagnóstico y modelización: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Decidir si hay contacto antes de elegir el modelo y resolver el movimiento circular en cada caso.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Integración, diagnóstico y modelización"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Muy difícil: une plano inclinado y péndulo cónico, y el último apartado exige cambiar de modelo.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia i"
+        "Usar los 30° cuando la bola ya se ha despegado",
+        "Tomar la longitud de la cuerda como radio de giro",
+        "Olvidar la componente horizontal de la normal"
       ],
-      "parts_count": 1,
-      "statement_source": "Miniinvestigación cerrada: cuatro DCL candidatos para un péndulo cónico y tres resultados. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Elegir DCL; \\(T\\), \\(v\\) y periodo con tolerancias.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Una bola pequeña de \\(0{,}50\\,\\mathrm{kg}\\) cuelga del vértice de un cono liso, con el vértice hacia arriba, mediante una cuerda de \\(1{,}20\\,\\mathrm{m}\\). La superficie del cono forma \\(30^\\circ\\) con su eje, que es vertical (ver figura). El cono está fijo y la bola gira alrededor del eje con rapidez constante. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nEste ejercicio va más allá de la lección: no necesita fórmulas nuevas, pero sí dominar los diagramas de fuerzas.\n\n(a) La bola gira apoyada en el cono a \\(1{,}00\\,\\mathrm{m/s}\\). Calcula la tensión de la cuerda.\n(b) En ese caso, calcula la fuerza normal del cono sobre la bola.\n(c) Calcula la rapidez a la que la bola deja de apoyarse en el cono.\n(d) La bola gira ahora a \\(2{,}50\\,\\mathrm{m/s}\\). Calcula el ángulo que forma la cuerda con la vertical.",
+      "solution_source": "Mientras se apoya, la bola describe un círculo horizontal de radio \\(r=L\\,\\mathrm{sen}\\,30^\\circ=0{,}600\\,\\mathrm{m}\\). La tensión apunta al vértice y la normal es perpendicular a la superficie, hacia fuera y hacia arriba.\n\nVertical: \\(T\\cos30^\\circ+N\\,\\mathrm{sen}\\,30^\\circ=mg\\). Horizontal, hacia el eje: \\(T\\,\\mathrm{sen}\\,30^\\circ-N\\cos30^\\circ=\\dfrac{mv^2}{r}\\).\n\n(a) Se multiplica la primera por \\(\\cos30^\\circ\\), la segunda por \\(\\mathrm{sen}\\,30^\\circ\\) y se suman: \\(T=mg\\cos30^\\circ+\\dfrac{mv^2}{r}\\,\\mathrm{sen}\\,30^\\circ=4{,}248+0{,}417=4{,}66\\,\\mathrm{N}\\).\n(b) Del mismo modo, \\(N=mg\\,\\mathrm{sen}\\,30^\\circ-\\dfrac{mv^2}{r}\\cos30^\\circ=2{,}453-0{,}722=1{,}73\\,\\mathrm{N}\\).\n(c) Con \\(N=0\\): \\(v=\\sqrt{gr\\tan30^\\circ}=1{,}84\\,\\mathrm{m/s}\\).\n(d) Como \\(2{,}50>1{,}84\\), la bola ya no toca el cono y es un péndulo cónico de ángulo \\(\\theta\\) desconocido, con \\(r=L\\,\\mathrm{sen}\\,\\theta\\). De \\(\\tan\\theta=\\dfrac{v^2}{gL\\,\\mathrm{sen}\\,\\theta}\\) sale \\(\\dfrac{\\mathrm{sen}^2\\theta}{\\cos\\theta}=\\dfrac{v^2}{gL}=0{,}531\\). Con \\(\\mathrm{sen}^2\\theta=1-\\cos^2\\theta\\): \\(\\cos^2\\theta+0{,}531\\cos\\theta-1=0\\), cuya raíz positiva es \\(\\cos\\theta=0{,}769\\). Por tanto, \\(\\theta=39{,}7^\\circ\\).\n\nEl ángulo es mayor que \\(30^\\circ\\), como debe ser si la bola se ha separado.",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]

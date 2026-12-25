@@ -372,8 +372,8 @@
     {
       "id": "t3_c_006",
       "number": 44,
-      "version": 1,
-      "title": "Rapidez mínima para cuerda tensa arriba",
+      "version": 2,
+      "title": "Lo más alto del rizo",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
@@ -381,39 +381,73 @@
       "family": "c",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 14,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
           "id": "v_min",
-          "label": "v min",
+          "label": "Rapidez mínima arriba",
           "type": "numeric",
           "required": true,
-          "expected_value": 3.84,
+          "expected_value": 7.672027,
           "unit": "m/s",
-          "tolerance": 0.0192,
+          "tolerance": 0.038,
           "significant_figures": 3,
           "part": "a",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "tension",
-          "label": "Tensión",
+          "id": "normal",
+          "label": "Fuerza del carril",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.0,
-          "unit": "m/s",
-          "tolerance": 0.01,
+          "expected_value": 735.75,
+          "unit": "N",
+          "tolerance": 3.7,
           "significant_figures": 3,
           "part": "b",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "factor",
+          "label": "Factor sobre la rapidez mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.414214,
+          "unit": "",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "despegue",
+          "label": "La vagoneta…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "vertical",
+              "label": "se despega y cae en vertical"
+            },
+            {
+              "id": "parabola",
+              "label": "se despega y sigue una parábola"
+            },
+            {
+              "id": "pegada",
+              "label": "sigue pegada al carril con una normal negativa"
+            }
+          ],
+          "correct_option_id": "parabola",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_c_006.svg",
-          "alt": "Caso límite en la cima."
+          "alt": "Carril circular vertical de radio 6,0 m visto de lado. Una vagoneta circula por la cara interior y se encuentra en el punto más alto, con la velocidad v horizontal."
         }
       ],
       "tags": [
@@ -426,24 +460,24 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de la muestra de 8 ejercicios",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Dinámica circular: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar la condición de contacto N ≥ 0 en el punto más alto de un círculo vertical.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Dinámica circular"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Difícil: además de la rapidez mínima, pide trabajar con proporciones e interpretar la pérdida de contacto.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia c"
+        "Dibujar la normal hacia arriba en el punto más alto",
+        "Añadir una fuerza centrípeta a las fuerzas reales",
+        "Pensar que una normal negativa es posible sin enganche"
       ],
-      "parts_count": 2,
-      "statement_source": "Rapidez mínima para cuerda tensa arriba, \\(r=1,5 m\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: v min.\n(b) Calcula: Tensión.",
-      "solution_source": "\\(v_min=3,84 m/s\\); \\(T=0\\) en el límite.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Una vagoneta de \\(60\\,\\mathrm{kg}\\) recorre por dentro un rizo circular vertical de radio \\(6{,}0\\,\\mathrm{m}\\) (ver figura). No lleva ningún enganche: el carril puede empujarla, pero no sujetarla. No hay rozamiento. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la rapidez mínima en el punto más alto para que no pierda el contacto con el carril.\n(b) Calcula la fuerza que el carril hace sobre la vagoneta en el punto más alto si pasa con una rapidez un 50 % mayor que la mínima.\n(c) Calcula por qué número hay que multiplicar la rapidez mínima para que, en el punto más alto, el carril la empuje con una fuerza igual a su peso.\n(d) Si la vagoneta entra demasiado lenta y no puede mantener el contacto hasta arriba, indica qué ocurre.",
+      "solution_source": "Arriba, el centro está debajo. El peso y la normal apuntan los dos hacia el centro: \\(N+mg=\\dfrac{mv^2}{R}\\). El contacto exige \\(N\\ge0\\).\n\n(a) En el límite \\(N=0\\): \\(v_{min}=\\sqrt{gR}=\\sqrt{9{,}81\\cdot6{,}0}=7{,}67\\,\\mathrm{m/s}\\). No depende de la masa.\n(b) Con \\(v=1{,}5\\,v_{min}\\), \\(v^2/R=2{,}25\\,g\\). Entonces \\(N=m(2{,}25\\,g-g)=1{,}25\\,mg=736\\,\\mathrm{N}\\), hacia abajo.\n(c) Con \\(N=mg\\): \\(2mg=mv^2/R\\), luego \\(v=\\sqrt{2gR}=\\sqrt2\\,v_{min}\\). El factor es \\(1{,}41\\).\n(d) Se despega antes de llegar arriba. Desde ese momento solo actúa el peso y sigue una parábola, con la velocidad que llevaba. No cae en vertical, porque aún tiene velocidad horizontal.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
