@@ -1,8 +1,450 @@
 {
   "exercises": [
     {
-      "id": "t5_pau_p_001",
+      "id": "t5_pau_p_003",
       "number": 61,
+      "version": 1,
+      "title": "Péndulo que se rompe y comprime un muelle",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "T",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.987,
+          "unit": "N",
+          "tolerance": 0.0699,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "alpha",
+          "label": "Ángulo inicial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 52.43,
+          "unit": "°",
+          "tolerance": 0.524,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "k",
+          "label": "Constante del muelle",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 40.0,
+          "unit": "N/m",
+          "tolerance": 0.4,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t5",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "pendulo",
+        "muelles"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2001, sèrie 2, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Encadenar dinámica circular y conservación de la energía con energía elástica.",
+      "prerequisites": [
+        "T5: Energía y trabajo"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar la tensión igual al peso en el punto más bajo",
+        "olvidar el factor 1/2 en la energía elástica"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una bola de \\(0,400\\ \\mathrm{kg}\\) cuelga de un hilo de \\(1,60\\ \\mathrm{m}\\). Se suelta cuando el hilo forma un ángulo \\(\\alpha\\) con la vertical y pasa por el punto más bajo a \\(3,5\\ \\mathrm{m/s}\\). Justo entonces el hilo se rompe y la bola sigue por un suelo horizontal sin rozamiento hasta chocar con un muelle, que se comprime como máximo \\(35\\ \\mathrm{cm}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la tensión del hilo justo antes de romperse.\n\n(b) Calcula el ángulo \\(\\alpha\\).\n\n(c) Calcula la constante del muelle.",
+      "solution_source": "(a) En el punto más bajo: \\(T-mg=mv^2/l\\Rightarrow T=6,99\\ \\mathrm{N}\\).\n\n(b) Conservación: \\(mgl(1-\\cos\\alpha)=\\tfrac12mv^2\\Rightarrow\\cos\\alpha=0,610\\), \\(\\alpha=52,4^\\circ\\).\n\n(c) \\(\\tfrac12mv^2=\\tfrac12kx^2\\Rightarrow k=40,0\\ \\mathrm{N/m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t5_pau_p_004",
+      "number": 62,
+      "version": 1,
+      "title": "Telesquí: energía perdida y potencia",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "Q",
+          "label": "Energía disipada",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 600.1,
+          "unit": "J",
+          "tolerance": 6.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "W",
+          "label": "Trabajo del telesquí",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 62650.0,
+          "unit": "J",
+          "tolerance": 626.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "P",
+          "label": "Potencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 827.4,
+          "unit": "W",
+          "tolerance": 8.27,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t5",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "potencia",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2002, sèrie 2, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular trabajo y potencia a velocidad constante con rozamiento.",
+      "prerequisites": [
+        "T5: Energía y trabajo"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar el desnivel como distancia recorrida",
+        "olvidar el rozamiento en la fuerza del cable"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un telesquí sube a una esquiadora de \\(75\\ \\mathrm{kg}\\) por una pendiente de \\(25^\\circ\\) a velocidad constante de \\(2,5\\ \\mathrm{m/s}\\). El cable tira paralelo a la pendiente y el coeficiente de rozamiento con la nieve es \\(0,03\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la energía disipada por rozamiento en \\(12\\ \\mathrm{s}\\).\n\n(b) Calcula el trabajo del telesquí cuando la esquiadora sube un desnivel de \\(80\\ \\mathrm{m}\\).\n\n(c) Calcula la potencia que desarrolla el telesquí.",
+      "solution_source": "\\(F_r=\\mu mg\\cos\\theta=20,0\\ \\mathrm{N}\\).\n\n(a) En \\(12\\ \\mathrm{s}\\) recorre \\(30,0\\ \\mathrm{m}\\): \\(Q=F_r\\,d=600\\ \\mathrm{J}\\).\n\n(b) Velocidad constante: \\(F=mg\\sin\\theta+F_r=331\\ \\mathrm{N}\\). Recorrido \\(d=\\Delta h/\\sin\\theta=189\\ \\mathrm{m}\\). \\(W=Fd=62600\\ \\mathrm{J}\\).\n\n(c) \\(P=Fv=827\\ \\mathrm{W}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t5_pau_p_005",
+      "number": 63,
+      "version": 1,
+      "title": "Bajar un plano y subir otro",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t",
+          "label": "Tiempo de bajada",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.054,
+          "unit": "s",
+          "tolerance": 0.0105,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad al pie",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.644,
+          "unit": "m/s",
+          "tolerance": 0.0664,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "L",
+          "label": "Distancia en el segundo plano",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.323,
+          "unit": "m",
+          "tolerance": 0.0532,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "Q",
+          "label": "Calor disipado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 23.01,
+          "unit": "J",
+          "tolerance": 0.23,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_pau_p_005.svg",
+          "alt": "Plano inclinado 40° a la izquierda con un bloque arriba, tramo horizontal y plano inclinado 25° a la derecha."
+        }
+      ],
+      "tags": [
+        "t5",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "plano_inclinado",
+        "conservacion"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2002, sèrie 1, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la conservación de la energía para enlazar dos planos inclinados.",
+      "prerequisites": [
+        "T5: Energía y trabajo"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que sube la misma longitud que bajó",
+        "usar el peso entero en lugar de su componente normal para el rozamiento"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un bloque de \\(2,5\\ \\mathrm{kg}\\) parte del reposo y baja \\(3,5\\ \\mathrm{m}\\) por un plano inclinado \\(40^\\circ\\). Después recorre un suelo horizontal y sube por otro plano inclinado \\(25^\\circ\\) (ver figura). Sin rozamiento y con \\(g=9,81\\ \\mathrm{m/s^2}\\):\n\n(a) Calcula el tiempo que tarda en llegar al pie del primer plano.\n\n(b) Calcula su velocidad en ese punto.\n\n(c) Calcula la distancia máxima que recorre subiendo por el segundo plano.\n\n(d) Si el primer plano tuviera un coeficiente de rozamiento de \\(0,35\\), calcula la energía disipada en forma de calor en la bajada.",
+      "solution_source": "(a) \\(a=g\\sin40^\\circ=6,31\\ \\mathrm{m/s^2}\\); \\(d=\\tfrac12at^2\\Rightarrow t=1,05\\ \\mathrm{s}\\).\n\n(b) \\(v=at=6,64\\ \\mathrm{m/s}\\).\n\n(c) Sin rozamiento recupera la altura inicial \\(h=d\\sin40^\\circ=2,25\\ \\mathrm{m}\\): \\(L=h/\\sin25^\\circ=5,32\\ \\mathrm{m}\\).\n\n(d) \\(Q=\\mu mg\\cos40^\\circ\\,d=23,0\\ \\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t5_pau_p_007",
+      "number": 64,
+      "version": 1,
+      "title": "Vagoneta de feria: calor y fuerza en el fondo",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "Wp",
+          "label": "Trabajo del peso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 24520.0,
+          "unit": "J",
+          "tolerance": 245.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "Q",
+          "label": "Calor disipado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9400.0,
+          "unit": "J",
+          "tolerance": 94.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "N",
+          "label": "Fuerza de la pista en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6234.0,
+          "unit": "N",
+          "tolerance": 62.3,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_pau_p_007.svg",
+          "alt": "Montaña rusa: A arriba a la izquierda a 12 m, B en el fondo de una curva a 2 m del suelo."
+        }
+      ],
+      "tags": [
+        "t5",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "rozamiento",
+        "circular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2006, sèrie 1, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Usar el balance de energía con rozamiento y la ecuación radial.",
+      "prerequisites": [
+        "T5: Energía y trabajo"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar 12 m como desnivel",
+        "olvidar sumar el peso en la normal del fondo"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una vagoneta de \\(250\\ \\mathrm{kg}\\) arranca del reposo en el punto A, a \\(12\\ \\mathrm{m}\\) del suelo, y llega al punto B, a \\(2\\ \\mathrm{m}\\), con una velocidad de \\(11\\ \\mathrm{m/s}\\). B es el punto más bajo de un arco de circunferencia de \\(8\\ \\mathrm{m}\\) de radio (ver figura). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula el trabajo del peso entre A y B.\n\n(b) Calcula el calor disipado por rozamiento entre A y B.\n\n(c) Calcula la fuerza que la pista ejerce sobre la vagoneta en B.",
+      "solution_source": "(a) \\(W_p=Mg(h_A-h_B)=24500\\ \\mathrm{J}\\).\n\n(b) \\(Q=W_p-\\tfrac12Mv_B^2=9400\\ \\mathrm{J}\\).\n\n(c) En el fondo del arco: \\(N-Mg=Mv_B^2/R\\Rightarrow N=6230\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t5_pau_p_008",
+      "number": 65,
+      "version": 1,
+      "title": "Vagoneta frenada por un muelle",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v2",
+          "label": "Velocidad antes del muelle",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.798,
+          "unit": "m/s",
+          "tolerance": 0.098,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v1",
+          "label": "Velocidad en el primer tramo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12.83,
+          "unit": "m/s",
+          "tolerance": 0.128,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "Em",
+          "label": "Energía mecánica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9880.0,
+          "unit": "J",
+          "tolerance": 98.8,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t5",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "conservacion",
+        "muelles"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2007, sèrie 1, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la conservación de la energía con energía elástica y potencial.",
+      "prerequisites": [
+        "T5: Energía y trabajo"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar el factor 1/2 de la energía elástica",
+        "restar la energía potencial en vez de sumarla"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una vagoneta de \\(120\\ \\mathrm{kg}\\) se mueve por una pista sin rozamiento. Primero va por un tramo horizontal, sube una rampa hasta un segundo tramo horizontal \\(3,5\\ \\mathrm{m}\\) más alto y, al final, la frena un muelle de constante \\(8000\\ \\mathrm{N/m}\\), que se comprime \\(1,2\\ \\mathrm{m}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\) y toma el tramo inferior como nivel cero.\n\n(a) Calcula la velocidad justo antes de tocar el muelle.\n\n(b) Calcula la velocidad en el primer tramo horizontal.\n\n(c) Calcula la energía mecánica de la vagoneta en el primer tramo.",
+      "solution_source": "(a) \\(\\tfrac12Mv^2=\\tfrac12kx^2\\Rightarrow v=x\\sqrt{k/M}=9,80\\ \\mathrm{m/s}\\).\n\n(b) \\(\\tfrac12Mv_1^2=\\tfrac12Mv^2+Mg\\Delta h\\Rightarrow v_1=12,8\\ \\mathrm{m/s}\\).\n\n(c) En el tramo inferior solo hay energía cinética: \\(E_m=\\tfrac12Mv_1^2=9880\\ \\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t5_pau_p_001",
+      "number": 66,
       "version": 1,
       "title": "Columpio: tensión y velocidad",
       "course": "1bach",
@@ -124,6 +566,386 @@
       "statement_source": "Una niña de 23,0 kg se columpia sentada en una silla de 2,0 kg colgada de una cadena de 2,00 m, de masa despreciable. En el punto más alto de cada oscilación, la cadena forma un ángulo de 35° con la vertical. Trata a la niña y la silla como una partícula y desprecia el rozamiento. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) En el punto más alto, calcula el módulo de la aceleración del columpio y la tensión de la cadena.\n\n(b) Calcula la velocidad del columpio en el punto más bajo.\n\n(c) Calcula la tensión máxima de la cadena e indica en qué punto se produce.",
       "solution_source": "Masa total: \\(m=23,0+2,0=25,0\\ \\mathrm{kg}\\).\n\n(a) En el punto más alto la velocidad es nula, así que no hay aceleración centrípeta: \\(a_n=v^2/L=0\\). Solo queda la componente tangencial del peso: \\[a=g\\sin 35^\\circ=9,81\\cdot 0,574=5,63\\ \\mathrm{m/s^2}\\] En la dirección de la cadena las fuerzas se equilibran: \\[T=mg\\cos 35^\\circ=25,0\\cdot 9,81\\cdot 0,819=201\\ \\mathrm{N}\\]\n\n(b) Conservación de la energía mecánica entre A y B. El desnivel es \\(h=L(1-\\cos 35^\\circ)=2,00\\cdot 0,181=0,362\\ \\mathrm{m}\\). \\[v_B=\\sqrt{2gh}=\\sqrt{2\\cdot 9,81\\cdot 0,362}=2,66\\ \\mathrm{m/s}\\]\n\n(c) La tensión es máxima en el punto más bajo B, donde la velocidad es máxima y la cadena es vertical. Allí la resultante es centrípeta: \\[T_{max}-mg=\\frac{mv_B^2}{L}\\Rightarrow T_{max}=mg(3-2\\cos 35^\\circ)=334\\ \\mathrm{N}\\]\n\nComprobación: \\(T_{max}>mg=245\\ \\mathrm{N}\\), como debe ser en el punto más bajo de una trayectoria circular.",
       "solution_reference": "Elaboración propia; resultados contrastados numéricamente."
+    },
+    {
+      "id": "t5_pau_p_002",
+      "number": 67,
+      "version": 1,
+      "title": "Empujar horizontalmente por una rampa",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "N",
+          "label": "Fuerza normal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 56.48,
+          "unit": "N",
+          "tolerance": 0.565,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "Fr",
+          "label": "Fuerza de rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.472,
+          "unit": "N",
+          "tolerance": 0.0847,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "vE",
+          "label": "Velocidad en E",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.329,
+          "unit": "m/s",
+          "tolerance": 0.0933,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "tray",
+          "label": "Trayectoria tras E",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "parabólica"
+            },
+            {
+              "id": "b",
+              "label": "rectilínea"
+            },
+            {
+              "id": "c",
+              "label": "circular"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        },
+        {
+          "id": "Ec",
+          "label": "Energía cinética al llegar al suelo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 488.0,
+          "unit": "J",
+          "tolerance": 4.88,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t5",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "plano_inclinado",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2000, sèrie 1, problema P2 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar dinámica en un plano inclinado con el teorema de las fuerzas vivas y la conservación de la energía.",
+      "prerequisites": [
+        "T5: Energía y trabajo"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar N = Mg cos β olvidando la componente de F",
+        "olvidar la energía potencial de E en el último apartado"
+      ],
+      "parts_count": 5,
+      "statement_source": "Un bloque de \\(4\\ \\mathrm{kg}\\) está en reposo al pie de un plano inclinado \\(30^\\circ\\). Se le empuja con una fuerza horizontal de \\(45\\ \\mathrm{N}\\) hasta el extremo superior E, situado a \\(8\\ \\mathrm{m}\\) del suelo, donde la fuerza deja de actuar. El coeficiente de rozamiento con el plano es \\(0,15\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la fuerza normal del plano sobre el bloque.\n\n(b) Calcula la fuerza de rozamiento.\n\n(c) Calcula la velocidad del bloque al llegar a E.\n\n(d) Indica qué trayectoria sigue el bloque después de pasar por E.\n\n(e) Calcula la energía cinética con la que llega al suelo.",
+      "solution_source": "(a) Perpendicular al plano: \\(N=Mg\\cos\\beta+F\\sin\\beta=56,5\\ \\mathrm{N}\\) (la fuerza horizontal también aprieta el bloque contra el plano).\n\n(b) \\(F_r=\\mu N=8,47\\ \\mathrm{N}\\).\n\n(c) Recorrido \\(L=H/\\sin\\beta=16,0\\ \\mathrm{m}\\). Fuerza neta a lo largo del plano: \\(F\\cos\\beta-Mg\\sin\\beta-F_r=10,9\\ \\mathrm{N}\\). Teorema de las fuerzas vivas: \\(\\tfrac12Mv_E^2=F_{neta}L\\Rightarrow v_E=9,33\\ \\mathrm{m/s}\\).\n\n(d) Solo actúa el peso y la velocidad es oblicua: trayectoria parabólica.\n\n(e) Desde E no hay rozamiento: \\(E_c=\\tfrac12Mv_E^2+MgH=488\\ \\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t5_pau_p_006",
+      "number": 68,
+      "version": 1,
+      "title": "Partícula que recorre un rizo",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "vB",
+          "label": "Velocidad en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.202,
+          "unit": "m/s",
+          "tolerance": 0.042,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "NB",
+          "label": "Fuerza de la guía en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 18.39,
+          "unit": "N",
+          "tolerance": 0.184,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "aB",
+          "label": "Aceleración en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 22.07,
+          "unit": "m/s²",
+          "tolerance": 0.221,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_pau_p_006.svg",
+          "alt": "Guía que baja desde A, a 2,5 m del suelo, hasta un rizo circular de radio R; B es el punto más alto del rizo."
+        }
+      ],
+      "tags": [
+        "t5",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "conservacion",
+        "circular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2005, sèrie 4, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar la conservación de la energía con la ecuación radial en un rizo.",
+      "prerequisites": [
+        "T5: Energía y trabajo"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar como altura de B el radio en vez del diámetro",
+        "restar el peso en lugar de sumarlo en el punto más alto"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una partícula de \\(1,5\\ \\mathrm{kg}\\) se suelta desde el punto A de una guía sin rozamiento, a \\(2,5\\ \\mathrm{m}\\) del suelo. La guía termina en un rizo vertical de \\(0,80\\ \\mathrm{m}\\) de radio; B es su punto más alto (ver figura). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad en B.\n\n(b) Calcula la fuerza que la guía ejerce sobre la partícula en B.\n\n(c) Calcula el módulo de la aceleración de la partícula en B.",
+      "solution_source": "(a) B está a \\(2R=1,60\\ \\mathrm{m}\\). \\(mg h_A=mg\\,2R+\\tfrac12mv_B^2\\Rightarrow v_B=4,20\\ \\mathrm{m/s}\\).\n\n(b) En B la normal y el peso apuntan hacia abajo: \\(N+mg=mv_B^2/R\\Rightarrow N=18,4\\ \\mathrm{N}\\).\n\n(c) En el punto más alto el peso y la normal son radiales, así que no hay aceleración tangencial: \\(a=v_B^2/R=22,1\\ \\mathrm{m/s^2}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t5_pau_p_009",
+      "number": 69,
+      "version": 1,
+      "title": "Bajar por un cuadrante y frenar",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "vC",
+          "label": "Velocidad en C",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.852,
+          "unit": "m/s",
+          "tolerance": 0.0485,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "mu",
+          "label": "Coeficiente de rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.5,
+          "unit": "",
+          "tolerance": 0.005,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "N",
+          "label": "Fuerza sobre la pista en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 31.22,
+          "unit": "N",
+          "tolerance": 0.312,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_pau_p_009.svg",
+          "alt": "Cuadrante de circunferencia de radio R con A arriba a la izquierda, B a mitad y C abajo; a la derecha de C, suelo horizontal con rozamiento."
+        }
+      ],
+      "tags": [
+        "t5",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "rozamiento",
+        "circular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2008, sèrie 1, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar la conservación de la energía, el trabajo del rozamiento y la ecuación radial.",
+      "prerequisites": [
+        "T5: Energía y trabajo"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar en B la componente del peso con coseno en lugar de seno",
+        "pensar que μ depende de la masa"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un cuerpo de \\(1,5\\ \\mathrm{kg}\\) se suelta en el punto A de una pista sin rozamiento con forma de cuadrante de circunferencia de \\(1,2\\ \\mathrm{m}\\) de radio (ver figura). Al llegar al punto más bajo, C, sigue por un suelo horizontal con rozamiento y se para a \\(2,4\\ \\mathrm{m}\\) de C. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad en C.\n\n(b) Calcula el coeficiente de rozamiento del tramo horizontal.\n\n(c) Calcula la fuerza que el cuerpo ejerce sobre la pista en B, a mitad del cuadrante (\\(45^\\circ\\)).",
+      "solution_source": "(a) \\(mgR=\\tfrac12mv_C^2\\Rightarrow v_C=\\sqrt{2gR}=4,85\\ \\mathrm{m/s}\\).\n\n(b) \\(\\mu mg\\,d=mgR\\Rightarrow\\mu=R/d=0,500\\).\n\n(c) En B ha bajado \\(R\\sin45^\\circ\\): \\(v_B^2=2gR\\sin45^\\circ\\). Radial: \\(N-mg\\sin45^\\circ=mv_B^2/R\\Rightarrow N=3mg\\sin45^\\circ=31,2\\ \\mathrm{N}\\). Por la tercera ley, el cuerpo empuja la pista con la misma fuerza.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t5_pau_p_010",
+      "number": 70,
+      "version": 1,
+      "title": "Vagoneta lanzada por un resorte",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v0",
+          "label": "Velocidad al dejar el resorte",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 13.42,
+          "unit": "m/s",
+          "tolerance": 0.134,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad en lo alto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.8,
+          "unit": "m/s",
+          "tolerance": 0.048,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "Fr",
+          "label": "Fuerza de rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7159.0,
+          "unit": "N",
+          "tolerance": 71.6,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t5",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "muelles",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2009, sèrie 1, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Encadenar energía elástica, potencial y trabajo del rozamiento.",
+      "prerequisites": [
+        "T5: Energía y trabajo"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar la energía cinética que aún tiene arriba",
+        "usar la altura como longitud de la rampa"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una vagoneta de \\(900\\ \\mathrm{kg}\\) parte del reposo empujada por un resorte horizontal de constante \\(2,00\\cdot10^{5}\\ \\mathrm{N/m}\\) comprimido \\(90\\ \\mathrm{cm}\\). Después sube sin rozamiento hasta una altura de \\(8\\ \\mathrm{m}\\) y desde allí baja por una rampa de \\(45^\\circ\\) en la que una fuerza de rozamiento constante la detiene justo al llegar a altura cero. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad de la vagoneta al dejar el resorte.\n\n(b) Calcula su velocidad en el punto más alto.\n\n(c) Calcula la fuerza de rozamiento en la rampa de bajada.",
+      "solution_source": "(a) \\(\\tfrac12kx^2=\\tfrac12Mv_0^2\\Rightarrow v_0=13,4\\ \\mathrm{m/s}\\).\n\n(b) \\(v^2=v_0^2-2gh\\Rightarrow v=4,80\\ \\mathrm{m/s}\\).\n\n(c) Rampa de longitud \\(L=h/\\sin45^\\circ=11,3\\ \\mathrm{m}\\). Toda la energía mecánica arriba se disipa: \\(F_rL=\\tfrac12Mv^2+Mgh\\Rightarrow F_r=7160\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     }
   ]
 }
