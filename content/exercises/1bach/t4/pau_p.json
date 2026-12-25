@@ -1,0 +1,688 @@
+{
+  "exercises": [
+    {
+      "id": "t4_pau_p_001",
+      "number": 61,
+      "version": 1,
+      "title": "Tirar de una caja con una cuerda inclinada",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "par",
+          "label": "¿Hay un par de acción y reacción?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Sí, el peso y la normal"
+            },
+            {
+              "id": "b",
+              "label": "Sí, la fuerza aplicada y el rozamiento"
+            },
+            {
+              "id": "c",
+              "label": "No, actúan todas sobre la caja"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "Fres",
+          "label": "Fuerza resultante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 28.0,
+          "unit": "N",
+          "tolerance": 0.28,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "N",
+          "label": "Fuerza normal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 283.4,
+          "unit": "N",
+          "tolerance": 2.83,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "mu",
+          "label": "Coeficiente de rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2679,
+          "unit": "",
+          "tolerance": 0.00268,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t4",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "rozamiento",
+        "tercera_ley"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2000, sèrie 3, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la normal y el rozamiento cuando la fuerza aplicada es oblicua.",
+      "prerequisites": [
+        "T4: Rozamiento y aplicaciones de las fuerzas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar N = Mg",
+        "considerar el peso y la normal un par de acción y reacción"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una caja de \\(35\\ \\mathrm{kg}\\) está sobre un suelo horizontal con rozamiento. Se tira de ella con una fuerza de \\(120\\ \\mathrm{N}\\) que forma \\(30^\\circ\\) por encima de la horizontal, y la caja acelera a \\(0,80\\ \\mathrm{m/s^2}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Sobre la caja actúan el peso, la normal, el rozamiento y la fuerza aplicada. Indica si dos de ellas forman un par de acción y reacción.\n\n(b) Calcula el módulo de la fuerza resultante sobre la caja.\n\n(c) Calcula la fuerza normal.\n\n(d) Calcula el coeficiente de rozamiento cinético.",
+      "solution_source": "(a) No. Las dos fuerzas de un par de acción y reacción actúan sobre cuerpos distintos; aquí todas actúan sobre la caja. Por ejemplo, la reacción del peso actúa sobre la Tierra y la de la normal sobre el suelo.\n\n(b) \\(F_{res}=Ma=28,0\\ \\mathrm{N}\\).\n\n(c) Vertical: \\(N+F\\sin\\alpha=Mg\\Rightarrow N=283\\ \\mathrm{N}\\).\n\n(d) Horizontal: \\(F\\cos\\alpha-F_r=Ma\\Rightarrow F_r=75,9\\ \\mathrm{N}\\). \\(\\mu=F_r/N=0,268\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t4_pau_p_002",
+      "number": 62,
+      "version": 1,
+      "title": "Caja colgante que arrastra un bloque",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5,
+          "unit": "m/s²",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "mu",
+          "label": "Coeficiente de rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1577,
+          "unit": "",
+          "tolerance": 0.00158,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "T",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 274.2,
+          "unit": "N",
+          "tolerance": 2.74,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "N",
+          "label": "Normal sobre el bloque interior",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 66.48,
+          "unit": "N",
+          "tolerance": 0.665,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_pau_p_002.svg",
+          "alt": "Bloque M3 sobre una mesa unido por una cuerda y una polea a una caja colgante M2 con un bloque M1 dentro."
+        }
+      ],
+      "tags": [
+        "t4",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "rozamiento",
+        "polea",
+        "sistemas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2001, sèrie 5, problema P2 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener el rozamiento a partir de la cinemática y analizar un cuerpo dentro de otro que acelera.",
+      "prerequisites": [
+        "T4: Rozamiento y aplicaciones de las fuerzas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar sumar M1 a la masa colgante",
+        "tomar la normal interior igual al peso"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un bloque de \\(90\\ \\mathrm{kg}\\) apoyado en una mesa horizontal está unido, mediante una cuerda y una polea de masas despreciables, a una caja colgante de \\(25\\ \\mathrm{kg}\\) que lleva dentro un bloque de \\(8\\ \\mathrm{kg}\\) (ver figura). Se suelta el sistema desde el reposo y recorre \\(12\\ \\mathrm{m}\\) en los primeros \\(4\\ \\mathrm{s}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la aceleración del sistema.\n\n(b) Calcula el coeficiente de rozamiento entre el bloque y la mesa.\n\n(c) Calcula la tensión de la cuerda.\n\n(d) Calcula la fuerza que el fondo de la caja ejerce sobre el bloque de su interior.",
+      "solution_source": "(a) \\(d=\\tfrac12at^2\\Rightarrow a=2d/t^2=1,50\\ \\mathrm{m/s^2}\\).\n\n(b) Masa colgante \\(m=33,0\\ \\mathrm{kg}\\). Sistema: \\(mg-\\mu M_3g=(m+M_3)a\\Rightarrow\\mu=0,158\\).\n\n(c) Parte colgante: \\(mg-T=ma\\Rightarrow T=274\\ \\mathrm{N}\\).\n\n(d) Bloque interior: \\(M_1g-N=M_1a\\Rightarrow N=66,5\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t4_pau_p_003",
+      "number": 63,
+      "version": 1,
+      "title": "Subir una cabina tirando de un bloque",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.019,
+          "unit": "m/s²",
+          "tolerance": 0.0202,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "T",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1088.0,
+          "unit": "N",
+          "tolerance": 10.9,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "N",
+          "label": "Normal sobre la maleta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 141.9,
+          "unit": "N",
+          "tolerance": 1.42,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_pau_p_003.svg",
+          "alt": "Bloque m1 sobre una superficie, tirado hacia la izquierda por F, unido por una polea a una cabina colgante m2 con una maleta m3."
+        }
+      ],
+      "tags": [
+        "t4",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "rozamiento",
+        "polea",
+        "sistemas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2003, sèrie 3, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la segunda ley a un sistema con rozamiento y un cuerpo que sube.",
+      "prerequisites": [
+        "T4: Rozamiento y aplicaciones de las fuerzas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar la masa de la maleta en la cabina",
+        "poner el rozamiento a favor del movimiento"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un bloque de \\(25\\ \\mathrm{kg}\\) sobre una superficie horizontal está unido, mediante una cuerda y una polea de masas despreciables, a una cabina colgante de \\(80\\ \\mathrm{kg}\\) que lleva dentro una maleta de \\(12\\ \\mathrm{kg}\\) (ver figura). Partiendo del reposo, una fuerza horizontal de \\(1200\\ \\mathrm{N}\\) tira del bloque alejándolo de la polea. El coeficiente de rozamiento entre el bloque y la superficie es \\(0,25\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la aceleración del sistema.\n\n(b) Calcula la tensión de la cuerda.\n\n(c) Calcula la fuerza que el suelo de la cabina ejerce sobre la maleta.",
+      "solution_source": "(a) La cabina sube. Sistema: \\(F-\\mu m_1g-(m_2+m_3)g=(m_1+m_2+m_3)a\\Rightarrow a=2,02\\ \\mathrm{m/s^2}\\).\n\n(b) Cabina con maleta: \\(T-(m_2+m_3)g=(m_2+m_3)a\\Rightarrow T=1090\\ \\mathrm{N}\\).\n\n(c) Maleta: \\(N-m_3g=m_3a\\Rightarrow N=142\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t4_pau_p_004",
+      "number": 64,
+      "version": 1,
+      "title": "Coche y remolque con rozamiento",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.038,
+          "unit": "m/s²",
+          "tolerance": 0.0104,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad a los 8 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.304,
+          "unit": "m/s",
+          "tolerance": 0.083,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "F",
+          "label": "Fuerza de tracción",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6000.0,
+          "unit": "N",
+          "tolerance": 60.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "Distancia en 10 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 51.9,
+          "unit": "m",
+          "tolerance": 0.519,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t4",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "rozamiento",
+        "sistemas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2002, sèrie 3, problema P2 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener la aceleración aislando el remolque y la tracción con el conjunto.",
+      "prerequisites": [
+        "T4: Rozamiento y aplicaciones de las fuerzas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar la tensión como fuerza neta del remolque",
+        "olvidar el rozamiento del remolque en la tracción"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un coche de \\(1800\\ \\mathrm{kg}\\) arrastra con un cable ligero un remolque de \\(200\\ \\mathrm{kg}\\). Parten del reposo y durante los primeros \\(10\\ \\mathrm{s}\\) la aceleración es constante y la tensión del cable vale \\(600\\ \\mathrm{N}\\). El rozamiento con el suelo equivale a un coeficiente \\(\\mu=0,2\\) para ambos vehículos; el del aire es despreciable. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la aceleración del sistema.\n\n(b) Calcula la velocidad a los \\(8\\ \\mathrm{s}\\).\n\n(c) Calcula la fuerza de tracción del coche.\n\n(d) Calcula la distancia recorrida en los primeros \\(10\\ \\mathrm{s}\\).",
+      "solution_source": "(a) Remolque: \\(T-\\mu m_rg=m_ra\\Rightarrow a=1,04\\ \\mathrm{m/s^2}\\).\n\n(b) \\(v=at=8,30\\ \\mathrm{m/s}\\).\n\n(c) Conjunto: \\(F-\\mu(m_c+m_r)g=(m_c+m_r)a\\Rightarrow F=6000\\ \\mathrm{N}\\).\n\n(d) \\(d=\\tfrac12at^2=51,9\\ \\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t4_pau_p_005",
+      "number": 65,
+      "version": 1,
+      "title": "Subir una caja por un plano a velocidad constante",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "F0",
+          "label": "F paralela al plano",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 81.76,
+          "unit": "N",
+          "tolerance": 0.818,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "roz",
+          "label": "Con α = 20°, el rozamiento es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "menor"
+            },
+            {
+              "id": "b",
+              "label": "mayor"
+            },
+            {
+              "id": "c",
+              "label": "igual"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "Fa",
+          "label": "F con α = 20°",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 78.44,
+          "unit": "N",
+          "tolerance": 0.784,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_pau_p_005.svg",
+          "alt": "Plano inclinado 25° con una caja; la fuerza F tira de ella hacia arriba formando un ángulo alfa con el plano."
+        }
+      ],
+      "tags": [
+        "t4",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "rozamiento",
+        "plano_inclinado"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2000, sèrie 2, problema P2 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Ver cómo cambia la normal, y con ella el rozamiento, al inclinar la fuerza.",
+      "prerequisites": [
+        "T4: Rozamiento y aplicaciones de las fuerzas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar N = mg cos θ también con la fuerza inclinada",
+        "olvidar que a velocidad constante la resultante es nula"
+      ],
+      "parts_count": 3,
+      "statement_source": "Queremos subir una caja de \\(12\\ \\mathrm{kg}\\) a velocidad constante por un plano inclinado \\(25^\\circ\\). El coeficiente de rozamiento cinético es \\(0,3\\). Para ello aplicamos una fuerza F que forma un ángulo \\(\\alpha\\) con la dirección del plano (ver figura). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula F si es paralela al plano (\\(\\alpha=0\\)).\n\n(b) Indica si, con \\(\\alpha=20^\\circ\\) hacia arriba como en la figura, el rozamiento es mayor o menor que con \\(\\alpha=0\\).\n\n(c) Calcula F para \\(\\alpha=20^\\circ\\).",
+      "solution_source": "(a) Velocidad constante: resultante nula. \\(F=mg(\\sin\\theta+\\mu\\cos\\theta)=81,8\\ \\mathrm{N}\\).\n\n(b) La componente perpendicular de F, \\(F\\sin\\alpha\\), separa la caja del plano: \\(N=mg\\cos\\theta-F\\sin\\alpha\\) disminuye y con ella el rozamiento \\(\\mu N\\). Es menor.\n\n(c) A lo largo del plano: \\(F\\cos\\alpha=mg\\sin\\theta+\\mu(mg\\cos\\theta-F\\sin\\alpha)\\Rightarrow F=\\dfrac{mg(\\sin\\theta+\\mu\\cos\\theta)}{\\cos\\alpha+\\mu\\sin\\alpha}=78,4\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t4_pau_p_006",
+      "number": 66,
+      "version": 1,
+      "title": "Coche que acelera en una curva plana",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "at",
+          "label": "Aceleración tangencial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.191,
+          "unit": "m/s²",
+          "tolerance": 0.00191,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ac",
+          "label": "Aceleración centrípeta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.9,
+          "unit": "m/s²",
+          "tolerance": 0.009,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "Fr",
+          "label": "Fuerza de rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1012.0,
+          "unit": "N",
+          "tolerance": 10.1,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "mu",
+          "label": "Coeficiente de rozamiento estático",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2548,
+          "unit": "",
+          "tolerance": 0.00255,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t4",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "rozamiento",
+        "curvas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2005, sèrie 3, problema P2 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Ver que el rozamiento estático aporta a la vez la fuerza tangencial y la centrípeta.",
+      "prerequisites": [
+        "T4: Rozamiento y aplicaciones de las fuerzas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar como recorrido la circunferencia entera",
+        "calcular solo la componente centrípeta del rozamiento"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un coche de \\(1100\\ \\mathrm{kg}\\) recorre una curva plana (sin peralte) de \\(250\\ \\mathrm{m}\\) de radio que es media circunferencia. Acelera uniformemente y pasa de \\(36\\ \\mathrm{km/h}\\) al entrar a \\(72\\ \\mathrm{km/h}\\) al salir. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la aceleración tangencial.\n\n(b) Calcula la aceleración centrípeta cuando va a \\(15\\ \\mathrm{m/s}\\).\n\n(c) Calcula la fuerza de rozamiento estático entre ruedas y asfalto en ese instante.\n\n(d) Si la velocidad máxima sin derrapar en esa curva es \\(25\\ \\mathrm{m/s}\\) (a velocidad constante), calcula el coeficiente de rozamiento estático.",
+      "solution_source": "\\(v_1=10\\ \\mathrm{m/s}\\), \\(v_2=20\\ \\mathrm{m/s}\\), recorrido \\(s=\\pi R=785\\ \\mathrm{m}\\).\n\n(a) \\(v_2^2-v_1^2=2a_ts\\Rightarrow a_t=0,191\\ \\mathrm{m/s^2}\\).\n\n(b) \\(a_c=v^2/R=0,900\\ \\mathrm{m/s^2}\\).\n\n(c) El rozamiento es la única fuerza horizontal y produce las dos componentes: \\(F_r=m\\sqrt{a_t^2+a_c^2}=1010\\ \\mathrm{N}\\).\n\n(d) \\(\\mu mg=mv_{max}^2/R\\Rightarrow\\mu=0,255\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t4_pau_p_007",
+      "number": 67,
+      "version": 1,
+      "title": "Plato sobre la mesa de un tren en curva",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "dir",
+          "label": "Sentido del rozamiento",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia fuera de la curva, pendiente arriba"
+            },
+            {
+              "id": "b",
+              "label": "hacia dentro de la curva, pendiente abajo"
+            },
+            {
+              "id": "c",
+              "label": "no hay rozamiento"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "Fc",
+          "label": "Fuerza centrípeta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.858,
+          "unit": "N",
+          "tolerance": 0.0386,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "Fr",
+          "label": "Fuerza de rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.711,
+          "unit": "N",
+          "tolerance": 0.0271,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t4",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "rozamiento",
+        "curvas",
+        "peralte"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2007, sèrie 1, problema P2 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Descomponer peso, normal y rozamiento en una curva peraltada.",
+      "prerequisites": [
+        "T4: Rozamiento y aplicaciones de las fuerzas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "dibujar la fuerza centrípeta como una fuerza más",
+        "poner el rozamiento hacia fuera"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un tren de alta velocidad toma a \\(250\\ \\mathrm{km/h}\\) constantes una curva de \\(500\\ \\mathrm{m}\\) de radio peraltada \\(15^\\circ\\). Sobre una mesa del vagón, paralela al suelo del vagón, hay un plato de \\(0,400\\ \\mathrm{kg}\\) en reposo respecto al tren gracias al rozamiento. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Indica hacia dónde apunta la fuerza de rozamiento sobre el plato.\n\n(b) Calcula la fuerza centrípeta sobre el plato.\n\n(c) Calcula el módulo de la fuerza de rozamiento.",
+      "solution_source": "\\(v=69,4\\ \\mathrm{m/s}\\), \\(a_n=v^2/R=9,65\\ \\mathrm{m/s^2}\\).\n\n(a) A esa velocidad el peralte no basta y el plato tendería a deslizar hacia fuera; el rozamiento apunta hacia dentro de la curva, paralelo a la mesa (pendiente abajo).\n\n(b) \\(F_c=ma_n=3,86\\ \\mathrm{N}\\).\n\n(c) En la dirección de la mesa: \\(F_r+mg\\sin\\varphi=ma_n\\cos\\varphi\\Rightarrow F_r=2,71\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
