@@ -18,51 +18,43 @@
       "response_fields": [
         {
           "id": "p",
-          "label": "¿Cambia el momento?",
+          "label": "Cantidad de movimiento",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "b",
-              "label": "no"
+              "id": "a",
+              "label": "No ha cambiado, porque el choque es elástico"
             },
             {
-              "id": "a",
-              "label": "sí, cambia de sentido"
-            }
-          ],
-          "correct_option_id": "a",
-          "part": "a"
-        },
-        {
-          "id": "Ec",
-          "label": "¿Cambia la energía cinética?",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
               "id": "b",
-              "label": "no"
+              "label": "Ha cambiado: el módulo es el mismo, pero el sentido es el contrario"
             },
             {
-              "id": "a",
-              "label": "sí"
+              "id": "c",
+              "label": "Ha cambiado: el módulo es menor"
             }
           ],
           "correct_option_id": "b",
-          "part": "b"
+          "part": "a"
         },
         {
-          "id": "dp",
-          "label": "Variación del momento",
-          "type": "numeric",
+          "id": "e",
+          "label": "Energía cinética",
+          "type": "single_choice",
           "required": true,
-          "expected_value": 2.377,
-          "unit": "kg·m/s",
-          "tolerance": 0.0238,
-          "significant_figures": 3,
-          "part": "c",
-          "rounding": "3 cifras significativas."
+          "options": [
+            {
+              "id": "a",
+              "label": "No ha cambiado, porque el módulo de la velocidad es el mismo"
+            },
+            {
+              "id": "b",
+              "label": "Ha cambiado, porque la velocidad cambia de sentido"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
         }
       ],
       "assets": [],
@@ -79,7 +71,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2000, sèrie 1, qüestió Q1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. El razonamiento se comprueba eligiendo la justificación. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Distinguir entre una magnitud vectorial y una escalar en un rebote.",
@@ -90,9 +82,9 @@
       "common_mistakes": [
         "decir que el momento no cambia porque la rapidez es la misma"
       ],
-      "parts_count": 3,
-      "statement_source": "Una pelota de \\(0,20\\ \\mathrm{kg}\\) cae desde \\(1,8\\ \\mathrm{m}\\), choca elásticamente con el suelo y vuelve a subir a la misma altura. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Indica si el choque cambia el momento lineal de la pelota.\n\n(b) Indica si el choque cambia su energía cinética.\n\n(c) Calcula el módulo de la variación del momento lineal en el choque.",
-      "solution_source": "(a) Sí: la velocidad tiene el mismo módulo pero cambia de sentido, así que el momento cambia.\n\n(b) No: el módulo de la velocidad es el mismo, la energía cinética no cambia.\n\n(c) \\(v=\\sqrt{2gH}\\); \\(|\\Delta p|=2mv=2,38\\ \\mathrm{kg\\,m/s}\\).",
+      "parts_count": 2,
+      "statement_source": "Una pelota cae desde una altura H, choca elásticamente con el suelo y rebota de manera que sube hasta la misma altura H. Razona si como consecuencia del choque ha cambiado o no:\n\n(a) La cantidad de movimiento de la pelota.\n\n(b) La energía cinética de la pelota.",
+      "solution_source": "(a) Ha cambiado. La cantidad de movimiento es un vector: antes del choque apunta hacia abajo y después, hacia arriba, con el mismo módulo. \\(\\Delta p=2mv\\).\n\n(b) No ha cambiado. La energía cinética es un escalar que depende del módulo de la velocidad, y sale con el mismo módulo porque vuelve a subir hasta H.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -113,15 +105,37 @@
       "response_fields": [
         {
           "id": "v",
-          "label": "Velocidad de la otra mitad",
+          "label": "Módulo de la velocidad",
           "type": "numeric",
           "required": true,
-          "expected_value": 9.5,
+          "expected_value": 8.0,
           "unit": "m/s",
-          "tolerance": 0.095,
+          "tolerance": 0.08,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "Dirección y sentido",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La misma dirección y el mismo sentido que el cuerpo original"
+            },
+            {
+              "id": "b",
+              "label": "La misma dirección y sentido contrario"
+            },
+            {
+              "id": "c",
+              "label": "Perpendicular a la velocidad del cuerpo original"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
         }
       ],
       "assets": [],
@@ -137,7 +151,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2000, sèrie 1, qüestió Q4 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Aplicar la conservación del momento a una ruptura.",
@@ -149,8 +163,8 @@
         "olvidar que cada trozo tiene la mitad de la masa"
       ],
       "parts_count": 1,
-      "statement_source": "Un cuerpo se mueve a \\(6\\ \\mathrm{m/s}\\) y se parte de golpe en dos mitades. Una sigue en la misma dirección y sentido a \\(2,5\\ \\mathrm{m/s}\\).\n\n(a) Calcula la velocidad de la otra mitad (positiva en el sentido inicial).",
-      "solution_source": "(a) \\(m\\cdot6=\\tfrac m2\\cdot2,5+\\tfrac m2\\,v\\Rightarrow v=12-2,5=9,5\\ \\mathrm{m/s}\\), en la misma dirección y sentido.",
+      "statement_source": "Un cuerpo se mueve con una velocidad de \\(5\\ \\mathrm{m/s}\\). De golpe se rompe en dos partes iguales de manera que una de ellas se mueve con una velocidad de \\(2\\ \\mathrm{m/s}\\) en la misma dirección y sentido que el cuerpo original.\n\n(a) ¿Cuál será la velocidad (en módulo, dirección y sentido) de la otra parte?",
+      "solution_source": "(a) Se conserva la cantidad de movimiento: \\(m\\cdot5=\\dfrac m2\\cdot2+\\dfrac m2v\\Rightarrow v=10-2=8,00\\ \\mathrm{m/s}\\). El resultado es positivo: misma dirección y mismo sentido que el cuerpo original.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -170,29 +184,29 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "exp",
-          "label": "En la explosión…",
+          "id": "r",
+          "label": "Afirmación correcta",
           "type": "single_choice",
           "required": true,
           "options": [
             {
+              "id": "a",
+              "label": "No varía ni su cantidad de movimiento ni su energía cinética."
+            },
+            {
               "id": "b",
-              "label": "no varía ninguna de las dos"
+              "label": "Varía su cantidad de movimiento pero no su energía cinética."
             },
             {
               "id": "c",
-              "label": "varía el momento, no la energía cinética"
+              "label": "Varían su cantidad de movimiento y su energía cinética."
             },
             {
               "id": "d",
-              "label": "varían las dos"
-            },
-            {
-              "id": "a",
-              "label": "no varía el momento, sí la energía cinética"
+              "label": "No varía su cantidad de movimiento pero sí su energía cinética."
             }
           ],
-          "correct_option_id": "a",
+          "correct_option_id": "d",
           "part": "a"
         }
       ],
@@ -210,7 +224,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, setembre 2000, sèrie 2, qüestió Q1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Reconocer que en una explosión se conserva el momento pero no la energía cinética.",
@@ -222,8 +236,8 @@
         "pensar que si se conserva el momento también se conserva la energía cinética"
       ],
       "parts_count": 1,
-      "statement_source": "Se produce una explosión en un sistema aislado.\n\n(a) Indica qué ocurre con su momento lineal y su energía cinética.",
-      "solution_source": "(a) Al ser aislado, las fuerzas son internas y el momento lineal total no varía. La energía química se transforma en cinética, así que la energía cinética aumenta.",
+      "statement_source": "Se produce una explosión en un sistema aislado.\n\n(a) Justifica cuál o cuáles de las siguientes afirmaciones son correctas.",
+      "solution_source": "(a) Solo es correcta la última. En un sistema aislado no hay fuerzas externas, así que la cantidad de movimiento no varía. La energía cinética sí: en la explosión, energía interna (química, por ejemplo) se transforma en energía cinética de los trozos.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -243,38 +257,32 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "p",
-          "label": "¿Se conserva el momento?",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "a",
-              "label": "sí"
-            },
-            {
-              "id": "b",
-              "label": "no"
-            }
-          ],
-          "correct_option_id": "a",
-          "part": "a"
-        },
-        {
-          "id": "dK",
-          "label": "Variación de energía cinética",
+          "id": "e1",
+          "label": "Energía cinética total antes",
           "type": "numeric",
           "required": true,
-          "expected_value": -13.2,
+          "expected_value": 122.5,
           "unit": "J",
-          "tolerance": 0.132,
+          "tolerance": 1.23,
           "significant_figures": 3,
-          "part": "b",
+          "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "el",
-          "label": "Tipo de choque",
+          "id": "e2",
+          "label": "Energía cinética total después",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 102.5,
+          "unit": "J",
+          "tolerance": 1.02,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "El choque es",
           "type": "single_choice",
           "required": true,
           "options": [
@@ -288,7 +296,31 @@
             }
           ],
           "correct_option_id": "b",
-          "part": "c"
+          "part": "a"
+        },
+        {
+          "id": "p1",
+          "label": "Cantidad de movimiento total antes",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 35.0,
+          "unit": "kg·m/s",
+          "tolerance": 0.35,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p2",
+          "label": "Cantidad de movimiento total después",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 35.0,
+          "unit": "kg·m/s",
+          "tolerance": 0.35,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
         }
       ],
       "assets": [],
@@ -304,7 +336,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2002, sèrie 3, qüestió Q1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Comprobar las leyes de conservación en un choque con datos.",
@@ -315,9 +347,9 @@
       "common_mistakes": [
         "olvidar el signo de la velocidad que rebota"
       ],
-      "parts_count": 3,
-      "statement_source": "Una bola de \\(4\\ \\mathrm{kg}\\) va hacia la derecha a \\(6\\ \\mathrm{m/s}\\) y choca con otra de \\(6\\ \\mathrm{kg}\\) en reposo. Después, la primera va hacia la izquierda a \\(0,6\\ \\mathrm{m/s}\\) y la segunda hacia la derecha a \\(4,4\\ \\mathrm{m/s}\\).\n\n(a) Indica si se conserva el momento lineal.\n\n(b) Calcula la variación de energía cinética del sistema.\n\n(c) Indica si el choque es elástico.",
-      "solution_source": "(a) Antes: \\(4\\cdot6=24\\ \\mathrm{kg\\,m/s}\\). Después: \\(4\\cdot(-0,6)+6\\cdot4,4=24\\ \\mathrm{kg\\,m/s}\\). Se conserva.\n\n(b) \\(E_c\\) antes \\(=72,0\\ \\mathrm{J}\\), después \\(=58,8\\ \\mathrm{J}\\): \\(\\Delta E_c=-13,2\\ \\mathrm{J}\\).\n\n(c) Se pierde energía cinética: es inelástico.",
+      "parts_count": 2,
+      "statement_source": "En un choque unidimensional, una bola de \\(5\\ \\mathrm{kg}\\) se dirige hacia la derecha a una velocidad de \\(7\\ \\mathrm{m/s}\\) y colisiona contra otra bola de \\(8\\ \\mathrm{kg}\\) que inicialmente está en reposo. Después del choque, la bola de \\(5\\ \\mathrm{kg}\\) va hacia la izquierda a una velocidad de \\(1\\ \\mathrm{m/s}\\) y la bola de \\(8\\ \\mathrm{kg}\\) va hacia la derecha a una velocidad de \\(5\\ \\mathrm{m/s}\\).\n\n(a) Averigua si el choque es elástico o inelástico.\n\n(b) Comprueba si se conserva la cantidad de movimiento.",
+      "solution_source": "(a) Antes: \\(\\tfrac12\\cdot5\\cdot7^2=122,5\\ \\mathrm{J}\\). Después: \\(\\tfrac12\\cdot5\\cdot1^2+\\tfrac12\\cdot8\\cdot5^2=102,5\\ \\mathrm{J}\\). Se pierden 20 J: es inelástico.\n\n(b) Positivo hacia la derecha. Antes: \\(5\\cdot7=35\\ \\mathrm{kg\\cdot m/s}\\). Después: \\(5(-1)+8\\cdot5=35\\ \\mathrm{kg\\cdot m/s}\\). Se conserva.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -337,27 +369,27 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "vA",
-          "label": "Velocidad de A",
+          "id": "va",
+          "label": "Módulo de la velocidad de A",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.24,
+          "expected_value": 0.3,
           "unit": "m/s",
-          "tolerance": 0.0024,
+          "tolerance": 0.003,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "vB",
-          "label": "Velocidad de B",
+          "id": "vb",
+          "label": "Módulo de la velocidad de B",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.2222,
+          "expected_value": 0.2609,
           "unit": "m/s",
-          "tolerance": 0.00222,
+          "tolerance": 0.00261,
           "significant_figures": 3,
-          "part": "b",
+          "part": "a",
           "rounding": "3 cifras significativas."
         }
       ],
@@ -374,7 +406,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2002, sèrie 2, qüestió Q1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Aplicar la conservación del momento en dos interacciones sucesivas.",
@@ -385,9 +417,9 @@
       "common_mistakes": [
         "olvidar sumar la masa de la bola en B"
       ],
-      "parts_count": 2,
-      "statement_source": "Dos patinadores de \\(50\\ \\mathrm{kg}\\) cada uno están en reposo sobre una pista sin rozamiento. El patinador A lanza horizontalmente una bola de \\(4\\ \\mathrm{kg}\\) a \\(3\\ \\mathrm{m/s}\\) y el patinador B la atrapa.\n\n(a) Calcula el módulo de la velocidad final de A.\n\n(b) Calcula el módulo de la velocidad final de B.",
-      "solution_source": "(a) A y la bola parten del reposo: \\(0=m_Av_A+m_bv_b\\Rightarrow|v_A|=0,240\\ \\mathrm{m/s}\\), en sentido contrario a la bola.\n\n(b) B atrapa la bola (choque inelástico): \\(m_bv_b=(m_B+m_b)v_B\\Rightarrow v_B=0,222\\ \\mathrm{m/s}\\).",
+      "parts_count": 1,
+      "statement_source": "Dos patinadores, A y B, con la misma masa, \\(m=40\\ \\mathrm{kg}\\), se encuentran en reposo sobre una pista horizontal sin rozamiento apreciable. El patinador A lanza a una velocidad horizontal \\(v=2\\ \\mathrm{m/s}\\) una bola de masa \\(m=6\\ \\mathrm{kg}\\) que recoge el patinador B.\n\n(a) Encuentra la velocidad final de cada patinador.",
+      "solution_source": "(a) A y la bola parten del reposo: \\(0=40v_A+6\\cdot2\\Rightarrow v_A=-0,300\\ \\mathrm{m/s}\\) (0,300 m/s en sentido contrario a la bola).\n\nB recoge la bola y se mueven juntos: \\(6\\cdot2=(40+6)v_B\\Rightarrow v_B=0,261\\ \\mathrm{m/s}\\), en el sentido de la bola.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -407,13 +439,13 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "V",
+          "id": "v",
           "label": "Velocidad del conjunto",
           "type": "numeric",
           "required": true,
-          "expected_value": 2.605,
+          "expected_value": 3.947,
           "unit": "m/s",
-          "tolerance": 0.0261,
+          "tolerance": 0.0395,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
@@ -432,7 +464,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2003, sèrie 5, qüestió Q3 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Resolver un choque perfectamente inelástico.",
@@ -445,8 +477,8 @@
         "olvidar la masa del proyectil en el conjunto"
       ],
       "parts_count": 1,
-      "statement_source": "Un proyectil de \\(15\\ \\mathrm{g}\\) que va horizontalmente a \\(350\\ \\mathrm{m/s}\\) se incrusta en un bloque de \\(2,0\\ \\mathrm{kg}\\) en reposo.\n\n(a) Calcula la velocidad del conjunto justo después del impacto.",
-      "solution_source": "(a) \\(mv=(m+M)V\\Rightarrow V=2,61\\ \\mathrm{m/s}\\).",
+      "statement_source": "Un proyectil de \\(20\\ \\mathrm{g}\\) va a una velocidad horizontal de \\(300\\ \\mathrm{m/s}\\) y se incrusta en un bloque de \\(1,5\\ \\mathrm{kg}\\) que está inicialmente en reposo.\n\n(a) Calcula la velocidad del conjunto inmediatamente después del impacto.",
+      "solution_source": "(a) Se conserva la cantidad de movimiento: \\(0,020\\cdot300=(0,020+1,5)V\\Rightarrow V=3,95\\ \\mathrm{m/s}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -466,48 +498,114 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "m2",
-          "label": "La masa de m2 es…",
+          "id": "q1",
+          "label": "La masa de m₂",
           "type": "single_choice",
           "required": true,
           "options": [
             {
+              "id": "a",
+              "label": "Es igual que la de la bola m₁."
+            },
+            {
               "id": "b",
-              "label": "igual a la de m1"
+              "label": "Es menor."
             },
             {
               "id": "c",
-              "label": "menor que la de m1"
-            },
-            {
-              "id": "a",
-              "label": "mayor que la de m1"
+              "label": "Es mayor."
             }
           ],
-          "correct_option_id": "a",
+          "correct_option_id": "c",
           "part": "a"
         },
         {
-          "id": "p",
-          "label": "El momento del sistema en el choque…",
+          "id": "q2",
+          "label": "La cantidad de movimiento de m₁ después del choque",
           "type": "single_choice",
           "required": true,
           "options": [
             {
               "id": "a",
-              "label": "no varía"
+              "label": "Es la misma que antes del choque."
             },
             {
               "id": "b",
-              "label": "aumenta"
+              "label": "Es diferente que antes del choque."
             },
             {
               "id": "c",
-              "label": "disminuye"
+              "label": "Se mantiene constante."
             }
           ],
-          "correct_option_id": "a",
+          "correct_option_id": "b",
           "part": "b"
+        },
+        {
+          "id": "q3",
+          "label": "La cantidad de movimiento del sistema",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Es la misma en todo momento desde que m₁ ha salido de A."
+            },
+            {
+              "id": "b",
+              "label": "Varía por efecto del choque."
+            },
+            {
+              "id": "c",
+              "label": "No varía por efecto del choque."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "c"
+        },
+        {
+          "id": "q4",
+          "label": "Se mantiene constante",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La energía cinética del sistema."
+            },
+            {
+              "id": "b",
+              "label": "La energía mecánica del sistema."
+            },
+            {
+              "id": "c",
+              "label": "La energía mecánica de m₁."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        },
+        {
+          "id": "q5",
+          "label": "Si las masas son iguales",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La bola m₁ retrocede hasta una posición superior al punto C."
+            },
+            {
+              "id": "b",
+              "label": "La bola m₂ asciende hasta una altura igual a la del punto A."
+            },
+            {
+              "id": "c",
+              "label": "Inmediatamente después del choque, las velocidades de m₁ y m₂ son iguales y de sentido contrario."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "e"
         }
       ],
       "assets": [],
@@ -524,7 +622,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2005, sèrie 4, qüestió Q3 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Las cinco preguntas del test se numeran (a)-(e). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Interpretar el resultado de un choque elástico y el alcance de la conservación del momento.",
@@ -535,9 +633,9 @@
       "common_mistakes": [
         "pensar que el momento del sistema se conserva durante toda la bajada"
       ],
-      "parts_count": 2,
-      "statement_source": "En una guía circular vertical sin rozamiento, la bola \\(m_1\\) baja desde el reposo y, en el punto más bajo, choca elásticamente con la bola \\(m_2\\), en reposo. Tras el choque, \\(m_1\\) rebota hacia atrás.\n\n(a) Indica cómo es la masa de \\(m_2\\) comparada con la de \\(m_1\\).\n\n(b) Indica qué le pasa al momento lineal del sistema de las dos bolas durante el choque.",
-      "solution_source": "(a) En un choque elástico con el blanco en reposo, \\(v_1'=\\dfrac{m_1-m_2}{m_1+m_2}v\\). Si \\(m_1\\) rebota, \\(v_1'\\) es negativa: \\(m_2\\) es mayor que \\(m_1\\).\n\n(b) Durante el choque solo importan las fuerzas internas (muy grandes y breves): el momento del sistema no varía por el choque. Antes y después sí cambia por el peso y la normal.",
+      "parts_count": 5,
+      "statement_source": "La figura representa una guía circular en un plano vertical. La bola \\(m_1\\), inicialmente en reposo en el punto A, desliza por la guía y choca elásticamente con la bola \\(m_2\\), inicialmente en reposo en el punto B. Como consecuencia del choque, la bola \\(m_1\\) retrocede hasta la posición C. El rozamiento es despreciable. Elige la respuesta correcta en cada pregunta.\n\n(a) La masa de la bola \\(m_2\\):\n\n(b) La cantidad de movimiento de la bola \\(m_1\\) después del choque:\n\n(c) La cantidad de movimiento del sistema constituido por las dos bolas:\n\n(d) En todo el proceso se mantiene constante:\n\n(e) Supongamos que las masas \\(m_1\\) y \\(m_2\\) son iguales. Se verifica que:",
+      "solution_source": "(a) Mayor. En un choque elástico contra una bola en reposo, \\(v_1'=\\dfrac{m_1-m_2}{m_1+m_2}v\\): la primera solo retrocede si \\(m_2\\) es mayor que \\(m_1\\).\n\n(b) Es diferente: cambia de sentido y de módulo.\n\n(c) No varía por efecto del choque, porque durante el choque las fuerzas entre las bolas son internas. Pero sí cambia durante la bajada, porque el peso y la guía son fuerzas externas.\n\n(d) La energía mecánica del sistema: no hay rozamiento y el choque es elástico. La de \\(m_1\\) cambia, porque cede energía a \\(m_2\\).\n\n(e) Con masas iguales intercambian las velocidades: \\(m_1\\) se queda parada en B y \\(m_2\\) sube hasta la altura de A.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -557,70 +655,114 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "banda",
-          "label": "Rebote en la banda: se conserva…",
+          "id": "q1",
+          "label": "En un rebote en la banda",
           "type": "single_choice",
           "required": true,
           "options": [
             {
               "id": "a",
-              "label": "el momento lineal"
+              "label": "Se conserva la cantidad de movimiento."
             },
             {
               "id": "b",
-              "label": "la energía cinética"
+              "label": "Se conserva la energía cinética."
             },
             {
               "id": "c",
-              "label": "nada"
+              "label": "No se conserva ni la cantidad de movimiento ni la energía cinética."
             }
           ],
           "correct_option_id": "b",
           "part": "a"
         },
         {
-          "id": "bolas",
-          "label": "Choque entre bolas: se conserva…",
+          "id": "q2",
+          "label": "En el choque parcialmente inelástico",
           "type": "single_choice",
           "required": true,
           "options": [
             {
+              "id": "a",
+              "label": "Se conserva la cantidad de movimiento."
+            },
+            {
               "id": "b",
-              "label": "la energía cinética"
+              "label": "Se conserva la energía cinética."
             },
             {
               "id": "c",
-              "label": "nada"
-            },
-            {
-              "id": "a",
-              "label": "el momento lineal"
+              "label": "No se conserva ni la cantidad de movimiento ni la energía cinética."
             }
           ],
           "correct_option_id": "a",
           "part": "b"
         },
         {
-          "id": "f",
-          "label": "Fuerzas entre las bolas",
+          "id": "q3",
+          "label": "Las fuerzas entre las bolas",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "c",
-              "label": "iguales y opuestas"
-            },
-            {
               "id": "a",
-              "label": "mayor la de la bola que va más rápido"
+              "label": "Son iguales en módulo y dirección, y tienen sentidos contrarios."
             },
             {
               "id": "b",
-              "label": "mayor la de la bola parada"
+              "label": "Tienen módulo diferente, porque el módulo de la fuerza sobre cada bola depende de la velocidad con que la bola llega al choque."
+            },
+            {
+              "id": "c",
+              "label": "Tienen dirección diferente, porque la dirección de la fuerza sobre cada bola depende de la dirección de la velocidad con que la bola sale del choque."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "q4",
+          "label": "Situación imposible",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La bola que estaba parada es la que se mueve más rápidamente."
+            },
+            {
+              "id": "b",
+              "label": "Las bolas salen en sentidos contrarios."
+            },
+            {
+              "id": "c",
+              "label": "Las bolas salen en el mismo sentido."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        },
+        {
+          "id": "q5",
+          "label": "Si el choque es elástico",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Las bolas se reparten la velocidad inicial, la mitad cada una."
+            },
+            {
+              "id": "b",
+              "label": "Las bolas se reparten la energía cinética inicial, la mitad cada una."
+            },
+            {
+              "id": "c",
+              "label": "La bola que estaba parada se queda con toda la energía cinética."
             }
           ],
           "correct_option_id": "c",
-          "part": "c"
+          "part": "e"
         }
       ],
       "assets": [],
@@ -637,7 +779,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2005, sèrie 1, qüestió Q3 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Las cinco preguntas del test se numeran (a)-(e). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Decidir qué se conserva según el sistema y el tipo de choque.",
@@ -648,9 +790,9 @@
       "common_mistakes": [
         "pensar que en un rebote elástico se conserva el momento de la bola"
       ],
-      "parts_count": 3,
-      "statement_source": "En el billar todas las bolas tienen la misma masa.\n\n(a) Una bola rebota elásticamente en una banda de la mesa. Indica qué se conserva para la bola.\n\n(b) Dos bolas chocan de forma parcialmente inelástica. Indica qué se conserva para el sistema de las dos bolas.\n\n(c) Indica cómo son las fuerzas que se ejercen entre sí dos bolas que chocan.",
-      "solution_source": "(a) Rebote elástico: la energía cinética de la bola se conserva. Su momento no, porque la banda (externa) le cambia el sentido.\n\n(b) Choque entre bolas: las fuerzas son internas y el momento del sistema se conserva; al ser parcialmente inelástico se pierde energía cinética.\n\n(c) Por la tercera ley, son iguales en módulo y dirección y de sentidos contrarios.",
+      "parts_count": 5,
+      "statement_source": "En el juego del billar las bolas tienen masas iguales, y pueden chocar entre ellas o rebotar en una de las bandas de la mesa de billar. Elige la respuesta correcta en cada pregunta.\n\n(a) Las bandas de la mesa están diseñadas para que las bolas reboten en ellas elásticamente. En uno de estos rebotes:\n\n(b) El choque entre dos bolas es parcialmente inelástico. En un choque de este tipo:\n\n(c) En un choque entre dos bolas, las fuerzas que se ejercen entre sí:\n\n(d) Si una de las bolas inicialmente está parada y el choque es frontal, cuál de las situaciones finales siguientes es imposible:\n\n(e) Si en el caso anterior el choque hubiera sido elástico, en la situación final:",
+      "solution_source": "(a) Se conserva la energía cinética, porque el rebote es elástico. La cantidad de movimiento de la bola cambia: la banda ejerce sobre ella una fuerza externa.\n\n(b) Se conserva la cantidad de movimiento, porque las fuerzas entre las bolas son internas. Parte de la energía cinética se pierde.\n\n(c) Son un par de acción y reacción: mismo módulo, misma dirección y sentidos contrarios.\n\n(d) Es imposible que salgan en sentidos contrarios. Con masas iguales, \\(v_1'+v_2'=v\\); si la primera rebotara, la segunda saldría con más velocidad que la inicial y la energía cinética aumentaría.\n\n(e) Con masas iguales y choque elástico intercambian las velocidades: la que se movía se para y la otra se queda con toda la energía cinética.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -670,25 +812,25 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "V",
+          "id": "v",
           "label": "Velocidad del conjunto",
           "type": "numeric",
           "required": true,
-          "expected_value": 2.4,
+          "expected_value": 1.667,
           "unit": "m/s",
-          "tolerance": 0.024,
+          "tolerance": 0.0167,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "Q",
-          "label": "Energía perdida",
+          "id": "e",
+          "label": "Energía mecánica perdida",
           "type": "numeric",
           "required": true,
-          "expected_value": 12960.0,
+          "expected_value": 8333.0,
           "unit": "J",
-          "tolerance": 130.0,
+          "tolerance": 83.3,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
@@ -707,7 +849,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, setembre 2005, sèrie 3, qüestió Q1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Resolver un choque perfectamente inelástico y su pérdida de energía.",
@@ -719,8 +861,8 @@
         "suponer que se conserva la energía cinética"
       ],
       "parts_count": 2,
-      "statement_source": "Un vagón de \\(1200\\ \\mathrm{kg}\\) que va a \\(6\\ \\mathrm{m/s}\\) por una vía horizontal sin rozamiento choca con otro de \\(1800\\ \\mathrm{kg}\\) parado y quedan enganchados.\n\n(a) Calcula la velocidad del conjunto.\n\n(b) Calcula la energía mecánica perdida en el choque.",
-      "solution_source": "(a) \\(V=\\dfrac{m_1v_1}{m_1+m_2}=2,40\\ \\mathrm{m/s}\\).\n\n(b) \\(\\tfrac12m_1v_1^2-\\tfrac12(m_1+m_2)V^2=13000\\ \\mathrm{J}\\).",
+      "statement_source": "Un vagón de masa \\(1000\\ \\mathrm{kg}\\) se desplaza a una velocidad constante de \\(5\\ \\mathrm{m/s}\\) por una vía horizontal sin rozamiento. En un momento determinado choca con otro vagón de masa \\(2000\\ \\mathrm{kg}\\) que estaba parado, de manera que después de la colisión quedan unidos. Calcula:\n\n(a) La velocidad que tendrá el conjunto después del choque.\n\n(b) La energía mecánica perdida en el choque.",
+      "solution_source": "(a) \\(1000\\cdot5=3000V\\Rightarrow V=1,67\\ \\mathrm{m/s}\\).\n\n(b) \\(\\tfrac12\\cdot1000\\cdot5^2-\\tfrac12\\cdot3000V^2=12\\,500-4170=8330\\ \\mathrm{J}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -740,34 +882,44 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "V",
+          "id": "q1",
           "label": "Velocidad del conjunto",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 0.975,
-          "unit": "m/s",
-          "tolerance": 0.00975,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "3 cifras significativas."
-        },
-        {
-          "id": "Ec",
-          "label": "La energía cinética total…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "b",
-              "label": "aumenta"
+              "id": "a",
+              "label": "0,82 m·s⁻¹."
             },
             {
-              "id": "a",
-              "label": "disminuye"
+              "id": "b",
+              "label": "0,92 m·s⁻¹."
             },
             {
               "id": "c",
-              "label": "se mantiene"
+              "label": "0,72 m·s⁻¹."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "q2",
+          "label": "La energía cinética total",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Disminuye."
+            },
+            {
+              "id": "b",
+              "label": "Aumenta."
+            },
+            {
+              "id": "c",
+              "label": "Se mantiene constante."
             }
           ],
           "correct_option_id": "a",
@@ -787,7 +939,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2006, sèrie 3, qüestió Q3 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Las dos preguntas del test se numeran (a) y (b). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Aplicar la conservación del momento con los dos cuerpos en movimiento.",
@@ -799,8 +951,8 @@
         "restar los momentos aunque ambos van en el mismo sentido"
       ],
       "parts_count": 2,
-      "statement_source": "Un cuerpo de \\(0,5\\ \\mathrm{kg}\\) se mueve en el sentido positivo del eje x a \\(1,2\\ \\mathrm{m/s}\\) y alcanza a otro de \\(0,3\\ \\mathrm{kg}\\) que va en el mismo sentido a \\(0,6\\ \\mathrm{m/s}\\). Quedan unidos.\n\n(a) Calcula la velocidad del conjunto.\n\n(b) Indica qué le pasa a la energía cinética total en el choque.",
-      "solution_source": "(a) \\(V=\\dfrac{0,5\\cdot1,2+0,3\\cdot0,6}{0,8}=0,975\\ \\mathrm{m/s}\\).\n\n(b) Es un choque perfectamente inelástico: la energía cinética total disminuye.",
+      "statement_source": "Un cuerpo de masa \\(0,6\\ \\mathrm{kg}\\) se desplaza en la dirección positiva del eje x a una velocidad de \\(1\\ \\mathrm{m/s}\\), y choca contra un segundo cuerpo de masa \\(0,4\\ \\mathrm{kg}\\), que se desplaza también en la dirección positiva del eje x a una velocidad de \\(0,8\\ \\mathrm{m/s}\\). Los dos cuerpos quedan enganchados y después del choque se mueven juntos. Elige la respuesta correcta en cada pregunta.\n\n(a) La velocidad del conjunto después del choque vale:\n\n(b) En el choque, la energía cinética total:",
+      "solution_source": "(a) \\(V=\\dfrac{0,6\\cdot1+0,4\\cdot0,8}{0,6+0,4}=0,920\\ \\mathrm{m/s}\\).\n\n(b) Disminuye, como en todo choque en que los cuerpos quedan unidos: pasa de \\(0,300+0,128=0,428\\ \\mathrm{J}\\) a \\(\\tfrac12\\cdot1\\cdot0,92^2=0,423\\ \\mathrm{J}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -820,60 +972,48 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "imp",
-          "label": "En el impacto se conserva…",
+          "id": "q1",
+          "label": "En el impacto se conserva",
           "type": "single_choice",
           "required": true,
           "options": [
             {
+              "id": "a",
+              "label": "la cantidad de movimiento de la bala."
+            },
+            {
               "id": "b",
-              "label": "el momento de la bala"
+              "label": "la cantidad de movimiento del bloque."
             },
             {
               "id": "c",
-              "label": "la energía cinética"
-            },
-            {
-              "id": "a",
-              "label": "el momento del conjunto"
+              "label": "la cantidad de movimiento del conjunto."
             }
           ],
-          "correct_option_id": "a",
+          "correct_option_id": "c",
           "part": "a"
         },
         {
-          "id": "sub",
-          "label": "En la subida se conserva…",
+          "id": "q2",
+          "label": "En la subida se conserva",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "b",
-              "label": "la energía mecánica"
+              "id": "a",
+              "label": "la cantidad de movimiento."
             },
             {
-              "id": "a",
-              "label": "el momento lineal"
+              "id": "b",
+              "label": "la energía mecánica."
             },
             {
               "id": "c",
-              "label": "las dos"
+              "label": "las dos magnitudes."
             }
           ],
           "correct_option_id": "b",
           "part": "b"
-        },
-        {
-          "id": "v",
-          "label": "Velocidad de la bala",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 251.8,
-          "unit": "m/s",
-          "tolerance": 2.52,
-          "significant_figures": 3,
-          "part": "c",
-          "rounding": "3 cifras significativas."
         }
       ],
       "assets": [],
@@ -890,7 +1030,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2007, sèrie 2, qüestió Q4 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Las dos preguntas del test se numeran (a) y (b). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Separar las fases de un péndulo balístico según lo que se conserva.",
@@ -901,9 +1041,9 @@
       "common_mistakes": [
         "aplicar la conservación de la energía al impacto"
       ],
-      "parts_count": 3,
-      "statement_source": "Para medir la velocidad de una bala de \\(10\\ \\mathrm{g}\\) se dispara contra un bloque de \\(2\\ \\mathrm{kg}\\) que cuelga del techo. La bala queda incrustada y el conjunto sube \\(8\\ \\mathrm{cm}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Indica qué se conserva durante el impacto.\n\n(b) Indica qué se conserva durante la subida del conjunto.\n\n(c) Calcula la velocidad de la bala.",
-      "solution_source": "(a) En el impacto, el momento lineal del conjunto bala-bloque (la energía cinética no, porque el choque es inelástico).\n\n(b) En la subida, la energía mecánica (el momento no, porque el peso y la tensión cambian la velocidad).\n\n(c) Subida: \\(V=\\sqrt{2gh}=1,25\\ \\mathrm{m/s}\\). Impacto: \\(mv=(m+M)V\\Rightarrow v=252\\ \\mathrm{m/s}\\).",
+      "parts_count": 2,
+      "statement_source": "Para medir la velocidad de una bala se utiliza un péndulo balístico. La bala impacta contra un bloque mucho mayor que cuelga del techo. Después del impacto, el conjunto bala-bloque sube hasta una determinada altura. Elige la respuesta correcta en cada pregunta.\n\n(a) En el impacto de la bala, se conserva:\n\n(b) En el movimiento de subida del conjunto bala-bloque, se conserva:",
+      "solution_source": "(a) La del conjunto: durante el impacto las fuerzas entre la bala y el bloque son internas. La bala frena y el bloque se pone en marcha, así que las de cada uno cambian. La energía cinética no se conserva, porque quedan unidos.\n\n(b) La energía mecánica: el peso es conservativo y la tensión no hace trabajo. La cantidad de movimiento disminuye hasta anularse en el punto más alto.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -923,8 +1063,8 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "pct",
-          "label": "Porcentaje perdido",
+          "id": "p",
+          "label": "Porcentaje de energía perdida",
           "type": "numeric",
           "required": true,
           "expected_value": 50.0,
@@ -948,7 +1088,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2008, sèrie 5, qüestió Q2",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Resolver un choque inelástico de forma simbólica.",
@@ -960,8 +1100,8 @@
         "pensar que si se conserva el momento no se pierde energía"
       ],
       "parts_count": 1,
-      "statement_source": "Un vagón de masa M que va a velocidad v por una vía horizontal sin rozamiento choca con otro idéntico parado y quedan unidos.\n\n(a) Calcula el porcentaje de la energía cinética inicial que se pierde en el choque.",
-      "solution_source": "(a) \\(Mv=2MV\\Rightarrow V=v/2\\). Energía final \\(\\tfrac12(2M)(v/2)^2=\\tfrac14Mv^2\\), la mitad de la inicial. Se pierde el 50 %.",
+      "statement_source": "Un vagón de masa M se desplaza a una velocidad v por una vía horizontal sin rozamiento y choca contra otro vagón idéntico parado.\n\n(a) Si después del impacto ambos vagones quedan unidos, ¿qué porcentaje de la energía inicial se ha perdido en el choque?",
+      "solution_source": "(a) \\(Mv=2MV\\Rightarrow V=\\dfrac v2\\). La energía final es \\(\\tfrac12(2M)\\dfrac{v^2}{4}=\\tfrac14Mv^2\\), la mitad de la inicial, \\(\\tfrac12Mv^2\\). Se ha perdido el 50 %.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     }
   ]
