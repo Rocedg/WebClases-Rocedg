@@ -1,0 +1,164 @@
+{
+  "exercises": [
+    {
+      "id": "t1_pau_q_001",
+      "number": 70,
+      "version": 1,
+      "title": "De la gráfica a-t a la velocidad",
+      "course": "1bach",
+      "topic": "t1",
+      "concept": "Movimiento rectilíneo",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v2",
+          "label": "Velocidad en t = 2 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.0,
+          "unit": "m/s",
+          "tolerance": 0.06,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v6",
+          "label": "Velocidad en t = 6 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "m/s",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t1/assets/t1_pau_q_001.svg",
+          "alt": "Gráfica a-t por tramos: 3 m/s² de 0 a 2 s, 0 de 2 a 4 s y −2 m/s² de 4 a 6 s."
+        }
+      ],
+      "tags": [
+        "t1",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2001, sèrie 4, qüestió Q1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito y gráfica propia con otros valores; se piden dos velocidades en vez de dibujar v(t). Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Usar el área bajo la gráfica a-t como variación de velocidad.",
+      "prerequisites": [
+        "T1: Movimiento rectilíneo"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que a = 0 significa que la partícula está parada",
+        "olvidar el signo negativo del último tramo"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una partícula parte del reposo y se mueve en línea recta. La gráfica muestra su aceleración durante los primeros 6 s.\n\n(a) Calcula la velocidad de la partícula en \\(t=2\\ \\mathrm{s}\\).\n\n(b) Calcula la velocidad de la partícula en \\(t=6\\ \\mathrm{s}\\).",
+      "solution_source": "El cambio de velocidad es el área bajo la gráfica a-t.\n\n(a) \\(v(2)=0+3\\cdot 2=6\\ \\mathrm{m/s}\\).\n\n(b) Entre 2 y 4 s no cambia; entre 4 y 6 s: \\(\\Delta v=-2\\cdot 2=-4\\ \\mathrm{m/s}\\). Así, \\(v(6)=6-4=2\\ \\mathrm{m/s}\\). La gráfica v(t) son tres rectas: sube hasta 6 m/s, se mantiene y baja hasta 2 m/s.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t1_pau_q_002",
+      "number": 71,
+      "version": 1,
+      "title": "¿Recorre más acelerando o frenando?",
+      "course": "1bach",
+      "topic": "t1",
+      "concept": "Movimiento rectilíneo",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "d_down",
+          "label": "Distancia frenando",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 48.0,
+          "unit": "m",
+          "tolerance": 0.48,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "compare",
+          "label": "Comparación",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Recorre más acelerando"
+            },
+            {
+              "id": "b",
+              "label": "Recorre más frenando"
+            },
+            {
+              "id": "c",
+              "label": "Recorre lo mismo en los dos tramos"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t1/assets/t1_pau_q_002.svg",
+          "alt": "Gráfica v-t triangular: sube de 0 a 12 m/s en 4 s y baja a 0 en 12 s."
+        }
+      ],
+      "tags": [
+        "t1",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2002, sèrie 3, qüestió Q3 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, gráfica propia con valores concretos y una pregunta numérica añadida. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Comparar distancias como áreas bajo una gráfica v-t.",
+      "prerequisites": [
+        "T1: Movimiento rectilíneo"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que al frenar siempre se recorre menos",
+        "comparar aceleraciones en vez de áreas"
+      ],
+      "parts_count": 2,
+      "statement_source": "La gráfica representa la velocidad de un cuerpo que sale del reposo, acelera y después frena hasta pararse en línea recta.\n\n(a) Calcula la distancia recorrida mientras frena.\n\n(b) Compara la distancia recorrida al acelerar con la recorrida al frenar.",
+      "solution_source": "Las distancias son las áreas de los dos triángulos, que tienen la misma altura (12 m/s).\n\n(a) Frenando: \\(d_2=\\tfrac12\\cdot 8\\cdot 12=48,0\\ \\mathrm{m}\\).\n\n(b) Acelerando: \\(d_1=\\tfrac12\\cdot 4\\cdot 12=24,0\\ \\mathrm{m}\\). Con la misma velocidad máxima, recorre más el tramo que dura más: frenando recorre el doble.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}

@@ -254,6 +254,8 @@ def validate_math() -> list[str]:
     errors: list[str] = []
     seen: set[tuple[str, str]] = set()
     for exercise in exercises:
+        if exercise["origin"]["kind"] != "original_teacher_bank":
+            continue  # PAU blocks are checked by tests/test_pau_exercises.py
         for field in exercise["response_fields"]:
             key = (exercise["id"], field["id"])
             label = f"{key[0]}.{key[1]}"

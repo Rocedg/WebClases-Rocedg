@@ -1,0 +1,268 @@
+{
+  "exercises": [
+    {
+      "id": "t1_pau_p_003",
+      "number": 67,
+      "version": 1,
+      "title": "Lectura de una gráfica velocidad-tiempo",
+      "course": "1bach",
+      "topic": "t1",
+      "concept": "Movimiento rectilíneo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 10,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a35",
+          "label": "Aceleración en t = 35 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -1.6,
+          "unit": "m/s²",
+          "tolerance": 0.016,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d_brake",
+          "label": "Distancia de frenada",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 180.0,
+          "unit": "m",
+          "tolerance": 1.8,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "max_a",
+          "label": "Intervalo de aceleración máxima",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Entre 0 y 10 s"
+            },
+            {
+              "id": "b",
+              "label": "Entre 10 y 30 s"
+            },
+            {
+              "id": "c",
+              "label": "Entre 30 y 45 s"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t1/assets/t1_pau_p_003.svg",
+          "alt": "Gráfica v-t: de 0 a 24 m/s en 10 s, constante hasta 30 s y frenada hasta 0 en 45 s."
+        }
+      ],
+      "tags": [
+        "t1",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2001, sèrie 5, problema P2 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, gráfica propia con valores distintos y apartado gráfico x(t) sustituido por una elección. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener aceleraciones como pendientes y distancias como áreas en una gráfica v-t.",
+      "prerequisites": [
+        "T1: Movimiento rectilíneo"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "confundir el valor de v con la aceleración",
+        "calcular el área de todo el movimiento en vez de solo la frenada",
+        "comparar aceleraciones sin tener en cuenta el signo"
+      ],
+      "parts_count": 3,
+      "statement_source": "La gráfica muestra la velocidad de un coche que parte del origen y se mueve en línea recta.\n\n(a) Calcula la aceleración del coche en el instante \\(t=35\\ \\mathrm{s}\\).\n\n(b) Calcula la distancia que recorre mientras frena.\n\n(c) Indica en qué intervalo el módulo de la aceleración es máximo.",
+      "solution_source": "(a) Entre 30 y 45 s la velocidad baja de 24 a 0 m/s: \\(a=\\dfrac{0-24}{15}=-1,6\\ \\mathrm{m/s^2}\\).\n\n(b) La distancia es el área bajo la gráfica en el tramo de frenada: \\(d=\\tfrac12\\cdot 15\\cdot 24=180\\ \\mathrm{m}\\).\n\n(c) Pendientes: \\(2,4\\ \\mathrm{m/s^2}\\) entre 0 y 10 s, 0 entre 10 y 30 s y \\(-1,6\\ \\mathrm{m/s^2}\\) entre 30 y 45 s. El módulo es máximo entre 0 y 10 s.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t1_pau_p_001",
+      "number": 68,
+      "version": 1,
+      "title": "Lanzamiento vertical desde lo alto de un edificio",
+      "course": "1bach",
+      "topic": "t1",
+      "concept": "Movimiento rectilíneo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t_total",
+          "label": "Tiempo hasta el suelo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.637,
+          "unit": "s",
+          "tolerance": 0.0864,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "dt_last",
+          "label": "Tiempo de los últimos 40 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.7112,
+          "unit": "s",
+          "tolerance": 0.0142,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "y35",
+          "label": "Altura cuando baja a 35 m/s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 119.4,
+          "unit": "m",
+          "tolerance": 1.19,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t1",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2000, sèrie 3, problema P2 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados (altura, velocidad, tramo final y rapidez del apartado c) y el apartado gráfico sustituido por el tiempo total. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Resolver un lanzamiento vertical con origen y signos bien elegidos.",
+      "prerequisites": [
+        "T1: Movimiento rectilíneo"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "cambiar el signo de g a mitad del problema",
+        "tomar la raíz negativa del tiempo",
+        "medir la altura desde la azotea y no desde el suelo"
+      ],
+      "parts_count": 3,
+      "statement_source": "Desde la azotea de un edificio de \\(150\\ \\mathrm{m}\\) de altura se lanza una piedra verticalmente hacia arriba a \\(25,0\\ \\mathrm{m/s}\\). Desprecia el rozamiento con el aire y usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula el tiempo que tarda la piedra en llegar al suelo.\n\n(b) Calcula el tiempo que tarda en recorrer los últimos \\(40,0\\ \\mathrm{m}\\) antes de llegar al suelo.\n\n(c) Calcula la altura sobre el suelo a la que se encuentra cuando baja con una rapidez de \\(35,0\\ \\mathrm{m/s}\\).",
+      "solution_source": "Tomamos el suelo como origen y el sentido hacia arriba como positivo: \\(y(t)=150+25,0\\,t-4,905\\,t^2\\), \\(v(t)=25,0-9,81\\,t\\).\n\n(a) Llega al suelo cuando \\(y=0\\). La raíz positiva de la ecuación de segundo grado es \\(t=8,64\\ \\mathrm{s}\\).\n\n(b) Pasa por \\(y=40,0\\ \\mathrm{m}\\) (bajando) en \\(t=7,93\\ \\mathrm{s}\\). Los últimos 40 m duran \\(\\Delta t=8,64-7,93=0,711\\ \\mathrm{s}\\).\n\n(c) Baja a 35,0 m/s cuando \\(v=-35,0\\): \\(t=\\dfrac{25,0+35,0}{9,81}=6,12\\ \\mathrm{s}\\). En ese instante \\(y=119\\ \\mathrm{m}\\).\n\nComprobación: la rapidez al llegar al suelo es \\(\\sqrt{v_0^2+2gh_0}=59,7\\ \\mathrm{m/s}\\), mayor que 35,0 m/s, así que el apartado (c) ocurre antes de tocar el suelo.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t1_pau_p_002",
+      "number": 69,
+      "version": 1,
+      "title": "Cohete: fase con motor y caída libre",
+      "course": "1bach",
+      "topic": "t1",
+      "concept": "Movimiento rectilíneo",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "hmax",
+          "label": "Altura máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 480.2,
+          "unit": "m",
+          "tolerance": 4.8,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "T",
+          "label": "Tiempo total de vuelo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 23.23,
+          "unit": "s",
+          "tolerance": 0.232,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v_imp",
+          "label": "Rapidez al llegar al suelo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 97.07,
+          "unit": "m/s",
+          "tolerance": 0.971,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t1",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2003, sèrie 5, problema P2 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados (aceleración y tiempo de motor) y el gráfico v-t sustituido por la rapidez de impacto. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Encadenar dos tramos de MRUA usando el final de uno como inicio del otro.",
+      "prerequisites": [
+        "T1: Movimiento rectilíneo"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que el cohete empieza a caer en cuanto se apaga el motor",
+        "olvidar la altura ganada con el motor",
+        "sumar mal los tiempos de las tres fases"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un cohete parte del reposo y sube verticalmente con una aceleración constante de \\(12,0\\ \\mathrm{m/s^2}\\) durante \\(6,0\\ \\mathrm{s}\\). Entonces se le acaba el combustible y, a partir de ese momento, solo actúa la gravedad. Desprecia el rozamiento con el aire y usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la altura máxima que alcanza el cohete.\n\n(b) Calcula el tiempo total desde el despegue hasta que vuelve al suelo.\n\n(c) Calcula la rapidez con la que llega al suelo.",
+      "solution_source": "Fase 1 (motor): \\(v_1=a t_1=72,0\\ \\mathrm{m/s}\\) y \\(h_1=\\tfrac12 a t_1^2=216\\ \\mathrm{m}\\).\n\n(a) Fase 2 (subida libre): sube \\(\\dfrac{v_1^2}{2g}=264\\ \\mathrm{m}\\) más. Altura máxima: \\(h_{max}=480\\ \\mathrm{m}\\).\n\n(b) Subida libre: \\(t_2=v_1/g=7,34\\ \\mathrm{s}\\). Caída desde \\(h_{max}\\): \\(t_3=\\sqrt{2h_{max}/g}=9,89\\ \\mathrm{s}\\). Total: \\(T=6,0+7,34+9,89=23,2\\ \\mathrm{s}\\).\n\n(c) \\(v=\\sqrt{2gh_{max}}=97,1\\ \\mathrm{m/s}\\).\n\nComprobación: el cohete llega al suelo más rápido de lo que iba al apagar el motor (\\(97,1>72,0\\)), porque cae desde más altura de la que subió con motor.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
