@@ -71,6 +71,8 @@ Provenance: every exercise has an `origin` object (validated by
 
 - `kind`: `original_teacher_bank`, `adapted_from_pau` or `official_pau`.
   Every 1.º exercise is currently `original_teacher_bank`.
+- PAU exercises stay almost identical to the exam: same situation, data, parts
+  and questions (decided 2026-12-25; replaces "adapted, not copied").
 - `reference`: always present; `null` for own exercises, required for PAU kinds.
 - `source`: required; the spec, prompt or review that produced the exercise.
 - Optional: `batch` (T0 work batch, e.g. `exercise_bank_t0_v4_spec`) and

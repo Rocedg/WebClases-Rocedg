@@ -146,11 +146,19 @@ comprueba así:
 
 | Clave | Obligatoria | Valores |
 | --- | --- | --- |
-| `kind` | sí | `original_teacher_bank` (propio), `adapted_from_pau` (adaptado de un examen PAU) u `official_pau` (enunciado oficial PAU). |
+| `kind` | sí | `original_teacher_bank` (propio), `adapted_from_pau` (enunciado casi literal de un examen PAU, con cambios mínimos) u `official_pau` (enunciado oficial PAU, literal). |
 | `reference` | sí, la clave siempre presente | `null` en los propios. En `adapted_from_pau` y `official_pau` es obligatoria: la fuente externa (convocatoria, año, número de ejercicio). |
 | `source` | sí | El documento interno del que sale el ejercicio: la especificación, el prompt o la revisión. Puede ser una ruta del repo o una descripción si el documento ya no existe. |
 | `batch` | no | Lote de trabajo que lo produjo. Lo usa T0 (`exercise_bank_t0_v4_spec`, `t0_unit_vector_extension`...). |
 | `adaptation_note` | no | Qué se ha cambiado respecto a la fuente, o "propio". Lo usan T1-T6. |
+
+**Regla PAU (decisión de Edgar, 25/12/2026):** los ejercicios PAU son casi
+literales. Conservan el estilo de selectividad: la situación, los datos, los
+apartados y lo que se pregunta en cada uno son los del examen. Solo se cambia
+lo imprescindible (traducción al castellano, erratas, formato de los campos de
+respuesta), y se anota en `adaptation_note`. Sustituye a la regla del
+10/12/2026, "adaptados, no copiados". El riesgo de derechos de autor está
+asumido.
 
 Hoy todos los ejercicios de 1.º son `original_teacher_bank`. El piloto de 2.º
 conserva su formato antiguo (`pilot_adapted`) y no pasa por esta regla.

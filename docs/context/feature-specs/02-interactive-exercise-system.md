@@ -594,7 +594,7 @@ Esto no es asesoramiento legal. Es una politica practica de trabajo para mantene
 - Recrear diagramas con un estilo propio y consistente.
 - Guardar metadatos sobre la fuente original.
 - Preservar la fisica, los valores y el razonamiento cuando proceda.
-- Adaptar ligeramente nombres, contexto y redaccion para evitar copiar texto literal.
+- Adaptar ligeramente nombres, contexto y redaccion para evitar copiar texto literal. Excepcion: los enunciados PAU son casi literales (decision del 25/12/2026, ver `docs/exercise-bank-format.md`).
 - No presentar soluciones de terceros como propias sin adaptacion y reescritura.
 
 ## 7. Tema piloto: induccion / Faraday-Lenz
