@@ -17,50 +17,65 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "a35",
-          "label": "Aceleración en t = 35 s",
+          "id": "a20",
+          "label": "Aceleración en t = 20 s",
           "type": "numeric",
           "required": true,
-          "expected_value": -1.6,
+          "expected_value": 0.5,
           "unit": "m/s²",
-          "tolerance": 0.016,
+          "tolerance": 0.005,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "d_brake",
-          "label": "Distancia de frenada",
+          "id": "df",
+          "label": "Distancia de frenado",
           "type": "numeric",
           "required": true,
-          "expected_value": 180.0,
+          "expected_value": 300.0,
           "unit": "m",
-          "tolerance": 1.8,
+          "tolerance": 3.0,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "max_a",
+          "id": "int",
           "label": "Intervalo de aceleración máxima",
           "type": "single_choice",
           "required": true,
           "options": [
             {
               "id": "a",
-              "label": "Entre 0 y 10 s"
+              "label": "De 0 a 10 s"
             },
             {
               "id": "b",
-              "label": "Entre 10 y 30 s"
+              "label": "De 10 a 30 s"
             },
             {
               "id": "c",
-              "label": "Entre 30 y 45 s"
+              "label": "De 30 a 50 s"
             }
           ],
           "correct_option_id": "a",
           "part": "c"
+        },
+        {
+          "id": "x",
+          "label": "Ecuación de la gráfica \\(x(t)\\) en ese intervalo",
+          "type": "function",
+          "response_kind": "function",
+          "required": true,
+          "accepted_forms": [],
+          "variable": "t",
+          "variable_unit": "s",
+          "unit": "m",
+          "domain": "0≤t≤10",
+          "canonical_expression": "t^2",
+          "part": "c",
+          "prompt": "Escribe la expresión en función de t usando * para multiplicar y ^ para las potencias; por ejemplo 3+2*t-0.5*t^2. Puedes escribir pi."
         }
       ],
       "assets": [
@@ -80,7 +95,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2001, sèrie 5, problema P2 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, gráfica propia con valores distintos y apartado gráfico x(t) sustituido por una elección. Solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. La gráfica x(t) se comprueba con su ecuación. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Obtener aceleraciones como pendientes y distancias como áreas en una gráfica v-t.",
@@ -94,15 +109,15 @@
         "comparar aceleraciones sin tener en cuenta el signo"
       ],
       "parts_count": 3,
-      "statement_source": "La gráfica muestra la velocidad de un coche que parte del origen y se mueve en línea recta.\n\n(a) Calcula la aceleración del coche en el instante \\(t=35\\ \\mathrm{s}\\).\n\n(b) Calcula la distancia que recorre mientras frena.\n\n(c) Indica en qué intervalo el módulo de la aceleración es máximo.",
-      "solution_source": "(a) Entre 30 y 45 s la velocidad baja de 24 a 0 m/s: \\(a=\\dfrac{0-24}{15}=-1,6\\ \\mathrm{m/s^2}\\).\n\n(b) La distancia es el área bajo la gráfica en el tramo de frenada: \\(d=\\tfrac12\\cdot 15\\cdot 24=180\\ \\mathrm{m}\\).\n\n(c) Pendientes: \\(2,4\\ \\mathrm{m/s^2}\\) entre 0 y 10 s, 0 entre 10 y 30 s y \\(-1,6\\ \\mathrm{m/s^2}\\) entre 30 y 45 s. El módulo es máximo entre 0 y 10 s.",
+      "statement_source": "La gráfica de la figura representa la velocidad en función del tiempo de un móvil que sale del origen de coordenadas y sigue un movimiento rectilíneo.\n\n(a) Calcula la aceleración del móvil en el instante \\(t=20\\ \\mathrm{s}\\).\n\n(b) Calcula la distancia recorrida durante el movimiento de frenado.\n\n(c) ¿En qué intervalo de tiempo su aceleración es máxima? Dibuja la gráfica \\(x(t)\\) para ese intervalo.",
+      "solution_source": "(a) Entre 10 y 30 s la gráfica es una recta: \\(a=\\dfrac{30-20}{30-10}=0,500\\ \\mathrm{m/s^2}\\).\n\n(b) La frenada va de 30 a 50 s. La distancia es el área bajo la gráfica: \\(d=\\tfrac12\\cdot20\\cdot30=300\\ \\mathrm{m}\\).\n\n(c) Las aceleraciones son \\(20/10=2\\ \\mathrm{m/s^2}\\) (de 0 a 10 s), \\(0,5\\ \\mathrm{m/s^2}\\) (de 10 a 30 s) y \\(-30/20=-1,5\\ \\mathrm{m/s^2}\\) (de 30 a 50 s). Es máxima de 0 a 10 s.\n\nEn ese intervalo sale del origen y del reposo: \\(x=\\tfrac12\\cdot2\\,t^2=t^2\\). La gráfica es media parábola con el vértice en el origen, que pasa por \\((5\\ \\mathrm{s},25\\ \\mathrm{m})\\) y llega a \\((10\\ \\mathrm{s},100\\ \\mathrm{m})\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
       "id": "t1_pau_p_001",
       "number": 68,
       "version": 1,
-      "title": "Lanzamiento vertical desde lo alto de un edificio",
+      "title": "Lanzamiento vertical desde 200 m de altura",
       "course": "1bach",
       "topic": "t1",
       "concept": "Movimiento rectilíneo",
@@ -115,37 +130,49 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "t_total",
-          "label": "Tiempo hasta el suelo",
+          "id": "tf",
+          "label": "Instante final t (gráfica)",
           "type": "numeric",
           "required": true,
-          "expected_value": 8.637,
+          "expected_value": 10.14,
           "unit": "s",
-          "tolerance": 0.0864,
+          "tolerance": 0.101,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "dt_last",
-          "label": "Tiempo de los últimos 40 m",
+          "id": "vf",
+          "label": "Velocidad final v (gráfica), positiva hacia arriba",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.7112,
+          "expected_value": -69.46,
+          "unit": "m/s",
+          "tolerance": 0.695,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t50",
+          "label": "Tiempo de los últimos 50 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.7608,
           "unit": "s",
-          "tolerance": 0.0142,
+          "tolerance": 0.00761,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "y35",
-          "label": "Altura cuando baja a 35 m/s",
+          "id": "h",
+          "label": "Altura cuando baja a 40 m/s",
           "type": "numeric",
           "required": true,
-          "expected_value": 119.4,
+          "expected_value": 164.3,
           "unit": "m",
-          "tolerance": 1.19,
+          "tolerance": 1.64,
           "significant_figures": 3,
           "part": "c",
           "rounding": "3 cifras significativas."
@@ -163,7 +190,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2000, sèrie 3, problema P2 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados (altura, velocidad, tramo final y rapidez del apartado c) y el apartado gráfico sustituido por el tiempo total. Solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² en lugar de 10. La gráfica se explica en la solución; la web comprueba sus valores clave. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Resolver un lanzamiento vertical con origen y signos bien elegidos.",
@@ -174,11 +201,11 @@
       "common_mistakes": [
         "cambiar el signo de g a mitad del problema",
         "tomar la raíz negativa del tiempo",
-        "medir la altura desde la azotea y no desde el suelo"
+        "medir la altura desde el punto de lanzamiento y no desde el suelo"
       ],
       "parts_count": 3,
-      "statement_source": "Desde la azotea de un edificio de \\(150\\ \\mathrm{m}\\) de altura se lanza una piedra verticalmente hacia arriba a \\(25,0\\ \\mathrm{m/s}\\). Desprecia el rozamiento con el aire y usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula el tiempo que tarda la piedra en llegar al suelo.\n\n(b) Calcula el tiempo que tarda en recorrer los últimos \\(40,0\\ \\mathrm{m}\\) antes de llegar al suelo.\n\n(c) Calcula la altura sobre el suelo a la que se encuentra cuando baja con una rapidez de \\(35,0\\ \\mathrm{m/s}\\).",
-      "solution_source": "Tomamos el suelo como origen y el sentido hacia arriba como positivo: \\(y(t)=150+25,0\\,t-4,905\\,t^2\\), \\(v(t)=25,0-9,81\\,t\\).\n\n(a) Llega al suelo cuando \\(y=0\\). La raíz positiva de la ecuación de segundo grado es \\(t=8,64\\ \\mathrm{s}\\).\n\n(b) Pasa por \\(y=40,0\\ \\mathrm{m}\\) (bajando) en \\(t=7,93\\ \\mathrm{s}\\). Los últimos 40 m duran \\(\\Delta t=8,64-7,93=0,711\\ \\mathrm{s}\\).\n\n(c) Baja a 35,0 m/s cuando \\(v=-35,0\\): \\(t=\\dfrac{25,0+35,0}{9,81}=6,12\\ \\mathrm{s}\\). En ese instante \\(y=119\\ \\mathrm{m}\\).\n\nComprobación: la rapidez al llegar al suelo es \\(\\sqrt{v_0^2+2gh_0}=59,7\\ \\mathrm{m/s}\\), mayor que 35,0 m/s, así que el apartado (c) ocurre antes de tocar el suelo.",
+      "statement_source": "Desde una altura de \\(200\\ \\mathrm{m}\\) sobre el suelo lanzamos verticalmente y hacia arriba un cuerpo con una velocidad inicial de \\(30\\ \\mathrm{m/s}\\). Considera \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Haz un dibujo aproximado de la gráfica velocidad-tiempo correspondiente al movimiento de este cuerpo desde el instante de lanzamiento hasta que llega al suelo (indica en la gráfica los valores de v y t correspondientes a los instantes inicial y final).\n\n(b) ¿Cuánto tiempo tarda en recorrer los últimos \\(50\\ \\mathrm{m}\\)?\n\n(c) ¿Cuál será su posición respecto al suelo en el instante en que el cuerpo baja con una velocidad de módulo igual a \\(40\\ \\mathrm{m/s}\\)?",
+      "solution_source": "Origen en el suelo y sentido positivo hacia arriba: \\(y=200+30t-\\tfrac12gt^2\\), \\(v=30-gt\\).\n\n(a) Al llegar al suelo, \\(y=0\\): \\(t=\\dfrac{30+\\sqrt{30^2+2g\\cdot200}}{g}=10,1\\ \\mathrm{s}\\) y \\(v=30-gt=-69,5\\ \\mathrm{m/s}\\). La gráfica es una recta de pendiente \\(-g\\) que va de \\((0;30)\\) a \\((10,1;-69,5)\\) y corta el eje de tiempos en \\(t=30/g=3,06\\ \\mathrm{s}\\), cuando el cuerpo está en el punto más alto.\n\n(b) A 50 m del suelo, \\(v^2=30^2+2g\\cdot150\\), así que baja a \\(62,0\\ \\mathrm{m/s}\\). Desde ahí hasta el suelo: \\(\\Delta t=\\dfrac{69,5-62,0}{g}=0,761\\ \\mathrm{s}\\).\n\n(c) \\(v^2=v_0^2-2g(y-200)\\Rightarrow y=200+\\dfrac{30^2-40^2}{2g}=164\\ \\mathrm{m}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -198,37 +225,49 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "hmax",
+          "id": "hm",
           "label": "Altura máxima",
           "type": "numeric",
           "required": true,
-          "expected_value": 480.2,
+          "expected_value": 1175.0,
           "unit": "m",
-          "tolerance": 4.8,
+          "tolerance": 11.8,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "T",
-          "label": "Tiempo total de vuelo",
+          "id": "tt",
+          "label": "Tiempo total",
           "type": "numeric",
           "required": true,
-          "expected_value": 23.23,
+          "expected_value": 35.47,
           "unit": "s",
-          "tolerance": 0.232,
+          "tolerance": 0.355,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "v_imp",
-          "label": "Rapidez al llegar al suelo",
+          "id": "vm",
+          "label": "Velocidad máxima de subida (gráfico)",
           "type": "numeric",
           "required": true,
-          "expected_value": 97.07,
+          "expected_value": 117.6,
           "unit": "m/s",
-          "tolerance": 0.971,
+          "tolerance": 1.18,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "vf",
+          "label": "Velocidad al llegar al suelo (gráfico), positiva hacia arriba",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -151.9,
+          "unit": "m/s",
+          "tolerance": 1.52,
           "significant_figures": 3,
           "part": "c",
           "rounding": "3 cifras significativas."
@@ -246,7 +285,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2003, sèrie 5, problema P2 (opció A)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados (aceleración y tiempo de motor) y el gráfico v-t sustituido por la rapidez de impacto. Solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s², como en el original. La gráfica se explica en la solución; la web comprueba sus valores clave. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Encadenar dos tramos de MRUA usando el final de uno como inicio del otro.",
@@ -260,8 +299,8 @@
         "sumar mal los tiempos de las tres fases"
       ],
       "parts_count": 3,
-      "statement_source": "Un cohete parte del reposo y sube verticalmente con una aceleración constante de \\(12,0\\ \\mathrm{m/s^2}\\) durante \\(6,0\\ \\mathrm{s}\\). Entonces se le acaba el combustible y, a partir de ese momento, solo actúa la gravedad. Desprecia el rozamiento con el aire y usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la altura máxima que alcanza el cohete.\n\n(b) Calcula el tiempo total desde el despegue hasta que vuelve al suelo.\n\n(c) Calcula la rapidez con la que llega al suelo.",
-      "solution_source": "Fase 1 (motor): \\(v_1=a t_1=72,0\\ \\mathrm{m/s}\\) y \\(h_1=\\tfrac12 a t_1^2=216\\ \\mathrm{m}\\).\n\n(a) Fase 2 (subida libre): sube \\(\\dfrac{v_1^2}{2g}=264\\ \\mathrm{m}\\) más. Altura máxima: \\(h_{max}=480\\ \\mathrm{m}\\).\n\n(b) Subida libre: \\(t_2=v_1/g=7,34\\ \\mathrm{s}\\). Caída desde \\(h_{max}\\): \\(t_3=\\sqrt{2h_{max}/g}=9,89\\ \\mathrm{s}\\). Total: \\(T=6,0+7,34+9,89=23,2\\ \\mathrm{s}\\).\n\n(c) \\(v=\\sqrt{2gh_{max}}=97,1\\ \\mathrm{m/s}\\).\n\nComprobación: el cohete llega al suelo más rápido de lo que iba al apagar el motor (\\(97,1>72,0\\)), porque cae desde más altura de la que subió con motor.",
+      "statement_source": "Un cohete es lanzado verticalmente hacia arriba, desde el reposo, y sube con una aceleración constante de \\(14,7\\ \\mathrm{m/s^2}\\) durante \\(8\\ \\mathrm{s}\\). En ese momento se le acaba el combustible, y el cohete continúa su movimiento de manera que la única fuerza a la que está sometido es la gravedad. Considera \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la altura máxima a la que llega el cohete.\n\n(b) Calcula el tiempo transcurrido desde la salida hasta el regreso del cohete a la superficie de la Tierra.\n\n(c) Haz un gráfico velocidad-tiempo de este movimiento.",
+      "solution_source": "Con motor: \\(y_1=\\tfrac12\\cdot14,7\\cdot8^2=470\\ \\mathrm{m}\\) y \\(v_1=14,7\\cdot8=118\\ \\mathrm{m/s}\\).\n\n(a) Sin motor sube hasta que \\(v=0\\): \\(h_{max}=y_1+\\dfrac{v_1^2}{2g}=1180\\ \\mathrm{m}\\).\n\n(b) Sube sin motor durante \\(v_1/g=12,0\\ \\mathrm{s}\\) y cae desde \\(h_{max}\\) en \\(\\sqrt{2h_{max}/g}=15,5\\ \\mathrm{s}\\). Total: \\(8+12,0+15,5=35,5\\ \\mathrm{s}\\).\n\n(c) De 0 a 8 s, recta de pendiente \\(14,7\\ \\mathrm{m/s^2}\\) desde 0 hasta \\(118\\ \\mathrm{m/s}\\). Después, recta de pendiente \\(-g\\) que corta el eje en \\(t=20,0\\ \\mathrm{s}\\) (altura máxima) y acaba en \\(v=-gt_{caída}=-152\\ \\mathrm{m/s}\\) a los \\(35,5\\ \\mathrm{s}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     }
   ]
