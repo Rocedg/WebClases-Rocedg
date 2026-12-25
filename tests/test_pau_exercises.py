@@ -59,6 +59,8 @@ def test_pau_expected_answers_grade_as_correct():
                     values[field["id"]] = as_text(field["expected_value"])
                 elif field["type"] == "single_choice":
                     values[field["id"]] = field["correct_option_id"]
+                elif field["type"] == "function":
+                    values[field["id"]] = field["canonical_expression"]
             attempt, _ = start_or_resume_attempt("Guest", exercise)
             submit_attempt("Guest", attempt.id, exercise, values)
             wrong = [r.field_id for r in attempt.responses if r.grading_status != GRADE_CORRECT]
