@@ -23,6 +23,7 @@ from models import (
 )
 from services.exercise_presentation import exercise_number, expected_answer_text, render_exercise_source, response_format_notes, response_placeholder
 from services.exercise_bank_loader import load_topic_banks
+from services.exercise_units import split_value_and_unit
 from services.activity_service import (
     get_user_activity_snapshot,
     mark_exercise_worked,
@@ -72,6 +73,7 @@ app.jinja_env.filters['exercise_source'] = render_exercise_source
 app.jinja_env.globals.update(
     exercise_number=exercise_number,
     expected_answer_text=expected_answer_text,
+    split_value_and_unit=split_value_and_unit,
     response_format_notes=response_format_notes,
     response_placeholder=response_placeholder,
 )
@@ -433,7 +435,8 @@ def exercise_response_values(form):
     prefix = 'response_'
     for key, value in form.items():
         if key.startswith(prefix):
-            values[key[len(prefix):]] = value
+            unit = form.get('unit_' + key[len(prefix):], '')
+            values[key[len(prefix):]] = f'{value.strip()} {unit}' if unit and value.strip() else value
     return values
 
 

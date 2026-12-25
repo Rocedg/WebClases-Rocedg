@@ -49,8 +49,10 @@ def response_format_notes(fields):
     notes = []
     if 'numeric' in types or 'vector' in types:
         notes.append('Números: usa coma o punto decimal, fracciones como 2/3 o notación científica como 1.20e-3. Si la unidad aparece al lado, escribe solo el número.')
+    if any(field.get('unit_options') for field in fields):
+        notes.append('Unidades: ya está puesta la del ejercicio. Si te resulta más cómoda otra, cámbiala en la lista y escribe el número en esa unidad.')
     if 'vector' in types or 'vector' in kinds:
-        notes.append('Vectores: escribe las componentes en orden (x; y), separadas por punto y coma; por ejemplo (1,5; -2). La unidad aparece al lado.')
+        notes.append('Vectores: escribe las componentes en orden (x; y), separadas por punto y coma; por ejemplo (1,5; -2).')
     if 'function' in types or 'function' in kinds:
         notes.append('Funciones: usa la variable indicada, * para multiplicar y ^ para potencias; por ejemplo 2*t^2 + 1.')
     if 'unit_expression' in types:

@@ -132,8 +132,21 @@ con los apartados del enunciado) y, opcionalmente, `prompt`, `input_help`,
 Si falta lo necesario para corregir, o la respuesta no se puede interpretar, la
 respuesta queda en `pending_review`.
 
-**Decisión (22/11/2026): el corrector solo comprueba el valor.** `unit` se
-muestra como etiqueta fija junto al campo y el alumno no la escribe.
+**Unidades (decisión de Edgar, 25/12/2026): son una ayuda, no un castigo.** En
+los campos `numeric` y `vector`, la `unit` del ejercicio aparece ya elegida en
+una lista. El alumno puede cambiarla por otra equivalente que le resulte más
+cómoda (kN en vez de N, mm en vez de m) y el corrector convierte el número.
+
+- `unit` es la unidad por defecto: la del SI, o la de los datos si el enunciado
+  usa otra (todo en mm, respuesta en mm).
+- Los grupos de unidades equivalentes están en `services/exercise_units.py`.
+  Una unidad que no esté en ningún grupo se muestra como etiqueta fija.
+- `"fixed_unit": true` deja la unidad fija. Úsalo cuando el ejercicio pide
+  convertir ("en m/s y en km/h"): si no, el alumno podría copiar el dato sin
+  convertirlo. Todo T0 tiene la unidad fija, porque ahí se practican las unidades.
+- Número y unidad se guardan juntos en la respuesta (`"0,5 kN"`). Un número
+  sin unidad se entiende en la del ejercicio.
+
 `significant_figures` y `rounding` son información para quien escribe el
 ejercicio: el corrector no los mira. La tolerancia tiene que ser lo bastante
 amplia para aceptar la respuesta redondeada a las cifras que pide el

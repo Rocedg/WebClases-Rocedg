@@ -96,11 +96,12 @@ Physics and grading conventions (decided 2026-11-22):
 
 - Use g = 9,81 m/s² in all statements, solutions and expected values. Lessons
   and banks T0-T6 were unified to 9,81 (PR #6); do not reintroduce 10 or 9,8.
-- The numeric grader compares only the value against `tolerance` (or
-  `accepted_forms`). It does not check units or significant figures, and that
-  is intentional. `significant_figures` and `unit` in a numeric field are
-  metadata the grader ignores. When the unit itself must be graded, add a separate
-  `unit_expression` field.
+- Units help the student, they are not a penalty (decided 2026-12-25). The
+  exercise unit comes preselected; the student may switch to an equivalent one
+  and the grader converts (`services/exercise_units.py`). `"fixed_unit": true`
+  keeps it printed when the exercise asks for a conversion. All of T0 is fixed.
+- Significant figures are never graded; the tolerance is enough.
+- When the question is the unit itself, use a `unit_expression` field.
 
 ## Repository State
 
@@ -108,7 +109,7 @@ Verified 2026-12-25; check `git branch -r` before relying on it.
 
 - `main` includes required login on `/exams` (PR #4), no hardcoded or seeded
   accounts, and a required `SECRET_KEY` outside `python app.py`.
-- Tests: 147 pass on `main` with `SECRET_KEY` set.
+- Tests: 166 pass on `main` with `SECRET_KEY` set.
 - `claude/project-thread-lhgsoc` holds a parked PAU bank spec draft.
 - `CLAUDE.md` only imports this file, which is the agent entry point. Keep the
   instructions here.
