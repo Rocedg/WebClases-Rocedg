@@ -1,0 +1,260 @@
+{
+  "exercises": [
+    {
+      "id": "t3_pau_q_001",
+      "number": 70,
+      "version": 1,
+      "title": "Una fuerza constante oblicua a la velocidad",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "single_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "rect",
+          "label": "¿Trayectoria rectilínea?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "No, se curva"
+            },
+            {
+              "id": "b",
+              "label": "Sí, siempre"
+            },
+            {
+              "id": "c",
+              "label": "Sí, si la fuerza es pequeña"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t3",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "concepto"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2000, sèrie 1, qüestió Q3 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar la componente normal de la fuerza con el cambio de dirección.",
+      "prerequisites": [
+        "T3: Leyes de Newton"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que una fuerza constante da siempre un movimiento rectilíneo"
+      ],
+      "parts_count": 1,
+      "statement_source": "Sobre un cuerpo actúa una única fuerza de módulo constante que forma un ángulo distinto de cero con su velocidad.\n\n(a) Indica si el cuerpo puede seguir una trayectoria rectilínea.",
+      "solution_source": "(a) No. La componente de la fuerza perpendicular a la velocidad produce aceleración normal, que cambia la dirección de la velocidad: la trayectoria se curva. Solo sería rectilínea si la fuerza fuera paralela a la velocidad (ángulo 0° o 180°).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t3_pau_q_002",
+      "number": 71,
+      "version": 1,
+      "title": "Péndulo dentro de un vehículo",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 7,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "mov",
+          "label": "Movimiento de la furgoneta",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "acelera"
+            },
+            {
+              "id": "b",
+              "label": "frena"
+            },
+            {
+              "id": "c",
+              "label": "velocidad constante"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.085,
+          "unit": "m/s²",
+          "tolerance": 0.0209,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "vert",
+          "label": "Si el péndulo cuelga vertical…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "acelera"
+            },
+            {
+              "id": "b",
+              "label": "frena"
+            },
+            {
+              "id": "c",
+              "label": "velocidad constante"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_pau_q_002.svg",
+          "alt": "Furgoneta que avanza hacia la derecha con un péndulo colgado del techo; la bola queda desplazada hacia atrás formando 12° con la vertical."
+        }
+      ],
+      "tags": [
+        "t3",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "concepto"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2001, sèrie 5, qüestió Q1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir la aceleración de un vehículo a partir de la inclinación de un péndulo.",
+      "prerequisites": [
+        "T3: Leyes de Newton"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que la bola va hacia atrás porque el vehículo frena",
+        "usar sen θ en lugar de tan θ"
+      ],
+      "parts_count": 3,
+      "statement_source": "Del techo de una furgoneta que se mueve hacia la derecha cuelga un péndulo. La bola queda desplazada hacia atrás y la cuerda forma \\(12^\\circ\\) con la vertical (ver figura). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Indica si la furgoneta acelera, frena o va a velocidad constante.\n\n(b) Calcula el módulo de su aceleración.\n\n(c) Indica cómo se mueve la furgoneta si el péndulo cuelga vertical.",
+      "solution_source": "(a) Visto desde la carretera, la bola acelera igual que la furgoneta. La única fuerza horizontal es la componente de la tensión, que apunta hacia delante (la cuerda tira de la bola hacia el punto de sujeción, que está más adelante): la furgoneta acelera.\n\n(b) \\(T\\cos\\theta=mg\\), \\(T\\sin\\theta=ma\\Rightarrow a=g\\tan\\theta=2,09\\ \\mathrm{m/s^2}\\).\n\n(c) Si cuelga vertical no hay fuerza horizontal: aceleración nula, velocidad constante (o en reposo).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t3_pau_q_003",
+      "number": 72,
+      "version": 1,
+      "title": "Masa colgada de un hilo: ¿qué ocurre?",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.94,
+          "unit": "m/s²",
+          "tolerance": 0.0194,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "sit",
+          "label": "Situación posible",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "sube a velocidad constante"
+            },
+            {
+              "id": "b",
+              "label": "tiene aceleración hacia arriba"
+            },
+            {
+              "id": "c",
+              "label": "está en reposo"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t3",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "concepto"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2003, sèrie 2, qüestió Q2",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la segunda ley para descartar estados de equilibrio.",
+      "prerequisites": [
+        "T3: Leyes de Newton"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que si la tensión supera al peso la masa debe estar subiendo"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una masa de \\(4\\ \\mathrm{kg}\\) cuelga de un hilo vertical, inextensible y de masa despreciable. La tensión del hilo es \\(47\\ \\mathrm{N}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la aceleración de la masa.\n\n(b) Indica cuál de estas situaciones es posible: sube a velocidad constante, tiene aceleración hacia arriba o está en reposo.",
+      "solution_source": "(a) \\(T-mg=ma\\Rightarrow a=\\dfrac{T}{m}-g=1,94\\ \\mathrm{m/s^2}\\), hacia arriba.\n\n(b) Como \\(T\\ne mg\\), la resultante no es nula: no puede estar en reposo ni ir a velocidad constante. Tiene aceleración hacia arriba (puede subir cada vez más rápido o bajar frenando).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
