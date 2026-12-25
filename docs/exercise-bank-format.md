@@ -155,6 +155,28 @@ comprueba así:
 Hoy todos los ejercicios de 1.º son `original_teacher_bank`. El piloto de 2.º
 conserva su formato antiguo (`pilot_adapted`) y no pasa por esta regla.
 
+## Bloques PAU (`pau_p.json` y `pau_q.json`)
+
+Los ejercicios basados en exámenes PAU de Catalunya van en dos bloques al final
+de cada tema, después de los bloques propios:
+
+| Archivo | Bloque visible | `family` | Qué contiene |
+| --- | --- | --- | --- |
+| `pau_p.json` | Problemas PAU | `pau_p` | Ejercicios largos, con varios apartados encadenados. |
+| `pau_q.json` | Cuestiones PAU | `pau_q` | Ejercicios cortos: un concepto y poco cálculo. |
+
+- `id`: `tN_pau_p_NNN` o `tN_pau_q_NNN`.
+- `origin.kind` es `adapted_from_pau` (enunciado reescrito, datos cambiados,
+  figura y solución propias) u `official_pau` (enunciado literal, solo
+  2021 en adelante). `origin.reference` cita la convocatoria, la sèrie y el
+  ejercicio del examen.
+- La numeración sigue a la de los bloques propios del tema.
+- Pueden no tener figura (`assets` vacío) si el enunciado no la necesita.
+- Fuente interna: `pau/fuentes/PAU-Fisica-Catalunya/indice.md` (los PDF no
+  se suben a Git).
+- `tests/test_pau_exercises.py` comprueba estos bloques; los recuentos de los
+  tests de cada tema cuentan solo los ejercicios propios.
+
 ## `status`
 
 | Valor | Qué significa hoy |
