@@ -27,6 +27,8 @@ def test_all_published_t0_t1_t2_records_use_compact_safe_structured_content():
     counts = {}
     for path in BANKS:
         exercises = load_topic_bank(path)["exercises"]
+        # PAU blocks (pau_p / pau_q) are checked in tests/test_pau_exercises.py
+        exercises = [e for e in exercises if e.get("family") not in ("pau_p", "pau_q")]
         counts[path.name] = sum(e.get("status") != "retired" for e in exercises)
         for exercise in exercises:
             if exercise.get("status") == "retired":
