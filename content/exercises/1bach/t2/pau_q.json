@@ -17,38 +17,26 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "tiene",
+          "id": "acc",
           "label": "¿Tiene aceleración?",
           "type": "single_choice",
           "required": true,
           "options": [
             {
+              "id": "a",
+              "label": "No, porque el módulo de la velocidad es constante"
+            },
+            {
               "id": "b",
               "label": "Sí, porque cambia la dirección de la velocidad"
             },
             {
-              "id": "a",
-              "label": "No, porque la rapidez es constante"
-            },
-            {
               "id": "c",
-              "label": "Solo si frena o acelera"
+              "label": "Solo la tendría si frenara o acelerara"
             }
           ],
           "correct_option_id": "b",
           "part": "a"
-        },
-        {
-          "id": "an",
-          "label": "Aceleración",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 5.0,
-          "unit": "m/s²",
-          "tolerance": 0.05,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "3 cifras significativas."
         }
       ],
       "assets": [],
@@ -63,7 +51,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2000, sèrie 1, qüestió Q3 (opció A)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. El razonamiento se comprueba eligiendo la justificación. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Distinguir rapidez constante de velocidad constante.",
@@ -74,9 +62,9 @@
       "common_mistakes": [
         "confundir rapidez con velocidad"
       ],
-      "parts_count": 2,
-      "statement_source": "Un coche toma una curva de \\(80,0\\ \\mathrm{m}\\) de radio y su velocímetro marca siempre \\(72,0\\ \\mathrm{km/h}\\).\n\n(a) Indica si el coche tiene aceleración.\n\n(b) Calcula su aceleración.",
-      "solution_source": "(a) Sí. El módulo de la velocidad no cambia, pero su dirección sí: hay aceleración normal (centrípeta).\n\n(b) \\(v=20,0\\ \\mathrm{m/s}\\); \\(a_n=v^2/r=5,00\\ \\mathrm{m/s^2}\\).",
+      "parts_count": 1,
+      "statement_source": "Un coche se mueve por una carretera siguiendo una curva y la aguja de su velocímetro marca constantemente \\(60\\ \\mathrm{km/h}\\).\n\n(a) ¿Tiene aceleración el coche? Razona la respuesta.",
+      "solution_source": "(a) Sí. El velocímetro marca el módulo de la velocidad, que es constante: la aceleración tangencial es nula. Pero en una curva la dirección de la velocidad cambia, y por eso hay aceleración normal \\(a_n=v^2/r\\), dirigida hacia el centro de la curva.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -97,12 +85,12 @@
       "response_fields": [
         {
           "id": "s",
-          "label": "Arco recorrido",
+          "label": "Longitud del arco",
           "type": "numeric",
           "required": true,
-          "expected_value": 30.0,
+          "expected_value": 24.0,
           "unit": "m",
-          "tolerance": 0.3,
+          "tolerance": 0.24,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
@@ -120,7 +108,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, setembre 2001, sèrie 4, qüestió Q3 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Obtener un desplazamiento angular a partir de φ(t).",
@@ -129,11 +117,12 @@
       ],
       "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
       "common_mistakes": [
-        "usar φ(4) sin restar φ(1)"
+        "usar φ(3) sin comprobar el valor de φ(1)",
+        "olvidar multiplicar por el radio"
       ],
       "parts_count": 1,
-      "statement_source": "Una partícula recorre una circunferencia de \\(2,0\\ \\mathrm{m}\\) de radio. Su posición angular es \\(\\varphi=t^2+2\\) (φ en rad, t en s).\n\n(a) Calcula la longitud del arco recorrido entre \\(t=1\\ \\mathrm{s}\\) y \\(t=4\\ \\mathrm{s}\\).",
-      "solution_source": "(a) \\(\\Delta\\varphi=\\varphi(4)-\\varphi(1)=18-3=15\\ \\mathrm{rad}\\); \\(s=r\\Delta\\varphi=30\\ \\mathrm{m}\\).",
+      "statement_source": "Una partícula sigue una trayectoria circular de \\(3\\ \\mathrm{m}\\) de radio. El ángulo descrito viene dado por la ecuación \\(\\varphi=t^2-1\\), donde φ está expresado en rad y t en s.\n\n(a) ¿Cuál es la longitud del arco recorrido entre los instantes \\(t=1\\ \\mathrm{s}\\) y \\(t=3\\ \\mathrm{s}\\)?",
+      "solution_source": "(a) \\(\\Delta\\varphi=\\varphi(3)-\\varphi(1)=8-0=8\\ \\mathrm{rad}\\); \\(s=r\\,\\Delta\\varphi=24,0\\ \\mathrm{m}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -157,9 +146,9 @@
           "label": "Aceleración normal",
           "type": "numeric",
           "required": true,
-          "expected_value": 9.68,
+          "expected_value": 73.96,
           "unit": "m/s²",
-          "tolerance": 0.0968,
+          "tolerance": 0.74,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
@@ -169,11 +158,11 @@
           "label": "Aceleración tangencial",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.0,
+          "expected_value": 10.0,
           "unit": "m/s²",
-          "tolerance": 0.06,
+          "tolerance": 0.1,
           "significant_figures": 3,
-          "part": "b",
+          "part": "a",
           "rounding": "3 cifras significativas."
         }
       ],
@@ -189,7 +178,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2002, sèrie 3, qüestió Q3 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Calcular a_n y a_t a partir de la rapidez.",
@@ -200,9 +189,9 @@
       "common_mistakes": [
         "usar el valor de v en vez de su derivada para a_t"
       ],
-      "parts_count": 2,
-      "statement_source": "Un punto recorre una circunferencia de \\(50,0\\ \\mathrm{m}\\) de radio con una rapidez \\(v=4+6t\\) (SI).\n\n(a) Calcula la aceleración normal en \\(t=3\\ \\mathrm{s}\\).\n\n(b) Calcula la aceleración tangencial.",
-      "solution_source": "(a) \\(v(3)=22\\ \\mathrm{m/s}\\); \\(a_n=v^2/r=9,68\\ \\mathrm{m/s^2}\\).\n\n(b) \\(a_t=dv/dt=6,00\\ \\mathrm{m/s^2}\\), constante.",
+      "parts_count": 1,
+      "statement_source": "El módulo de la velocidad de un punto material que describe una trayectoria circular viene dado por la ecuación (en unidades del SI) \\(v=6+10t\\). El radio de la trayectoria es de \\(100\\ \\mathrm{m}\\).\n\n(a) ¿Cuál será la aceleración normal en el instante \\(t=8\\ \\mathrm{s}\\)? ¿Y la aceleración tangencial?",
+      "solution_source": "(a) \\(v(8)=86\\ \\mathrm{m/s}\\); \\(a_n=\\dfrac{v^2}{r}=74,0\\ \\mathrm{m/s^2}\\). La tangencial es la derivada del módulo: \\(a_t=\\dfrac{dv}{dt}=10,0\\ \\mathrm{m/s^2}\\), constante.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -222,36 +211,36 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "an",
-          "label": "La aceleración normal aumenta",
+          "id": "n",
+          "label": "La aceleración normal aumenta con el tiempo",
           "type": "single_choice",
           "required": true,
           "options": [
             {
               "id": "a",
-              "label": "Verdadero"
+              "label": "Verdadera"
             },
             {
               "id": "b",
-              "label": "Falso"
+              "label": "Falsa"
             }
           ],
           "correct_option_id": "a",
           "part": "a"
         },
         {
-          "id": "at",
-          "label": "La aceleración tangencial es constante",
+          "id": "t",
+          "label": "La aceleración tangencial no varía con el tiempo",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "b",
-              "label": "Falso"
+              "id": "a",
+              "label": "Verdadera"
             },
             {
-              "id": "a",
-              "label": "Verdadero"
+              "id": "b",
+              "label": "Falsa"
             }
           ],
           "correct_option_id": "a",
@@ -270,7 +259,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2002, sèrie 2, qüestió Q3 (opció A)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Relacionar α constante con a_t constante y a_n creciente.",
@@ -282,8 +271,8 @@
         "pensar que en un MCUA todas las aceleraciones son constantes"
       ],
       "parts_count": 2,
-      "statement_source": "Un móvil parte del reposo y describe un movimiento circular uniformemente acelerado.\n\n(a) ¿La aceleración normal aumenta con el tiempo?\n\n(b) ¿La aceleración tangencial es constante?",
-      "solution_source": "(a) Verdadero: \\(a_n=\\omega^2 r\\) y \\(\\omega=\\alpha t\\) crece, así que \\(a_n=\\alpha^2t^2r\\) aumenta.\n\n(b) Verdadero: \\(a_t=\\alpha r\\) con α constante.",
+      "statement_source": "Un móvil que sale del reposo realiza un movimiento circular acelerado uniformemente. Razona si cada una de las afirmaciones siguientes es verdadera o falsa:\n\n(a) El valor de la aceleración normal del móvil aumenta con el tiempo.\n\n(b) El valor de la aceleración tangencial del móvil no varía con el tiempo.",
+      "solution_source": "(a) Verdadera: \\(a_n=\\omega^2r\\) y \\(\\omega=\\alpha t\\), así que \\(a_n=\\alpha^2t^2r\\) crece con el tiempo.\n\n(b) Verdadera: \\(a_t=\\alpha r\\), con α y r constantes.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -304,24 +293,24 @@
       "response_fields": [
         {
           "id": "t",
-          "label": "Tiempo de tres vueltas",
+          "label": "Tiempo de las dos primeras vueltas",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.14,
+          "expected_value": 3.545,
           "unit": "s",
-          "tolerance": 0.0614,
+          "tolerance": 0.0355,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
           "id": "w",
-          "label": "Velocidad angular en t = 4 s",
+          "label": "Velocidad angular en t = 3 s",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.0,
+          "expected_value": 6.0,
           "unit": "rad/s",
-          "tolerance": 0.04,
+          "tolerance": 0.06,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
@@ -339,7 +328,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2003, sèrie 5, qüestió Q1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Trabajar con φ(t) y su derivada.",
@@ -348,11 +337,11 @@
       ],
       "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
       "common_mistakes": [
-        "usar 3 rad en vez de 6π rad"
+        "usar 2 rad en vez de 4π rad"
       ],
       "parts_count": 2,
-      "statement_source": "Una partícula recorre una circunferencia y su ángulo es \\(\\varphi=0,5\\,t^2\\) (φ en rad, t en s).\n\n(a) Calcula el tiempo que tarda en dar las tres primeras vueltas.\n\n(b) Calcula su velocidad angular en \\(t=4\\ \\mathrm{s}\\).",
-      "solution_source": "(a) \\(6\\pi=0,5t^2\\Rightarrow t=\\sqrt{12\\pi}=6,14\\ \\mathrm{s}\\).\n\n(b) \\(\\omega=d\\varphi/dt=t=4,00\\ \\mathrm{rad/s}\\).",
+      "statement_source": "Una partícula sigue una trayectoria circular. Si el ángulo descrito en función del tiempo viene dado por la ecuación \\(\\varphi=t^2\\), donde φ está expresado en rad y t en s, calcula:\n\n(a) El tiempo que tarda la partícula en dar las dos primeras vueltas.\n\n(b) La velocidad angular de la partícula en el instante \\(t=3\\ \\mathrm{s}\\).",
+      "solution_source": "(a) Dos vueltas son \\(4\\pi\\ \\mathrm{rad}\\): \\(t^2=4\\pi\\Rightarrow t=3,54\\ \\mathrm{s}\\).\n\n(b) \\(\\omega=\\dfrac{d\\varphi}{dt}=2t=6,00\\ \\mathrm{rad/s}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -373,12 +362,12 @@
       "response_fields": [
         {
           "id": "t",
-          "label": "Tiempo hasta coincidir",
+          "label": "Tiempo desde las doce",
           "type": "numeric",
           "required": true,
-          "expected_value": 16.36,
+          "expected_value": 65.45,
           "unit": "min",
-          "tolerance": 0.164,
+          "tolerance": 0.655,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
@@ -396,7 +385,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2004, sèrie 3, qüestió Q3 (opció A)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito y punto de partida cambiado (las 3:00 en vez de las 12:00). Solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Plantear un encuentro con movimientos circulares uniformes.",
@@ -405,12 +394,11 @@
       ],
       "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
       "common_mistakes": [
-        "usar las 12:00 como referencia",
-        "olvidar que el horario también se mueve"
+        "responder la 1:05 sin contar que la aguja horaria también avanza"
       ],
       "parts_count": 1,
-      "statement_source": "Son las tres en punto.\n\n(a) Calcula cuántos minutos pasarán hasta que la aguja de los minutos alcance por primera vez a la de las horas.",
-      "solution_source": "Velocidades angulares: minutero \\(6^\\circ/\\mathrm{min}\\), horario \\(0,5^\\circ/\\mathrm{min}\\). A las 3:00 el horario va \\(90^\\circ\\) por delante.\n\n(a) \\(6t=90+0,5t\\Rightarrow t=90/5,5=16,4\\ \\mathrm{min}\\) (hacia las 3 h 16 min 22 s).",
+      "statement_source": "Son las doce en punto. Tanto la aguja horaria como la aguja minutera del reloj apuntan hacia arriba.\n\n(a) ¿En qué instante volverán a coincidir, por primera vez, las dos agujas del reloj?",
+      "solution_source": "(a) Velocidades angulares: minutera \\(6^\\circ/\\mathrm{min}\\), horaria \\(0,5^\\circ/\\mathrm{min}\\). Vuelven a coincidir cuando la minutera ha dado exactamente una vuelta más que la horaria: \\(6t-0,5t=360\\Rightarrow t=\\dfrac{360}{5,5}=65,5\\ \\mathrm{min}\\), es decir, a la 1 h 5 min 27 s.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -430,29 +418,29 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "dir",
-          "label": "Dirección de la aceleración",
+          "id": "d",
+          "label": "Diagrama correcto",
           "type": "single_choice",
           "required": true,
           "options": [
             {
               "id": "a",
-              "label": "Hacia el centro (ángulo de 90° con v)"
+              "label": "A"
             },
             {
               "id": "b",
-              "label": "Hacia dentro de la curva y hacia delante (ángulo menor de 90° con v)"
+              "label": "B"
             },
             {
               "id": "c",
-              "label": "Hacia dentro de la curva y hacia atrás (ángulo mayor de 90° con v)"
+              "label": "C"
             },
             {
               "id": "d",
-              "label": "En la misma dirección y sentido opuesto a v"
+              "label": "D"
             }
           ],
-          "correct_option_id": "c",
+          "correct_option_id": "b",
           "part": "a"
         }
       ],
@@ -468,7 +456,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2004, sèrie 1, qüestió Q4 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito; los diagramas del original se sustituyen por opciones descritas. Solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Componer a_n y a_t en un movimiento circular que frena.",
@@ -480,8 +468,8 @@
         "olvidar la componente normal"
       ],
       "parts_count": 1,
-      "statement_source": "Una partícula describe un movimiento circular uniformemente retardado.\n\n(a) Indica hacia dónde apunta su aceleración total respecto de la velocidad.",
-      "solution_source": "(a) Tiene componente normal (hacia el centro) y componente tangencial opuesta a la velocidad, porque frena. La aceleración total apunta hacia dentro de la curva y forma con la velocidad un ángulo mayor de 90°.",
+      "statement_source": "Considera una partícula que describe un movimiento circular uniformemente retardado, con aceleración angular no nula.\n\n(a) ¿Cuál de los diagramas de la figura le corresponde? Elige la respuesta que consideres correcta (A, B, C o D) y justifícala.",
+      "solution_source": "(a) El B. En un movimiento circular siempre hay aceleración normal, dirigida hacia el centro: se descarta el D. Si es retardado, la aceleración tangencial no es nula (se descarta el A) y tiene sentido contrario a la velocidad (se descarta el C, donde \\(a_t\\) y \\(v\\) tienen el mismo sentido y el movimiento es acelerado).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -505,9 +493,9 @@
           "label": "Velocidad angular",
           "type": "numeric",
           "required": true,
-          "expected_value": 2.664e-06,
+          "expected_value": 2.654e-06,
           "unit": "rad/s",
-          "tolerance": 2.66e-08,
+          "tolerance": 2.65e-08,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
@@ -517,11 +505,11 @@
           "label": "Aceleración",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.002725,
+          "expected_value": 0.002705,
           "unit": "m/s²",
-          "tolerance": 2.72e-05,
+          "tolerance": 2.71e-05,
           "significant_figures": 3,
-          "part": "b",
+          "part": "a",
           "rounding": "3 cifras significativas."
         }
       ],
@@ -537,7 +525,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, setembre 2004, sèrie 5, qüestió Q4 (opció A)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, periodo redondeado distinto. Solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Aplicar el MCU a un caso astronómico con unidades del SI.",
@@ -548,9 +536,9 @@
       "common_mistakes": [
         "no pasar los días a segundos"
       ],
-      "parts_count": 2,
-      "statement_source": "La Luna gira alrededor de la Tierra en una órbita prácticamente circular de periodo \\(27,3\\) días. Su luz tarda \\(1,28\\ \\mathrm{s}\\) en llegarnos (\\(c=3,00\\cdot10^8\\ \\mathrm{m/s}\\)).\n\n(a) Calcula la velocidad angular de la Luna.\n\n(b) Calcula su aceleración.",
-      "solution_source": "\\(r=c\\,t=3,84\\cdot10^8\\ \\mathrm{m}\\).\n\n(a) \\(\\omega=2\\pi/T=2,66\\cdot10^{-6}\\ \\mathrm{rad/s}\\).\n\n(b) MCU: solo hay aceleración normal, \\(a=\\omega^2 r=2,72\\cdot10^{-3}\\ \\mathrm{m/s^2}\\).",
+      "parts_count": 1,
+      "statement_source": "La Luna describe una órbita alrededor de la Tierra que corresponde prácticamente a un movimiento circular y uniforme, de período \\(T=27,4\\) días. La luz procedente de la Luna tarda \\(1,28\\ \\mathrm{s}\\) en llegar a la Tierra. Dato: \\(c=3\\cdot10^8\\ \\mathrm{m/s}\\).\n\n(a) Calcula la velocidad angular y la aceleración de la Luna.",
+      "solution_source": "(a) Radio de la órbita: \\(r=ct=3,84\\cdot10^8\\ \\mathrm{m}\\). Período: \\(T=27,4\\cdot86400=2,37\\cdot10^{6}\\ \\mathrm{s}\\).\n\n\\(\\omega=\\dfrac{2\\pi}{T}=2,65\\cdot10^{-6}\\ \\mathrm{rad/s}\\). Es un MCU, así que solo hay aceleración normal: \\(a=\\omega^2r=0,00270\\ \\mathrm{m/s^2}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -570,60 +558,114 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "igual",
-          "label": "Igual para todos los puntos",
+          "id": "q1",
+          "label": "Todos los puntos tienen la misma",
           "type": "single_choice",
           "required": true,
           "options": [
             {
               "id": "a",
-              "label": "La velocidad lineal"
+              "label": "Velocidad lineal."
             },
             {
               "id": "b",
-              "label": "La velocidad angular"
+              "label": "Velocidad angular."
             },
             {
               "id": "c",
-              "label": "La aceleración normal"
+              "label": "Aceleración normal."
             }
           ],
           "correct_option_id": "b",
           "part": "a"
         },
         {
-          "id": "v",
-          "label": "Rapidez del borde",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 12.0,
-          "unit": "m/s",
-          "tolerance": 0.12,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "3 cifras significativas."
-        },
-        {
-          "id": "vueltas",
-          "label": "Vueltas en 4 s",
+          "id": "q2",
+          "label": "La aceleración tangencial",
           "type": "single_choice",
           "required": true,
           "options": [
             {
+              "id": "a",
+              "label": "Aumenta con el tiempo."
+            },
+            {
               "id": "b",
-              "label": "Menos de una vuelta"
+              "label": "Aumenta con la distancia al centro."
             },
             {
               "id": "c",
-              "label": "Más de dos vueltas"
-            },
+              "label": "Es la misma para todos los puntos de la rueda."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "q3",
+          "label": "La aceleración normal",
+          "type": "single_choice",
+          "required": true,
+          "options": [
             {
               "id": "a",
-              "label": "Entre una y dos vueltas"
+              "label": "No depende del tiempo."
+            },
+            {
+              "id": "b",
+              "label": "Es la misma para todos los puntos de la rueda."
+            },
+            {
+              "id": "c",
+              "label": "Va dirigida hacia el centro."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "c"
+        },
+        {
+          "id": "q4",
+          "label": "Velocidad lineal de la periferia",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "12 rad/s."
+            },
+            {
+              "id": "b",
+              "label": "12 m/s."
+            },
+            {
+              "id": "c",
+              "label": "4 m/s."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        },
+        {
+          "id": "q5",
+          "label": "La rueda ha girado",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Menos de una vuelta."
+            },
+            {
+              "id": "b",
+              "label": "Más de una vuelta."
+            },
+            {
+              "id": "c",
+              "label": "Exactamente una vuelta."
             }
           ],
           "correct_option_id": "a",
-          "part": "c"
+          "part": "e"
         }
       ],
       "assets": [],
@@ -638,7 +680,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, setembre 2005, sèrie 3, qüestió Q3 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Las cinco preguntas del test se numeran (a)-(e). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Distinguir magnitudes angulares y lineales en un sólido que gira.",
@@ -649,9 +691,9 @@
       "common_mistakes": [
         "dar la rapidez en rad/s"
       ],
-      "parts_count": 3,
-      "statement_source": "Una rueda de \\(2,0\\ \\mathrm{m}\\) de radio parte del reposo con aceleración angular de \\(1,5\\ \\mathrm{rad/s^2}\\).\n\n(a) Indica qué magnitud es igual en el mismo instante para todos los puntos de la rueda.\n\n(b) Calcula la rapidez de un punto del borde a los \\(4,0\\ \\mathrm{s}\\).\n\n(c) Indica cuántas vueltas ha dado en esos 4,0 s.",
-      "solution_source": "(a) La velocidad angular: todos los puntos giran el mismo ángulo en el mismo tiempo.\n\n(b) \\(\\omega=1,5\\cdot 4=6,0\\ \\mathrm{rad/s}\\); \\(v=\\omega r=12\\ \\mathrm{m/s}\\).\n\n(c) \\(\\theta=\\tfrac12\\cdot1,5\\cdot16=12\\ \\mathrm{rad}=1,91\\) vueltas: menos de dos.",
+      "parts_count": 5,
+      "statement_source": "Una rueda de \\(3\\ \\mathrm{m}\\) de radio realiza un movimiento circular uniformemente acelerado con una aceleración angular de \\(2\\ \\mathrm{rad/s^2}\\), partiendo del reposo. Elige la respuesta correcta en cada pregunta.\n\n(a) En un mismo instante, todos los puntos de la rueda tienen la misma:\n\n(b) La aceleración tangencial:\n\n(c) La aceleración normal:\n\n(d) Pasados \\(2\\ \\mathrm{s}\\), los puntos de la periferia tienen una velocidad lineal de:\n\n(e) En estos \\(2\\ \\mathrm{s}\\), la rueda ha girado:",
+      "solution_source": "(a) La velocidad angular: todos los puntos giran el mismo ángulo en el mismo tiempo.\n\n(b) \\(a_t=\\alpha r\\): aumenta con la distancia al centro y no cambia con el tiempo.\n\n(c) \\(a_n=\\omega^2r\\) depende del tiempo y de la distancia, y siempre va dirigida hacia el centro.\n\n(d) \\(\\omega=\\alpha t=4\\ \\mathrm{rad/s}\\); \\(v=\\omega r=12\\ \\mathrm{m/s}\\) (la velocidad lineal no se mide en rad/s).\n\n(e) \\(\\theta=\\tfrac12\\alpha t^2=4\\ \\mathrm{rad}\\), menos que \\(2\\pi\\ \\mathrm{rad}\\): menos de una vuelta.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -671,27 +713,27 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "at",
-          "label": "Aceleración tangencial",
+          "id": "an",
+          "label": "Aceleración normal",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.03351,
+          "expected_value": 0.2082,
           "unit": "m/s²",
-          "tolerance": 0.000335,
+          "tolerance": 0.00208,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "an",
-          "label": "Aceleración normal a los 10 s",
+          "id": "at",
+          "label": "Aceleración tangencial",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.5615,
+          "expected_value": 0.01178,
           "unit": "m/s²",
-          "tolerance": 0.00561,
+          "tolerance": 0.000118,
           "significant_figures": 3,
-          "part": "b",
+          "part": "a",
           "rounding": "3 cifras significativas."
         }
       ],
@@ -707,7 +749,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, setembre 2006, sèrie 4, qüestió Q1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Obtener α a partir de un número de vueltas.",
@@ -716,11 +758,11 @@
       ],
       "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
       "common_mistakes": [
-        "usar 12 rad en vez de 24π rad"
+        "usar 10 rad en vez de 20π rad"
       ],
-      "parts_count": 2,
-      "statement_source": "Un disco parte del reposo y aumenta su velocidad angular de manera uniforme. En los primeros \\(30\\ \\mathrm{s}\\) da 12 vueltas completas.\n\n(a) Calcula la aceleración tangencial de un punto situado a \\(20\\ \\mathrm{cm}\\) del centro.\n\n(b) Calcula la aceleración normal de ese punto a los \\(10\\ \\mathrm{s}\\).",
-      "solution_source": "\\(\\theta=24\\pi=\\tfrac12\\alpha\\cdot30^2\\Rightarrow\\alpha=0,168\\ \\mathrm{rad/s^2}\\).\n\n(a) \\(a_t=\\alpha r=0,0335\\ \\mathrm{m/s^2}\\).\n\n(b) \\(\\omega(10)=1,68\\ \\mathrm{rad/s}\\); \\(a_n=\\omega^2r=0,561\\ \\mathrm{m/s^2}\\).",
+      "parts_count": 1,
+      "statement_source": "Un disco se pone a girar desde el reposo. En los primeros \\(40\\ \\mathrm{s}\\) aumenta su velocidad angular de manera uniforme y gira 10 vueltas enteras.\n\n(a) Calcula las componentes intrínsecas (normal y tangencial) del vector aceleración para un punto del disco situado a \\(15\\ \\mathrm{cm}\\) de su centro, cuando hace \\(15\\ \\mathrm{s}\\) que se ha iniciado el movimiento.",
+      "solution_source": "(a) \\(\\theta=10\\cdot2\\pi=\\tfrac12\\alpha\\cdot40^2\\Rightarrow\\alpha=0,0785\\ \\mathrm{rad/s^2}\\).\n\nA los 15 s, \\(\\omega=\\alpha t=1,18\\ \\mathrm{rad/s}\\): \\(a_n=\\omega^2r=0,208\\ \\mathrm{m/s^2}\\). La tangencial es constante: \\(a_t=\\alpha r=0,0118\\ \\mathrm{m/s^2}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -740,47 +782,47 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "at",
-          "label": "La aceleración tangencial",
+          "id": "q1",
+          "label": "Sucede que",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "b",
-              "label": "Con el cambio del módulo de la velocidad"
+              "id": "a",
+              "label": "el módulo de la aceleración normal del móvil es constante."
             },
             {
-              "id": "a",
-              "label": "Con el cambio de dirección de la velocidad"
+              "id": "b",
+              "label": "la aceleración angular del móvil está relacionada con el cambio de módulo del vector velocidad."
             },
             {
               "id": "c",
-              "label": "Con el radio de la trayectoria"
+              "label": "la aceleración tangencial del móvil está relacionada con el cambio de dirección del vector velocidad."
             }
           ],
           "correct_option_id": "b",
           "part": "a"
         },
         {
-          "id": "ang",
-          "label": "Ángulo entre v y a al frenar",
+          "id": "q2",
+          "label": "Si es desacelerado",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "b",
-              "label": "Exactamente 90°"
+              "id": "a",
+              "label": "los vectores velocidad y aceleración del móvil son perpendiculares."
             },
             {
-              "id": "a",
-              "label": "Mayor de 90°"
+              "id": "b",
+              "label": "los vectores velocidad y aceleración del móvil forman un ángulo menor de 90°."
             },
             {
               "id": "c",
-              "label": "Menor de 90°"
+              "label": "los vectores velocidad y aceleración del móvil forman un ángulo mayor de 90°."
             }
           ],
-          "correct_option_id": "a",
+          "correct_option_id": "c",
           "part": "b"
         }
       ],
@@ -796,7 +838,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2007, sèrie 1, qüestió Q3 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Las dos preguntas del test se numeran (a) y (b). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Interpretar las componentes intrínsecas.",
@@ -808,8 +850,8 @@
         "intercambiar el papel de a_t y a_n"
       ],
       "parts_count": 2,
-      "statement_source": "Un móvil describe un movimiento circular no uniforme.\n\n(a) ¿Con qué está relacionada la aceleración tangencial?\n\n(b) Si el movimiento es de frenada, ¿qué ángulo forman la velocidad y la aceleración?",
-      "solution_source": "(a) La aceleración tangencial mide el cambio del módulo de la velocidad; la normal, el cambio de dirección.\n\n(b) La componente tangencial apunta contra la velocidad y la normal hacia el centro: el ángulo es mayor de 90°.",
+      "statement_source": "Un móvil describe un movimiento circular no uniforme. Elige la respuesta correcta en cada pregunta.\n\n(a) Sucede que:\n\n(b) Si el movimiento circular es desacelerado:",
+      "solution_source": "(a) La segunda. \\(\\alpha=a_t/r\\), y \\(a_t\\) mide el cambio del módulo de la velocidad. El cambio de dirección lo mide la aceleración normal, \\(v^2/r\\), que aquí no es constante porque v cambia.\n\n(b) La componente tangencial apunta contra la velocidad y la normal es perpendicular a ella: la aceleración total forma con la velocidad un ángulo mayor de 90°.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -829,51 +871,47 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "mas",
-          "label": "Más aceleración",
+          "id": "q1",
+          "label": "Con ω constante",
           "type": "single_choice",
           "required": true,
           "options": [
             {
+              "id": "a",
+              "label": "Los puntos de la periferia tienen más aceleración que los que están cerca del eje."
+            },
+            {
               "id": "b",
-              "label": "Los cercanos al eje"
+              "label": "Los puntos de la periferia tienen menos aceleración que los que están cerca del eje."
             },
             {
               "id": "c",
-              "label": "Todos igual"
-            },
-            {
-              "id": "d",
-              "label": "Ninguno: no hay aceleración"
-            },
-            {
-              "id": "a",
-              "label": "Los de la periferia"
+              "label": "No hay ningún punto acelerado."
             }
           ],
           "correct_option_id": "a",
           "part": "a"
         },
         {
-          "id": "t",
-          "label": "Tiempo de frenada",
+          "id": "q2",
+          "label": "Al frenar",
           "type": "single_choice",
           "required": true,
           "options": [
             {
               "id": "a",
-              "label": "ω₀/α"
+              "label": "el número de vueltas que da hasta detenerse es igual a ω₀/2α."
             },
             {
               "id": "b",
-              "label": "ω₀²/α"
+              "label": "el tiempo que tarda en detenerse es igual a ω₀²/α."
             },
             {
               "id": "c",
-              "label": "ω₀/(2α)"
+              "label": "el tiempo que tarda en reducir la velocidad a la mitad es ω₀/2α."
             }
           ],
-          "correct_option_id": "a",
+          "correct_option_id": "c",
           "part": "b"
         }
       ],
@@ -889,7 +927,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, setembre 2007, sèrie 3, qüestió Q4 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Las dos preguntas del test se numeran (a) y (b). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Usar a = ω²r y la ecuación del MCUA.",
@@ -901,8 +939,8 @@
         "pensar que con ω constante no hay aceleración"
       ],
       "parts_count": 2,
-      "statement_source": "Un disco gira con velocidad angular constante \\(\\omega_0\\).\n\n(a) ¿Qué puntos tienen más aceleración?\n\n(b) Si frena con aceleración angular constante de módulo α hasta pararse, ¿cuánto tarda?",
-      "solution_source": "(a) \\(a=\\omega^2 r\\): los de la periferia, que están más lejos del eje.\n\n(b) \\(0=\\omega_0-\\alpha t\\Rightarrow t=\\omega_0/\\alpha\\).",
+      "statement_source": "Elige la respuesta correcta en cada pregunta.\n\n(a) Considera un disco que gira a velocidad angular ω constante.\n\n(b) Si el disco reduce la velocidad desde \\(\\omega_0\\) hasta 0 con aceleración constante α:",
+      "solution_source": "(a) \\(a=\\omega^2r\\): cuanto más lejos del eje, más aceleración.\n\n(b) \\(\\omega=\\omega_0-\\alpha t\\). Para \\(\\omega=\\omega_0/2\\), \\(t=\\dfrac{\\omega_0}{2\\alpha}\\): la tercera es correcta. Las otras no: se detiene en \\(t=\\omega_0/\\alpha\\), después de girar \\(\\dfrac{\\omega_0^2}{2\\alpha}\\) radianes, que son \\(\\dfrac{\\omega_0^2}{4\\pi\\alpha}\\) vueltas.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -922,47 +960,47 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "cons",
+          "id": "q1",
           "label": "Se conserva",
           "type": "single_choice",
           "required": true,
           "options": [
             {
               "id": "a",
-              "label": "La energía cinética"
-            },
-            {
-              "id": "c",
-              "label": "La energía mecánica"
+              "label": "La energía cinética de la partícula."
             },
             {
               "id": "b",
-              "label": "La cantidad de movimiento"
+              "label": "La cantidad de movimiento de la partícula."
+            },
+            {
+              "id": "c",
+              "label": "La energía mecánica de la partícula."
             }
           ],
           "correct_option_id": "c",
           "part": "a"
         },
         {
-          "id": "alto",
+          "id": "q2",
           "label": "En el punto más alto",
           "type": "single_choice",
           "required": true,
           "options": [
             {
+              "id": "a",
+              "label": "La aceleración normal de la partícula es nula."
+            },
+            {
               "id": "b",
-              "label": "La aceleración normal es nula"
+              "label": "La aceleración tangencial de la partícula es nula."
             },
             {
               "id": "c",
-              "label": "La velocidad es nula"
-            },
-            {
-              "id": "a",
-              "label": "La aceleración tangencial es nula"
+              "label": "La velocidad de la partícula es nula."
             }
           ],
-          "correct_option_id": "a",
+          "correct_option_id": "b",
           "part": "b"
         }
       ],
@@ -978,7 +1016,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2006, sèrie 1, qüestió Q3 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Las dos preguntas del test se numeran (a) y (b). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Aplicar conservación de la energía y componentes intrínsecas al tiro parabólico.",
@@ -990,8 +1028,8 @@
         "pensar que la velocidad es cero arriba"
       ],
       "parts_count": 2,
-      "statement_source": "Una partícula describe un tiro parabólico cerca de la superficie terrestre, sin rozamiento.\n\n(a) ¿Qué magnitud se conserva?\n\n(b) ¿Qué se cumple en el punto más alto?",
-      "solution_source": "(a) Solo actúa el peso, que es conservativo: se conserva la energía mecánica. La energía cinética y el momento cambian.\n\n(b) Allí la velocidad es horizontal y el peso es perpendicular a ella: la aceleración tangencial es nula (la normal vale g).",
+      "statement_source": "Una partícula describe un movimiento parabólico en las proximidades de la superficie de la Tierra. Elige la respuesta correcta en cada pregunta.\n\n(a) Se conserva:\n\n(b) En el punto más alto de la trayectoria de la partícula, se cumple que:",
+      "solution_source": "(a) La energía mecánica: solo actúa el peso, que es una fuerza conservativa. La energía cinética y la cantidad de movimiento cambian.\n\n(b) Allí la velocidad es horizontal y no nula, y la aceleración (g) es vertical, perpendicular a la velocidad: es toda normal y la tangencial es nula.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -1012,34 +1050,52 @@
       "response_fields": [
         {
           "id": "p",
-          "label": "¿Se conserva p?",
+          "label": "¿Se conserva la cantidad de movimiento?",
           "type": "single_choice",
           "required": true,
           "options": [
             {
               "id": "a",
-              "label": "No, solo su componente horizontal"
+              "label": "Sí, porque no hay rozamiento"
             },
             {
               "id": "b",
-              "label": "Sí, en las dos componentes"
+              "label": "No, porque el peso cambia su componente vertical"
             },
             {
               "id": "c",
-              "label": "Solo su componente vertical"
+              "label": "No, porque cambian sus dos componentes"
             }
           ],
-          "correct_option_id": "a",
+          "correct_option_id": "b",
           "part": "a"
         },
         {
-          "id": "E",
-          "label": "Energía mecánica",
+          "id": "e",
+          "label": "¿Se conserva la energía mecánica?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Sí, porque solo actúa el peso, que es conservativo"
+            },
+            {
+              "id": "b",
+              "label": "No, porque la velocidad cambia"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "ev",
+          "label": "Valor de la energía mecánica (origen de energía potencial en el punto de disparo)",
           "type": "numeric",
           "required": true,
-          "expected_value": 22500.0,
+          "expected_value": 100000.0,
           "unit": "J",
-          "tolerance": 225.0,
+          "tolerance": 1000.0,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
@@ -1057,7 +1113,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2003, sèrie 2, qüestió Q3 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Decidir qué magnitudes se conservan según las fuerzas presentes.",
@@ -1069,8 +1125,8 @@
         "creer que el momento se conserva siempre"
       ],
       "parts_count": 2,
-      "statement_source": "Se dispara un proyectil de \\(2,0\\ \\mathrm{kg}\\) a \\(150\\ \\mathrm{m/s}\\) y \\(40^\\circ\\) sobre la horizontal, sin rozamiento.\n\n(a) ¿Se conserva la cantidad de movimiento del proyectil?\n\n(b) Calcula la energía mecánica del proyectil tomando el nivel de disparo como origen de energía potencial.",
-      "solution_source": "(a) No: el peso es una fuerza externa que cambia la componente vertical del momento. Solo se conserva \\(p_x\\).\n\n(b) Sí se conserva la energía mecánica: \\(E=\\tfrac12 m v_0^2=22500\\ \\mathrm{J}\\) en toda la trayectoria.",
+      "statement_source": "Un proyectil de \\(5\\ \\mathrm{kg}\\) de masa se dispara con una velocidad inicial de \\(200\\ \\mathrm{m/s}\\) y con un ángulo de \\(45^\\circ\\) con la horizontal. Suponiendo despreciables los efectos del rozamiento, explica razonadamente si las magnitudes siguientes se conservan a lo largo del movimiento. De las magnitudes que se conserven, calcula el valor.\n\n(a) La cantidad de movimiento del proyectil.\n\n(b) La energía mecánica del proyectil.",
+      "solution_source": "(a) No se conserva: sobre el proyectil actúa una fuerza externa, el peso, que cambia la componente vertical de \\(\\vec p\\). (La componente horizontal sí es constante.)\n\n(b) Sí se conserva: la única fuerza que actúa es el peso, que es conservativa. Con el origen de energía potencial en el punto de disparo, \\(E=\\tfrac12mv_0^2=\\tfrac12\\cdot5\\cdot200^2=1,00\\cdot10^{5}\\ \\mathrm{J}\\) durante todo el movimiento.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -1091,38 +1147,50 @@
       "response_fields": [
         {
           "id": "an",
-          "label": "Aceleración con rapidez constante",
+          "label": "Aceleración normal",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.6,
+          "expected_value": 1.125,
           "unit": "m/s²",
-          "tolerance": 0.016,
+          "tolerance": 0.0112,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "at",
+          "id": "at0",
           "label": "Aceleración tangencial",
           "type": "numeric",
           "required": true,
-          "expected_value": -0.3125,
+          "expected_value": 0.0,
           "unit": "m/s²",
-          "tolerance": 0.00313,
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "al",
+          "label": "Aceleración angular al frenar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -0.025,
+          "unit": "rad/s²",
+          "tolerance": 0.00025,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "al",
-          "label": "Aceleración angular",
+          "id": "at",
+          "label": "Aceleración tangencial al frenar",
           "type": "numeric",
           "required": true,
-          "expected_value": -0.03125,
-          "unit": "rad/s²",
-          "tolerance": 0.000313,
+          "expected_value": -0.2,
+          "unit": "m/s²",
+          "tolerance": 0.002,
           "significant_figures": 3,
-          "part": "c",
+          "part": "b",
           "rounding": "3 cifras significativas."
         }
       ],
@@ -1138,7 +1206,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2009, sèrie 3, qüestió Q4 (opció A)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Calcular componentes intrínsecas y α.",
@@ -1149,9 +1217,9 @@
       "common_mistakes": [
         "olvidar el signo negativo al frenar"
       ],
-      "parts_count": 3,
-      "statement_source": "En una atracción, unos coches giran en una circunferencia horizontal de \\(10,0\\ \\mathrm{m}\\) de radio a \\(4,0\\ \\mathrm{m/s}\\) constantes.\n\n(a) Calcula la aceleración de un coche.\n\n(b) Al acabar, la rapidez baja uniformemente hasta \\(1,5\\ \\mathrm{m/s}\\) en \\(8,0\\ \\mathrm{s}\\). Calcula la aceleración tangencial.\n\n(c) Calcula la aceleración angular en ese intervalo.",
-      "solution_source": "(a) Solo normal: \\(a_n=v^2/r=1,60\\ \\mathrm{m/s^2}\\).\n\n(b) \\(a_t=\\Delta v/\\Delta t=-0,313\\ \\mathrm{m/s^2}\\).\n\n(c) \\(\\alpha=a_t/r=-0,0313\\ \\mathrm{rad/s^2}\\).",
+      "parts_count": 2,
+      "statement_source": "Una atracción de una feria consiste en unos coches pequeños que giran a una velocidad de módulo constante de \\(3,0\\ \\mathrm{m/s}\\) y que describen una circunferencia de \\(8,0\\ \\mathrm{m}\\) de radio en un plano horizontal.\n\n(a) Calcula las componentes intrínsecas de la aceleración de uno de los coches.\n\n(b) Si el módulo de la velocidad de los coches, cuando finaliza el tiempo de la atracción, se reduce de manera uniforme desde \\(3,0\\ \\mathrm{m/s}\\) hasta \\(1,0\\ \\mathrm{m/s}\\) en \\(10\\ \\mathrm{s}\\), calcula la aceleración angular y la aceleración tangencial en este intervalo de tiempo.",
+      "solution_source": "(a) \\(a_n=\\dfrac{v^2}{r}=1,13\\ \\mathrm{m/s^2}\\). El módulo de la velocidad es constante, así que \\(a_t=0\\).\n\n(b) \\(a_t=\\dfrac{\\Delta v}{\\Delta t}=\\dfrac{1,0-3,0}{10}=-0,200\\ \\mathrm{m/s^2}\\); \\(\\alpha=\\dfrac{a_t}{r}=-0,0250\\ \\mathrm{rad/s^2}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     }
   ]

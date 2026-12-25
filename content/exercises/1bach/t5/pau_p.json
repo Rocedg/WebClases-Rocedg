@@ -17,25 +17,25 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "T",
-          "label": "Tensión",
+          "id": "t",
+          "label": "Tensión de la cuerda",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.987,
+          "expected_value": 7.155,
           "unit": "N",
-          "tolerance": 0.0699,
+          "tolerance": 0.0716,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "alpha",
-          "label": "Ángulo inicial",
+          "id": "a",
+          "label": "Ángulo α",
           "type": "numeric",
           "required": true,
-          "expected_value": 52.43,
+          "expected_value": 39.59,
           "unit": "°",
-          "tolerance": 0.524,
+          "tolerance": 0.396,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
@@ -45,9 +45,9 @@
           "label": "Constante del muelle",
           "type": "numeric",
           "required": true,
-          "expected_value": 40.0,
+          "expected_value": 28.12,
           "unit": "N/m",
-          "tolerance": 0.4,
+          "tolerance": 0.281,
           "significant_figures": 3,
           "part": "c",
           "rounding": "3 cifras significativas."
@@ -67,7 +67,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2001, sèrie 2, problema P1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Encadenar dinámica circular y conservación de la energía con energía elástica.",
@@ -80,8 +80,8 @@
         "olvidar el factor 1/2 en la energía elástica"
       ],
       "parts_count": 3,
-      "statement_source": "Una bola de \\(0,400\\ \\mathrm{kg}\\) cuelga de un hilo de \\(1,60\\ \\mathrm{m}\\). Se suelta cuando el hilo forma un ángulo \\(\\alpha\\) con la vertical y pasa por el punto más bajo a \\(3,5\\ \\mathrm{m/s}\\). Justo entonces el hilo se rompe y la bola sigue por un suelo horizontal sin rozamiento hasta chocar con un muelle, que se comprime como máximo \\(35\\ \\mathrm{cm}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la tensión del hilo justo antes de romperse.\n\n(b) Calcula el ángulo \\(\\alpha\\).\n\n(c) Calcula la constante del muelle.",
-      "solution_source": "(a) En el punto más bajo: \\(T-mg=mv^2/l\\Rightarrow T=6,99\\ \\mathrm{N}\\).\n\n(b) Conservación: \\(mgl(1-\\cos\\alpha)=\\tfrac12mv^2\\Rightarrow\\cos\\alpha=0,610\\), \\(\\alpha=52,4^\\circ\\).\n\n(c) \\(\\tfrac12mv^2=\\tfrac12kx^2\\Rightarrow k=40,0\\ \\mathrm{N/m}\\).",
+      "statement_source": "Una masa \\(m=500\\ \\mathrm{g}\\) cuelga de un hilo de longitud \\(l=2\\ \\mathrm{m}\\). Se deja ir la masa cuando el hilo forma un ángulo α con la vertical, y cuando pasa por el punto más bajo su velocidad es \\(v=3\\ \\mathrm{m/s}\\). En este instante se rompe la cuerda y la masa m continúa moviéndose sobre el plano horizontal hasta topar con un muelle (ver figura). La compresión máxima del muelle debida al choque con la masa m es de \\(40\\ \\mathrm{cm}\\). Considera despreciable el rozamiento entre la masa y el plano y usa \\(g=9,81\\ \\mathrm{m/s^2}\\). Se pide:\n\n(a) La tensión de la cuerda inmediatamente antes de romperse.\n\n(b) El valor del ángulo α.\n\n(c) La constante recuperadora (k) del muelle.",
+      "solution_source": "(a) En el punto más bajo: \\(T-mg=\\dfrac{mv^2}{l}\\Rightarrow T=0,5g+\\dfrac{0,5\\cdot3^2}{2}=7,16\\ \\mathrm{N}\\).\n\n(b) Conservación de la energía: \\(mgl(1-\\cos\\alpha)=\\tfrac12mv^2\\Rightarrow\\cos\\alpha=1-\\dfrac{v^2}{2gl}=0,771\\), \\(\\alpha=39,6^\\circ\\).\n\n(c) Toda la energía cinética pasa a energía elástica: \\(\\tfrac12mv^2=\\tfrac12kx^2\\Rightarrow k=\\dfrac{mv^2}{x^2}=\\dfrac{0,5\\cdot3^2}{0,4^2}=28,1\\ \\mathrm{N/m}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -101,37 +101,37 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "Q",
-          "label": "Energía disipada",
+          "id": "q",
+          "label": "Energía perdida por rozamiento",
           "type": "numeric",
           "required": true,
-          "expected_value": 600.1,
+          "expected_value": 237.9,
           "unit": "J",
-          "tolerance": 6.0,
+          "tolerance": 2.38,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "W",
-          "label": "Trabajo del telesquí",
+          "id": "w",
+          "label": "Trabajo del motor",
           "type": "numeric",
           "required": true,
-          "expected_value": 62650.0,
+          "expected_value": 71050.0,
           "unit": "J",
-          "tolerance": 626.0,
+          "tolerance": 710.0,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "P",
+          "id": "p",
           "label": "Potencia",
           "type": "numeric",
           "required": true,
-          "expected_value": 827.4,
+          "expected_value": 710.5,
           "unit": "W",
-          "tolerance": 8.27,
+          "tolerance": 7.11,
           "significant_figures": 3,
           "part": "c",
           "rounding": "3 cifras significativas."
@@ -151,7 +151,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2002, sèrie 2, problema P1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Calcular trabajo y potencia a velocidad constante con rozamiento.",
@@ -164,8 +164,8 @@
         "olvidar el rozamiento en la fuerza del cable"
       ],
       "parts_count": 3,
-      "statement_source": "Un telesquí sube a una esquiadora de \\(75\\ \\mathrm{kg}\\) por una pendiente de \\(25^\\circ\\) a velocidad constante de \\(2,5\\ \\mathrm{m/s}\\). El cable tira paralelo a la pendiente y el coeficiente de rozamiento con la nieve es \\(0,03\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la energía disipada por rozamiento en \\(12\\ \\mathrm{s}\\).\n\n(b) Calcula el trabajo del telesquí cuando la esquiadora sube un desnivel de \\(80\\ \\mathrm{m}\\).\n\n(c) Calcula la potencia que desarrolla el telesquí.",
-      "solution_source": "\\(F_r=\\mu mg\\cos\\theta=20,0\\ \\mathrm{N}\\).\n\n(a) En \\(12\\ \\mathrm{s}\\) recorre \\(30,0\\ \\mathrm{m}\\): \\(Q=F_r\\,d=600\\ \\mathrm{J}\\).\n\n(b) Velocidad constante: \\(F=mg\\sin\\theta+F_r=331\\ \\mathrm{N}\\). Recorrido \\(d=\\Delta h/\\sin\\theta=189\\ \\mathrm{m}\\). \\(W=Fd=62600\\ \\mathrm{J}\\).\n\n(c) \\(P=Fv=827\\ \\mathrm{W}\\).",
+      "statement_source": "Un esquiador de \\(70\\ \\mathrm{kg}\\) de masa sube una pendiente nevada de \\(30^\\circ\\) de inclinación a una velocidad constante \\(v=2\\ \\mathrm{m/s}\\) mediante un telesquí, tal como se ve en la figura. El coeficiente de rozamiento entre el esquiador y el suelo nevado vale \\(\\mu=0,02\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\). Calcula:\n\n(a) La energía que se pierde por rozamiento durante un intervalo de tiempo de \\(10\\ \\mathrm{s}\\).\n\n(b) El trabajo que realiza el motor del telesquí cuando el esquiador sube un desnivel de \\(100\\ \\mathrm{m}\\).\n\n(c) La potencia que desarrolla el motor del telesquí.",
+      "solution_source": "\\(F_r=\\mu mg\\cos30^\\circ=11,9\\ \\mathrm{N}\\).\n\n(a) En 10 s recorre \\(d=20\\ \\mathrm{m}\\): \\(Q=F_rd=238\\ \\mathrm{J}\\).\n\n(b) Velocidad constante: \\(F=mg\\sin30^\\circ+F_r=355\\ \\mathrm{N}\\). Para subir 100 m recorre \\(\\dfrac{100}{\\sin30^\\circ}=200\\ \\mathrm{m}\\): \\(W=F\\cdot200=71000\\ \\mathrm{J}\\).\n\n(c) \\(P=Fv=710\\ \\mathrm{W}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -186,50 +186,50 @@
       "response_fields": [
         {
           "id": "t",
-          "label": "Tiempo de bajada",
+          "label": "Tiempo hasta el pie del plano",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.054,
+          "expected_value": 0.9561,
           "unit": "s",
-          "tolerance": 0.0105,
+          "tolerance": 0.00956,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
           "id": "v",
-          "label": "Velocidad al pie",
+          "label": "Velocidad al pie del plano",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.644,
+          "expected_value": 6.276,
           "unit": "m/s",
-          "tolerance": 0.0664,
+          "tolerance": 0.0628,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud recorrida en la subida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.015,
+          "unit": "m",
+          "tolerance": 0.0401,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "L",
-          "label": "Distancia en el segundo plano",
+          "id": "q",
+          "label": "Energía liberada en forma de calor",
           "type": "numeric",
           "required": true,
-          "expected_value": 5.323,
-          "unit": "m",
-          "tolerance": 0.0532,
+          "expected_value": 17.5,
+          "unit": "J",
+          "tolerance": 0.175,
           "significant_figures": 3,
           "part": "c",
-          "rounding": "3 cifras significativas."
-        },
-        {
-          "id": "Q",
-          "label": "Calor disipado",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 23.01,
-          "unit": "J",
-          "tolerance": 0.23,
-          "significant_figures": 3,
-          "part": "d",
           "rounding": "3 cifras significativas."
         }
       ],
@@ -252,7 +252,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, setembre 2002, sèrie 1, problema P1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Usar la conservación de la energía para enlazar dos planos inclinados.",
@@ -264,9 +264,9 @@
         "pensar que sube la misma longitud que bajó",
         "usar el peso entero en lugar de su componente normal para el rozamiento"
       ],
-      "parts_count": 4,
-      "statement_source": "Un bloque de \\(2,5\\ \\mathrm{kg}\\) parte del reposo y baja \\(3,5\\ \\mathrm{m}\\) por un plano inclinado \\(40^\\circ\\). Después recorre un suelo horizontal y sube por otro plano inclinado \\(25^\\circ\\) (ver figura). Sin rozamiento y con \\(g=9,81\\ \\mathrm{m/s^2}\\):\n\n(a) Calcula el tiempo que tarda en llegar al pie del primer plano.\n\n(b) Calcula su velocidad en ese punto.\n\n(c) Calcula la distancia máxima que recorre subiendo por el segundo plano.\n\n(d) Si el primer plano tuviera un coeficiente de rozamiento de \\(0,35\\), calcula la energía disipada en forma de calor en la bajada.",
-      "solution_source": "(a) \\(a=g\\sin40^\\circ=6,31\\ \\mathrm{m/s^2}\\); \\(d=\\tfrac12at^2\\Rightarrow t=1,05\\ \\mathrm{s}\\).\n\n(b) \\(v=at=6,64\\ \\mathrm{m/s}\\).\n\n(c) Sin rozamiento recupera la altura inicial \\(h=d\\sin40^\\circ=2,25\\ \\mathrm{m}\\): \\(L=h/\\sin25^\\circ=5,32\\ \\mathrm{m}\\).\n\n(d) \\(Q=\\mu mg\\cos40^\\circ\\,d=23,0\\ \\mathrm{J}\\).",
+      "parts_count": 3,
+      "statement_source": "Un cuerpo de \\(2\\ \\mathrm{kg}\\), inicialmente en reposo, baja por un plano inclinado \\(42^\\circ\\) respecto de la horizontal. Después de recorrer una distancia de \\(3\\ \\mathrm{m}\\) sobre el plano inclinado, llega a un suelo horizontal y, finalmente, sube por otro plano inclinado \\(30^\\circ\\) respecto de la horizontal (ver la figura). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\). En los apartados (a) y (b), supón que los efectos del rozamiento son despreciables.\n\n(a) Calcula el tiempo que tarda en llegar al pie del primer plano inclinado y la velocidad del cuerpo en este momento.\n\n(b) Calcula la máxima longitud recorrida por el cuerpo en la subida por el plano inclinado de la derecha.\n\n(c) Si el coeficiente de rozamiento entre el cuerpo y el primer plano inclinado fuera \\(\\mu=0,4\\), ¿cuánta energía se liberaría en forma de calor desde el instante inicial hasta llegar al pie del primer plano inclinado?",
+      "solution_source": "(a) \\(a=g\\sin42^\\circ=6,56\\ \\mathrm{m/s^2}\\). \\(3=\\tfrac12at^2\\Rightarrow t=0,956\\ \\mathrm{s}\\); \\(v=at=6,28\\ \\mathrm{m/s}\\).\n\n(b) Sin rozamiento llega a la misma altura: \\(L\\sin30^\\circ=3\\sin42^\\circ\\Rightarrow L=4,01\\ \\mathrm{m}\\).\n\n(c) \\(Q=F_rd=\\mu mg\\cos42^\\circ\\cdot3=17,5\\ \\mathrm{J}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -286,37 +286,37 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "Wp",
+          "id": "w",
           "label": "Trabajo del peso",
           "type": "numeric",
           "required": true,
-          "expected_value": 24520.0,
+          "expected_value": 29430.0,
           "unit": "J",
-          "tolerance": 245.0,
+          "tolerance": 294.0,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "Q",
-          "label": "Calor disipado",
+          "id": "q",
+          "label": "Calor liberado",
           "type": "numeric",
           "required": true,
-          "expected_value": 9400.0,
+          "expected_value": 14430.0,
           "unit": "J",
-          "tolerance": 94.0,
+          "tolerance": 144.0,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "N",
-          "label": "Fuerza de la pista en B",
+          "id": "n",
+          "label": "Fuerza de contacto en B",
           "type": "numeric",
           "required": true,
-          "expected_value": 6234.0,
+          "expected_value": 7943.0,
           "unit": "N",
-          "tolerance": 62.3,
+          "tolerance": 79.4,
           "significant_figures": 3,
           "part": "c",
           "rounding": "3 cifras significativas."
@@ -341,7 +341,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, setembre 2006, sèrie 4, problema P1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² en lugar de 10. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Usar el balance de energía con rozamiento y la ecuación radial.",
@@ -350,12 +350,12 @@
       ],
       "difficulty_reason": "Problema de selectividad con apartados encadenados.",
       "common_mistakes": [
-        "usar 12 m como desnivel",
+        "usar 15 m como desnivel",
         "olvidar sumar el peso en la normal del fondo"
       ],
       "parts_count": 3,
-      "statement_source": "Una vagoneta de \\(250\\ \\mathrm{kg}\\) arranca del reposo en el punto A, a \\(12\\ \\mathrm{m}\\) del suelo, y llega al punto B, a \\(2\\ \\mathrm{m}\\), con una velocidad de \\(11\\ \\mathrm{m/s}\\). B es el punto más bajo de un arco de circunferencia de \\(8\\ \\mathrm{m}\\) de radio (ver figura). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula el trabajo del peso entre A y B.\n\n(b) Calcula el calor disipado por rozamiento entre A y B.\n\n(c) Calcula la fuerza que la pista ejerce sobre la vagoneta en B.",
-      "solution_source": "(a) \\(W_p=Mg(h_A-h_B)=24500\\ \\mathrm{J}\\).\n\n(b) \\(Q=W_p-\\tfrac12Mv_B^2=9400\\ \\mathrm{J}\\).\n\n(c) En el fondo del arco: \\(N-Mg=Mv_B^2/R\\Rightarrow N=6230\\ \\mathrm{N}\\).",
+      "statement_source": "En una atracción de feria, una vagoneta de masa \\(M=300\\ \\mathrm{kg}\\) arranca del reposo en el punto A y llega al punto B con una velocidad de \\(10\\ \\mathrm{m/s}\\), después de recorrer el circuito representado en la figura. Toma \\(g=9,81\\ \\mathrm{m/s^2}\\) y calcula:\n\n(a) El trabajo hecho por el peso de la vagoneta desde el punto A hasta el punto B.\n\n(b) La cantidad de calor liberada, como consecuencia del rozamiento, en el descenso de A a B.\n\n(c) El valor de la fuerza de contacto entre la vagoneta y el punto B de la pista, si tenemos en cuenta que el punto B es el punto más bajo de un arco de circunferencia de \\(6\\ \\mathrm{m}\\) de radio.",
+      "solution_source": "(a) El desnivel es \\(15-5=10\\ \\mathrm{m}\\): \\(W_p=Mg\\cdot10=29400\\ \\mathrm{J}\\).\n\n(b) \\(Q=W_p-\\Delta E_c=29400-\\tfrac12\\cdot300\\cdot10^2=14400\\ \\mathrm{J}\\).\n\n(c) En B la fuerza de contacto apunta al centro y el peso, hacia fuera: \\(N-Mg=\\dfrac{Mv^2}{R}\\Rightarrow N=300\\left(g+\\dfrac{10^2}{6}\\right)=7940\\ \\mathrm{N}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -376,36 +376,36 @@
       "response_fields": [
         {
           "id": "v2",
-          "label": "Velocidad antes del muelle",
+          "label": "Velocidad antes de comprimir el muelle",
           "type": "numeric",
           "required": true,
-          "expected_value": 9.798,
+          "expected_value": 15.0,
           "unit": "m/s",
-          "tolerance": 0.098,
+          "tolerance": 0.15,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
           "id": "v1",
-          "label": "Velocidad en el primer tramo",
+          "label": "Velocidad antes de subir la rampa",
           "type": "numeric",
           "required": true,
-          "expected_value": 12.83,
+          "expected_value": 17.42,
           "unit": "m/s",
-          "tolerance": 0.128,
+          "tolerance": 0.174,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "Em",
-          "label": "Energía mecánica",
+          "id": "e",
+          "label": "Energía mecánica en el primer tramo",
           "type": "numeric",
           "required": true,
-          "expected_value": 9880.0,
+          "expected_value": 15170.0,
           "unit": "J",
-          "tolerance": 98.8,
+          "tolerance": 152.0,
           "significant_figures": 3,
           "part": "c",
           "rounding": "3 cifras significativas."
@@ -425,7 +425,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, setembre 2007, sèrie 3, problema P1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Aplicar la conservación de la energía con energía elástica y potencial.",
@@ -438,8 +438,8 @@
         "restar la energía potencial en vez de sumarla"
       ],
       "parts_count": 3,
-      "statement_source": "Una vagoneta de \\(120\\ \\mathrm{kg}\\) se mueve por una pista sin rozamiento. Primero va por un tramo horizontal, sube una rampa hasta un segundo tramo horizontal \\(3,5\\ \\mathrm{m}\\) más alto y, al final, la frena un muelle de constante \\(8000\\ \\mathrm{N/m}\\), que se comprime \\(1,2\\ \\mathrm{m}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\) y toma el tramo inferior como nivel cero.\n\n(a) Calcula la velocidad justo antes de tocar el muelle.\n\n(b) Calcula la velocidad en el primer tramo horizontal.\n\n(c) Calcula la energía mecánica de la vagoneta en el primer tramo.",
-      "solution_source": "(a) \\(\\tfrac12Mv^2=\\tfrac12kx^2\\Rightarrow v=x\\sqrt{k/M}=9,80\\ \\mathrm{m/s}\\).\n\n(b) \\(\\tfrac12Mv_1^2=\\tfrac12Mv^2+Mg\\Delta h\\Rightarrow v_1=12,8\\ \\mathrm{m/s}\\).\n\n(c) En el tramo inferior solo hay energía cinética: \\(E_m=\\tfrac12Mv_1^2=9880\\ \\mathrm{J}\\).",
+      "statement_source": "Una vagoneta de feria de masa \\(100\\ \\mathrm{kg}\\) se encuentra encima de una pista sin rozamiento. El tramo inicial de la pista es horizontal. A medio camino, la pista sube hasta un segundo tramo horizontal, al final del cual hay un sistema de frenado que consiste en un muelle de constante elástica \\(k=10\\,000\\ \\mathrm{N/m}\\). La diferencia de altura entre los dos tramos horizontales es de \\(4\\ \\mathrm{m}\\) (ver figura). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\). Si el sistema de frenado se comprime \\(1,5\\ \\mathrm{m}\\), calcula:\n\n(a) La velocidad de la vagoneta justo antes de empezar a comprimir el sistema de frenado.\n\n(b) La velocidad de la vagoneta justo antes de empezar a subir la rampa.\n\n(c) La energía mecánica total de la vagoneta en el primer tramo horizontal.",
+      "solution_source": "(a) \\(\\tfrac12mv_2^2=\\tfrac12kx^2\\Rightarrow v_2=x\\sqrt{\\dfrac{k}{m}}=1,5\\cdot10=15,0\\ \\mathrm{m/s}\\).\n\n(b) \\(\\tfrac12mv_1^2=\\tfrac12mv_2^2+mgh\\Rightarrow v_1=\\sqrt{v_2^2+2gh}=17,4\\ \\mathrm{m/s}\\).\n\n(c) Con el origen de energía potencial en el primer tramo, toda la energía es cinética: \\(E=\\tfrac12mv_1^2=15200\\ \\mathrm{J}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -459,74 +459,52 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "a_top",
+          "id": "a",
           "label": "Aceleración en el punto más alto",
           "type": "numeric",
           "required": true,
-          "expected_value": 5.627,
+          "expected_value": 6.306,
           "unit": "m/s²",
-          "tolerance": 0.03,
+          "tolerance": 0.0631,
           "significant_figures": 3,
           "part": "a",
-          "rounding": "Tres cifras significativas."
+          "rounding": "3 cifras significativas."
         },
         {
-          "id": "t_top",
+          "id": "t",
           "label": "Tensión en el punto más alto",
           "type": "numeric",
           "required": true,
-          "expected_value": 200.9,
+          "expected_value": 161.6,
           "unit": "N",
-          "tolerance": 1.0,
+          "tolerance": 1.62,
           "significant_figures": 3,
           "part": "a",
-          "rounding": "Tres cifras significativas."
+          "rounding": "3 cifras significativas."
         },
         {
-          "id": "v_bottom",
+          "id": "v",
           "label": "Velocidad en el punto más bajo",
           "type": "numeric",
           "required": true,
-          "expected_value": 2.664,
+          "expected_value": 2.874,
           "unit": "m/s",
-          "tolerance": 0.02,
+          "tolerance": 0.0287,
           "significant_figures": 3,
           "part": "b",
-          "rounding": "Tres cifras significativas."
+          "rounding": "3 cifras significativas."
         },
         {
-          "id": "t_max",
+          "id": "tm",
           "label": "Tensión máxima",
           "type": "numeric",
           "required": true,
-          "expected_value": 334.0,
+          "expected_value": 309.6,
           "unit": "N",
-          "tolerance": 1.5,
+          "tolerance": 3.1,
           "significant_figures": 3,
           "part": "c",
-          "rounding": "Tres cifras significativas."
-        },
-        {
-          "id": "t_max_point",
-          "label": "¿Dónde es máxima la tensión?",
-          "type": "single_choice",
-          "required": true,
-          "part": "c",
-          "options": [
-            {
-              "id": "alto",
-              "label": "En el punto más alto (A)"
-            },
-            {
-              "id": "igual",
-              "label": "Es igual en todos los puntos"
-            },
-            {
-              "id": "bajo",
-              "label": "En el punto más bajo (B)"
-            }
-          ],
-          "correct_option_id": "bajo"
+          "rounding": "3 cifras significativas."
         }
       ],
       "assets": [
@@ -548,7 +526,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2005, sèrie 1, problema P1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado redactado de nuevo en castellano, datos cambiados (masas, longitud y ángulo), figura y solución propias. Misma estructura de apartados que el original."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). El original no lleva figura; se añade una de apoyo. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Combinar la conservación de la energía con la dinámica del movimiento circular en un péndulo real.",
@@ -563,8 +541,8 @@
         "usar L en vez de L(1 − cos θ) como desnivel"
       ],
       "parts_count": 3,
-      "statement_source": "Una niña de 23,0 kg se columpia sentada en una silla de 2,0 kg colgada de una cadena de 2,00 m, de masa despreciable. En el punto más alto de cada oscilación, la cadena forma un ángulo de 35° con la vertical. Trata a la niña y la silla como una partícula y desprecia el rozamiento. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) En el punto más alto, calcula el módulo de la aceleración del columpio y la tensión de la cadena.\n\n(b) Calcula la velocidad del columpio en el punto más bajo.\n\n(c) Calcula la tensión máxima de la cadena e indica en qué punto se produce.",
-      "solution_source": "Masa total: \\(m=23,0+2,0=25,0\\ \\mathrm{kg}\\).\n\n(a) En el punto más alto la velocidad es nula, así que no hay aceleración centrípeta: \\(a_n=v^2/L=0\\). Solo queda la componente tangencial del peso: \\[a=g\\sin 35^\\circ=9,81\\cdot 0,574=5,63\\ \\mathrm{m/s^2}\\] En la dirección de la cadena las fuerzas se equilibran: \\[T=mg\\cos 35^\\circ=25,0\\cdot 9,81\\cdot 0,819=201\\ \\mathrm{N}\\]\n\n(b) Conservación de la energía mecánica entre A y B. El desnivel es \\(h=L(1-\\cos 35^\\circ)=2,00\\cdot 0,181=0,362\\ \\mathrm{m}\\). \\[v_B=\\sqrt{2gh}=\\sqrt{2\\cdot 9,81\\cdot 0,362}=2,66\\ \\mathrm{m/s}\\]\n\n(c) La tensión es máxima en el punto más bajo B, donde la velocidad es máxima y la cadena es vertical. Allí la resultante es centrípeta: \\[T_{max}-mg=\\frac{mv_B^2}{L}\\Rightarrow T_{max}=mg(3-2\\cos 35^\\circ)=334\\ \\mathrm{N}\\]\n\nComprobación: \\(T_{max}>mg=245\\ \\mathrm{N}\\), como debe ser en el punto más bajo de una trayectoria circular.",
+      "statement_source": "Un columpio está formado por una silla de \\(1,5\\ \\mathrm{kg}\\) y una cadena de \\(1,80\\ \\mathrm{m}\\) de longitud y masa despreciable. Una niña de \\(20\\ \\mathrm{kg}\\) se columpia en él. En el punto más alto de la oscilación, la cadena forma un ángulo de \\(40^\\circ\\) con la vertical (ver figura). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\). Determina:\n\n(a) La aceleración del columpio y la tensión de la cadena en el punto más alto de la oscilación.\n\n(b) La velocidad del columpio en el punto más bajo de la oscilación.\n\n(c) La tensión máxima de la cadena.",
+      "solution_source": "Masa total: \\(m=20+1,5=21,5\\ \\mathrm{kg}\\).\n\n(a) En el punto más alto la velocidad es nula: no hay aceleración normal. Queda la tangencial, \\(a=g\\sin40^\\circ=6,31\\ \\mathrm{m/s^2}\\). En la dirección de la cadena las fuerzas se equilibran: \\(T=mg\\cos40^\\circ=162\\ \\mathrm{N}\\).\n\n(b) Desnivel: \\(h=L(1-\\cos40^\\circ)=0,421\\ \\mathrm{m}\\). Conservación de la energía: \\(v=\\sqrt{2gh}=2,87\\ \\mathrm{m/s}\\).\n\n(c) La tensión es máxima en el punto más bajo, donde la velocidad es máxima y el peso es radial: \\(T-mg=\\dfrac{mv^2}{L}\\Rightarrow T=310\\ \\mathrm{N}\\).",
       "solution_reference": "Elaboración propia; resultados contrastados numéricamente."
     },
     {
@@ -584,74 +562,74 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "N",
+          "id": "n",
           "label": "Fuerza normal",
           "type": "numeric",
           "required": true,
-          "expected_value": 56.48,
+          "expected_value": 67.48,
           "unit": "N",
-          "tolerance": 0.565,
+          "tolerance": 0.675,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "Fr",
+          "id": "f",
           "label": "Fuerza de rozamiento",
           "type": "numeric",
           "required": true,
-          "expected_value": 8.472,
+          "expected_value": 13.5,
           "unit": "N",
-          "tolerance": 0.0847,
+          "tolerance": 0.135,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad en E",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.5,
+          "unit": "m/s",
+          "tolerance": 0.065,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "vE",
-          "label": "Velocidad en E",
+          "id": "e",
+          "label": "Energía cinética al llegar al suelo",
           "type": "numeric",
           "required": true,
-          "expected_value": 9.329,
-          "unit": "m/s",
-          "tolerance": 0.0933,
+          "expected_value": 596.1,
+          "unit": "J",
+          "tolerance": 5.96,
           "significant_figures": 3,
           "part": "c",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "tray",
-          "label": "Trayectoria tras E",
+          "id": "t",
+          "label": "Trayectoria después de E",
           "type": "single_choice",
           "required": true,
           "options": [
             {
               "id": "a",
-              "label": "parabólica"
+              "label": "Rectilínea vertical"
             },
             {
               "id": "b",
-              "label": "rectilínea"
+              "label": "Rectilínea, en la dirección del plano"
             },
             {
               "id": "c",
-              "label": "circular"
+              "label": "Parabólica"
             }
           ],
-          "correct_option_id": "a",
-          "part": "d"
-        },
-        {
-          "id": "Ec",
-          "label": "Energía cinética al llegar al suelo",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 488.0,
-          "unit": "J",
-          "tolerance": 4.88,
-          "significant_figures": 3,
-          "part": "e",
-          "rounding": "3 cifras significativas."
+          "correct_option_id": "c",
+          "part": "c"
         }
       ],
       "assets": [],
@@ -668,7 +646,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2000, sèrie 1, problema P2 (opció A)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Combinar dinámica en un plano inclinado con el teorema de las fuerzas vivas y la conservación de la energía.",
@@ -680,9 +658,9 @@
         "tomar N = Mg cos β olvidando la componente de F",
         "olvidar la energía potencial de E en el último apartado"
       ],
-      "parts_count": 5,
-      "statement_source": "Un bloque de \\(4\\ \\mathrm{kg}\\) está en reposo al pie de un plano inclinado \\(30^\\circ\\). Se le empuja con una fuerza horizontal de \\(45\\ \\mathrm{N}\\) hasta el extremo superior E, situado a \\(8\\ \\mathrm{m}\\) del suelo, donde la fuerza deja de actuar. El coeficiente de rozamiento con el plano es \\(0,15\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la fuerza normal del plano sobre el bloque.\n\n(b) Calcula la fuerza de rozamiento.\n\n(c) Calcula la velocidad del bloque al llegar a E.\n\n(d) Indica qué trayectoria sigue el bloque después de pasar por E.\n\n(e) Calcula la energía cinética con la que llega al suelo.",
-      "solution_source": "(a) Perpendicular al plano: \\(N=Mg\\cos\\beta+F\\sin\\beta=56,5\\ \\mathrm{N}\\) (la fuerza horizontal también aprieta el bloque contra el plano).\n\n(b) \\(F_r=\\mu N=8,47\\ \\mathrm{N}\\).\n\n(c) Recorrido \\(L=H/\\sin\\beta=16,0\\ \\mathrm{m}\\). Fuerza neta a lo largo del plano: \\(F\\cos\\beta-Mg\\sin\\beta-F_r=10,9\\ \\mathrm{N}\\). Teorema de las fuerzas vivas: \\(\\tfrac12Mv_E^2=F_{neta}L\\Rightarrow v_E=9,33\\ \\mathrm{m/s}\\).\n\n(d) Solo actúa el peso y la velocidad es oblicua: trayectoria parabólica.\n\n(e) Desde E no hay rozamiento: \\(E_c=\\tfrac12Mv_E^2+MgH=488\\ \\mathrm{J}\\).",
+      "parts_count": 3,
+      "statement_source": "Sobre una masa \\(M=5\\ \\mathrm{kg}\\), que se encuentra en reposo en la base del plano inclinado de la figura, se aplica una fuerza horizontal \\(\\vec F\\) de módulo \\(50\\ \\mathrm{N}\\). Al llegar al extremo superior E, situado a una altura \\(H=10\\ \\mathrm{m}\\) respecto al suelo horizontal, la fuerza \\(\\vec F\\) deja de actuar. Si el coeficiente de rozamiento durante el movimiento entre la masa y el plano inclinado vale \\(\\mu=0,2\\) y el ángulo del plano con la horizontal es \\(\\beta=30^\\circ\\), y usando \\(g=9,81\\ \\mathrm{m/s^2}\\), calcula:\n\n(a) La fuerza normal y la fuerza de rozamiento entre la masa y el plano inclinado.\n\n(b) La velocidad de la masa al llegar al extremo superior E.\n\n(c) La energía cinética con que la masa llegará al suelo. ¿Qué tipo de trayectoria seguirá la masa después de pasar por E?",
+      "solution_source": "(a) Perpendicular al plano: \\(N=Mg\\cos30^\\circ+F\\sin30^\\circ=67,5\\ \\mathrm{N}\\). \\(F_r=\\mu N=13,5\\ \\mathrm{N}\\).\n\n(b) Longitud del plano: \\(L=\\dfrac{H}{\\sin30^\\circ}=20\\ \\mathrm{m}\\). Resultante a lo largo del plano: \\(F\\cos30^\\circ-Mg\\sin30^\\circ-F_r=5,28\\ \\mathrm{N}\\). El trabajo total es la energía cinética en E: \\(E_c=5,28\\cdot20=106\\ \\mathrm{J}\\) y \\(v=\\sqrt{2E_c/M}=6,50\\ \\mathrm{m/s}\\).\n\n(c) Después de E solo actúa el peso: \\(E_c'=E_c+MgH=596\\ \\mathrm{J}\\). Sale con velocidad oblicua (30° sobre la horizontal), así que la trayectoria es parabólica.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -702,37 +680,37 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "vB",
+          "id": "v",
           "label": "Velocidad en B",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.202,
+          "expected_value": 6.264,
           "unit": "m/s",
-          "tolerance": 0.042,
+          "tolerance": 0.0626,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "NB",
+          "id": "n",
           "label": "Fuerza de la guía en B",
           "type": "numeric",
           "required": true,
-          "expected_value": 18.39,
+          "expected_value": 78.48,
           "unit": "N",
-          "tolerance": 0.184,
+          "tolerance": 0.785,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "aB",
-          "label": "Aceleración en B",
+          "id": "a",
+          "label": "Aceleración total en B",
           "type": "numeric",
           "required": true,
-          "expected_value": 22.07,
+          "expected_value": 40.45,
           "unit": "m/s²",
-          "tolerance": 0.221,
+          "tolerance": 0.405,
           "significant_figures": 3,
           "part": "c",
           "rounding": "3 cifras significativas."
@@ -757,7 +735,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2005, sèrie 4, problema P1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Combinar la conservación de la energía con la ecuación radial en un rizo.",
@@ -766,12 +744,13 @@
       ],
       "difficulty_reason": "Problema de selectividad con apartados encadenados.",
       "common_mistakes": [
-        "tomar como altura de B el radio en vez del diámetro",
-        "restar el peso en lugar de sumarlo en el punto más alto"
+        "olvidar la aceleración tangencial, que en B vale g",
+        "sumar o restar el peso a la normal en B",
+        "tomar 2R como altura de B"
       ],
       "parts_count": 3,
-      "statement_source": "Una partícula de \\(1,5\\ \\mathrm{kg}\\) se suelta desde el punto A de una guía sin rozamiento, a \\(2,5\\ \\mathrm{m}\\) del suelo. La guía termina en un rizo vertical de \\(0,80\\ \\mathrm{m}\\) de radio; B es su punto más alto (ver figura). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad en B.\n\n(b) Calcula la fuerza que la guía ejerce sobre la partícula en B.\n\n(c) Calcula el módulo de la aceleración de la partícula en B.",
-      "solution_source": "(a) B está a \\(2R=1,60\\ \\mathrm{m}\\). \\(mg h_A=mg\\,2R+\\tfrac12mv_B^2\\Rightarrow v_B=4,20\\ \\mathrm{m/s}\\).\n\n(b) En B la normal y el peso apuntan hacia abajo: \\(N+mg=mv_B^2/R\\Rightarrow N=18,4\\ \\mathrm{N}\\).\n\n(c) En el punto más alto el peso y la normal son radiales, así que no hay aceleración tangencial: \\(a=v_B^2/R=22,1\\ \\mathrm{m/s^2}\\).",
+      "statement_source": "Dejamos caer una masa puntual de \\(2\\ \\mathrm{kg}\\) desde el extremo A de la guía representada en la figura, situado a \\(3\\ \\mathrm{m}\\) del suelo. El otro extremo de la guía describe un círculo de radio \\(1\\ \\mathrm{m}\\), en un plano vertical. Supón que no hay rozamiento en la guía, usa \\(g=9,81\\ \\mathrm{m/s^2}\\) y determina:\n\n(a) La velocidad de la partícula en el punto B.\n\n(b) La fuerza que la guía hace sobre la partícula en el punto B.\n\n(c) El módulo de la aceleración total de la partícula en el punto B.",
+      "solution_source": "(a) B está a la altura del centro del círculo, a 1 m del suelo. \\(mg\\cdot3=mg\\cdot1+\\tfrac12mv_B^2\\Rightarrow v_B=\\sqrt{4g}=6,26\\ \\mathrm{m/s}\\).\n\n(b) En B la fuerza de la guía es horizontal, hacia el centro, y es la única fuerza radial: \\(N=\\dfrac{mv_B^2}{R}=78,5\\ \\mathrm{N}\\).\n\n(c) La normal da la aceleración normal, \\(a_n=\\dfrac{v_B^2}{R}=39,2\\ \\mathrm{m/s^2}\\), y el peso, que en B es tangente, da la tangencial, \\(a_t=g\\). \\(a=\\sqrt{a_n^2+a_t^2}=40,4\\ \\mathrm{m/s^2}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -791,37 +770,37 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "vC",
+          "id": "v",
           "label": "Velocidad en C",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.852,
+          "expected_value": 5.425,
           "unit": "m/s",
-          "tolerance": 0.0485,
+          "tolerance": 0.0542,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
           "id": "mu",
-          "label": "Coeficiente de rozamiento",
+          "label": "Coeficiente de rozamiento cinético",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.5,
+          "expected_value": 0.5556,
           "unit": "",
-          "tolerance": 0.005,
+          "tolerance": 0.00556,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "N",
+          "id": "f",
           "label": "Fuerza sobre la pista en B",
           "type": "numeric",
           "required": true,
-          "expected_value": 31.22,
+          "expected_value": 25.49,
           "unit": "N",
-          "tolerance": 0.312,
+          "tolerance": 0.255,
           "significant_figures": 3,
           "part": "c",
           "rounding": "3 cifras significativas."
@@ -846,7 +825,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, setembre 2008, sèrie 4, problema P1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Combinar la conservación de la energía, el trabajo del rozamiento y la ecuación radial.",
@@ -855,12 +834,12 @@
       ],
       "difficulty_reason": "Problema de selectividad con apartados encadenados.",
       "common_mistakes": [
-        "usar en B la componente del peso con coseno en lugar de seno",
+        "usar en B la componente del peso con seno en lugar de coseno",
         "pensar que μ depende de la masa"
       ],
       "parts_count": 3,
-      "statement_source": "Un cuerpo de \\(1,5\\ \\mathrm{kg}\\) se suelta en el punto A de una pista sin rozamiento con forma de cuadrante de circunferencia de \\(1,2\\ \\mathrm{m}\\) de radio (ver figura). Al llegar al punto más bajo, C, sigue por un suelo horizontal con rozamiento y se para a \\(2,4\\ \\mathrm{m}\\) de C. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad en C.\n\n(b) Calcula el coeficiente de rozamiento del tramo horizontal.\n\n(c) Calcula la fuerza que el cuerpo ejerce sobre la pista en B, a mitad del cuadrante (\\(45^\\circ\\)).",
-      "solution_source": "(a) \\(mgR=\\tfrac12mv_C^2\\Rightarrow v_C=\\sqrt{2gR}=4,85\\ \\mathrm{m/s}\\).\n\n(b) \\(\\mu mg\\,d=mgR\\Rightarrow\\mu=R/d=0,500\\).\n\n(c) En B ha bajado \\(R\\sin45^\\circ\\): \\(v_B^2=2gR\\sin45^\\circ\\). Radial: \\(N-mg\\sin45^\\circ=mv_B^2/R\\Rightarrow N=3mg\\sin45^\\circ=31,2\\ \\mathrm{N}\\). Por la tercera ley, el cuerpo empuja la pista con la misma fuerza.",
+      "statement_source": "Dejamos ir un cuerpo de \\(1\\ \\mathrm{kg}\\) de masa desde el punto A, situado sobre una pista constituida por un cuadrante de circunferencia de radio \\(R=1,5\\ \\mathrm{m}\\) y en la cual se considera despreciable el rozamiento, tal como se ve en la figura. Cuando el cuerpo llega a la parte inferior del cuadrante (punto C), desliza sobre una superficie horizontal hasta que queda parado a una distancia de \\(2,7\\ \\mathrm{m}\\) del punto C. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\). Encuentra:\n\n(a) La velocidad del cuerpo en el punto C.\n\n(b) El coeficiente de rozamiento cinético entre la pista y el cuerpo en la parte horizontal.\n\n(c) La fuerza que hace el cuerpo sobre la pista cuando pasa por el punto B.",
+      "solution_source": "(a) \\(mgR=\\tfrac12mv_C^2\\Rightarrow v_C=\\sqrt{2gR}=5,42\\ \\mathrm{m/s}\\).\n\n(b) El rozamiento gasta toda la energía: \\(\\mu mgd=mgR\\Rightarrow\\mu=\\dfrac{R}{d}=\\dfrac{1,5}{2,7}=0,556\\).\n\n(c) El radio de B forma 30° con la vertical: B está a una distancia vertical \\(R\\cos30^\\circ\\) por debajo de A, y \\(v_B^2=2gR\\cos30^\\circ\\). Dirección radial: \\(N-mg\\cos30^\\circ=\\dfrac{mv_B^2}{R}\\Rightarrow N=3mg\\cos30^\\circ=25,5\\ \\mathrm{N}\\). Por la tercera ley, el cuerpo hace sobre la pista una fuerza igual y de sentido contrario, hacia fuera.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
@@ -880,37 +859,37 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "v0",
-          "label": "Velocidad al dejar el resorte",
+          "id": "v",
+          "label": "Velocidad después del impulso",
           "type": "numeric",
           "required": true,
-          "expected_value": 13.42,
+          "expected_value": 15.81,
           "unit": "m/s",
-          "tolerance": 0.134,
+          "tolerance": 0.158,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "v",
-          "label": "Velocidad en lo alto",
+          "id": "v2",
+          "label": "Velocidad en el punto más alto",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.8,
+          "expected_value": 7.335,
           "unit": "m/s",
-          "tolerance": 0.048,
+          "tolerance": 0.0733,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "Fr",
+          "id": "f",
           "label": "Fuerza de rozamiento",
           "type": "numeric",
           "required": true,
-          "expected_value": 7159.0,
+          "expected_value": 8839.0,
           "unit": "N",
-          "tolerance": 71.6,
+          "tolerance": 88.4,
           "significant_figures": 3,
           "part": "c",
           "rounding": "3 cifras significativas."
@@ -930,7 +909,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2009, sèrie 4, problema P1",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Encadenar energía elástica, potencial y trabajo del rozamiento.",
@@ -943,8 +922,8 @@
         "usar la altura como longitud de la rampa"
       ],
       "parts_count": 3,
-      "statement_source": "Una vagoneta de \\(900\\ \\mathrm{kg}\\) parte del reposo empujada por un resorte horizontal de constante \\(2,00\\cdot10^{5}\\ \\mathrm{N/m}\\) comprimido \\(90\\ \\mathrm{cm}\\). Después sube sin rozamiento hasta una altura de \\(8\\ \\mathrm{m}\\) y desde allí baja por una rampa de \\(45^\\circ\\) en la que una fuerza de rozamiento constante la detiene justo al llegar a altura cero. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad de la vagoneta al dejar el resorte.\n\n(b) Calcula su velocidad en el punto más alto.\n\n(c) Calcula la fuerza de rozamiento en la rampa de bajada.",
-      "solution_source": "(a) \\(\\tfrac12kx^2=\\tfrac12Mv_0^2\\Rightarrow v_0=13,4\\ \\mathrm{m/s}\\).\n\n(b) \\(v^2=v_0^2-2gh\\Rightarrow v=4,80\\ \\mathrm{m/s}\\).\n\n(c) Rampa de longitud \\(L=h/\\sin45^\\circ=11,3\\ \\mathrm{m}\\). Toda la energía mecánica arriba se disipa: \\(F_rL=\\tfrac12Mv^2+Mgh\\Rightarrow F_r=7160\\ \\mathrm{N}\\).",
+      "statement_source": "Una atracción de feria consiste en una vagoneta que, a partir del reposo, es impulsada una distancia de \\(100\\ \\mathrm{cm}\\) por un resorte horizontal inicialmente comprimido. La vagoneta sube hasta una altura de \\(10\\ \\mathrm{m}\\) y a partir de aquí baja por un plano inclinado \\(45^\\circ\\) en que una fuerza de rozamiento constante hace que se pare justo cuando llega a la altura cero (ver figura). La vagoneta tiene una masa total de \\(1000\\ \\mathrm{kg}\\), la constante elástica del resorte es \\(2,50\\cdot10^5\\ \\mathrm{N/m}\\) y suponemos que sobre la vagoneta no actúan fuerzas de rozamiento ni mientras es impulsada ni mientras sube. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\). Calcula:\n\n(a) La velocidad de la vagoneta justo después de que el muelle la impulse.\n\n(b) La velocidad con que llegará al punto más alto de la atracción.\n\n(c) El módulo de la fuerza de rozamiento que hace que la vagoneta se pare.",
+      "solution_source": "(a) \\(\\tfrac12kx^2=\\tfrac12mv^2\\Rightarrow v=x\\sqrt{\\dfrac{k}{m}}=15,8\\ \\mathrm{m/s}\\).\n\n(b) \\(v'^2=v^2-2gh=250-20g\\Rightarrow v'=7,33\\ \\mathrm{m/s}\\).\n\n(c) El plano mide \\(d=\\dfrac{10}{\\sin45^\\circ}=14,1\\ \\mathrm{m}\\). Al final se pierde toda la energía inicial: \\(F_rd=\\tfrac12kx^2=1,25\\cdot10^{5}\\ \\mathrm{J}\\Rightarrow F_r=8840\\ \\mathrm{N}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     }
   ]

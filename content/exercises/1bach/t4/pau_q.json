@@ -17,25 +17,25 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "la",
-          "label": "Longitud acelerando",
+          "id": "l1",
+          "label": "Longitud con aceleración",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.984,
+          "expected_value": 2.709,
           "unit": "m",
-          "tolerance": 0.00992,
+          "tolerance": 0.0271,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "lb",
+          "id": "l2",
           "label": "Longitud a velocidad constante",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.909,
+          "expected_value": 2.589,
           "unit": "m",
-          "tolerance": 0.00954,
+          "tolerance": 0.0259,
           "significant_figures": 3,
           "part": "b",
           "rounding": "3 cifras significativas."
@@ -54,7 +54,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, setembre 2002, sèrie 1, qüestió Q3 (opció B)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Aplicar la ley de Hooke en un sistema que acelera.",
@@ -67,15 +67,15 @@
         "restar la aceleración cuando el ascensor sube acelerando"
       ],
       "parts_count": 2,
-      "statement_source": "Un muelle de constante \\(60\\ \\mathrm{N/m}\\) y longitud natural \\(1,50\\ \\mathrm{m}\\) cuelga del techo de un ascensor. Del otro extremo colgamos un cuerpo de \\(2,5\\ \\mathrm{kg}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la longitud del muelle si el ascensor sube acelerando a \\(1,8\\ \\mathrm{m/s^2}\\).\n\n(b) Calcula la longitud del muelle si el ascensor sube a velocidad constante.",
-      "solution_source": "(a) \\(kx-mg=ma\\Rightarrow x=\\dfrac{m(g+a)}{k}=0,484\\ \\mathrm{m}\\); \\(l=1,98\\ \\mathrm{m}\\).\n\n(b) \\(a=0\\): \\(x=mg/k=0,409\\ \\mathrm{m}\\); \\(l=1,91\\ \\mathrm{m}\\).",
+      "statement_source": "Un muelle de constante recuperadora \\(k=50\\ \\mathrm{N/m}\\) y longitud natural \\(l_0=2\\ \\mathrm{m}\\) está atado al techo de un ascensor. Si colgamos del extremo libre del muelle un cuerpo de masa \\(m=3\\ \\mathrm{kg}\\), y usando \\(g=9,81\\ \\mathrm{m/s^2}\\), ¿cuál será la longitud del muelle cuando\n\n(a) el ascensor suba con una aceleración igual a \\(2\\ \\mathrm{m/s^2}\\) en el sentido del movimiento?\n\n(b) el ascensor suba a una velocidad constante?",
+      "solution_source": "(a) \\(k\\,\\Delta l-mg=ma\\Rightarrow\\Delta l=\\dfrac{m(g+a)}{k}=0,709\\ \\mathrm{m}\\). Longitud: \\(2+0,709=2,71\\ \\mathrm{m}\\).\n\n(b) A velocidad constante \\(a=0\\): \\(\\Delta l=\\dfrac{mg}{k}=0,589\\ \\mathrm{m}\\). Longitud: \\(2,59\\ \\mathrm{m}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
       "id": "t4_pau_q_002",
       "number": 69,
       "version": 1,
-      "title": "Moneda sobre una plataforma giratoria",
+      "title": "Masa sobre una plataforma giratoria",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
@@ -89,12 +89,12 @@
       "response_fields": [
         {
           "id": "r",
-          "label": "Distancia máxima",
+          "label": "Distancia máxima al eje",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.436,
+          "expected_value": 0.3066,
           "unit": "m",
-          "tolerance": 0.00436,
+          "tolerance": 0.00307,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
@@ -114,7 +114,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2008, sèrie 5, qüestió Q4 (opció A)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
       },
       "status": "draft",
       "learning_objective": "Usar el rozamiento estático como fuerza centrípeta.",
@@ -127,15 +127,15 @@
         "pensar que la masa influye en el resultado"
       ],
       "parts_count": 1,
-      "statement_source": "Una plataforma horizontal gira alrededor de su eje vertical a \\(90/\\pi\\) revoluciones por minuto. El coeficiente de rozamiento estático entre una moneda y la plataforma es \\(0,4\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la distancia máxima al eje a la que puede colocarse la moneda sin que deslice.",
-      "solution_source": "\\(\\omega=\\dfrac{90}{\\pi}\\cdot\\dfrac{2\\pi}{60}=3\\ \\mathrm{rad/s}\\).\n\n(a) El rozamiento estático aporta la fuerza centrípeta: \\(\\mu mg\\ge m\\omega^2r\\Rightarrow r_{max}=\\dfrac{\\mu g}{\\omega^2}=0,436\\ \\mathrm{m}\\).",
+      "statement_source": "Una plataforma circular gira, en un plano horizontal, respecto de un eje vertical que pasa por su centro, a una velocidad de \\(120/\\pi\\) rpm (revoluciones por minuto). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Determina el valor de la distancia máxima respecto del eje a la que puede situarse una masa sobre la plataforma de manera que gire solidariamente con esta, sin deslizar, sabiendo que el coeficiente de rozamiento estático vale 0,5.",
+      "solution_source": "(a) \\(\\omega=\\dfrac{120}{\\pi}\\cdot\\dfrac{2\\pi}{60}=4,00\\ \\mathrm{rad/s}\\). El rozamiento estático hace de fuerza centrípeta; en el límite: \\(\\mu mg=m\\omega^2r\\Rightarrow r=\\dfrac{\\mu g}{\\omega^2}=0,307\\ \\mathrm{m}\\). No depende de la masa.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     },
     {
       "id": "t4_pau_q_003",
       "number": 70,
       "version": 1,
-      "title": "Bandeja de papel que cae: velocidad límite",
+      "title": "Bandeja de papel que cae como un paracaidista",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
@@ -148,49 +148,53 @@
       "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
       "response_fields": [
         {
-          "id": "vL",
-          "label": "Velocidad límite",
+          "id": "t",
+          "label": "Descripción cualitativa",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Primero acelera y después cae con velocidad constante"
+            },
+            {
+              "id": "b",
+              "label": "Acelera de manera uniforme durante toda la caída"
+            },
+            {
+              "id": "c",
+              "label": "Cae con velocidad constante durante toda la caída"
+            },
+            {
+              "id": "d",
+              "label": "Primero acelera y después frena hasta pararse"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración aproximada en los primeros 200 ms",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.6,
-          "unit": "m/s",
-          "tolerance": 0.08,
+          "expected_value": 3.2,
+          "unit": "m/s²",
+          "tolerance": 0.3,
           "significant_figures": 3,
           "part": "a",
           "rounding": "3 cifras significativas."
         },
         {
-          "id": "Fres",
-          "label": "Fuerza resultante a velocidad límite",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "b",
-              "label": "igual al peso"
-            },
-            {
-              "id": "a",
-              "label": "cero"
-            },
-            {
-              "id": "c",
-              "label": "igual al doble del peso"
-            }
-          ],
-          "correct_option_id": "a",
-          "part": "b"
-        },
-        {
-          "id": "Fa",
-          "label": "Resistencia del aire",
+          "id": "v",
+          "label": "Velocidad límite aproximada",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.04905,
-          "unit": "N",
-          "tolerance": 0.000491,
+          "expected_value": 1.0,
+          "unit": "m/s",
+          "tolerance": 0.05,
           "significant_figures": 3,
-          "part": "c",
+          "part": "a",
           "rounding": "3 cifras significativas."
         }
       ],
@@ -214,7 +218,7 @@
         "kind": "adapted_from_pau",
         "reference": "PAU Catalunya, Física, juny 2007, sèrie 1, qüestió Q3 (opció A)",
         "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
-        "adaptation_note": "Enunciado reescrito, datos cambiados y solución propia."
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. La descripción se comprueba con una pregunta cualitativa y dos valores leídos de la gráfica, con tolerancia amplia. Solución propia."
       },
       "status": "draft",
       "learning_objective": "Interpretar la velocidad límite con la segunda ley.",
@@ -226,9 +230,9 @@
         "pensar que a velocidad constante la resistencia es nula",
         "confundir velocidad límite con aceleración nula desde el inicio"
       ],
-      "parts_count": 3,
-      "statement_source": "Para simular un paracaidista dejamos caer una bandeja de papel de \\(5\\ \\mathrm{g}\\). La gráfica muestra su velocidad en función del tiempo. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Lee en la gráfica la velocidad límite.\n\n(b) Indica cuánto vale la fuerza resultante sobre la bandeja cuando ya cae a velocidad límite.\n\n(c) Calcula la fuerza de resistencia del aire en ese tramo.",
-      "solution_source": "(a) La velocidad crece cada vez más despacio hasta estabilizarse en \\(v_L=1,6\\ \\mathrm{m/s}\\). Al principio la pendiente es la de una caída libre (\\(\\approx g\\)) y va disminuyendo porque la resistencia del aire crece con la velocidad.\n\n(b) A velocidad constante la aceleración es nula, así que la resultante es cero.\n\n(c) \\(F_{aire}=mg=0,0491\\ \\mathrm{N}\\).",
+      "parts_count": 1,
+      "statement_source": "En el laboratorio, la manera más fácil de simular la caída de un paracaidista es dejar caer una bandeja de papel del tamaño de un CD, aproximadamente. Se ha estudiado el movimiento de caída, y el resultado se representa en la gráfica de la figura.\n\n(a) Describe el movimiento de manera cualitativa y cuantitativa.",
+      "solution_source": "(a) Hay dos fases.\n\nDe 0 a unos 350 ms la velocidad aumenta. Al principio los puntos están casi en línea recta (movimiento uniformemente acelerado): en 200 ms pasa de 0 a unos \\(0,64\\ \\mathrm{m/s}\\), así que \\(a\\approx\\dfrac{0,64}{0,2}=3,2\\ \\mathrm{m/s^2}\\). Es bastante menor que g porque el aire frena la bandeja.\n\nA partir de unos 350 ms los puntos se reparten alrededor de \\(1,0\\ \\mathrm{m/s}\\): el movimiento es rectilíneo y uniforme. La resistencia del aire ha crecido con la velocidad hasta igualar el peso, y la resultante es nula. Esa es la velocidad límite. Las pequeñas desviaciones son errores de medida.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     }
   ]

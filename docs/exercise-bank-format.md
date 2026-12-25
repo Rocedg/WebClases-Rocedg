@@ -166,10 +166,15 @@ de cada tema, después de los bloques propios:
 | `pau_q.json` | Cuestiones PAU | `pau_q` | Ejercicios cortos: un concepto y poco cálculo. |
 
 - `id`: `tN_pau_p_NNN` o `tN_pau_q_NNN`.
-- `origin.kind` es `adapted_from_pau` (enunciado reescrito, datos cambiados,
-  figura y solución propias) u `official_pau` (enunciado literal, solo
-  2021 en adelante). `origin.reference` cita la convocatoria, la sèrie y el
-  ejercicio del examen.
+- `origin.kind` es `adapted_from_pau` (traducción casi literal del original:
+  misma situación, mismos datos y mismas preguntas; figura redibujada lo más
+  parecida posible y solución propia) u `official_pau` (enunciado literal, solo
+  2021 en adelante). Decidido el 25/12/2026; sustituye a la norma anterior de
+  reescribir el enunciado y cambiar los datos.
+- Cambios permitidos: `g = 9,81 m/s²` en todos, campos corregibles donde el
+  original pide dibujar o razonar, y letras (a), (b)... en las preguntas de
+  test. `origin.adaptation_note` los declara.
+- `origin.reference` cita la convocatoria, la sèrie y el ejercicio del examen.
 - La numeración sigue a la de los bloques propios del tema.
 - Pueden no tener figura (`assets` vacío) si el enunciado no la necesita.
 - Fuente interna: `pau/fuentes/PAU-Fisica-Catalunya/indice.md` (los PDF no
