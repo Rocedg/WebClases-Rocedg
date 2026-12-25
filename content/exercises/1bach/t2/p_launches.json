@@ -11,7 +11,7 @@
       "block": "Tiro parabólico",
       "family": "p",
       "subtype": "multi_step",
-      "difficulty": 2,
+      "difficulty": 1,
       "estimated_minutes": 9,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
@@ -37,7 +37,7 @@
             17.32050807568877
           ],
           "unit": "m/s",
-          "tolerance": 0.02,
+          "tolerance": 0.2,
           "rounding": "Tres cifras significativas.",
           "part": "a"
         },
@@ -62,8 +62,34 @@
             7.510508075688774
           ],
           "unit": "m/s",
-          "tolerance": 0.1,
+          "tolerance": 0.13,
           "rounding": "Tres cifras significativas.",
+          "part": "b"
+        },
+        {
+          "id": "sense",
+          "label": "Movimiento en \\(t=1\\,\\mathrm{s}\\)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "A",
+              "label": "Sube y avanza hacia la derecha"
+            },
+            {
+              "id": "B",
+              "label": "Baja y avanza hacia la izquierda"
+            },
+            {
+              "id": "C",
+              "label": "Sube y avanza hacia la izquierda"
+            },
+            {
+              "id": "D",
+              "label": "Baja y avanza hacia la derecha"
+            }
+          ],
+          "correct_option_id": "C",
           "part": "b"
         }
       ],
@@ -96,7 +122,7 @@
         "Confundir a_y negativa con v_y negativa"
       ],
       "parts_count": 2,
-      "statement_source": "Se lanza una pelota a \\(20\\,\\mathrm{m/s}\\) formando \\(120^\\circ\\) con \\(+x\\), medidos en sentido antihorario. El origen está en el punto de lanzamiento, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(a_y=-g=-9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula las componentes de la velocidad inicial.\n(b) Calcula el vector velocidad en \\(t=1\\,\\mathrm{s}\\) y di si en ese instante la pelota sube o baja y hacia qué lado avanza.",
+      "statement_source": "Se lanza una pelota a \\(20\\,\\mathrm{m/s}\\) formando \\(120^\\circ\\) con \\(+x\\), medidos en sentido antihorario. El origen está en el punto de lanzamiento, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(a_y=-g=-9{,}81\\,\\mathrm{m/s^2}\\).\n\nLa componente \\(v_x\\) no cambia y \\(v_y\\) disminuye \\(9{,}81\\,\\mathrm{m/s}\\) cada segundo. Los signos dicen hacia dónde se mueve.\n\n(a) Calcula las componentes de la velocidad inicial.\n(b) Calcula el vector velocidad en \\(t=1\\,\\mathrm{s}\\) y elige cómo se mueve la pelota en ese instante.",
       "solution_source": "(a) \\(v_{0x}=20\\cos120^\\circ=-10{,}0\\,\\mathrm{m/s}\\) y \\(v_{0y}=20\\sin120^\\circ=10\\sqrt3\\simeq17{,}3\\,\\mathrm{m/s}\\).\n(b) \\(v_x=-10\\,\\mathrm{m/s}\\) y \\(v_y=17{,}32-9{,}81=7{,}51\\,\\mathrm{m/s}\\): \\(\\vec v(1)=(-10;7{,}51)\\,\\mathrm{m/s}\\). Sigue subiendo (\\(v_y>0\\)) y avanza hacia la izquierda (\\(v_x<0\\)).\n\nQue \\(a_y\\) sea negativa no significa que ya esté bajando.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
@@ -111,7 +137,7 @@
       "block": "Tiro parabólico",
       "family": "p",
       "subtype": "multi_step",
-      "difficulty": 3,
+      "difficulty": 1,
       "estimated_minutes": 11,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
@@ -173,7 +199,7 @@
             3.7737499999999997
           ],
           "unit": "m",
-          "tolerance": 0.02,
+          "tolerance": 0.08,
           "rounding": "Tres cifras significativas.",
           "part": "b"
         },
@@ -198,7 +224,7 @@
             1.0949999999999998
           ],
           "unit": "m/s",
-          "tolerance": 0.02,
+          "tolerance": 0.081,
           "rounding": "Tres cifras significativas.",
           "part": "b"
         }
@@ -232,7 +258,7 @@
         "Añadir g también a la componente horizontal"
       ],
       "parts_count": 2,
-      "statement_source": "En \\(t=0\\) una pelota sale del punto \\((3;2)\\,\\mathrm{m}\\) con \\(\\vec v_0=(8;6)\\,\\mathrm{m/s}\\). Los ejes son \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba, y el suelo es \\(y=0\\): el origen no está en el punto de salida. Desprecia el aire y usa \\(a_y=-g=-9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Escribe las coordenadas \\(x(t)\\) e \\(y(t)\\).\n(b) Calcula el vector posición y el vector velocidad en \\(t=0{,}5\\,\\mathrm{s}\\).",
+      "statement_source": "En \\(t=0\\) una pelota sale del punto \\((3;2)\\,\\mathrm{m}\\) con \\(\\vec v_0=(8;6)\\,\\mathrm{m/s}\\). Los ejes son \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba, y el suelo es \\(y=0\\): el origen no está en el punto de salida. Desprecia el aire y usa \\(a_y=-g=-9{,}81\\,\\mathrm{m/s^2}\\).\n\nEn horizontal es un MRU y en vertical, un MRUA. Cada coordenada empieza en su valor inicial, no en cero. Deriva para obtener la velocidad.\n\n(a) Escribe las coordenadas \\(x(t)\\) e \\(y(t)\\).\n(b) Calcula el vector posición y el vector velocidad en \\(t=0{,}5\\,\\mathrm{s}\\).",
       "solution_source": "(a) \\(x=3+8t\\) e \\(y=2+6t-4{,}905t^2\\). Derivando, \\(\\vec v=(8;6-9{,}81t)\\,\\mathrm{m/s}\\) y \\(\\vec a=(0;-9{,}81)\\,\\mathrm{m/s^2}\\).\n(b) \\(\\vec r(0{,}5)=(7{,}00;3{,}77)\\,\\mathrm{m}\\) y \\(\\vec v(0{,}5)=(8;1{,}10)\\,\\mathrm{m/s}\\): está sobre el suelo y aún sube.\n\nLa posición inicial no cambia las derivadas: la velocidad y la aceleración serían las mismas con el origen en la salida.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
@@ -247,7 +273,7 @@
       "block": "Tiro parabólico",
       "family": "p",
       "subtype": "multi_step",
-      "difficulty": 3,
+      "difficulty": 2,
       "estimated_minutes": 11,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
@@ -259,7 +285,7 @@
           "required": true,
           "expected_value": 1.8348623853211008,
           "unit": "s",
-          "tolerance": 0.01,
+          "tolerance": 0.019,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "a"
@@ -271,7 +297,7 @@
           "required": true,
           "expected_value": 28.60267388645852,
           "unit": "m",
-          "tolerance": 0.1,
+          "tolerance": 0.29,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "b"
@@ -306,7 +332,7 @@
         "Usar toda v_0 como componente vertical"
       ],
       "parts_count": 2,
-      "statement_source": "Se lanza un balón desde el suelo a \\(v_0=18\\,\\mathrm{m/s}\\) con un ángulo \\(\\theta=30^\\circ\\) sobre la horizontal y vuelve al suelo. El origen está en el suelo, en el punto de lanzamiento, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(a_y=-g=-9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el tiempo de vuelo resolviendo \\(y(t)=0\\), sin usar una fórmula memorizada.\n(b) Calcula el alcance.",
+      "statement_source": "Se lanza un balón desde el suelo a \\(v_0=18\\,\\mathrm{m/s}\\) con un ángulo \\(\\theta=30^\\circ\\) sobre la horizontal y vuelve al suelo. El origen está en el suelo, en el punto de lanzamiento, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el tiempo de vuelo resolviendo \\(y(t)=0\\), sin usar una fórmula memorizada.\n(b) Calcula el alcance.",
       "solution_source": "(a) \\(v_{0x}=9\\sqrt3\\,\\mathrm{m/s}\\) y \\(v_{0y}=9\\,\\mathrm{m/s}\\), así que \\(y=9t-4{,}905t^2\\). \\(y=0\\) da \\(t(9-4{,}905t)=0\\): \\(t=0\\) (salida) o \\(t=1{,}83\\,\\mathrm{s}\\).\n(b) \\(x=9\\sqrt3\\cdot1{,}835=28{,}6\\,\\mathrm{m}\\).\n\nAl llegar, \\(v_y=-9\\,\\mathrm{m/s}\\): simétrico al valor inicial, porque sale y llega al mismo nivel.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
@@ -321,7 +347,7 @@
       "block": "Tiro parabólico",
       "family": "p",
       "subtype": "multi_step",
-      "difficulty": 3,
+      "difficulty": 2,
       "estimated_minutes": 11,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
@@ -333,7 +359,7 @@
           "required": true,
           "expected_value": 3.058103975535168,
           "unit": "s",
-          "tolerance": 0.01,
+          "tolerance": 0.031,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "a"
@@ -345,7 +371,7 @@
           "required": true,
           "expected_value": 61.162079510703364,
           "unit": "m",
-          "tolerance": 0.1,
+          "tolerance": 0.62,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "a"
@@ -398,7 +424,7 @@
         "Usar módulo 25 m/s como v_x"
       ],
       "parts_count": 2,
-      "statement_source": "Un balón sale del suelo a \\(25\\,\\mathrm{m/s}\\) con componentes \\((20;15)\\,\\mathrm{m/s}\\) y vuelve al suelo. El origen está en el suelo, en el punto de lanzamiento, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(a_y=-g=-9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el tiempo de vuelo y el alcance.\n(b) Elimina \\(t\\) para obtener la trayectoria \\(y(x)\\).",
+      "statement_source": "Un balón sale del suelo a \\(25\\,\\mathrm{m/s}\\) con componentes \\((20;15)\\,\\mathrm{m/s}\\) y vuelve al suelo. El origen está en el suelo, en el punto de lanzamiento, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el tiempo de vuelo y el alcance.\n(b) Elimina \\(t\\) para obtener la trayectoria \\(y(x)\\).",
       "solution_source": "(a) \\(x=20t\\) e \\(y=15t-4{,}905t^2\\). La raíz de regreso es \\(t=15/4{,}905=3{,}06\\,\\mathrm{s}\\) y \\(R=20\\cdot3{,}058=61{,}2\\,\\mathrm{m}\\).\n(b) \\(t=x/20\\) da \\(y=0{,}75x-\\dfrac{4{,}905x^2}{400}\\). En \\(x=61{,}2\\,\\mathrm{m}\\) se obtiene \\(y=0\\), como debe ser.\n\nSi el balón cayera a un nivel distinto del de salida, cambiaría la condición final y el alcance ya no sería \\(61{,}2\\,\\mathrm{m}\\).",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
@@ -413,7 +439,7 @@
       "block": "Tiro parabólico",
       "family": "p",
       "subtype": "multi_step",
-      "difficulty": 3,
+      "difficulty": 2,
       "estimated_minutes": 11,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
@@ -425,7 +451,7 @@
           "required": true,
           "expected_value": 1.6309887869520896,
           "unit": "s",
-          "tolerance": 0.01,
+          "tolerance": 0.017,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "a"
@@ -451,7 +477,7 @@
             13.047910295616717
           ],
           "unit": "m",
-          "tolerance": 0.1,
+          "tolerance": 0.24,
           "rounding": "Tres cifras significativas.",
           "part": "a"
         },
@@ -476,7 +502,7 @@
             0
           ],
           "unit": "m/s",
-          "tolerance": 0.02,
+          "tolerance": 0.12,
           "rounding": "Tres cifras significativas.",
           "part": "a"
         },
@@ -487,7 +513,7 @@
           "required": true,
           "expected_value": 12,
           "unit": "m/s",
-          "tolerance": 0.01,
+          "tolerance": 0.12,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "b"
@@ -513,7 +539,7 @@
             -9.81
           ],
           "unit": "m/s²",
-          "tolerance": 0.02,
+          "tolerance": 0.099,
           "rounding": "Tres cifras significativas.",
           "part": "b"
         }
@@ -547,7 +573,7 @@
         "Medir la altura usando el tiempo total"
       ],
       "parts_count": 2,
-      "statement_source": "Un proyectil sale del suelo con \\(\\vec v_0=(12;16)\\,\\mathrm{m/s}\\). El origen está en el suelo, en el punto de lanzamiento, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(a_y=-g=-9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el instante, la posición y la velocidad en el punto más alto.\n(b) Calcula la aceleración en ese punto y la rapidez mínima durante el vuelo.",
+      "statement_source": "Un proyectil sale del suelo con \\(\\vec v_0=(12;16)\\,\\mathrm{m/s}\\). El origen está en el suelo, en el punto de lanzamiento, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el instante, la posición y la velocidad en el punto más alto.\n(b) Calcula la aceleración en ese punto y la rapidez mínima durante el vuelo.",
       "solution_source": "(a) \\(v_y=16-9{,}81t=0\\Rightarrow t=1{,}63\\,\\mathrm{s}\\). \\(x=12\\cdot1{,}631=19{,}6\\,\\mathrm{m}\\) e \\(y=\\dfrac{16^2}{2\\cdot9{,}81}=13{,}0\\,\\mathrm{m}\\). \\(\\vec v=(12;0)\\,\\mathrm{m/s}\\).\n(b) \\(\\vec a=(0;-9{,}81)\\,\\mathrm{m/s^2}\\), igual que en la salida. La rapidez mínima es \\(12{,}0\\,\\mathrm{m/s}\\), justo en la cima, porque \\(|\\vec v|^2=12^2+v_y^2\\).\n\nEn la cima el proyectil no está en reposo: solo se anula \\(v_y\\).",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
@@ -562,7 +588,7 @@
       "block": "Tiro parabólico",
       "family": "p",
       "subtype": "written_upload",
-      "difficulty": 4,
+      "difficulty": 3,
       "estimated_minutes": 13,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
@@ -574,7 +600,7 @@
           "required": true,
           "expected_value": 1.7274768214530543,
           "unit": "s",
-          "tolerance": 0.01,
+          "tolerance": 0.018,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "a"
@@ -600,7 +626,7 @@
             -11.946547618454463
           ],
           "unit": "m/s",
-          "tolerance": 0.1,
+          "tolerance": 0.15,
           "rounding": "Tres cifras significativas.",
           "part": "b"
         },
@@ -611,7 +637,7 @@
           "required": true,
           "expected_value": 14.377760604489144,
           "unit": "m/s",
-          "tolerance": 0.1,
+          "tolerance": 0.15,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "b"
@@ -623,7 +649,7 @@
           "required": true,
           "expected_value": 56.19177612272934,
           "unit": "°",
-          "tolerance": 0.1,
+          "tolerance": 0.5,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "b"
@@ -658,7 +684,7 @@
         "Confundir rapidez final con |v_y|"
       ],
       "parts_count": 2,
-      "statement_source": "Una pelota sale desde \\(y=6\\,\\mathrm{m}\\) con \\(\\vec v_0=(8;5)\\,\\mathrm{m/s}\\). El origen está al pie del punto de salida, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(a_x=0\\), \\(a_y=-g=-9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el instante en que llega al suelo.\n(b) Calcula el vector velocidad de impacto, la rapidez final y el ángulo que forma la velocidad por debajo de \\(+x\\).",
+      "statement_source": "Una pelota sale desde \\(y=6\\,\\mathrm{m}\\) con \\(\\vec v_0=(8;5)\\,\\mathrm{m/s}\\). El origen está al pie del punto de salida, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el instante en que llega al suelo.\n(b) Calcula el vector velocidad de impacto, la rapidez final y el ángulo que forma la velocidad por debajo de \\(+x\\).",
       "solution_source": "(a) \\(y=6+5t-4{,}905t^2=0\\Rightarrow t=\\dfrac{5\\pm\\sqrt{142{,}72}}{9{,}81}\\); solo la raíz positiva tiene sentido: \\(t=1{,}73\\,\\mathrm{s}\\).\n(b) \\(v_y=5-9{,}81t=-11{,}9\\,\\mathrm{m/s}\\): \\(\\vec v=(8;-11{,}9)\\,\\mathrm{m/s}\\), \\(|\\vec v|=\\sqrt{64+142{,}72}=14{,}4\\,\\mathrm{m/s}\\) y ángulo \\(56{,}2^\\circ\\) por debajo de \\(+x\\) (equivale a \\(303{,}8^\\circ\\) medido en sentido antihorario).\n\nLa rapidez inicial, \\(\\sqrt{89}=9{,}43\\,\\mathrm{m/s}\\), es menor: coherente con terminar más abajo.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
@@ -673,7 +699,7 @@
       "block": "Tiro parabólico",
       "family": "p",
       "subtype": "written_upload",
-      "difficulty": 4,
+      "difficulty": 3,
       "estimated_minutes": 14,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
@@ -685,7 +711,7 @@
           "required": true,
           "expected_value": 3.043525860770647,
           "unit": "s",
-          "tolerance": 0.01,
+          "tolerance": 0.031,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "a"
@@ -697,7 +723,7 @@
           "required": true,
           "expected_value": 30.43525860770647,
           "unit": "m",
-          "tolerance": 0.1,
+          "tolerance": 0.31,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "a"
@@ -709,7 +735,7 @@
           "required": true,
           "expected_value": 20.096839959225278,
           "unit": "m",
-          "tolerance": 0.1,
+          "tolerance": 0.21,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "b"
@@ -721,7 +747,7 @@
           "required": true,
           "expected_value": 5.09683995922528,
           "unit": "m",
-          "tolerance": 0.01,
+          "tolerance": 0.051,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "b"
@@ -774,7 +800,7 @@
         "Usar el vuelo simétrico de dos segundos"
       ],
       "parts_count": 3,
-      "statement_source": "Desde un balcón a \\(15\\,\\mathrm{m}\\) de altura sale una pelota con \\(\\vec v_0=(10;10)\\,\\mathrm{m/s}\\). El origen está al pie del punto de salida, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(a_x=0\\), \\(a_y=-g=-9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el tiempo de vuelo hasta el suelo y el alcance.\n(b) Calcula la altura máxima sobre el suelo y cuánto sube por encima del balcón.\n(c) Toma ahora el origen vertical en el balcón y escribe la altura \\(y'(t)\\) medida desde él.",
+      "statement_source": "Desde un balcón a \\(15\\,\\mathrm{m}\\) de altura sale una pelota con \\(\\vec v_0=(10;10)\\,\\mathrm{m/s}\\). El origen está al pie del punto de salida, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el tiempo de vuelo hasta el suelo y el alcance.\n(b) Calcula la altura máxima sobre el suelo y cuánto sube por encima del balcón.\n(c) Toma ahora el origen vertical en el balcón y escribe la altura \\(y'(t)\\) medida desde él.",
       "solution_source": "(a) \\(y=15+10t-4{,}905t^2=0\\Rightarrow t=3{,}04\\,\\mathrm{s}\\) (la otra raíz, \\(-1{,}00\\,\\mathrm{s}\\), es anterior al lanzamiento). Alcance: \\(10\\cdot3{,}04=30{,}4\\,\\mathrm{m}\\).\n(b) \\(v_y=10-9{,}81t=0\\Rightarrow t=1{,}02\\,\\mathrm{s}\\): \\(y=20{,}1\\,\\mathrm{m}\\) sobre el suelo, \\(5{,}10\\,\\mathrm{m}\\) por encima del balcón.\n(c) \\(y'=y-15=10t-4{,}905t^2\\). Con este origen el suelo es \\(y'=-15\\), no \\(0\\), y se vuelve a obtener \\(t=3{,}04\\,\\mathrm{s}\\): cambiar el origen no cambia el vuelo.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     }
