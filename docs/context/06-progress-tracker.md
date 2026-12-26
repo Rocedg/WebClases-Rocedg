@@ -192,3 +192,4 @@ Content review and consolidation on `main` (as of 2026-11-22). T0 is active (125
 - 2026-12-26: Added T14 Física cuántica v0.1 (5 pages, `y2`, not reviewed by the teacher yet), same template as T7, with its results in `check_lesson_numbers.py`.
 - 2026-12-26: Added T15 Física nuclear y de partículas v0.1 (6 pages, `y2`, not reviewed by the teacher yet), same template as T7, with its results in `check_lesson_numbers.py`.
 - 2026-12-26: Added T16 Óptica v0.1 (6 pages, `y2`, not reviewed by the teacher yet), same template as T7, with its results in `check_lesson_numbers.py`.
+- 2026-12-26: Added 100 original draft exercises for 2.º de Bachillerato, ten per topic T7-T16 (numbers 1-10; PAU exercises start at 11), with 26 SVGs and guided solutions. Levels follow the teacher's scale 1-5. The lesson practice button now opens each topic. New `tests/test_2bach_exercise_banks.py`; older tests that assumed a 1.º-only catalogue were updated. All exercise pages return 200.

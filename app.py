@@ -427,7 +427,7 @@ def teacher_student_summary(username, exercises):
 
 def lesson_topic_key(lesson):
     prefix = str(lesson.get('id') or '').split('-', 1)[0].lower()
-    return prefix if prefix in {'t0', 't1', 't2', 't3', 't4', 't5', 't6'} else None
+    return prefix if prefix in {f't{number}' for number in range(17)} else None
 
 
 def find_by_id(items, item_id):
