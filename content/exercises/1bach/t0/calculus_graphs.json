@@ -978,53 +978,52 @@
       "topic": "t0",
       "concept": "Tema 0",
       "family": "calculus_graphs",
-      "subtype": "numeric_multi",
+      "subtype": "function_plus_numeric",
       "difficulty": 3,
       "estimated_minutes": 9,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "ecuaci_n_y",
-          "label": "Ecuación `y",
+          "id": "line",
+          "label": "Ecuación \\(y(x)\\)",
           "required": true,
-          "type": "numeric",
-          "expected_value": -3.0,
-          "tolerance": 0.01,
-          "tolerance_note": "Tolerancia añadida por contrato técnico al no estar explicitada en la línea abreviada del spec.",
-          "unit": "x+11",
+          "type": "function",
+          "response_kind": "function",
+          "variable": "x",
+          "canonical_expression": "-3*x+11",
+          "accepted_forms": [],
+          "prompt": "Escribe solo la parte derecha, en función de x, usando * para multiplicar.",
           "part": "a"
         },
         {
           "id": "y_intercept",
-          "label": "Y intercept",
+          "label": "Corte con el eje \\(y\\): valor de \\(y\\)",
           "required": true,
           "type": "numeric",
           "expected_value": 11.0,
           "tolerance": 0.01,
-          "tolerance_note": "Tolerancia añadida por contrato técnico al no estar explicitada en la línea abreviada del spec.",
           "part": "b"
         },
         {
           "id": "x_intercept",
-          "label": "X intercept",
+          "label": "Corte con el eje \\(x\\): valor de \\(x\\)",
           "required": true,
           "type": "numeric",
           "expected_value": 3.6666666666666665,
-          "tolerance": 0.002,
+          "tolerance": 0.005,
           "accepted_forms": [
             "11/3"
           ],
-          "part": "c"
+          "part": "b"
         },
         {
-          "id": "comprobaci_n_y_2",
-          "label": "Comprobación `y(2)",
+          "id": "y_2",
+          "label": "Valor de \\(y(2)\\)",
           "required": true,
           "type": "numeric",
           "expected_value": 5.0,
           "tolerance": 0.01,
-          "tolerance_note": "Tolerancia añadida por contrato técnico al no estar explicitada en la línea abreviada del spec.",
           "part": "c"
         }
       ],
@@ -1032,7 +1031,7 @@
       "tags": [
         "t0",
         "calculus_graphs",
-        "version_4"
+        "version_5"
       ],
       "origin": {
         "kind": "original_teacher_bank",
@@ -1041,15 +1040,15 @@
         "source": "content/exercises/1bach/t0/exercise-bank-t0-v4-spec.md"
       },
       "status": "active",
-      "version": 4,
+      "version": 5,
       "learning_objective": "Funciones, gráficas, derivadas e integrales",
       "common_mistakes": [
         "usar b=5",
         "cambiar el signo al desarrollar",
         "redondear 11/3 demasiado pronto"
       ],
-      "statement_source": "Construye la recta de pendiente −3 que pasa por \\((2,5)\\). \n(a) Escríbela como \\(y=mx+b\\).\n(b) Calcula sus cortes con ambos ejes.\n(c) Completa: X intercept, Comprobación `y(2).",
-      "solution_source": "\\(y=-3x+11\\); cortes \\((0,11)\\) y (11/3,0).\n\nAl sustituir \\(x=2\\) se obtiene 5.",
+      "statement_source": "Una recta tiene pendiente \\(-3\\) y pasa por el punto \\((2,\\ 5)\\).\n\n(a) Escribe su ecuación en la forma \\(y=mx+b\\).\n(b) Calcula dónde corta al eje \\(y\\) y dónde corta al eje \\(x\\).\n(c) Comprueba tu ecuación: sustituye \\(x=2\\) y calcula \\(y(2)\\).",
+      "solution_source": "(a) La pendiente es \\(m=-3\\), así que \\(y=-3x+b\\). Como pasa por \\((2,\\ 5)\\): \\(5=-3\\cdot2+b\\Rightarrow b=11\\). La recta es \\(y=-3x+11\\).\n(b) Corte con el eje \\(y\\): con \\(x=0\\), \\(y=11\\). Corte con el eje \\(x\\): con \\(y=0\\), \\(3x=11\\Rightarrow x=\\dfrac{11}{3}\\approx3{,}67\\).\n(c) \\(y(2)=-3\\cdot2+11=5\\), que coincide con el punto dado.",
       "solution_reference": "exercise-bank-t0-v4-spec.md"
     },
     {
