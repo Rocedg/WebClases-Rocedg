@@ -3991,6 +3991,118 @@
       "statement_source": "Tenemos dos cables verticales y paralelos separados por \\(0,30\\ \\mathrm{m}\\).\nEl módulo del campo magnético creado por un hilo infinito por donde circula una corriente \\(I\\) a una distancia \\(r\\) del hilo es \\(B=\\dfrac{\\mu_0I}{2\\pi r}\\), con \\(\\mu_0=4\\pi\\cdot10^{-7}\\ \\mathrm{T\\,m\\,A^{-1}}\\). Desprecia los efectos del campo magnético terrestre.\n\n(a) Si suponemos que por estos cables circula la misma intensidad de \\(1,50\\ \\mathrm{kA}\\) y en el mismo sentido (hacia arriba), ¿qué campo magnético generará el cable 1 a la distancia donde se encuentra el cable 2? ¿Qué fuerza por unidad de longitud recibirá el cable 2? Haz un esquema de los dos cables indicando el sentido del campo magnético y de la fuerza que recibe el cable 2.\n\n(b) Si nos fijamos en un solo cable, y tenemos una espira rectangular conductora a una cierta distancia de este y la vamos alejando tal como se indica en la figura 1, ¿aparecerá corriente inducida en la espira? ¿Habrá una corriente inducida si la espira se desplaza hacia arriba, tal como se muestra en la figura 2? En los casos en que se genere una corriente inducida, indica el sentido de la corriente. Justifica todas las respuestas.",
       "solution_source": "(a) \\(B=\\dfrac{\\mu_0I}{2\\pi r}=\\dfrac{4\\pi\\cdot10^{-7}\\cdot1500}{2\\pi\\cdot0,30}=\\)\\(1,00\\cdot10^{-3}\\ \\mathrm{T}\\). Con el cable 2 a la derecha, el campo es perpendicular al plano de los cables y entrante.\n\\(\\dfrac FL=IB=\\)\\(1,50\\ \\mathrm{N/m}\\). Las corrientes tienen el mismo sentido: el cable 2 es atraído hacia el cable 1.\n\n(b) A la derecha del cable el campo es entrante y disminuye con la distancia. En la figura 1 la espira se aleja y el flujo disminuye. Por la ley de Lenz, la corriente inducida crea un campo entrante que lo compensa: circula en sentido horario.\nEn la figura 2 la espira se mantiene a la misma distancia del cable: el flujo no cambia y no hay corriente inducida.",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t10_pau_p_031",
+      "number": 41,
+      "version": 1,
+      "title": "Un espectrómetro de masas para iones de cloro",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "d",
+          "label": "Fuerzas en el selector",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La eléctrica va hacia arriba y la magnética, hacia abajo."
+            },
+            {
+              "id": "b",
+              "label": "La eléctrica va hacia abajo y la magnética, hacia arriba."
+            },
+            {
+              "id": "c",
+              "label": "Las dos van hacia abajo."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "Campo magnético \\(B_1\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.625,
+          "unit": "T",
+          "tolerance": 0.00625,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Distancia d",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.09671,
+          "unit": "m",
+          "tolerance": 0.000967,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "k",
+          "label": "Incremento de la energía cinética",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0,
+          "unit": "J",
+          "tolerance": 1e-22,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t10/assets/t10_pau_p_031.svg",
+          "alt": "Ion positivo entre dos placas horizontales, la superior negativa y la inferior positiva, con un campo magnético B1 hacia fuera del papel. Después entra por una rendija en otro campo B2 hacia fuera y describe media circunferencia hacia abajo, hasta la placa, a una distancia d de la rendija."
+        }
+      ],
+      "tags": [
+        "t10",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "magnetico",
+        "lorentz",
+        "espectrometro"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2026 (tribunal especial), sèrie 5, exercici 2",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Estudiar un selector de velocidades y un espectrómetro de masas.",
+      "prerequisites": [
+        "T10: Campo eléctrico y magnético"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "dar el radio en lugar del diámetro",
+        "pensar que el campo magnético acelera el ion"
+      ],
+      "parts_count": 2,
+      "statement_source": "La figura muestra el esquema de un espectrómetro de masas. Tenemos un ion de cloro (\\(\\mathrm{Cl^+}\\)) que sale de la fuente de iones hacia el selector de velocidades. En el selector de velocidades hay un campo eléctrico generado por las placas cargadas y un campo magnético externo \\(B_1\\), en sentido hacia fuera del papel.\nDatos: \\(|e|=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{C}\\); masa del ion de cloro, \\(m=\\)\\(5,81\\cdot10^{-26}\\ \\mathrm{kg}\\).\n\n(a) Queremos que los iones salgan del selector de velocidades a una velocidad de \\(4,00\\cdot10^{4}\\ \\mathrm{m\\,s^{-1}}\\). Dibuja el diagrama de las fuerzas que actúan sobre el ion \\(\\mathrm{Cl^+}\\) dentro del selector de velocidades. Si el voltaje aplicado a las placas, que están separadas una distancia de \\(20,0\\ \\mathrm{mm}\\), es de \\(500\\ \\mathrm{V}\\), ¿qué valor tiene que tener el módulo del campo magnético \\(B_1\\) para que los iones salgan a la velocidad deseada?\n\n(b) Posteriormente, los iones entran por una rendija en una zona donde solo hay un campo magnético \\(B_2\\), de módulo \\(0,30\\ \\mathrm{T}\\), en sentido hacia fuera del papel. ¿A qué distancia \\(d\\) de la rendija impactará el ion \\(\\mathrm{Cl^+}\\)? Calcula también cuál será el incremento de la energía cinética del ion desde que sale del selector de velocidades hasta que impacta en la placa.",
+      "solution_source": "(a) El campo eléctrico va de la placa positiva a la negativa, hacia arriba, y la fuerza eléctrica sobre el ion positivo también. La magnética, \\(\\vec F=e\\,\\vec v\\times\\vec B_1\\), va hacia abajo.\n\\(E=\\dfrac{\\Delta V}d=\\dfrac{500}{0,0200}=\\)\\(2,50\\cdot10^{4}\\ \\mathrm{V/m}\\). Para que no se desvíe, \\(eE=evB_1\\Rightarrow B_1=\\dfrac Ev=\\)\\(0,625\\ \\mathrm{T}\\).\n\n(b) \\(evB_2=m\\dfrac{v^2}r\\Rightarrow r=\\dfrac{mv}{eB_2}=0,0484\\ \\mathrm{m}\\) y \\(d=2r=0,0967\\ \\mathrm{m}\\).\nLa fuerza magnética es perpendicular a la velocidad y no hace trabajo: el módulo de la velocidad no cambia y \\(\\Delta E_c=0\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     }
   ]
 }

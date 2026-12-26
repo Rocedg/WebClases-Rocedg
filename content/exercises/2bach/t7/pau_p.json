@@ -2448,6 +2448,259 @@
       "statement_source": "La gráfica muestra la variación de la energía potencial en función de la altura de un cuerpo de \\(2,00\\ \\mathrm{kg}\\) de masa en la superficie de un planeta con un radio de \\(5000\\ \\mathrm{km}\\).\nDato: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\).\n\n(a) Calcula la aceleración de la gravedad en la superficie del planeta y la masa de este.\n\n(b) Deduce la expresión de la velocidad de escape a partir del principio de conservación de la energía y calcúlala.",
       "solution_source": "(a) Cerca de la superficie \\(E_p=mgh\\): la pendiente de la recta es \\(mg\\). Por ejemplo, \\(\\dfrac{120}{30}=\\)\\(4\\ \\mathrm{J/m}\\), y \\(g=\\dfrac42=\\)\\(2,00\\ \\mathrm{m/s^{2}}\\).\n\\(g=\\dfrac{GM}{R^2}\\Rightarrow M=\\dfrac{gR^2}G=7,50\\cdot10^{23}\\ \\mathrm{kg}\\).\n\n(b) \\(\\tfrac12mv^2-\\dfrac{GMm}R=0\\Rightarrow v=\\sqrt{\\dfrac{2GM}R}=4470\\ \\mathrm{m/s}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_021",
+      "number": 31,
+      "version": 1,
+      "title": "La nave Hera pasa cerca de Marte",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "g",
+          "label": "Intensidad del campo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.6083,
+          "unit": "m/s²",
+          "tolerance": 0.00608,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Fuerza sobre Hera",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 687.4,
+          "unit": "N",
+          "tolerance": 6.87,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "La fuerza sobre Hera va...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia el centro de Marte."
+            },
+            {
+              "id": "b",
+              "label": "en la dirección de la velocidad."
+            },
+            {
+              "id": "c",
+              "label": "en sentido contrario a Marte."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "a",
+          "label": "Semieje mayor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 294500000.0,
+          "unit": "km",
+          "tolerance": 2940000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r",
+          "label": "Distancia del afelio al Sol",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 440000000.0,
+          "unit": "km",
+          "tolerance": 4400000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "q",
+          "label": "Velocidad en el perihelio / velocidad en el afelio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.953,
+          "unit": "",
+          "tolerance": 0.0591,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "campo",
+        "kepler",
+        "momento_angular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2026 (tribunal especial), sèrie 5, exercici 1 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el campo de Marte y aplicar las leyes de Kepler a una órbita elíptica.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar sumar el radio de Marte",
+        "tomar el semieje mayor como la distancia del afelio"
+      ],
+      "parts_count": 2,
+      "statement_source": "La nave espacial Hera (\\(m_H=\\)\\(1130\\ \\mathrm{kg}\\)) tiene que llegar a un sistema de asteroides para recoger información. Para conseguirlo, en 2025 pasó cerca de Marte y aprovechó su gravedad para acelerar.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\); masa de Marte, \\(M_M=\\)\\(6,42\\cdot10^{23}\\ \\mathrm{kg}\\); radio de Marte, \\(R_M=\\)\\(3,39\\cdot10^{3}\\ \\mathrm{km}\\); semieje mayor Sol-Tierra, \\(a_{ST}=\\)\\(1,50\\cdot10^{8}\\ \\mathrm{km}\\). Tercera ley de Kepler: \\(\\dfrac{T^2}{a^3}=\\) constante, donde \\(a\\) es el semieje mayor de la órbita.\n\n(a) En un punto de la trayectoria, Hera pasó a una distancia de \\(5000\\ \\mathrm{km}\\) de la superficie de Marte. Calcula en este punto la intensidad del campo gravitatorio generado por Marte y la fuerza gravitatoria ejercida por Marte sobre Hera. Haz un esquema que represente Marte y Hera, y dibuja la fuerza que Marte ejerce sobre Hera.\n\n(b) Hera describe una trayectoria elíptica alrededor del Sol con un periodo de 2 años y 274 días. Sabiendo que el periodo de la órbita de la Tierra alrededor del Sol es de 365 días, calcula el semieje mayor de la órbita elíptica de Hera. Sabiendo que el perihelio de la órbita de Hera se encuentra a \\(1,49\\cdot10^{8}\\ \\mathrm{km}\\), ¿a qué distancia del Sol se encuentra el afelio? Calcula el cociente entre la velocidad de Hera en el perihelio y en el afelio.",
+      "solution_source": "(a) \\(r=3,39\\cdot10^6+5,00\\cdot10^6=\\)\\(8,39\\cdot10^{6}\\ \\mathrm{m}\\). \\(g=\\dfrac{GM_M}{r^2}=0,608\\ \\mathrm{m/s^{2}}\\) y \\(F=m_Hg=687\\ \\mathrm{N}\\), dirigida hacia el centro de Marte.\n\n(b) \\(\\dfrac{T_H^2}{a_H^3}=\\dfrac{T_T^2}{a_{ST}^3}\\Rightarrow a_H=a_{ST}\\left(\\dfrac{1004}{365}\\right)^{2/3}=2,94\\cdot10^{8}\\ \\mathrm{km}\\).\n\\(r_a=2a_H-r_p=4,40\\cdot10^{8}\\ \\mathrm{km}\\).\nEl momento angular se conserva: \\(m\\,r_pv_p=m\\,r_av_a\\Rightarrow\\dfrac{v_p}{v_a}=\\dfrac{r_a}{r_p}=2,95\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_022",
+      "number": 32,
+      "version": 1,
+      "title": "Dos sondas alrededor de Marte",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "h",
+          "label": "Altura de la sonda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 17030000.0,
+          "unit": "m",
+          "tolerance": 170000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "Intensidad del campo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1027,
+          "unit": "m/s²",
+          "tolerance": 0.00103,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "a",
+          "label": "Semieje mayor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3678000.0,
+          "unit": "m",
+          "tolerance": 36800.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6771.0,
+          "unit": "s",
+          "tolerance": 67.7,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad en el periastro",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3443.0,
+          "unit": "m/s",
+          "tolerance": 34.4,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Momento angular",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 14900000000000.0,
+          "unit": "kg·m²/s",
+          "tolerance": 149000000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "orbita",
+        "kepler",
+        "energia",
+        "momento_angular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2026 (tribunal especial), sèrie 5, exercici 1 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Estudiar una órbita estacionaria y una elíptica alrededor de Marte.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar la altura como radio de la órbita",
+        "usar la expresión de la velocidad circular en una órbita elíptica"
+      ],
+      "parts_count": 2,
+      "statement_source": "La sonda Mars Global Surveyor de la NASA se lanzó en 1996 y acabó la misión en 2006. Esta misión permitió elaborar un primer mapa de la superficie de Marte. Su órbita alrededor de Marte era estacionaria, es decir, era una órbita circular con un periodo igual a la duración de un día marciano.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\); masa de Marte, \\(M_M=\\)\\(6,42\\cdot10^{23}\\ \\mathrm{kg}\\); radio de Marte, \\(R_M=\\)\\(3,39\\cdot10^{3}\\ \\mathrm{km}\\); día marciano, 24 h 37 min.\n\n(a) Determina la altura a que se encontraba la sonda por encima de la superficie de Marte. ¿Cuál es la intensidad del campo gravitatorio creado por Marte a esta altura?\n\n(b) Una segunda sonda, la Mars Reconnaissance Orbiter, está ampliando el estudio de la superficie de Marte desde 2006. Esta sonda sigue una órbita elíptica alrededor del planeta a una altura sobre la superficie de Marte de \\(255\\ \\mathrm{km}\\) en el periastro y de \\(320\\ \\mathrm{km}\\) en el apoastro. Determina el semieje mayor de la órbita y el periodo de la sonda. Teniendo en cuenta que la energía mecánica de una órbita elíptica es \\(E_m=-\\dfrac{GM_Mm}{2a}\\) y que la masa de la sonda es de \\(1187\\ \\mathrm{kg}\\), encuentra la velocidad en el periastro y el módulo de su momento angular.",
+      "solution_source": "(a) \\(T=\\)\\(88\\,620\\ \\mathrm{s}\\). \\(\\dfrac{GM_M}{r^2}=\\dfrac{4\\pi^2}{T^2}r\\Rightarrow r=\\sqrt[3]{\\dfrac{GM_MT^2}{4\\pi^2}}=2,04\\cdot10^{7}\\ \\mathrm{m}\\) y \\(h=r-R_M=1,70\\cdot10^{7}\\ \\mathrm{m}\\).\n\\(g=\\dfrac{GM_M}{r^2}=0,103\\ \\mathrm{m/s^{2}}\\).\n\n(b) \\(r_p=3,645\\cdot10^{6}\\ \\mathrm{m}\\), \\(r_a=3,710\\cdot10^{6}\\ \\mathrm{m}\\) y \\(a=\\dfrac{r_p+r_a}2=3,68\\cdot10^{6}\\ \\mathrm{m}\\). \\(T=2\\pi\\sqrt{\\dfrac{a^3}{GM_M}}=6770\\ \\mathrm{s}\\).\n\\(\\tfrac12mv_p^2-\\dfrac{GM_Mm}{r_p}=-\\dfrac{GM_Mm}{2a}\\Rightarrow v_p=\\sqrt{GM_M\\left(\\dfrac2{r_p}-\\dfrac1a\\right)}=3440\\ \\mathrm{m/s}\\).\nEn el periastro la velocidad es perpendicular al radio: \\(L=mr_pv_p=1,49\\cdot10^{13}\\ \\mathrm{kg\\,m^{2}/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
     }
   ]
 }
