@@ -1,0 +1,729 @@
+{
+  "exercises": [
+    {
+      "id": "t16_pau_p_001",
+      "number": 11,
+      "version": 1,
+      "title": "La fibra óptica",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 461500000000000.0,
+          "unit": "Hz",
+          "tolerance": 4620000000000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad en la fibra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 202700000.0,
+          "unit": "m/s",
+          "tolerance": 2030000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda en la fibra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 439.2,
+          "unit": "nm",
+          "tolerance": 4.39,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Ángulo límite",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 76.65,
+          "unit": "°",
+          "tolerance": 0.766,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Ángulo φ",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 19.98,
+          "unit": "°",
+          "tolerance": 0.4,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t16/assets/t16_pau_p_001.svg",
+          "alt": "Rayo que entra desde el aire formando un ángulo φ con el eje, se refracta en la fibra de índice n1 y llega al punto P de la pared, con el recubrimiento de índice n2, formando el ángulo θL con la normal."
+        }
+      ],
+      "tags": [
+        "t16",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "optica",
+        "refraccion",
+        "reflexion_total"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2026 (tribunal especial), sèrie 5, exercici 3 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la ley de Snell y la reflexión total en una fibra óptica.",
+      "prerequisites": [
+        "T16: Óptica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "medir el ángulo límite respecto del eje en lugar de la normal"
+      ],
+      "parts_count": 2,
+      "statement_source": "La fibra óptica nos permite disponer de comunicación por Internet de alta velocidad en casa. La fibra óptica consiste en un filamento flexible de sección circular a través del cual se transmiten pulsos de luz, que avanzan reflejándose en las paredes internas del filamento. Un rayo de luz, de longitud de onda en el vacío \\(\\lambda_0=\\)\\(650\\ \\mathrm{nm}\\), incide desde el aire sobre el extremo de una fibra óptica y forma un ángulo \\(\\varphi\\) con el eje de la fibra (mira la figura). El índice de refracción dentro de la fibra es \\(n_1=1,48\\).\nDatos: \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(n_{aire}=1,00\\).\n\n(a) ¿Cuál es la frecuencia de la luz incidente? Calcula la velocidad de propagación de la luz dentro de la fibra óptica. Calcula también la longitud de onda de la luz dentro de la fibra óptica.\n\n(b) La fibra está recubierta de un material que tiene un índice de refracción \\(n_2=1,44\\). Calcula qué valor tiene que tener el ángulo límite \\(\\theta_L\\) para que se produzca una reflexión total interna en el punto \\(P\\). ¿Cuál es el valor del ángulo \\(\\varphi\\) en este caso?",
+      "solution_source": "(a) La frecuencia no depende del medio: \\(f=\\dfrac c{\\lambda_0}=4,62\\cdot10^{14}\\ \\mathrm{Hz}\\).\n\\(v=\\dfrac c{n_1}=2,03\\cdot10^{8}\\ \\mathrm{m/s}\\) y \\(\\lambda=\\dfrac vf=439\\ \\mathrm{nm}\\).\n\n(b) \\(n_1\\sin\\theta_L=n_2\\sin90^\\circ\\Rightarrow\\theta_L=\\arcsin\\dfrac{1,44}{1,48}=76,6^\\circ\\).\nDentro de la fibra, el rayo forma con el eje un ángulo \\(\\varphi'=90^\\circ-\\theta_L=13,4^\\circ\\). A la entrada, \\(\\sin\\varphi=1,48\\sin\\varphi'\\Rightarrow\\varphi=20,0^\\circ\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t16_pau_p_002",
+      "number": 12,
+      "version": 1,
+      "title": "La lente de un escáner",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "s",
+          "label": "Distancia del sensor a la lente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20.0,
+          "unit": "cm",
+          "tolerance": 0.2,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Distancia focal imagen",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10.0,
+          "unit": "cm",
+          "tolerance": 0.1,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Tipo de lente",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Convergente"
+            },
+            {
+              "id": "b",
+              "label": "Divergente"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "r1",
+          "label": "El rayo paralelo al eje, después de la lente...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "sigue paralelo al eje."
+            },
+            {
+              "id": "b",
+              "label": "pasa por el foco imagen F'."
+            },
+            {
+              "id": "c",
+              "label": "pasa por el centro de la lente."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "r2",
+          "label": "El rayo que pasa por el centro de la lente...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "pasa por el foco imagen F'."
+            },
+            {
+              "id": "b",
+              "label": "sale paralelo al eje."
+            },
+            {
+              "id": "c",
+              "label": "no se desvía."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t16",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "optica",
+        "lentes"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2026, sèrie 2, exercici 3 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; El diagrama de rayos se pregunta con opciones. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la ecuación de las lentes con aumento −1.",
+      "prerequisites": [
+        "T16: Óptica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar el signo del aumento de una imagen invertida"
+      ],
+      "parts_count": 2,
+      "statement_source": "Se utiliza la lente de un escáner para capturar la imagen de una hoja situada a \\(20,0\\ \\mathrm{cm}\\) de la lente. La imagen que se forma en el sensor del escáner está invertida y tiene el mismo tamaño que el objeto.\n\n(a) ¿A qué distancia de la lente hay que colocar el sensor para que se forme una imagen nítida? Calcula la distancia focal imagen de la lente e indica si se trata de una lente convergente o divergente.\n\n(b) Dibuja el diagrama de rayos correspondiente indicando claramente todas las distancias representadas y utilizadas en el apartado anterior.",
+      "solution_source": "(a) La imagen es invertida y del mismo tamaño: \\(\\dfrac{y'}y=\\dfrac{s'}s=-1\\). Con \\(s=\\)\\(-20,0\\ \\mathrm{cm}\\), \\(s'=\\)\\(20,0\\ \\mathrm{cm}\\).\n\\(\\dfrac1{f'}=\\dfrac1{s'}-\\dfrac1s=\\dfrac1{20}+\\dfrac1{20}\\Rightarrow f'=\\)\\(10,0\\ \\mathrm{cm}\\). Es positiva: la lente es convergente.\n\n(b) El rayo paralelo al eje pasa por \\(F'\\), a \\(10,0\\ \\mathrm{cm}\\); el que pasa por el centro no se desvía. Se cortan a \\(20,0\\ \\mathrm{cm}\\) de la lente, debajo del eje, donde se forma la imagen.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t16_pau_p_003",
+      "number": 13,
+      "version": 1,
+      "title": "Un objeto en el fondo de la piscina",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "x",
+          "label": "Distancia x",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.202,
+          "unit": "m",
+          "tolerance": 0.032,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Ángulo a partir del cual no sale",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 48.75,
+          "unit": "°",
+          "tolerance": 0.488,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad en el agua",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 225600000.0,
+          "unit": "m/s",
+          "tolerance": 2260000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 474100000000000.0,
+          "unit": "Hz",
+          "tolerance": 4740000000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "o",
+          "label": "Longitud de onda en el agua",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 475.8,
+          "unit": "nm",
+          "tolerance": 4.76,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t16/assets/t16_pau_p_003.svg",
+          "alt": "Persona sobre un trampolín a 0,90 m del agua, con los ojos 1,60 m por encima. La piscina tiene 2,00 m de profundidad y el objeto está en el fondo, a una distancia x del borde."
+        }
+      ],
+      "tags": [
+        "t16",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "optica",
+        "refraccion",
+        "reflexion_total"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2025, sèrie 3, exercici 3 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar la ley de Snell con la geometría del recorrido de la luz.",
+      "prerequisites": [
+        "T16: Óptica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "prolongar el rayo en línea recta dentro del agua"
+      ],
+      "parts_count": 2,
+      "statement_source": "Alaitz se encuentra encima de un trampolín situado justo sobre el borde de la piscina y está a punto de lanzarse. En este momento observa un objeto en el fondo de la piscina con un ángulo de \\(40,0^\\circ\\) respecto a la vertical. La altura del trampolín es de \\(0,90\\ \\mathrm{m}\\) respecto a la superficie del agua, la profundidad de la piscina es de \\(2,00\\ \\mathrm{m}\\) y los ojos de Alaitz se encuentran a \\(1,60\\ \\mathrm{m}\\) respecto al trampolín.\nDatos: \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(n_{aire}=1,00\\); \\(n_{agua}=1,33\\).\n\n(a) Calcula a qué distancia \\(x\\) se encuentra el objeto respecto al borde de la piscina.\n\n(b) El objeto sumergido es un puntero láser encendido y dirigido hacia arriba con una cierta inclinación. ¿A partir de qué ángulo de inclinación respecto a la vertical el rayo del láser no saldrá de la piscina? ¿A qué velocidad se propagará el haz láser dentro de la piscina? Si sabemos que la luz que emite el láser tiene una longitud de onda de \\(632,8\\ \\mathrm{nm}\\) en el aire, ¿cuál es la frecuencia y la longitud de onda del haz láser dentro de la piscina?",
+      "solution_source": "(a) En el aire, el rayo baja \\(0,90+1,60=\\)\\(2,50\\ \\mathrm{m}\\) y avanza \\(2,50\\tan40,0^\\circ=2,10\\ \\mathrm{m}\\).\nEn el agua, \\(\\sin\\theta=\\dfrac{\\sin40,0^\\circ}{1,33}\\Rightarrow\\theta=28,9^\\circ\\), y avanza \\(2,00\\tan\\theta=1,10\\ \\mathrm{m}\\). En total, \\(x=3,20\\ \\mathrm{m}\\).\n\n(b) \\(1,33\\sin\\theta_L=1\\Rightarrow\\theta_L=48,8^\\circ\\): con ángulos mayores hay reflexión total.\n\\(v=\\dfrac cn=2,26\\cdot10^{8}\\ \\mathrm{m/s}\\). \\(f=\\dfrac c{\\lambda_0}=4,74\\cdot10^{14}\\ \\mathrm{Hz}\\), la misma que en el aire, y \\(\\lambda=\\dfrac{\\lambda_0}n=476\\ \\mathrm{nm}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t16_pau_p_004",
+      "number": 14,
+      "version": 1,
+      "title": "La moneda dentro del bloque",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Ángulo límite",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(\\theta_L=\\arcsin\\dfrac{n_{bloque}}{n_{aire}}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(\\theta_L=\\arcsin\\dfrac{n_{aire}}{n_{bloque}}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(\\theta_L=\\arccos\\dfrac{n_{aire}}{n_{bloque}}\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "t",
+          "label": "Ángulo límite",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 39.27,
+          "unit": "°",
+          "tolerance": 0.393,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i",
+          "label": "Si se invirtieran los medios...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "habría reflexión total con el mismo ángulo límite."
+            },
+            {
+              "id": "b",
+              "label": "habría reflexión total con un ángulo límite mayor."
+            },
+            {
+              "id": "c",
+              "label": "no habría reflexión total: el rayo se acercaría a la normal."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "d",
+          "label": "Distancia máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.635,
+          "unit": "m",
+          "tolerance": 0.0163,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r",
+          "label": "Con el ángulo límite, el rayo refractado...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no cambia de dirección."
+            },
+            {
+              "id": "b",
+              "label": "sale rasante a la superficie del bloque."
+            },
+            {
+              "id": "c",
+              "label": "sale perpendicular a la superficie del bloque."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t16/assets/t16_pau_p_004.svg",
+          "alt": "Bloque de 4 m de ancho y 2 m de fondo, visto desde arriba. La moneda está en el centro de la cara posterior. Una persona está delante, en el centro, y otra a una distancia d a su derecha."
+        }
+      ],
+      "tags": [
+        "t16",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "optica",
+        "reflexion_total"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2025, sèrie 1, exercici 3 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir el ángulo límite y aplicarlo a una situación real.",
+      "prerequisites": [
+        "T16: Óptica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que puede haber reflexión total al pasar a un medio de índice mayor"
+      ],
+      "parts_count": 2,
+      "statement_source": "En una exposición de arte hay una obra que consiste en una moneda situada en el interior de un bloque macizo de policarbonato transparente, justo en el centro de la cara posterior, tal como indica la figura. El bloque tiene forma de ortoedro (de caja de zapatos) y un índice de refracción de 1,58. Una persona está observando la obra desde el punto medio de la cara opuesta y llega una segunda persona y se sitúa a la derecha de la primera. Sorprendentemente, no ve la moneda del interior del bloque.\nDato: índice de refracción del aire \\(=1\\).\n\n(a) A partir de la ley de Snell, deduce la expresión del ángulo límite (o ángulo crítico) en función de los índices de refracción de los dos medios. Calcula el ángulo límite con los datos del problema. Justifica si se podría dar este fenómeno en el caso de que se invirtieran los medios.\n\n(b) ¿A qué distancia máxima, \\(d\\), se tendría que colocar la segunda persona respecto de la primera para ver la moneda? Considera un rayo de luz que sale de la moneda y llega a la interfaz policarbonato-aire con este ángulo límite y dibuja un esquema de los rayos incidente, reflejado y refractado para este caso.",
+      "solution_source": "(a) \\(n_{bloque}\\sin\\theta_i=n_{aire}\\sin\\theta_r\\). El ángulo límite es el que da \\(\\theta_r=90^\\circ\\): \\(\\theta_L=\\arcsin\\dfrac{n_{aire}}{n_{bloque}}=\\arcsin\\dfrac1{1,58}=39,3^\\circ\\).\nSi se invirtieran los medios, la luz pasaría a un índice mayor, el rayo se acercaría a la normal y no habría reflexión total.\n\n(b) \\(\\tan\\theta_L=\\dfrac d2\\Rightarrow d=2\\tan39,3^\\circ=1,63\\ \\mathrm{m}\\). A más distancia, la luz de la moneda se refleja totalmente y no sale.\nEl rayo reflejado forma \\(39,3^\\circ\\) con la normal, y el refractado sale rasante a la superficie, a \\(90^\\circ\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t16_pau_p_005",
+      "number": 15,
+      "version": 1,
+      "title": "Un proyector de súper-8",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "s",
+          "label": "Distancia de la película a la lente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.032,
+          "unit": "m",
+          "tolerance": 0.00032,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Potencia de la lente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 31.31,
+          "unit": "D",
+          "tolerance": 0.313,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Distancia con la pantalla a 20,0 cm",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.038,
+          "unit": "m",
+          "tolerance": 0.00038,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r",
+          "label": "La imagen en la pantalla de 20,0 cm es...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "real, invertida y menor que el fotograma."
+            },
+            {
+              "id": "b",
+              "label": "virtual, derecha y mayor que el fotograma."
+            },
+            {
+              "id": "c",
+              "label": "real, invertida y mayor que el fotograma."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t16",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "optica",
+        "lentes"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2025 (tribunal especial), exercici 3",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; El diagrama de rayos se pregunta con opciones. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Usar el aumento y la ecuación de las lentes en un proyector.",
+      "prerequisites": [
+        "T16: Óptica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "no pasar los milímetros a metros en el aumento",
+        "olvidar el signo del aumento"
+      ],
+      "parts_count": 2,
+      "statement_source": "Hoy en el cine se proyecta una película antigua con el formato de súper-8, en que los fotogramas tienen una altura de \\(4,00\\ \\mathrm{mm}\\). El proyector tiene una sola lente y se puede variar la posición de la película para enfocar la imagen en la pantalla. La pantalla está a \\(16,0\\ \\mathrm{m}\\) de la lente del proyector y tiene \\(2,00\\ \\mathrm{m}\\) de altura.\n\n(a) Si sabemos que el proyector invierte la imagen, ¿a qué distancia de la lente tenemos que poner la película para que la imagen proyectada encaje exactamente en la pantalla? Calcula la potencia que tiene que tener la lente del proyector para que se obtenga una imagen enfocada.\n\n(b) Antes de proyectar la película, el operador de cabina la quiere visionar en una pantalla situada a \\(20,0\\ \\mathrm{cm}\\) de la lente. ¿Cuál tiene que ser la distancia entre la lente y la película para que esta quede enfocada en la pantalla? Haz el diagrama de rayos correspondiente.",
+      "solution_source": "(a) \\(\\dfrac{y'}y=\\dfrac{s'}s=-\\dfrac{2,00}{4,00\\cdot10^{-3}}=-500\\Rightarrow s=-\\dfrac{16,0}{500}=-0,0320\\ \\mathrm{m}\\): a \\(3,20\\ \\mathrm{cm}\\) de la lente.\n\\(P=\\dfrac1{f'}=\\dfrac1{s'}-\\dfrac1s=\\dfrac1{16,0}+\\dfrac1{0,0320}=31,3\\ \\mathrm{D}\\).\n\n(b) \\(\\dfrac1s=\\dfrac1{s'}-P=\\dfrac1{0,200}-31,3\\Rightarrow s=-0,0380\\ \\mathrm{m}\\): a \\(3,80\\ \\mathrm{cm}\\) de la lente.\nEl rayo paralelo al eje pasa por \\(F'\\) y el que pasa por el centro no se desvía: se cortan detrás de la lente, y la imagen es real, invertida y mayor.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t16_pau_p_006",
+      "number": 16,
+      "version": 1,
+      "title": "Las gafas de un ojo hipermétrope",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Distancia focal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 70.0,
+          "unit": "cm",
+          "tolerance": 0.7,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Potencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.429,
+          "unit": "D",
+          "tolerance": 0.0143,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "Distancia de la imagen a la lente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 100.0,
+          "unit": "cm",
+          "tolerance": 1.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "y",
+          "label": "Tamaño de la imagen",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 40.0,
+          "unit": "cm",
+          "tolerance": 0.4,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "c",
+          "label": "Características",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Menor, real e invertida"
+            },
+            {
+              "id": "b",
+              "label": "Mayor, real e invertida"
+            },
+            {
+              "id": "c",
+              "label": "Mayor, virtual y derecha"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t16",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "optica",
+        "lentes",
+        "vision"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2024, sèrie 3, problema P5",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; El diagrama de rayos se pregunta con opciones. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular una lente correctora y la imagen de una lente convergente.",
+      "prerequisites": [
+        "T16: Óptica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar como positiva la distancia de una imagen virtual"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un ojo hipermétrope no es capaz de enfocar objetos cercanos en la retina, sino que los enfoca detrás de esta, y por eso los ve borrosos. Anna no es capaz de enfocar bien los objetos que están a menos de \\(70\\ \\mathrm{cm}\\) y necesita unas gafas con lentes convergentes para leer.\n\n(a) Anna normalmente sitúa el libro a \\(35\\ \\mathrm{cm}\\) y la imagen creada por la lente tiene que estar a \\(70\\ \\mathrm{cm}\\) para que la pueda enfocar correctamente. Calcula la distancia focal de la lente correctora y su potencia.\n\n(b) Calcula dónde se formará la imagen de un objeto de \\(10\\ \\mathrm{cm}\\) de altura situado a \\(25\\ \\mathrm{cm}\\) delante de una lente convergente de \\(20\\ \\mathrm{cm}\\) de distancia focal. Calcula, también, el tamaño de la imagen y menciona sus características (mayor o menor, real o virtual, derecha o invertida). Dibuja el diagrama de rayos con la lente, el objeto y la imagen.",
+      "solution_source": "(a) La imagen tiene que ser virtual, en el mismo lado que el libro: \\(s=\\)\\(-35\\ \\mathrm{cm}\\) y \\(s'=\\)\\(-70\\ \\mathrm{cm}\\).\n\\(\\dfrac1{f'}=\\dfrac1{s'}-\\dfrac1s=-\\dfrac1{70}+\\dfrac1{35}\\Rightarrow f'=\\)\\(70\\ \\mathrm{cm}\\) y \\(P=\\dfrac1{0,70}=1,43\\ \\mathrm{D}\\).\n\n(b) \\(\\dfrac1{s'}=\\dfrac1{20}-\\dfrac1{25}\\Rightarrow s'=\\)\\(100\\ \\mathrm{cm}\\), al otro lado de la lente. \\(y'=y\\dfrac{s'}s=10\\cdot\\dfrac{100}{-25}=\\)\\(-40\\ \\mathrm{cm}\\).\nMide \\(40\\ \\mathrm{cm}\\) y es mayor, real e invertida.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
