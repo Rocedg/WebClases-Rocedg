@@ -378,6 +378,21 @@ for name,value,shown,tol in [
     ('annihilation photon',9.11e-31*9e16,8.2e-14,.005e-14), ('annihilation MeV',9.11e-31*9e16/1.602e-13,.512,.0005), ('annihilation wavelength',HC/(9.11e-31*9e16),2.43e-12,.005e-12),
 ]: check('T15',name,value,shown,tol)
 
+asin = lambda x: math.degrees(math.asin(x))
+image = lambda s,f: 1/(1/f+1/s)
+mirror = lambda s,f: 1/(1/f-1/s)
+fibre = 90-asin(1.46/1.48)
+for name,value,shown,tol in [
+    ('snell sine',sin(40)/1.33,.483,.0005), ('snell angle',asin(sin(40)/1.33),28.9,.05), ('water speed',3e8/1.33,2.26e8,.005e8), ('water wavelength',600/1.33,451,.5),
+    ('water critical',asin(1/1.33),48.8,.05), ('glass critical',asin(1/1.5),41.8,.05), ('fibre critical',90-fibre,80.6,.05), ('fibre axis',fibre,9.43,.005),
+    ('fibre sine',1.48*sin(fibre),.242,.0005), ('fibre entry',asin(1.48*sin(fibre)),14.0,.05),
+    ('red ray',asin(sin(50)/1.51),30.49,.005), ('violet ray',asin(sin(50)/1.53),30.05,.005), ('dispersion',asin(sin(50)/1.51)-asin(sin(50)/1.53),.44,.005),
+    ('fringes',6.33e-7*1.5/2e-4,4.75e-3,.005e-3), ('lens 15 cm',image(-15,10),30,1e-9), ('lens 15 cm A',image(-15,10)/-15,-2,1e-9),
+    ('lens 6 cm',image(-6,10),-15,1e-9), ('lens 6 cm A',image(-6,10)/-6,2.5,1e-9), ('diverging',image(-15,-10),-6,1e-9), ('diverging A',image(-15,-10)/-15,.4,1e-9),
+    ('concave',mirror(-30,-20),-60,1e-9), ('concave A',-mirror(-30,-20)/-30,-2,1e-9), ('convex',mirror(-30,20),12,1e-9), ('convex A',-mirror(-30,20)/-30,.4,1e-9),
+    ('myopia',1/-.5,-2,1e-9), ('hyperopia',1/-1-1/-.25,3,1e-9), ('magnifier',25/5,5,1e-9),
+]: check('T16',name,value,shown,tol)
+
 OUTPUT.write_text(json.dumps(checks,indent=2),encoding='utf8')
 failed=[c for c in checks if not c['passed']]
 print(f'{len(checks)} numerical checks; {len(failed)} failures')

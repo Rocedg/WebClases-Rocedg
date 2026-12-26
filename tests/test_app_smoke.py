@@ -131,3 +131,4 @@ def test_topics_page_lists_t0_lesson_after_login():
     assert b"/lesson/T13-relatividad" in response.data
     assert b"/lesson/T14-fisica-cuantica" in response.data
     assert b"/lesson/T15-nuclear-y-particulas" in response.data
+    assert b"/lesson/T16-optica" in response.data

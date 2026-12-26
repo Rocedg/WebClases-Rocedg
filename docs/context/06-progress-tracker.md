@@ -191,3 +191,4 @@ Content review and consolidation on `main` (as of 2026-11-22). T0 is active (125
 - 2026-12-26: Added T13 Relatividad especial v0.1 (5 pages, `y2`, not reviewed by the teacher yet), same template as T7, with its results in `check_lesson_numbers.py`.
 - 2026-12-26: Added T14 Física cuántica v0.1 (5 pages, `y2`, not reviewed by the teacher yet), same template as T7, with its results in `check_lesson_numbers.py`.
 - 2026-12-26: Added T15 Física nuclear y de partículas v0.1 (6 pages, `y2`, not reviewed by the teacher yet), same template as T7, with its results in `check_lesson_numbers.py`.
+- 2026-12-26: Added T16 Óptica v0.1 (6 pages, `y2`, not reviewed by the teacher yet), same template as T7, with its results in `check_lesson_numbers.py`.
