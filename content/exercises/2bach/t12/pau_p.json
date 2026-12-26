@@ -1,0 +1,396 @@
+{
+  "exercises": [
+    {
+      "id": "t12_pau_p_001",
+      "number": 11,
+      "version": 1,
+      "title": "Ondas de radio en un receptor",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "b",
+          "label": "Amplitud del campo magnético",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.333e-10,
+          "unit": "T",
+          "tolerance": 2.33e-12,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.0,
+          "unit": "m",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "o",
+          "label": "Orientación",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Los dos campos son paralelos y perpendiculares a la propagación."
+            },
+            {
+              "id": "b",
+              "label": "El campo eléctrico va en la dirección de propagación."
+            },
+            {
+              "id": "c",
+              "label": "Los dos campos y la dirección de propagación son perpendiculares entre sí."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "e",
+          "label": "Campo eléctrico en el receptor (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(E=0,070\\cos(10^8\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(E=2,33\\cdot10^{-10}\\cos(2\\pi\\cdot10^8\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(E=0,070\\cos(2\\pi\\cdot10^8\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "m",
+          "label": "Campo magnético en el receptor (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(B=2,33\\cdot10^{-10}\\cos(2\\pi\\cdot10^8\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(B=2,33\\cdot10^{-10}\\cos(10^8\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(B=2,10\\cdot10^{7}\\cos(2\\pi\\cdot10^8\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t12",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "electromagneticas",
+        "ondas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2010, sèrie 5, problema P4 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; Se fija la fase inicial en el receptor. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar los campos eléctrico y magnético de una onda electromagnética.",
+      "prerequisites": [
+        "T12: Ondas electromagnéticas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "multiplicar por c en lugar de dividir"
+      ],
+      "parts_count": 2,
+      "statement_source": "La amplitud máxima del campo eléctrico de las ondas de radio, de una frecuencia de \\(100\\ \\mathrm{MHz}\\), que recibe un receptor de radio tiene un valor de \\(0,070\\ \\mathrm{N/C}\\).\nDato: \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m/s}\\).\n\n(a) Calcula el valor de la amplitud máxima del campo magnético que recibe el receptor de radio y la longitud de onda de estas ondas de radio. Haz un dibujo en que se vea la orientación relativa de los dos campos entre sí y respecto de la dirección de propagación de la onda electromagnética.\n\n(b) Escribe la ecuación del campo eléctrico y la del campo magnético que recibe el receptor de radio, suponiendo que en el receptor (\\(x=0\\)) los dos campos son máximos en \\(t=0\\).",
+      "solution_source": "(a) \\(B_0=\\dfrac{E_0}c=2,33\\cdot10^{-10}\\ \\mathrm{T}\\) y \\(\\lambda=\\dfrac cf=\\)\\(3,00\\ \\mathrm{m}\\).\n\\(\\vec E\\) y \\(\\vec B\\) son perpendiculares entre sí y a la dirección de propagación, y oscilan en fase.\n\n(b) \\(\\omega=2\\pi f=2\\pi\\cdot10^8\\ \\mathrm{rad/s}\\). En el receptor, \\(E=0,070\\cos(2\\pi\\cdot10^8\\,t)\\) y \\(B=2,33\\cdot10^{-10}\\cos(2\\pi\\cdot10^8\\,t)\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t12_pau_p_002",
+      "number": 12,
+      "version": 1,
+      "title": "La luz de un láser dentro de un vidrio",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Longitud de onda en el vidrio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.236e-07,
+          "unit": "m",
+          "tolerance": 5.24e-09,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad en el vidrio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 200000000.0,
+          "unit": "m/s",
+          "tolerance": 2000000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n",
+          "label": "Índice de refracción",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5,
+          "unit": "",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l0",
+          "label": "Longitud de onda en el vacío",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.854e-07,
+          "unit": "m",
+          "tolerance": 7.85e-09,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "Dirección de propagación",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Eje x, sentido negativo"
+            },
+            {
+              "id": "b",
+              "label": "Eje x, sentido positivo"
+            },
+            {
+              "id": "c",
+              "label": "Eje z, sentido positivo"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "b",
+          "label": "El campo magnético oscila en...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el eje z."
+            },
+            {
+              "id": "b",
+              "label": "el eje y."
+            },
+            {
+              "id": "c",
+              "label": "el eje x."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t12",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "electromagneticas",
+        "refraccion"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2020, sèrie 3, problema P7",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener los datos de una onda electromagnética a partir de su ecuación.",
+      "prerequisites": [
+        "T12: Ondas electromagnéticas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "calcular n como v/c"
+      ],
+      "parts_count": 2,
+      "statement_source": "El campo eléctrico de un haz de luz emitido por un láser cuando pasa a través de un vidrio lo podemos expresar con la ecuación \\(\\vec E(x,t)=28\\cos(2,4\\cdot10^{15}\\,t-1,2\\cdot10^{7}\\,x)\\,\\vec k\\), todo en unidades del sistema internacional.\nDato: \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\).\n\n(a) Determina la longitud de onda y la velocidad de la onda electromagnética dentro de este vidrio. ¿Cuánto vale el índice de refracción de este vidrio? Cuando la luz cambia de medio, la frecuencia de la onda electromagnética no cambia. ¿Cuál es la longitud de onda cuando este haz de luz viaja por el vacío?\n\n(b) ¿Cuál es la dirección de propagación de esta onda? ¿En qué eje oscila el campo magnético? Justifica la respuesta.",
+      "solution_source": "(a) \\(\\lambda=\\dfrac{2\\pi}k=5,24\\cdot10^{-7}\\ \\mathrm{m}\\), \\(v=\\dfrac\\omega k=\\)\\(2,00\\cdot10^{8}\\ \\mathrm{m/s}\\) y \\(n=\\dfrac cv=1,50\\).\nEn el vacío, con la misma frecuencia, \\(\\lambda_0=n\\lambda=7,85\\cdot10^{-7}\\ \\mathrm{m}\\).\n\n(b) Los términos en \\(t\\) y en \\(x\\) tienen signos contrarios: se propaga en el sentido positivo del eje \\(x\\). El campo eléctrico oscila en el eje \\(z\\), y el magnético es perpendicular a él y a la propagación: oscila en el eje \\(y\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t12_pau_p_003",
+      "number": 13,
+      "version": 1,
+      "title": "Una antena de telefonía móvil",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "n",
+          "label": "Fotones emitidos en un minuto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.028e+26,
+          "unit": "",
+          "tolerance": 4.03e+24,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Energía de un fotón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.719e-06,
+          "unit": "eV",
+          "tolerance": 3.72e-08,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "¿Hay efecto fotoeléctrico?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Sí, porque la antena emite muchos fotones por segundo."
+            },
+            {
+              "id": "b",
+              "label": "Sí, si el metal está bastante cerca."
+            },
+            {
+              "id": "c",
+              "label": "No: cada fotón tiene mucha menos energía que la de extracción."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "p",
+          "label": "Con 8 W...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "sigue sin haber efecto fotoeléctrico."
+            },
+            {
+              "id": "b",
+              "label": "empieza a haber efecto fotoeléctrico."
+            },
+            {
+              "id": "c",
+              "label": "los electrones salen con el doble de energía."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t12",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "electromagneticas",
+        "fotones",
+        "fotoelectrico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2011, sèrie 1, problema P4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Contar fotones y relacionar su energía con el efecto fotoeléctrico.",
+      "prerequisites": [
+        "T12: Ondas electromagnéticas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que más potencia significa fotones con más energía"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una antena de telefonía móvil instalada en la azotea de un edificio emite ondas electromagnéticas de \\(900\\ \\mathrm{MHz}\\) de frecuencia con una potencia de \\(4\\ \\mathrm{W}\\).\nDatos: \\(h=\\)\\(6,62\\cdot10^{-34}\\ \\mathrm{J\\,s}\\); \\(1\\ \\mathrm{eV}\\) \\(=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{J}\\).\n\n(a) Calcula cuántos fotones emite la antena en un minuto.\n\n(b) Valora si los fotones que emite la antena pueden producir efecto fotoeléctrico en un metal que está cerca, teniendo en cuenta que la energía de extracción mínima de los electrones del metal es \\(4,1\\ \\mathrm{eV}\\). Si la antena emite con una potencia de \\(8\\ \\mathrm{W}\\), ¿cómo variará el efecto fotoeléctrico que se pueda producir en el metal?",
+      "solution_source": "(a) Un fotón tiene \\(E=hf=5,96\\cdot10^{-25}\\ \\mathrm{J}\\). En un minuto la antena emite \\(4\\cdot60=\\)\\(240\\ \\mathrm{J}\\): \\(N=\\dfrac{240}{5,96e-25}=4,03\\cdot10^{26}\\) fotones.\n\n(b) \\(E=3,72\\cdot10^{-6}\\ \\mathrm{eV}\\), un millón de veces menos que \\(4,1\\ \\mathrm{eV}\\): no se arranca ningún electrón.\nCon \\(8\\ \\mathrm{W}\\) se emite el doble de fotones, pero cada uno tiene la misma energía: sigue sin haber efecto fotoeléctrico.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
