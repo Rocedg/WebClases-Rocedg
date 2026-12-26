@@ -1,4 +1,4 @@
-"""Checks for the PAU-based blocks (pau_p.json = problemas, pau_q.json = cuestiones) of 1.º."""
+"""Checks for the PAU-based blocks (pau_p.json = problemas, pau_q.json = cuestiones) of 1.º and 2.º."""
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET

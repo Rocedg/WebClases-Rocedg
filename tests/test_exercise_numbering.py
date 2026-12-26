@@ -12,3 +12,14 @@ def test_every_first_year_topic_is_numbered_from_1_in_catalogue_order():
         expected = list(range(1, len(visible) + 1))
         assert [e.get("number") for e in visible] == expected, topic
         assert [exercise_number(e) for e in visible] == expected, topic
+
+
+def test_second_year_topics_follow_first_year_and_number_pau_from_11():
+    """Numbers 1-10 of each 2.º topic are reserved for non-PAU exercises."""
+    exercises = load_exercise_catalogue()["exercises"]
+    assert list(dict.fromkeys(e["topic"] for e in exercises)) == [f"t{n}" for n in range(17)]
+    for topic in (f"t{n}" for n in range(7, 17)):
+        numbers = [
+            e["number"] for e in exercises if e["topic"] == topic and e["family"] in {"pau_p", "pau_q"}
+        ]
+        assert numbers == list(range(11, 11 + len(numbers))), topic
