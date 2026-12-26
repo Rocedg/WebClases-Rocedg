@@ -302,6 +302,18 @@ for name,value,shown,tol in [
     ('floating wire',.0981/.05,1.96,.005), ('solenoid',MU0*500/.25*2,5.03e-3,.005e-3),
 ]: check('T10',name,value,shown,tol)
 
+coil_s = math.pi*.04**2
+for name,value,shown,tol in [
+    ('loop flux',.3*.01,3e-3,1e-12), ('tilted loop flux',.3*.01*cos(60),1.5e-3,1e-12),
+    ('coil area',coil_s,5.03e-3,.005e-3), ('coil emf',200*coil_s*.4/.08,5.03,.005), ('coil current',200*coil_s*.4/.08/10,.503,.0005),
+    ('varying field emf',2*100*.04*.05*3,1.2,1e-10), ('rod emf',.4*.25*3,.3,1e-10), ('rod current',.3/.6,.5,1e-10),
+    ('rod force',.5*.25*.4,.05,1e-10), ('rod power',.05*3-.5**2*.6,0,1e-10), ('crossing emf',.5*.1*2,.1,1e-10),
+    ('crossing energy',.5**2*.2*2*.1/2,5e-3,1e-10), ('alternator omega',100*math.pi,314,.5),
+    ('alternator emf',100*.25*.02*100*math.pi,157,.5), ('alternator double',100*.25*.02*200*math.pi,314,.5),
+    ('mains peak',230*sqrt(2),325,.5), ('charger turns',920*12/230,48,1e-10), ('charger I1',36/230,.157,.0005),
+    ('line loss 1 kV',100**2*2/1e5,.2,1e-10), ('line loss 20 kV',5**2*2/1e5,.0005,1e-10),
+]: check('T11',name,value,shown,tol)
+
 OUTPUT.write_text(json.dumps(checks,indent=2),encoding='utf8')
 failed=[c for c in checks if not c['passed']]
 print(f'{len(checks)} numerical checks; {len(failed)} failures')

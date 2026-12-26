@@ -186,3 +186,4 @@ Content review and consolidation on `main` (as of 2026-11-22). T0 is active (125
 - 2026-12-26: Added T8 Movimiento armónico simple y ondas v0.1 (8 pages, `y2`, not reviewed by the teacher yet), same template as T7, with its results in `check_lesson_numbers.py`.
 - 2026-12-26: Added T9 Sonido v0.1 (6 pages, `y2`, not reviewed by the teacher yet), same template as T7, with its results in `check_lesson_numbers.py`.
 - 2026-12-26: Added T10 Campo eléctrico y magnético v0.1 (8 pages, `y2`, not reviewed by the teacher yet), same template as T7, with its results in `check_lesson_numbers.py`.
+- 2026-12-26: Added T11 Inducción electromagnética v0.1 (5 pages, `y2`, not reviewed by the teacher yet), same template as T7, with its results in `check_lesson_numbers.py`.
