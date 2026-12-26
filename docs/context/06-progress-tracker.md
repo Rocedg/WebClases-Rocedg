@@ -1,8 +1,13 @@
 # Progress Tracker
 
+## 2026-12-26
+
+- Remaining 48 T6 exercises (`t6_s_*`, `t6_x_*`, `t6_c_*`, `t6_a_*`) rewritten in the style of the impulse block: full statements, step-by-step solutions, one different diagram each, `version: 2`. IDs, numbers and `draft` status unchanged.
+- `scripts/validate_t6_math.py` now covers the five blocks (217 fields, vectors included).
+
 ## 2026-12-25
 
-- T6 impulse block (`t6_i_001`–`t6_i_012`) rewritten after the T6 audit: full statements, step-by-step solutions, 12 different diagrams, `version: 2`. Difficulty scale (Edgar, 2026-12-25): 1 guided, 2 PAU short question, 3 PAU problem, 4 beyond PAU, 5 beyond the lesson. The other 48 T6 exercises are pending his review of this block.
+- T6 impulse block (`t6_i_001`–`t6_i_012`) rewritten after the T6 audit: full statements, step-by-step solutions, 12 different diagrams, `version: 2`. Difficulty scale (Edgar, 2026-12-25): 1 guided, 2 PAU short question, 3 PAU problem, 4 beyond PAU, 5 beyond the lesson.
 - Added `scripts/validate_t6_math.py`; add each block to `REWRITTEN_BLOCKS` when it is rewritten.
 
 ## 2026-10-12
