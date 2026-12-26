@@ -3,694 +3,1045 @@
     {
       "id": "t4_c_001",
       "number": 29,
-      "version": 1,
-      "title": "Coche 1000 kg, curva plana",
+      "version": 2,
+      "title": "¿Qué fuerza hace girar el coche?",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
       "block": "Curvas planas y peraltadas",
       "family": "c",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 12,
+      "difficulty": 1,
+      "estimated_minutes": 9,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "rozamiento_requerido",
-          "label": "Rozamiento requerido",
-          "type": "numeric",
+          "id": "fuerza",
+          "label": "Fuerza dirigida hacia el centro",
+          "type": "single_choice",
           "required": true,
-          "expected_value": 2000.0,
-          "unit": "N",
-          "tolerance": 10.0,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "options": [
+            {
+              "id": "motor",
+              "label": "La fuerza del motor"
+            },
+            {
+              "id": "roz",
+              "label": "El rozamiento del asfalto sobre los neumáticos"
+            },
+            {
+              "id": "normal",
+              "label": "La normal"
+            }
+          ],
+          "correct_option_id": "roz",
+          "part": "a"
         },
         {
-          "id": "s_min",
-          "label": "μ s,min",
+          "id": "ac",
+          "label": "Aceleración centrípeta",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.204,
-          "unit": "m",
-          "tolerance": 0.01,
+          "expected_value": 2,
+          "unit": "m/s²",
+          "tolerance": 0.02,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "b"
+        },
+        {
+          "id": "f",
+          "label": "Fuerza necesaria",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2000,
+          "unit": "N",
+          "tolerance": 20.0,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "fmax",
+          "label": "Rozamiento máximo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4905.0,
+          "unit": "N",
+          "tolerance": 49.0,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "d"
+        },
+        {
+          "id": "derrapa",
+          "label": "¿Derrapa?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "si",
+              "label": "Sí"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "correct_option_id": "no",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_c_001.svg",
-          "alt": "Vista superior y DCL lateral."
+          "alt": "Vista superior de un coche en una curva de 50 m de radio, con la velocidad tangente a la curva y el centro marcado."
         }
       ],
       "tags": [
         "t4",
         "c",
-        "comprension",
-        "diagrama",
-        "original"
+        "curvas"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Curvas planas y peraltadas: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Identificar el rozamiento como la fuerza centrípeta en una curva plana.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Curvas planas y peraltadas"
+        "T2: aceleración centrípeta",
+        "T4: rozamiento estático"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Guiado: el enunciado explica qué se busca y qué fórmula usar.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia c"
+        "Inventar una fuerza centrípeta aparte",
+        "Pensar que el rozamiento va en contra de la velocidad"
       ],
-      "parts_count": 2,
-      "statement_source": "Coche \\(1000 kg\\), curva plana \\(r=50 m\\), \\(v=10 m/s\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Rozamiento requerido.\n(b) Calcula: μ s,min.",
-      "solution_source": "Rozamiento requerido \\(2000 N\\); \\(μ_s,min=0,204\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_c_002",
-      "number": 30,
-      "version": 1,
-      "title": "Velocidad máxima en curva plana",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Curvas planas y peraltadas",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "v_max",
-          "label": "v max",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 19.8,
-          "unit": "m/s",
-          "tolerance": 0.099,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_c_002.svg",
-          "alt": "Curva y vector radial."
-        }
-      ],
-      "tags": [
-        "t4",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Curvas planas y peraltadas: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Curvas planas y peraltadas"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 1,
-      "statement_source": "Velocidad máxima en curva plana \\(r=80 m\\), \\(μ_s=0,5\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: v max.",
-      "solution_source": "\\(v_max=19,8 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_c_003",
-      "number": 31,
-      "version": 1,
-      "title": "Lluvia reduce μ_s de 0,6 a 0,3",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Curvas planas y peraltadas",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "0_5",
-          "label": "√0,5",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 0.707,
-          "unit": "",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_c_003.svg",
-          "alt": "Dos arcos con zonas seca/mojada."
-        }
-      ],
-      "tags": [
-        "t4",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Curvas planas y peraltadas: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Curvas planas y peraltadas"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 1,
-      "statement_source": "Lluvia reduce \\(μ_s\\) de \\(0,6\\) a \\(0,3\\).\n\n(a) Calcula: √0,5.",
-      "solution_source": "Razón de velocidades máximas \\(√0,5=0,707\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_c_004",
-      "number": 32,
-      "version": 1,
-      "title": "Curva peraltada sin rozamiento",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Curvas planas y peraltadas",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "rapidez",
-          "label": "Rapidez",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 14.4,
-          "unit": "m/s",
-          "tolerance": 0.07200000000000001,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_c_004.svg",
-          "alt": "Sección transversal y componentes de N."
-        }
-      ],
-      "tags": [
-        "t4",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Curvas planas y peraltadas: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Curvas planas y peraltadas"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 1,
-      "statement_source": "Curva peraltada sin rozamiento \\(r=100 m\\), \\(θ=12°\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Rapidez.",
-      "solution_source": "\\(v=14,4 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_c_005",
-      "number": 33,
-      "version": 1,
-      "title": "Hallar peralte para",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Curvas planas y peraltadas",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "respuesta",
-          "label": "θ",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 18.8,
-          "unit": "°",
-          "tolerance": 0.2,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_c_005.svg",
-          "alt": "Triángulo de la carretera."
-        }
-      ],
-      "tags": [
-        "t4",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Curvas planas y peraltadas: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Curvas planas y peraltadas"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 1,
-      "statement_source": "Hallar peralte para \\(v=20 m/s\\), \\(r=120 m\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: θ.",
-      "solution_source": "\\(θ=18,8°\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_c_006",
-      "number": 34,
-      "version": 1,
-      "title": "Elegir sentido del rozamiento si velocidad es menor que la de diseño",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Curvas planas y peraltadas",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "concepto_1",
-          "label": "Sentido",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "hacia_arriba",
-              "label": "Hacia arriba"
-            },
-            {
-              "id": "hacia_abajo",
-              "label": "Hacia abajo"
-            },
-            {
-              "id": "sin_direccion_preferente",
-              "label": "Sin dirección preferente"
-            }
-          ],
-          "correct_option_id": "hacia_arriba",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_c_006.svg",
-          "alt": "Tres DCL candidatos."
-        }
-      ],
-      "tags": [
-        "t4",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Curvas planas y peraltadas: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Curvas planas y peraltadas"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 1,
-      "statement_source": "Elegir sentido del rozamiento si velocidad es menor que la de diseño.\n\n(a) Selecciona: Sentido.",
-      "solution_source": "Selección: hacia arriba del peralte.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_c_007",
-      "number": 35,
-      "version": 1,
-      "title": "Elegir sentido si velocidad es mayor que diseño",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Curvas planas y peraltadas",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "concepto_1",
-          "label": "Sentido",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "hacia_arriba",
-              "label": "Hacia arriba"
-            },
-            {
-              "id": "hacia_abajo",
-              "label": "Hacia abajo"
-            },
-            {
-              "id": "sin_direccion_preferente",
-              "label": "Sin dirección preferente"
-            }
-          ],
-          "correct_option_id": "hacia_abajo",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_c_007.svg",
-          "alt": "Continuación del anterior."
-        }
-      ],
-      "tags": [
-        "t4",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Curvas planas y peraltadas: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Curvas planas y peraltadas"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 1,
-      "statement_source": "Elegir sentido si velocidad es mayor que diseño.\n\n(a) Selecciona: Sentido.",
-      "solution_source": "Selección: hacia abajo del peralte.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_c_008",
-      "number": 36,
-      "version": 1,
-      "title": "Ciclista inclinado en curva plana",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Curvas planas y peraltadas",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "respuesta",
-          "label": "φ",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 18.1,
-          "unit": "°",
-          "tolerance": 0.2,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_c_008.svg",
-          "alt": "Bicicleta y resultante de contacto."
-        }
-      ],
-      "tags": [
-        "t4",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Curvas planas y peraltadas: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Curvas planas y peraltadas"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 1,
-      "statement_source": "Ciclista inclinado en curva plana, \\(v=8\\), \\(r=20\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: φ.",
-      "solution_source": "\\(tanφ=v²/(rg)\\); \\(φ=18,1°\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_c_009",
-      "number": 37,
-      "version": 1,
-      "title": "Curva con rapidez variable",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Curvas planas y peraltadas",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 15,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "razon",
-          "label": "Razón",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 4.0,
-          "unit": "",
-          "tolerance": 0.02,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_c_009.svg",
-          "alt": "F_r(v) con distractores."
-        }
-      ],
-      "tags": [
-        "t4",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Curvas planas y peraltadas: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Curvas planas y peraltadas"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 1,
-      "statement_source": "Curva con rapidez variable: comparar fuerza radial en \\(v\\) y \\(2v\\).\n\n(a) Calcula: Razón.",
-      "solution_source": "Razón \\(4\\); gráfica cuadrática seleccionada.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 4,
+      "statement_source": "Un coche de \\(1000\\,\\mathrm{kg}\\) toma una curva plana de \\(50\\,\\mathrm{m}\\) de radio a \\(10\\,\\mathrm{m/s}\\), con velocidad de módulo constante. Entre los neumáticos y el asfalto, \\(\\mu_s=0{,}50\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nPara girar, el coche necesita una aceleración hacia el centro de la curva, \\(v^2/R\\). Alguna fuerza real tiene que producirla.\n\n(a) ¿Qué fuerza empuja el coche hacia el centro? Pista: el peso y la normal son verticales.\n(b) Calcula la aceleración centrípeta.\n(c) Calcula la fuerza necesaria. Pista: segunda ley de Newton, \\(F=ma\\).\n(d) Calcula la fuerza máxima que puede dar el rozamiento, \\(\\mu_sN\\), y decide si el coche derrapa.",
+      "solution_source": "(a) El rozamiento estático entre los neumáticos y el asfalto. Es la única fuerza horizontal. Es estático porque las ruedas no resbalan de lado.\n(b) \\(a_c=\\dfrac{v^2}{R}=\\dfrac{10^2}{50}=2{,}00\\,\\mathrm{m/s^2}\\).\n(c) \\(f_s=ma_c=1000\\cdot2=2000\\,\\mathrm{N}\\), hacia el centro.\n(d) \\(f_{s,\\mathrm{máx}}=0{,}50\\cdot1000\\cdot9{,}81\\) \\(=4905\\,\\mathrm{N}\\). Se necesitan \\(2000\\,\\mathrm{N}\\), menos del máximo: no derrapa.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t4_c_010",
-      "number": 38,
-      "version": 1,
-      "title": "Auditar “normal + peso + centrípeta = ma”",
+      "number": 30,
+      "version": 2,
+      "title": "La fuerza que sobra",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
       "block": "Curvas planas y peraltadas",
       "family": "c",
       "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 15,
+      "difficulty": 1,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "concepto_1",
-          "label": "Dirección vectorial",
+          "id": "borrar",
+          "label": "Fuerza que sobra",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "radial_hacia_el_centro",
-              "label": "Radial hacia el centro"
+              "id": "p",
+              "label": "El peso"
             },
             {
-              "id": "tangente",
-              "label": "Tangente"
+              "id": "nn",
+              "label": "La normal"
             },
             {
-              "id": "radial_hacia_fuera",
-              "label": "Radial hacia fuera"
+              "id": "f",
+              "label": "El rozamiento"
+            },
+            {
+              "id": "fc",
+              "label": "La «fuerza centrípeta»"
             }
           ],
-          "correct_option_id": "radial_hacia_el_centro",
+          "correct_option_id": "fc",
           "part": "a"
+        },
+        {
+          "id": "suma",
+          "label": "La resultante apunta…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "fuera",
+              "label": "hacia fuera de la curva"
+            },
+            {
+              "id": "centro",
+              "label": "hacia el centro de la curva"
+            },
+            {
+              "id": "delante",
+              "label": "hacia delante, como la velocidad"
+            }
+          ],
+          "correct_option_id": "centro",
+          "part": "b"
+        },
+        {
+          "id": "f",
+          "label": "Rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3000,
+          "unit": "N",
+          "tolerance": 30.0,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_c_010.svg",
-          "alt": "DCL erróneo en curva peraltada."
+          "alt": "Coche visto por detrás con cuatro flechas: peso, normal, rozamiento hacia el centro y una supuesta fuerza centrípeta, también hacia el centro."
         }
       ],
       "tags": [
         "t4",
         "c",
-        "comprension",
-        "diagrama",
-        "original"
+        "curvas"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Curvas planas y peraltadas: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Reconocer que la fuerza centrípeta es la resultante y no una fuerza adicional.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Curvas planas y peraltadas"
+        "T2: aceleración centrípeta",
+        "T4: rozamiento estático"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Guiado: el enunciado da el criterio para detectar la fuerza que sobra.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia c"
+        "Sumar la fuerza centrípeta a las demás",
+        "Dibujar una fuerza hacia fuera"
       ],
-      "parts_count": 1,
-      "statement_source": "Auditar “normal + peso + centrípeta = ma”.\n\n(a) Selecciona: Dirección vectorial.",
-      "solution_source": "Eliminar centrípeta; elegir componentes que producen resultante radial.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un coche de \\(800\\,\\mathrm{kg}\\) toma una curva plana de \\(60\\,\\mathrm{m}\\) de radio a \\(15\\,\\mathrm{m/s}\\). Un compañero ha dibujado el coche visto por detrás, con el centro de la curva a la izquierda, y ha puesto cuatro fuerzas: el peso \\(P\\), la normal \\(N\\), el rozamiento \\(f\\) y una «fuerza centrípeta» \\(F_c\\).\n\nRecuerda: cada fuerza de un diagrama la hace algo concreto, como la Tierra o el asfalto. Si no puedes decir quién la hace, no es una fuerza.\n\n(a) ¿Qué fuerza hay que borrar? Pista: pregúntate quién hace cada una.\n(b) ¿Hacia dónde apunta la suma de las fuerzas que quedan? Pista: \\(P\\) y \\(N\\) se compensan.\n(c) Calcula el rozamiento. Pista: es la única fuerza que queda para producir la aceleración \\(v^2/R\\).",
+      "solution_source": "(a) \\(F_c\\). El peso lo hace la Tierra, y la normal y el rozamiento, el asfalto. A \\(F_c\\) no la hace nadie: «centrípeta» es el nombre de la resultante, no una fuerza más.\n(b) Hacia el centro de la curva, porque solo queda el rozamiento.\n(c) \\(f=\\dfrac{mv^2}{R}=\\dfrac{800\\cdot15^2}{60}=3000\\,\\mathrm{N}\\). Con \\(F_c\\) en el diagrama, esta fuerza se contaría dos veces.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_c_002",
+      "number": 31,
+      "version": 2,
+      "title": "La velocidad máxima en una curva",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Curvas planas y peraltadas",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 10,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 19.809088823063014,
+          "unit": "m/s",
+          "tolerance": 0.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "vk",
+          "label": "Velocidad máxima en km/h",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 71.31271976302685,
+          "unit": "km/h",
+          "tolerance": 0.71,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "masa",
+          "label": "Velocidad máxima de la furgoneta",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "menor",
+              "label": "Menor, porque cuesta más girarla"
+            },
+            {
+              "id": "igual",
+              "label": "La misma"
+            },
+            {
+              "id": "mayor",
+              "label": "Mayor, porque tiene más rozamiento"
+            }
+          ],
+          "correct_option_id": "igual",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_c_002.svg",
+          "alt": "Vista superior de una curva de 80 m de radio con un coche y una señal de velocidad de 80."
+        }
+      ],
+      "tags": [
+        "t4",
+        "c",
+        "curvas"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener la velocidad máxima en una curva plana.",
+      "prerequisites": [
+        "T2: aceleración centrípeta",
+        "T4: rozamiento estático"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: una condición límite y su interpretación.",
+      "common_mistakes": [
+        "Usar el coeficiente cinético",
+        "Creer que la masa cambia el resultado"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una carretera tiene una curva plana de \\(80\\,\\mathrm{m}\\) de radio. Con el asfalto seco, el coeficiente de rozamiento estático con los neumáticos es \\(\\mu_s=0{,}50\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad máxima, en \\(\\,\\mathrm{m/s}\\), con la que un coche puede tomar la curva sin derrapar.\n(b) Expresa esa velocidad en \\(\\,\\mathrm{km/h}\\) para decidir si una señal de \\(80\\,\\mathrm{km/h}\\) sería segura.\n(c) ¿Cómo cambia la velocidad máxima para una furgoneta con el doble de masa y los mismos neumáticos?",
+      "solution_source": "(a) El rozamiento estático da la fuerza centrípeta: \\(\\dfrac{mv^2}{R}\\le\\mu_smg\\) \\(\\Rightarrow v_{\\mathrm{máx}}=\\sqrt{\\mu_sgR}\\) \\(=\\sqrt{0{,}50\\cdot9{,}81\\cdot80}=19{,}8\\,\\mathrm{m/s}\\).\n(b) \\(19{,}81\\cdot3{,}6=71{,}3\\,\\mathrm{km/h}\\). Una señal de \\(80\\,\\mathrm{km/h}\\) no sería segura.\n(c) No cambia. La masa se cancela: hace falta el doble de fuerza, pero el rozamiento máximo también es el doble.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_c_003",
+      "number": 32,
+      "version": 2,
+      "title": "La misma curva con lluvia",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Curvas planas y peraltadas",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 11,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "r",
+          "label": "Radio de la curva",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 106.18416581719333,
+          "unit": "m",
+          "tolerance": 1.1,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad máxima con lluvia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 63.63961030678928,
+          "unit": "km/h",
+          "tolerance": 0.64,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "r2",
+          "label": "Radio necesario con lluvia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 212.36833163438666,
+          "unit": "m",
+          "tolerance": 2.1,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_c_003.svg",
+          "alt": "La misma curva dibujada dos veces: con asfalto seco y μs = 0,60, y con lluvia y μs = 0,30."
+        }
+      ],
+      "tags": [
+        "t4",
+        "c",
+        "curvas"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la proporcionalidad entre velocidad máxima, radio y coeficiente.",
+      "prerequisites": [
+        "T2: aceleración centrípeta",
+        "T4: rozamiento estático"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: una relación conocida aplicada a tres incógnitas.",
+      "common_mistakes": [
+        "Reducir la velocidad a la mitad",
+        "No pasar los km/h a m/s"
+      ],
+      "parts_count": 3,
+      "statement_source": "En una curva plana, un coche puede circular como máximo a \\(90\\,\\mathrm{km/h}\\) sin derrapar con el asfalto seco, \\(\\mu_s=0{,}60\\). Cuando llueve, el coeficiente baja a \\(\\mu_s=0{,}30\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el radio de la curva.\n(b) Calcula la velocidad máxima, en \\(\\,\\mathrm{km/h}\\), cuando llueve.\n(c) Calcula el radio que debería tener la curva para poder tomarla a \\(90\\,\\mathrm{km/h}\\) también con lluvia.",
+      "solution_source": "(a) \\(90\\,\\mathrm{km/h}=25\\,\\mathrm{m/s}\\). En el límite, \\(\\dfrac{v^2}{R}=\\mu_sg\\) \\(\\Rightarrow R=\\dfrac{25^2}{0{,}60\\cdot9{,}81}=106\\,\\mathrm{m}\\).\n(b) \\(v_{\\mathrm{máx}}=\\sqrt{\\mu_sgR}\\): con la mitad de \\(\\mu_s\\), la velocidad se multiplica por \\(\\sqrt{0{,}5}=0{,}707\\). \\(v=90\\cdot0{,}707=63{,}6\\,\\mathrm{km/h}\\). No baja a la mitad.\n(c) Con la mitad de rozamiento y la misma velocidad hace falta el doble de radio: \\(R=\\dfrac{25^2}{0{,}30\\cdot9{,}81}=212\\,\\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_c_005",
+      "number": 33,
+      "version": 2,
+      "title": "Diseñar el peralte de una carretera",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Curvas planas y peraltadas",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 10,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "t1",
+          "label": "Ángulo con \\(R=120\\,\\mathrm{m}\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 18.7672128194983,
+          "unit": "°",
+          "tolerance": 0.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "t2",
+          "label": "Ángulo con \\(R=240\\,\\mathrm{m}\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.642179499854102,
+          "unit": "°",
+          "tolerance": 0.12,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "masa",
+          "label": "¿Depende de la masa?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "si",
+              "label": "Sí: un camión necesita más peralte"
+            },
+            {
+              "id": "no",
+              "label": "No: la masa se cancela"
+            }
+          ],
+          "correct_option_id": "no",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_c_005.svg",
+          "alt": "Corte transversal de una calzada inclinada un ángulo θ desconocido, con el coche encima y el centro de la curva a la izquierda."
+        }
+      ],
+      "tags": [
+        "t4",
+        "c",
+        "curvas"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el peralte que permite tomar una curva sin rozamiento.",
+      "prerequisites": [
+        "T2: aceleración centrípeta",
+        "T4: rozamiento estático"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: un sistema de dos ecuaciones que da una única relación.",
+      "common_mistakes": [
+        "Escribir N = mg en una calzada inclinada",
+        "Calcular el seno en lugar de la tangente"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una ingeniera diseña una curva de \\(120\\,\\mathrm{m}\\) de radio. Quiere que un coche a \\(20\\,\\mathrm{m/s}\\) pueda tomarla sin necesitar rozamiento, y para eso inclina la calzada un ángulo \\(\\theta\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el ángulo de peralte necesario.\n(b) Calcula el ángulo si la curva tuviera el doble de radio y se tomara a la misma velocidad.\n(c) ¿El ángulo depende de la masa del vehículo?",
+      "solution_source": "(a) Solo actúan el peso y la normal, perpendicular a la calzada. En vertical, \\(N\\cos\\theta=mg\\); en horizontal, hacia el centro, \\(N\\sin\\theta=\\dfrac{mv^2}{R}\\). Dividiendo, \\(\\tan\\theta=\\dfrac{v^2}{Rg}=\\dfrac{400}{120\\cdot9{,}81}\\) \\(=0{,}340\\) \\(\\Rightarrow\\theta=18{,}8^\\circ\\).\n(b) \\(\\tan\\theta=\\dfrac{400}{240\\cdot9{,}81}=0{,}170\\) \\(\\Rightarrow\\theta=9{,}64^\\circ\\). Una curva más abierta necesita menos peralte.\n(c) No: la masa se cancela al dividir. El mismo peralte sirve para una moto y para un camión.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_c_006",
+      "number": 34,
+      "version": 2,
+      "title": "Más despacio o más deprisa",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Curvas planas y peraltadas",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 10,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad de diseño",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12.558459087999562,
+          "unit": "m/s",
+          "tolerance": 0.13,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "lento",
+          "label": "A 8 m/s, el rozamiento va…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "arriba",
+              "label": "peralte arriba, hacia fuera"
+            },
+            {
+              "id": "abajo",
+              "label": "peralte abajo, hacia el interior"
+            },
+            {
+              "id": "nulo",
+              "label": "no hay rozamiento"
+            }
+          ],
+          "correct_option_id": "arriba",
+          "part": "b"
+        },
+        {
+          "id": "rapido",
+          "label": "A 18 m/s, el rozamiento va…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "arriba",
+              "label": "peralte arriba, hacia fuera"
+            },
+            {
+              "id": "abajo",
+              "label": "peralte abajo, hacia el interior"
+            },
+            {
+              "id": "nulo",
+              "label": "no hay rozamiento"
+            }
+          ],
+          "correct_option_id": "abajo",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_c_006.svg",
+          "alt": "Dos cortes de la misma calzada inclinada 15°, uno con el coche a 8 m/s y otro a 18 m/s, sin dibujar el rozamiento."
+        }
+      ],
+      "tags": [
+        "t4",
+        "c",
+        "curvas"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Decidir el sentido del rozamiento en un peralte según la velocidad.",
+      "prerequisites": [
+        "T2: aceleración centrípeta",
+        "T4: rozamiento estático"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: un cálculo y dos decisiones sobre la tendencia a deslizar.",
+      "common_mistakes": [
+        "Dibujar siempre el rozamiento hacia el centro",
+        "Creer que en un peralte nunca hace falta rozamiento"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una curva de \\(60\\,\\mathrm{m}\\) de radio tiene un peralte de \\(15^\\circ\\). A una velocidad concreta, llamada velocidad de diseño, los coches la toman sin necesitar rozamiento. A cualquier otra velocidad, el rozamiento tiene que ayudar. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad de diseño.\n(b) Un coche toma la curva a \\(8\\,\\mathrm{m/s}\\) sin resbalar. ¿Hacia dónde va el rozamiento sobre él?\n(c) Otro coche la toma a \\(18\\,\\mathrm{m/s}\\) sin resbalar. ¿Hacia dónde va el rozamiento sobre él?",
+      "solution_source": "(a) \\(\\tan\\theta=\\dfrac{v^2}{Rg}\\) \\(\\Rightarrow v=\\sqrt{Rg\\tan15^\\circ}\\) \\(=\\sqrt{60\\cdot9{,}81\\cdot0{,}268}\\) \\(=12{,}6\\,\\mathrm{m/s}\\).\n(b) Va más despacio que la velocidad de diseño. Sin rozamiento, resbalaría hacia abajo, hacia el interior de la curva: el rozamiento va peralte arriba.\n(c) Va más deprisa y necesita más fuerza hacia el centro. Sin rozamiento, se iría hacia fuera, peralte arriba: el rozamiento va peralte abajo.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_c_004",
+      "number": 35,
+      "version": 2,
+      "title": "Una curva peraltada con hielo",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Curvas planas y peraltadas",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "N",
+          "label": "Fuerza normal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12034.993482751124,
+          "unit": "N",
+          "tolerance": 130,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "fc",
+          "label": "Fuerza centrípeta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2502.2158439795003,
+          "unit": "N",
+          "tolerance": 30,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 14.440151903573996,
+          "unit": "m/s",
+          "tolerance": 0.14,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "lento",
+          "label": "Si fuera más despacio…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "igual",
+              "label": "tomaría la curva sin problema"
+            },
+            {
+              "id": "abajo",
+              "label": "resbalaría hacia el interior, peralte abajo"
+            },
+            {
+              "id": "fuera",
+              "label": "se saldría hacia fuera, peralte arriba"
+            }
+          ],
+          "correct_option_id": "abajo",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_c_004.svg",
+          "alt": "Corte transversal de una calzada helada inclinada 12° con un coche de 1200 kg; el centro de la curva está a la izquierda."
+        }
+      ],
+      "tags": [
+        "t4",
+        "c",
+        "curvas"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir las condiciones de una curva peraltada sin rozamiento.",
+      "prerequisites": [
+        "T2: aceleración centrípeta",
+        "T4: rozamiento estático"
+      ],
+      "difficulty_reason": "Problema de nivel PAU: diagrama, dos ejes y razonamiento sobre otra velocidad.",
+      "common_mistakes": [
+        "Tomar la normal igual a mg cos θ, como en una rampa",
+        "Dibujar la fuerza centrípeta como una fuerza más"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un coche de \\(1200\\,\\mathrm{kg}\\) entra en una curva de \\(100\\,\\mathrm{m}\\) de radio, peraltada \\(12^\\circ\\). La calzada está helada y el rozamiento es despreciable. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Dibuja las fuerzas que actúan sobre el coche y calcula la fuerza normal.\n(b) Calcula la fuerza centrípeta y la velocidad a la que el coche puede tomar la curva sin resbalar.\n(c) Razona qué le pasaría al coche si fuera más despacio.",
+      "solution_source": "(a) Actúan el peso, vertical, y la normal, perpendicular a la calzada e inclinada \\(12^\\circ\\) hacia el interior de la curva. El coche no sube ni baja: \\(N\\cos12^\\circ=mg\\) \\(\\Rightarrow N=\\dfrac{1200\\cdot9{,}81}{0{,}978}=12\\,000\\,\\mathrm{N}\\). Es mayor que el peso, \\(11\\,800\\,\\mathrm{N}\\), porque además tiene que hacer girar el coche.\n(b) La fuerza centrípeta es la parte horizontal de la normal: \\(F_c=N\\sin12^\\circ=mg\\tan12^\\circ\\) \\(=2500\\,\\mathrm{N}\\). De \\(F_c=\\dfrac{mv^2}{R}\\), \\(v=\\sqrt{Rg\\tan12^\\circ}=14{,}4\\,\\mathrm{m/s}\\).\n(c) Con menos velocidad haría falta menos fuerza centrípeta, pero la calzada seguiría empujando igual hacia el interior. Sin rozamiento que lo sujete, el coche resbalaría peralte abajo.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_c_008",
+      "number": 36,
+      "version": 2,
+      "title": "El ciclista se inclina",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Curvas planas y peraltadas",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 16,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Fuerza de rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 256,
+          "unit": "N",
+          "tolerance": 2.6,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "mu",
+          "label": "\\(\\mu_s\\) mínimo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.32619775739041795,
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "ang",
+          "label": "Ángulo con la vertical",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 18.066210006475348,
+          "unit": "°",
+          "tolerance": 0.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad máxima con gravilla",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.003570517957251,
+          "unit": "m/s",
+          "tolerance": 0.07,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_c_008.svg",
+          "alt": "Ciclista vista por detrás, inclinada un ángulo φ respecto a la vertical, con el centro de la curva a la izquierda."
+        }
+      ],
+      "tags": [
+        "t4",
+        "c",
+        "curvas"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar la inclinación de una bicicleta con la fuerza del suelo.",
+      "prerequisites": [
+        "T2: aceleración centrípeta",
+        "T4: rozamiento estático"
+      ],
+      "difficulty_reason": "Problema de nivel PAU: rozamiento, composición de fuerzas y caso límite.",
+      "common_mistakes": [
+        "Inclinar también la normal en una calzada plana",
+        "Creer que la inclinación sustituye al rozamiento"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una ciclista toma una curva plana de \\(20\\,\\mathrm{m}\\) de radio a \\(8\\,\\mathrm{m/s}\\). La masa del conjunto, ciclista y bicicleta, es de \\(80\\,\\mathrm{kg}\\). Para no caerse, inclina la bicicleta hasta que la fuerza total que hace el suelo pasa por su centro de masas. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la fuerza de rozamiento y el coeficiente de rozamiento mínimo necesario.\n(b) Calcula el ángulo que forma la bicicleta con la vertical.\n(c) En la curva hay gravilla y \\(\\mu_s=0{,}25\\). Calcula la velocidad máxima a la que puede tomarla.",
+      "solution_source": "(a) El rozamiento es la única fuerza horizontal: \\(f=\\dfrac{mv^2}{R}=\\dfrac{80\\cdot8^2}{20}=256\\,\\mathrm{N}\\). Como \\(N=mg=785\\,\\mathrm{N}\\), hace falta \\(\\mu_s\\ge\\dfrac{256}{784{,}8}=0{,}326\\).\n(b) El suelo hace dos fuerzas, \\(N\\) vertical y \\(f\\) horizontal. Su suma forma con la vertical un ángulo \\(\\varphi\\) con \\(\\tan\\varphi=\\dfrac{f}{N}=0{,}326\\) \\(\\Rightarrow\\varphi=18{,}1^\\circ\\). La bicicleta se inclina ese ángulo hacia el interior de la curva.\n(c) \\(v_{\\mathrm{máx}}=\\sqrt{\\mu_sgR}=\\sqrt{0{,}25\\cdot9{,}81\\cdot20}\\) \\(=7{,}00\\,\\mathrm{m/s}\\). A \\(8\\,\\mathrm{m/s}\\) derraparía.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_c_009",
+      "number": 37,
+      "version": 2,
+      "title": "La moneda en el plato giratorio",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Curvas planas y peraltadas",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "w",
+          "label": "Velocidad angular límite",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.114684741017769,
+          "unit": "rad/s",
+          "tolerance": 0.06,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "rpm",
+          "label": "Revoluciones por minuto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 48.84164153338011,
+          "unit": "rpm",
+          "tolerance": 0.6,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "ac",
+          "label": "Aceleración centrípeta a 5 cm",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.308,
+          "unit": "m/s²",
+          "tolerance": 0.02,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "des",
+          "label": "La moneda a 5 cm…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "si",
+              "label": "también desliza, porque gira igual de rápido"
+            },
+            {
+              "id": "no",
+              "label": "no desliza, porque necesita menos rozamiento"
+            }
+          ],
+          "correct_option_id": "no",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_c_009.svg",
+          "alt": "Vista superior de un plato giratorio con una moneda a 15 cm del eje y otra a 5 cm."
+        }
+      ],
+      "tags": [
+        "t4",
+        "c",
+        "curvas"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar el rozamiento estático como fuerza centrípeta en una plataforma giratoria.",
+      "prerequisites": [
+        "T2: aceleración centrípeta",
+        "T4: rozamiento estático"
+      ],
+      "difficulty_reason": "Problema de nivel PAU: límite de deslizamiento, cambio de unidades y comparación de dos radios.",
+      "common_mistakes": [
+        "No pasar los centímetros a metros",
+        "Pensar que la moneda cercana al eje desliza antes"
+      ],
+      "parts_count": 3,
+      "statement_source": "Colocas una moneda en un plato horizontal que gira, a \\(15\\,\\mathrm{cm}\\) del eje. El plato gira cada vez más rápido, muy poco a poco. Entre la moneda y el plato, \\(\\mu_s=0{,}40\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad angular a la que la moneda empieza a deslizar.\n(b) Exprésala en revoluciones por minuto.\n(c) Otra moneda igual está a \\(5\\,\\mathrm{cm}\\) del eje. Calcula la aceleración centrípeta que tiene en el momento en que desliza la primera y decide si esta también desliza.",
+      "solution_source": "(a) El rozamiento estático mantiene la moneda girando: \\(m\\omega^2r\\le\\mu_smg\\). En el límite, \\(\\omega=\\sqrt{\\dfrac{\\mu_sg}{r}}=\\sqrt{\\dfrac{0{,}40\\cdot9{,}81}{0{,}15}}\\) \\(=5{,}11\\,\\mathrm{rad/s}\\).\n(b) \\(5{,}115\\cdot\\dfrac{60}{2\\pi}=48{,}8\\) revoluciones por minuto.\n(c) Las dos giran con la misma \\(\\omega\\): \\(a_c=\\omega^2r=26{,}16\\cdot0{,}05\\) \\(=1{,}31\\,\\mathrm{m/s^2}\\). El rozamiento puede dar hasta \\(\\mu_sg=3{,}92\\,\\mathrm{m/s^2}\\), así que no desliza. Las monedas más alejadas del eje deslizan antes.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_c_007",
+      "number": 38,
+      "version": 2,
+      "title": "Demasiado rápido para el peralte",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Curvas planas y peraltadas",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "sentido",
+          "label": "El rozamiento va…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "arriba",
+              "label": "peralte arriba, porque va por debajo de la velocidad de diseño"
+            },
+            {
+              "id": "abajo",
+              "label": "peralte abajo, porque va por encima de la velocidad de diseño"
+            },
+            {
+              "id": "nulo",
+              "label": "no hay rozamiento, porque la curva está peraltada"
+            }
+          ],
+          "correct_option_id": "abajo",
+          "part": "a"
+        },
+        {
+          "id": "f",
+          "label": "Fuerza de rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2290.614298989613,
+          "unit": "N",
+          "tolerance": 30,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "N",
+          "label": "Fuerza normal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10769.827581408364,
+          "unit": "N",
+          "tolerance": 110,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "mu",
+          "label": "\\(\\mu_s\\) mínimo con peralte",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.21268811238388188,
+          "tolerance": 0.005,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "mup",
+          "label": "\\(\\mu_s\\) mínimo en curva plana",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.509683995922528,
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_c_007.svg",
+          "alt": "Corte transversal de una calzada inclinada 15° con un coche de 1000 kg a 20 m/s; la aceleración es horizontal, hacia el centro."
+        }
+      ],
+      "tags": [
+        "t4",
+        "c",
+        "curvas"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Resolver una curva peraltada cuando también actúa el rozamiento.",
+      "prerequisites": [
+        "T2: aceleración centrípeta",
+        "T4: rozamiento estático"
+      ],
+      "difficulty_reason": "Difícil: tres fuerzas en un plano inclinado con aceleración horizontal.",
+      "common_mistakes": [
+        "Tomar la normal igual a mg cos θ",
+        "Poner la aceleración paralela a la calzada"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un coche de \\(1000\\,\\mathrm{kg}\\) toma a \\(20\\,\\mathrm{m/s}\\) una curva de \\(80\\,\\mathrm{m}\\) de radio con un peralte de \\(15^\\circ\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Averigua si el coche va por encima o por debajo de la velocidad que no necesita rozamiento y deduce hacia dónde va el rozamiento.\n(b) Calcula la fuerza de rozamiento y la fuerza normal.\n(c) Calcula el coeficiente de rozamiento estático mínimo y compáralo con el que haría falta en una curva plana del mismo radio.",
+      "solution_source": "(a) Sin rozamiento, \\(v_d=\\sqrt{Rg\\tan15^\\circ}=14{,}5\\,\\mathrm{m/s}\\). A \\(20\\,\\mathrm{m/s}\\) va por encima: tiende a irse hacia fuera y el rozamiento va peralte abajo.\n(b) La aceleración, \\(\\dfrac{v^2}{R}=5{,}00\\,\\mathrm{m/s^2}\\), es horizontal. Conviene proyectarla sobre los ejes de la calzada.\nParalelo a la calzada, hacia abajo: \\(mg\\sin15^\\circ+f=m\\dfrac{v^2}{R}\\cos15^\\circ\\) \\(\\Rightarrow f=1000(4{,}83-2{,}54)\\) \\(=2290\\,\\mathrm{N}\\).\nPerpendicular a la calzada: \\(N-mg\\cos15^\\circ=m\\dfrac{v^2}{R}\\sin15^\\circ\\) \\(\\Rightarrow N=1000(9{,}48+1{,}29)\\) \\(=10\\,800\\,\\mathrm{N}\\).\n(c) \\(\\mu_s=\\dfrac{f}{N}=0{,}213\\). En una curva plana haría falta \\(\\dfrac{v^2}{Rg}=0{,}510\\), más del doble.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     }
   ]
 }
