@@ -3,25 +3,25 @@
     {
       "id": "t3_c_001",
       "number": 39,
-      "version": 1,
-      "title": "Piedra 0,5 kg, radio 2 m, rapidez 4 m/s, plano horizontal ideal",
+      "version": 2,
+      "title": "Una piedra atada a una cuerda",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Dinámica circular",
       "family": "c",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 13,
+      "difficulty": 1,
+      "estimated_minutes": 10,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "a_c",
-          "label": "a c",
+          "id": "aceleracion",
+          "label": "Aceleración centrípeta",
           "type": "numeric",
           "required": true,
-          "expected_value": 8.0,
+          "expected_value": 8,
           "unit": "m/s²",
           "tolerance": 0.04,
           "significant_figures": 3,
@@ -29,11 +29,11 @@
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "resultante_radial",
-          "label": "Resultante radial",
+          "id": "fuerza",
+          "label": "Fuerza hacia el centro",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.0,
+          "expected_value": 4,
           "unit": "N",
           "tolerance": 0.02,
           "significant_figures": 3,
@@ -41,32 +41,54 @@
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "concepto_3",
-          "label": "Dirección vectorial",
+          "id": "sentido",
+          "label": "La cuerda tira…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "radial_hacia_el_centro",
-              "label": "Radial hacia el centro"
+              "id": "a",
+              "label": "hacia fuera"
             },
             {
-              "id": "tangente",
-              "label": "Tangente"
+              "id": "b",
+              "label": "según la tangente"
             },
             {
-              "id": "radial_hacia_fuera",
-              "label": "Radial hacia fuera"
+              "id": "c",
+              "label": "hacia el centro"
             }
           ],
-          "correct_option_id": "radial_hacia_el_centro",
+          "correct_option_id": "c",
           "part": "c"
+        },
+        {
+          "id": "rotura",
+          "label": "Si se rompe, la piedra sigue…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "en línea recta alejándose del centro"
+            },
+            {
+              "id": "b",
+              "label": "en línea recta según la tangente"
+            },
+            {
+              "id": "c",
+              "label": "girando un rato más"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_c_001.svg",
-          "alt": "Trayectoria, tangente y radio."
+          "alt": "Vista desde arriba de una piedra que gira en sentido antihorario en un círculo de 2,0 m de radio. La velocidad v es tangente y la tensión T apunta al centro."
         }
       ],
       "tags": [
@@ -79,31 +101,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Dinámica circular: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Relacionar aceleración centrípeta y tensión en un giro horizontal.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Dinámica circular"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Fácil: el enunciado da las fórmulas y explica el origen de la aceleración.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia c"
+        "Añadir una fuerza centrípeta aparte de la tensión",
+        "Pensar que la piedra sale en dirección radial"
       ],
-      "parts_count": 3,
-      "statement_source": "Piedra \\(0,5 kg\\), radio \\(2 m\\), rapidez \\(4 m/s\\), plano horizontal ideal.\n\n(a) Calcula: a c.\n(b) Calcula: Resultante radial.\n(c) Selecciona: Dirección vectorial.",
-      "solution_source": "\\(a_c=8 m/s²\\); resultante radial \\(4 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Una piedra de \\(0{,}50\\,\\mathrm{kg}\\) gira atada a una cuerda sobre una mesa horizontal lisa. Describe un círculo de \\(2{,}0\\,\\mathrm{m}\\) de radio con rapidez constante de \\(4{,}0\\,\\mathrm{m/s}\\). La figura la muestra desde arriba.\n\nAunque la rapidez no cambie, la dirección de la velocidad sí cambia. Eso es una aceleración y apunta al centro.\n\n(a) Calcula la aceleración con \\(a_c=v^2/R\\).\n(b) Calcula la fuerza necesaria con \\(F=ma_c\\).\n(c) Busca quién toca la piedra en horizontal: solo la cuerda. Indica hacia dónde tira de ella.\n(d) Si la cuerda se rompe, deja de haber fuerza horizontal y la velocidad ya no cambia. Indica cómo sigue la piedra.",
+      "solution_source": "(a) \\(a_c=4{,}0^2/2{,}0=8{,}00\\,\\mathrm{m/s^2}\\).\n(b) \\(F=0{,}50\\cdot8{,}00=4{,}00\\,\\mathrm{N}\\).\n(c) Hacia el centro. Esa fuerza es la tensión: no hay otra «fuerza centrípeta» además de ella.\n(d) En línea recta, según la tangente en el punto donde se rompió la cuerda.\n\nLa piedra no sale disparada hacia fuera: conserva la velocidad que llevaba, que era tangente.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_c_002",
       "number": 40,
-      "version": 1,
-      "title": "Elegir DCL correcto de coche en curva plana sin rozamiento modelizado aún",
+      "version": 2,
+      "title": "Una curva peraltada",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
@@ -111,456 +132,20 @@
       "family": "c",
       "subtype": "multi_step",
       "difficulty": 3,
-      "estimated_minutes": 11,
+      "estimated_minutes": 17,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Selección: peso/normal verticales; falta interacción horizontal para curvar"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_c_002.svg",
-          "alt": "Vista superior y lateral coordinadas."
-        }
-      ],
-      "tags": [
-        "t3",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Dinámica circular: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Dinámica circular"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 1,
-      "statement_source": "Elegir DCL correcto de coche en curva plana sin rozamiento modelizado aún.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección: peso/normal verticales; falta interacción horizontal para curvar.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_c_003",
-      "number": 41,
-      "version": 1,
-      "title": "Masa en cuerda horizontal ideal",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Dinámica circular",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "tension",
-          "label": "Tensión",
+          "id": "aceleracion",
+          "label": "Aceleración",
           "type": "numeric",
           "required": true,
-          "expected_value": 9.0,
-          "unit": "N",
-          "tolerance": 0.045,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_c_003.svg",
-          "alt": "Círculo y tensión hacia el centro."
-        }
-      ],
-      "tags": [
-        "t3",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Dinámica circular: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Dinámica circular"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 1,
-      "statement_source": "Masa en cuerda horizontal ideal, \\(m=0,2\\), \\(r=0,8\\), \\(v=6\\).\n\n(a) Calcula: Tensión.",
-      "solution_source": "\\(T=9 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_c_004",
-      "number": 42,
-      "version": 1,
-      "title": "Círculo vertical, punto inferior",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Dinámica circular",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "tension",
-          "label": "Tensión",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 27.8,
-          "unit": "N",
-          "tolerance": 0.139,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_c_004.svg",
-          "alt": "DCL inferior con T y P opuestos."
-        }
-      ],
-      "tags": [
-        "t3",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Dinámica circular: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Dinámica circular"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 1,
-      "statement_source": "Círculo vertical, punto inferior, \\(m=1\\), \\(r=2\\), \\(v=6\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Tensión.",
-      "solution_source": "\\(T=27,8 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_c_005",
-      "number": 43,
-      "version": 1,
-      "title": "Mismo sistema en punto superior",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Dinámica circular",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "tension",
-          "label": "Tensión",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 8.19,
-          "unit": "N",
-          "tolerance": 0.04095,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_c_005.svg",
-          "alt": "DCL superior con ambas fuerzas radiales."
-        }
-      ],
-      "tags": [
-        "t3",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Dinámica circular: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Dinámica circular"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 1,
-      "statement_source": "Mismo sistema en punto superior. Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Tensión.",
-      "solution_source": "\\(T=8,19 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_c_006",
-      "number": 44,
-      "version": 1,
-      "title": "Rapidez mínima para cuerda tensa arriba",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Dinámica circular",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 14,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "v_min",
-          "label": "v min",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 3.84,
-          "unit": "m/s",
-          "tolerance": 0.0192,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "tension",
-          "label": "Tensión",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 0.0,
-          "unit": "m/s",
+          "expected_value": 2.08518,
+          "unit": "m/s²",
           "tolerance": 0.01,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_c_006.svg",
-          "alt": "Caso límite en la cima."
-        }
-      ],
-      "tags": [
-        "t3",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Dinámica circular: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Dinámica circular"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 2,
-      "statement_source": "Rapidez mínima para cuerda tensa arriba, \\(r=1,5 m\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: v min.\n(b) Calcula: Tensión.",
-      "solution_source": "\\(v_min=3,84 m/s\\); \\(T=0\\) en el límite.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_c_007",
-      "number": 45,
-      "version": 1,
-      "title": "Pasajero en curva vertical inferior",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Dinámica circular",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 14,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "normal",
-          "label": "Normal",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 1453.0,
-          "unit": "N",
-          "tolerance": 7.265000000000001,
-          "significant_figures": 3,
           "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "factor_aparente",
-          "label": "Factor aparente",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 2.47,
-          "unit": "N",
-          "tolerance": 0.012350000000000002,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_c_007.svg",
-          "alt": "Asiento y centro de curvatura."
-        }
-      ],
-      "tags": [
-        "t3",
-        "c",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Dinámica circular: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Dinámica circular"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia c"
-      ],
-      "parts_count": 2,
-      "statement_source": "Pasajero en curva vertical inferior, \\(m=60\\), \\(r=10\\), \\(v=12\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Normal.\n(b) Calcula: Factor aparente.",
-      "solution_source": "\\(N=1453 N\\); factor aparente \\(2,47\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_c_008",
-      "number": 46,
-      "version": 1,
-      "title": "Péndulo cónico",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Dinámica circular",
-      "family": "c",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 15,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "tension",
-          "label": "Tensión",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 5.66,
-          "unit": "N",
-          "tolerance": 0.028300000000000002,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "radio",
-          "label": "Radio",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 0.6,
-          "unit": "m",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "b",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
@@ -568,18 +153,683 @@
           "label": "Rapidez",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.84,
+          "expected_value": 28.880304,
           "unit": "m/s",
+          "tolerance": 0.14,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "normal",
+          "label": "Normal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12034.993483,
+          "unit": "N",
+          "tolerance": 60.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "deslizar",
+          "label": "Tendería a deslizarse…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia el centro de la curva"
+            },
+            {
+              "id": "b",
+              "label": "hacia fuera de la curva"
+            },
+            {
+              "id": "c",
+              "label": "no se movería de lado"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_c_002.svg",
+          "alt": "Coche visto por detrás en una curva peraltada 12°. El centro de la curva está a la izquierda, a 400 m en horizontal."
+        }
+      ],
+      "tags": [
+        "t3",
+        "c",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la segunda ley en una curva peraltada sin rozamiento.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Dinámica circular"
+      ],
+      "difficulty_reason": "Problema PAU: movimiento circular con una fuerza oblicua, como los de curvas peraltadas y aviones.",
+      "common_mistakes": [
+        "Descomponer el peso en los ejes del peralte y anular la aceleración perpendicular",
+        "Tomar N = mg cos 12°"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una curva de \\(400\\,\\mathrm{m}\\) de radio está peraltada \\(12^\\circ\\) para que los coches puedan tomarla sin depender del rozamiento. Un coche de \\(1200\\,\\mathrm{kg}\\) la recorre con rapidez constante, sin subir ni bajar por el peralte (ver figura). Supón que no hay rozamiento. Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\n(a) Calcula la aceleración del coche.\n(b) Calcula la rapidez con que debe tomarla.\n(c) Calcula la fuerza normal de la carretera sobre el coche.\n(d) Indica hacia dónde tendería a deslizarse si fuera más deprisa.",
+      "solution_source": "El coche gira en un plano horizontal, así que la aceleración es horizontal. Los ejes convenientes son el vertical y el horizontal, no los del peralte.\n\nVertical: \\(N\\cos12^\\circ=mg\\). Horizontal: \\(N\\,\\mathrm{sen}\\,12^\\circ=ma\\).\n\n(a) Al dividir, \\(a=g\\tan12^\\circ=2{,}09\\,\\mathrm{m/s^2}\\), hacia el centro.\n(b) \\(a=v^2/R\\), luego \\(v=\\sqrt{2{,}085\\cdot400}=28{,}9\\,\\mathrm{m/s}\\), unos \\(104\\,\\mathrm{km/h}\\).\n(c) \\(N=\\dfrac{1200\\cdot9{,}81}{\\cos12^\\circ}=1{,}20\\cdot10^4\\,\\mathrm{N}\\) (12 035 N).\n(d) Hacia fuera de la curva. La componente horizontal de la normal ya no bastaría para curvar tanto la trayectoria.\n\nLa masa no influye en la rapidez: vale lo mismo para una moto que para un camión.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_c_003",
+      "number": 41,
+      "version": 2,
+      "title": "¿Aguantará la cuerda?",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Dinámica circular",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 10,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "aceleracion",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 45,
+          "unit": "m/s²",
+          "tolerance": 0.23,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "tension",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9,
+          "unit": "N",
+          "tolerance": 0.045,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v_max",
+          "label": "Rapidez máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8,
+          "unit": "m/s",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "factor",
+          "label": "Factor de la tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_c_003.svg",
+          "alt": "Disco de 0,20 kg que gira en una mesa lisa alrededor de un clavo, unido a él por una cuerda de 0,80 m, visto desde arriba."
+        }
+      ],
+      "tags": [
+        "t3",
+        "c",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la tensión en un giro horizontal y la rapidez límite.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Dinámica circular"
+      ],
+      "difficulty_reason": "Fácil: el enunciado identifica la fuerza y da la ecuación.",
+      "common_mistakes": [
+        "Olvidar el cuadrado de la rapidez",
+        "Creer que la tensión se duplica con la rapidez"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un disco de \\(0{,}20\\,\\mathrm{kg}\\) gira sobre una mesa horizontal lisa, atado a un clavo con una cuerda de \\(0{,}80\\,\\mathrm{m}\\). Su rapidez es de \\(6{,}0\\,\\mathrm{m/s}\\).\n\nLa cuerda es lo único que tira del disco en horizontal, así que su tensión es la que lo hace girar: \\(T=mv^2/R\\).\n\n(a) Calcula la aceleración, \\(v^2/R\\).\n(b) Calcula la tensión.\n(c) La cuerda se rompe a \\(16\\,\\mathrm{N}\\). Escribe \\(16=mv^2/R\\) y despeja la rapidez máxima.\n(d) La tensión depende de \\(v^2\\). Escribe por cuánto se multiplica la tensión si la rapidez se duplica.",
+      "solution_source": "(a) \\(a_c=6{,}0^2/0{,}80=45{,}0\\,\\mathrm{m/s^2}\\).\n(b) \\(T=0{,}20\\cdot45{,}0=9{,}00\\,\\mathrm{N}\\).\n(c) \\(v=\\sqrt{\\dfrac{16\\cdot0{,}80}{0{,}20}}=8{,}00\\,\\mathrm{m/s}\\).\n(d) Por 4, porque \\(2^2=4\\).\n\nCon \\(6{,}0\\,\\mathrm{m/s}\\) la cuerda aguanta. A \\(12\\,\\mathrm{m/s}\\) necesitaría \\(36\\,\\mathrm{N}\\) y se rompería.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_c_004",
+      "number": 42,
+      "version": 2,
+      "title": "El punto más bajo de la vuelta",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Dinámica circular",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 11,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "aceleracion",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 18,
+          "unit": "m/s²",
+          "tolerance": 0.09,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "tension",
+          "label": "Tensión en el punto más bajo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 27.81,
+          "unit": "N",
+          "tolerance": 0.14,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "reposo",
+          "label": "Tensión en reposo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.81,
+          "unit": "N",
+          "tolerance": 0.049,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "aumenta",
+          "label": "Aumenta…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "solo el peso"
+            },
+            {
+              "id": "b",
+              "label": "solo la tensión"
+            },
+            {
+              "id": "c",
+              "label": "el peso y la tensión"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_c_004.svg",
+          "alt": "Círculo vertical de 2,0 m de radio con una bola en el punto más bajo que se mueve hacia la derecha a 6,0 m/s, unida al centro por una cuerda."
+        }
+      ],
+      "tags": [
+        "t3",
+        "c",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la segunda ley en el punto más bajo de un círculo vertical.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Dinámica circular"
+      ],
+      "difficulty_reason": "Cuestión PAU: un solo punto del círculo vertical con comparación.",
+      "common_mistakes": [
+        "Restar el peso en lugar de sumarlo",
+        "Igualar la tensión a mv²/R"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una bola de \\(1{,}0\\,\\mathrm{kg}\\) gira en un plano vertical atada a una cuerda de \\(2{,}0\\,\\mathrm{m}\\). Pasa por el punto más bajo a \\(6{,}0\\,\\mathrm{m/s}\\) (ver figura). Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\n(a) Calcula la aceleración de la bola en ese punto.\n(b) Calcula la tensión de la cuerda en ese punto.\n(c) Calcula la tensión si la bola estuviera colgada en reposo.\n(d) Si la bola pasa por el punto más bajo con más rapidez, indica qué fuerza aumenta.",
+      "solution_source": "(a) \\(a_c=6{,}0^2/2{,}0=18{,}0\\,\\mathrm{m/s^2}\\), hacia arriba, donde está el centro.\n(b) \\(T-mg=ma_c\\), luego \\(T=1{,}0\\,(18{,}0+9{,}81)=27{,}8\\,\\mathrm{N}\\).\n(c) En reposo, \\(T=mg=9{,}81\\,\\mathrm{N}\\).\n(d) Solo la tensión. El peso no depende de la rapidez.\n\nAbajo la cuerda hace dos trabajos: sostiene la bola y la obliga a curvarse. Por eso es más fácil que se rompa ahí.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_c_005",
+      "number": 43,
+      "version": 2,
+      "title": "El agua que no cae",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Dinámica circular",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 16,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "v_min",
+          "label": "Rapidez mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.971363,
+          "unit": "m/s",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "omega",
+          "label": "Velocidad angular",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.301515,
+          "unit": "rad/s",
+          "tolerance": 0.017,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "fuerza",
+          "label": "Fuerza del fondo sobre el agua",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.374222,
+          "unit": "N",
+          "tolerance": 0.032,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "motivo",
+          "label": "El agua no cae porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "una fuerza hacia arriba compensa su peso"
+            },
+            {
+              "id": "b",
+              "label": "arriba no actúa el peso"
+            },
+            {
+              "id": "c",
+              "label": "el peso solo curva su trayectoria"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_c_005.svg",
+          "alt": "Cubo con agua que gira en un círculo vertical de 0,90 m de radio. En el punto más alto está boca abajo y se mueve hacia la izquierda."
+        }
+      ],
+      "tags": [
+        "t3",
+        "c",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la condición de contacto en el punto más alto de un círculo vertical.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Dinámica circular"
+      ],
+      "difficulty_reason": "Problema PAU: círculo vertical con condición límite, velocidad angular e interpretación.",
+      "common_mistakes": [
+        "Inventar una fuerza hacia arriba",
+        "Dibujar la fuerza del fondo hacia arriba"
+      ],
+      "parts_count": 4,
+      "statement_source": "Se hace girar un cubo con \\(0{,}80\\,\\mathrm{kg}\\) de agua en un círculo vertical. El agua describe una circunferencia de \\(0{,}90\\,\\mathrm{m}\\) de radio (ver figura). En el punto más alto el cubo está boca abajo. Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\n(a) Calcula la rapidez mínima en el punto más alto para que el agua no se separe del fondo del cubo.\n(b) Calcula la velocidad angular que corresponde a esa rapidez.\n(c) El cubo pasa por el punto más alto a \\(4{,}0\\,\\mathrm{m/s}\\). Calcula la fuerza que el fondo hace sobre el agua.\n(d) Indica por qué no cae el agua.",
+      "solution_source": "En el punto más alto, el peso y la fuerza \\(N\\) del fondo apuntan hacia abajo, hacia el centro: \\(N+mg=mv^2/R\\).\n\n(a) En el límite \\(N=0\\): \\(v=\\sqrt{gR}=\\sqrt{9{,}81\\cdot0{,}90}=2{,}97\\,\\mathrm{m/s}\\).\n(b) \\(\\omega=v/R=3{,}30\\,\\mathrm{rad/s}\\).\n(c) \\(N=0{,}80\\left(\\dfrac{4{,}0^2}{0{,}90}-9{,}81\\right)=6{,}37\\,\\mathrm{N}\\), hacia abajo.\n(d) El agua sí acelera hacia abajo, pero el cubo se curva con ella: el peso se emplea en cambiar la dirección de la velocidad. No hay ninguna fuerza hacia arriba que la sujete.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_c_006",
+      "number": 44,
+      "version": 2,
+      "title": "Lo más alto del rizo",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Dinámica circular",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "v_min",
+          "label": "Rapidez mínima arriba",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.672027,
+          "unit": "m/s",
+          "tolerance": 0.038,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "normal",
+          "label": "Fuerza del carril",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 735.75,
+          "unit": "N",
+          "tolerance": 3.7,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "factor",
+          "label": "Factor sobre la rapidez mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.414214,
+          "unit": "",
           "tolerance": 0.01,
           "significant_figures": 3,
           "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "despegue",
+          "label": "La vagoneta…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "vertical",
+              "label": "se despega y cae en vertical"
+            },
+            {
+              "id": "parabola",
+              "label": "se despega y sigue una parábola"
+            },
+            {
+              "id": "pegada",
+              "label": "sigue pegada al carril con una normal negativa"
+            }
+          ],
+          "correct_option_id": "parabola",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_c_006.svg",
+          "alt": "Carril circular vertical de radio 6,0 m visto de lado. Una vagoneta circula por la cara interior y se encuentra en el punto más alto, con la velocidad v horizontal."
+        }
+      ],
+      "tags": [
+        "t3",
+        "c",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de la muestra de 8 ejercicios",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la condición de contacto N ≥ 0 en el punto más alto de un círculo vertical.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Dinámica circular"
+      ],
+      "difficulty_reason": "Difícil: además de la rapidez mínima, pide trabajar con proporciones e interpretar la pérdida de contacto.",
+      "common_mistakes": [
+        "Dibujar la normal hacia arriba en el punto más alto",
+        "Añadir una fuerza centrípeta a las fuerzas reales",
+        "Pensar que una normal negativa es posible sin enganche"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una vagoneta de \\(60\\,\\mathrm{kg}\\) recorre por dentro un rizo circular vertical de radio \\(6{,}0\\,\\mathrm{m}\\) (ver figura). No lleva ningún enganche: el carril puede empujarla, pero no sujetarla. No hay rozamiento. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la rapidez mínima en el punto más alto para que no pierda el contacto con el carril.\n(b) Calcula la fuerza que el carril hace sobre la vagoneta en el punto más alto si pasa con una rapidez un 50 % mayor que la mínima.\n(c) Calcula por qué número hay que multiplicar la rapidez mínima para que, en el punto más alto, el carril la empuje con una fuerza igual a su peso.\n(d) Si la vagoneta entra demasiado lenta y no puede mantener el contacto hasta arriba, indica qué ocurre.",
+      "solution_source": "Arriba, el centro está debajo. El peso y la normal apuntan los dos hacia el centro: \\(N+mg=\\dfrac{mv^2}{R}\\). El contacto exige \\(N\\ge0\\).\n\n(a) En el límite \\(N=0\\): \\(v_{min}=\\sqrt{gR}=\\sqrt{9{,}81\\cdot6{,}0}=7{,}67\\,\\mathrm{m/s}\\). No depende de la masa.\n(b) Con \\(v=1{,}5\\,v_{min}\\), \\(v^2/R=2{,}25\\,g\\). Entonces \\(N=m(2{,}25\\,g-g)=1{,}25\\,mg=736\\,\\mathrm{N}\\), hacia abajo.\n(c) Con \\(N=mg\\): \\(2mg=mv^2/R\\), luego \\(v=\\sqrt{2gR}=\\sqrt2\\,v_{min}\\). El factor es \\(1{,}41\\).\n(d) Se despega antes de llegar arriba. Desde ese momento solo actúa el peso y sigue una parábola, con la velocidad que llevaba. No cae en vertical, porque aún tiene velocidad horizontal.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_c_007",
+      "number": 45,
+      "version": 2,
+      "title": "Valles y cimas",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Dinámica circular",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 16,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "normal_valle",
+          "label": "Fuerza del asiento en el valle",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1452.6,
+          "unit": "N",
+          "tolerance": 7.3,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "factor",
+          "label": "Veces el peso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.46789,
+          "unit": "",
+          "tolerance": 0.012,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "normal_cima",
+          "label": "Fuerza del asiento en la cima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 372.6,
+          "unit": "N",
+          "tolerance": 1.9,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v_limite",
+          "label": "Rapidez límite en la cima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.904544,
+          "unit": "m/s",
+          "tolerance": 0.05,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_c_007.svg",
+          "alt": "Perfil de una montaña rusa con un valle y una cima, los dos de 10 m de radio. La vagoneta pasa por el valle a 12 m/s y por la cima a 6,0 m/s."
+        }
+      ],
+      "tags": [
+        "t3",
+        "c",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Comparar la normal en el fondo y en lo alto de una trayectoria vertical curva.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Dinámica circular"
+      ],
+      "difficulty_reason": "Problema PAU: dos posiciones del círculo vertical y una condición límite.",
+      "common_mistakes": [
+        "Usar el mismo signo en el valle y en la cima",
+        "Decir que el pasajero pesa más en el valle"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un pasajero de \\(60\\,\\mathrm{kg}\\) viaja en una montaña rusa. Pasa por el fondo de un valle a \\(12\\,\\mathrm{m/s}\\) y por lo alto de una cima a \\(6{,}0\\,\\mathrm{m/s}\\). Los dos tramos tienen \\(10\\,\\mathrm{m}\\) de radio (ver figura). Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\n(a) Calcula la fuerza que el asiento hace sobre él en el fondo del valle.\n(b) Calcula cuántas veces mayor que su peso es esa fuerza.\n(c) Calcula la fuerza del asiento en la cima.\n(d) Calcula la rapidez a la que, en la cima, dejaría de notar el asiento.",
+      "solution_source": "(a) En el valle el centro está arriba: \\(N-mg=mv^2/R\\), luego \\(N=60\\,(9{,}81+14{,}4)=1450\\,\\mathrm{N}\\) (1453 N).\n(b) \\(\\dfrac{N}{mg}=\\dfrac{1452{,}6}{588{,}6}=2{,}47\\).\n(c) En la cima el centro está abajo: \\(mg-N=mv^2/R\\), luego \\(N=60\\,(9{,}81-3{,}60)=373\\,\\mathrm{N}\\).\n(d) Con \\(N=0\\): \\(v=\\sqrt{gR}=9{,}90\\,\\mathrm{m/s}\\).\n\nEl peso es el mismo en los dos puntos. Lo que cambia es la fuerza del asiento.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_c_008",
+      "number": 46,
+      "version": 2,
+      "title": "El péndulo cónico, paso a paso",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Dinámica circular",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 13,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "radio",
+          "label": "Radio del círculo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.6,
+          "unit": "m",
+          "tolerance": 0.003,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "tension",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.663806,
+          "unit": "N",
+          "tolerance": 0.028,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "horizontal",
+          "label": "Componente horizontal de la tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.831903,
+          "unit": "N",
+          "tolerance": 0.014,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "rapidez",
+          "label": "Rapidez",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.843443,
+          "unit": "m/s",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "d",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_c_008.svg",
-          "alt": "Cono, componentes de tensión."
+          "alt": "Péndulo cónico: una bola colgada de una cuerda de 1,20 m que forma 30° con la vertical. Se dibujan la tensión T con sus componentes vertical y horizontal, el peso P y el radio R."
         }
       ],
       "tags": [
@@ -592,59 +842,94 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Dinámica circular: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Resolver un péndulo cónico separando los ejes vertical y horizontal.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Dinámica circular"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Fácil: aunque el modelo es completo, el enunciado da la ecuación de cada paso.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia c"
+        "Tomar la longitud de la cuerda como radio",
+        "Añadir una fuerza centrípeta"
       ],
-      "parts_count": 3,
-      "statement_source": "Péndulo cónico \\(L=1,2 m\\), \\(θ=30°\\), \\(m=0,5\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Tensión.\n(b) Calcula: Radio.\n(c) Calcula: Rapidez.",
-      "solution_source": "\\(T=5,66 N\\); radio \\(0,6 m\\); \\(v=1,84 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Una bola de \\(0{,}50\\,\\mathrm{kg}\\) cuelga de una cuerda de \\(1{,}20\\,\\mathrm{m}\\) y gira en un círculo horizontal con rapidez constante. La cuerda forma \\(30^\\circ\\) con la vertical. Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\nSolo hay dos fuerzas: el peso y la tensión. La bola no sube ni baja, así que en vertical se compensan. En horizontal queda la componente de la tensión, que apunta al centro.\n\n(a) El radio es el cateto opuesto a los \\(30^\\circ\\): \\(R=L\\,\\mathrm{sen}\\,30^\\circ\\). Calcúlalo.\n(b) En vertical, \\(T\\cos30^\\circ=mg\\). Calcula la tensión.\n(c) En horizontal, la fuerza es \\(T\\,\\mathrm{sen}\\,30^\\circ\\). Calcúlala.\n(d) Esa fuerza es la que hace girar la bola: \\(T\\,\\mathrm{sen}\\,30^\\circ=mv^2/R\\). Calcula la rapidez.",
+      "solution_source": "(a) \\(R=1{,}20\\cdot0{,}5=0{,}600\\,\\mathrm{m}\\).\n(b) \\(T=\\dfrac{0{,}50\\cdot9{,}81}{\\cos30^\\circ}=5{,}66\\,\\mathrm{N}\\).\n(c) \\(T\\,\\mathrm{sen}\\,30^\\circ=2{,}83\\,\\mathrm{N}\\).\n(d) \\(v=\\sqrt{\\dfrac{2{,}832\\cdot0{,}600}{0{,}50}}=1{,}84\\,\\mathrm{m/s}\\).\n\nEl radio del círculo no es la longitud de la cuerda, y la tensión es mayor que el peso porque solo una parte de ella sostiene la bola.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_c_009",
       "number": 47,
-      "version": 1,
-      "title": "Gráfica de rapidez creciente en círculo de radio fijo",
+      "version": 2,
+      "title": "Acelerar dentro de una curva",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Dinámica circular",
       "family": "c",
       "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 15,
+      "difficulty": 4,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "razon_al_duplicar",
-          "label": "Razón al duplicar",
+          "id": "a_t",
+          "label": "Aceleración tangencial",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.0,
-          "unit": "",
-          "tolerance": 0.02,
+          "expected_value": 2,
+          "unit": "m/s²",
+          "tolerance": 0.01,
           "significant_figures": 3,
           "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a_n",
+          "label": "Aceleración normal a los 5,0 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "m/s²",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "resultante",
+          "label": "Resultante a los 5,0 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2828.427125,
+          "unit": "N",
+          "tolerance": 14.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "instante",
+          "label": "Instante pedido",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.071068,
+          "unit": "s",
+          "tolerance": 0.035,
+          "significant_figures": 3,
+          "part": "d",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_c_009.svg",
-          "alt": "Curvas candidatas a_c(v)."
+          "alt": "Coche visto desde arriba en una curva circular de 50 m de radio, con las direcciones tangencial y normal indicadas con líneas discontinuas."
         }
       ],
       "tags": [
@@ -657,69 +942,114 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Dinámica circular: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Componer aceleración normal y tangencial y hallar la resultante.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Dinámica circular"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Difícil: el movimiento circular no es uniforme y la resultante no apunta al centro.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia c"
+        "Olvidar la aceleración tangencial en la resultante",
+        "Sumar los módulos de aceleraciones perpendiculares"
       ],
-      "parts_count": 1,
-      "statement_source": "Gráfica de rapidez creciente en círculo de radio fijo.\n\n(a) Calcula: Razón al duplicar.",
-      "solution_source": "Selección: \\(a_c∝v²\\); razón al duplicar \\(v\\): \\(4\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Un coche de \\(1000\\,\\mathrm{kg}\\) entra en reposo en una pista circular horizontal de \\(50\\,\\mathrm{m}\\) de radio y acelera. Su rapidez es \\(v=2{,}0\\,t\\), en unidades del SI.\n\n(a) Calcula la aceleración tangencial.\n(b) Calcula la aceleración normal en \\(t=5{,}0\\,\\mathrm{s}\\).\n(c) Calcula el módulo de la resultante de las fuerzas sobre el coche en ese instante.\n(d) Calcula el instante en que la aceleración normal es el doble que la tangencial.",
+      "solution_source": "(a) \\(a_t=\\dfrac{dv}{dt}=2{,}00\\,\\mathrm{m/s^2}\\), constante.\n(b) \\(v(5)=10\\,\\mathrm{m/s}\\) y \\(a_n=10^2/50=2{,}00\\,\\mathrm{m/s^2}\\).\n(c) Son perpendiculares: \\(a=\\sqrt{2{,}0^2+2{,}0^2}=2{,}83\\,\\mathrm{m/s^2}\\) y \\(F=1000\\cdot2{,}83=2{,}83\\cdot10^3\\,\\mathrm{N}\\).\n(d) \\(\\dfrac{(2{,}0t)^2}{50}=4{,}0\\), luego \\(t^2=50\\) y \\(t=7{,}07\\,\\mathrm{s}\\).\n\nLa resultante no apunta al centro: a los \\(5{,}0\\,\\mathrm{s}\\) forma \\(45^\\circ\\) con el radio. Solo apunta al centro cuando la rapidez es constante.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_c_010",
       "number": 48,
-      "version": 1,
-      "title": "Auditar un DCL que añade “fuerza centrípeta” a tensión y peso",
+      "version": 2,
+      "title": "La flecha que sobra",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Dinámica circular",
       "family": "c",
       "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 15,
+      "difficulty": 2,
+      "estimated_minutes": 11,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "concepto_1",
-          "label": "Dirección vectorial",
+          "id": "sobra",
+          "label": "Sobra la flecha…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "radial_hacia_el_centro",
-              "label": "Radial hacia el centro"
+              "id": "a",
+              "label": "1"
             },
             {
-              "id": "tangente",
-              "label": "Tangente"
+              "id": "b",
+              "label": "2"
             },
             {
-              "id": "radial_hacia_fuera",
-              "label": "Radial hacia fuera"
+              "id": "c",
+              "label": "3"
             }
           ],
-          "correct_option_id": "radial_hacia_el_centro",
+          "correct_option_id": "c",
           "part": "a"
+        },
+        {
+          "id": "causa",
+          "label": "La hace girar…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la componente horizontal de la tensión"
+            },
+            {
+              "id": "b",
+              "label": "la componente horizontal del peso"
+            },
+            {
+              "id": "c",
+              "label": "una fuerza distinta de la tensión y el peso"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "tension",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.841814,
+          "unit": "N",
+          "tolerance": 0.019,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "resultante",
+          "label": "Resultante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.46947,
+          "unit": "N",
+          "tolerance": 0.012,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_c_010.svg",
-          "alt": "DCL incorrecto numerado."
+          "alt": "Diagrama de un alumno para un péndulo cónico de 40° con tres flechas numeradas: 1, la tensión, según la cuerda; 2, el peso, hacia abajo; 3, una fuerza centrípeta horizontal hacia el centro."
         }
       ],
       "tags": [
@@ -732,24 +1062,23 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Dinámica circular: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Reconocer que la fuerza centrípeta es la resultante, no una fuerza más.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Dinámica circular"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Cuestión PAU: análisis de un diagrama con dos cálculos breves.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia c"
+        "Dibujar la fuerza centrípeta como fuerza real",
+        "Pensar que el peso tiene componente horizontal"
       ],
-      "parts_count": 1,
-      "statement_source": "Auditar un DCL que añade “fuerza centrípeta” a tensión y peso.\n\n(a) Selecciona: Dirección vectorial.",
-      "solution_source": "Flecha a eliminar: centrípeta; ecuación radial correcta seleccionada.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Una bola de \\(0{,}30\\,\\mathrm{kg}\\) gira como un péndulo cónico con la cuerda a \\(40^\\circ\\) de la vertical. Un alumno dibuja las tres flechas numeradas de la figura: la tensión (1), el peso (2) y la «fuerza centrípeta» (3). Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\n(a) Indica qué flecha sobra.\n(b) Indica qué hace girar la bola.\n(c) Calcula la tensión de la cuerda.\n(d) Calcula el módulo de la resultante.",
+      "solution_source": "(a) La 3. Solo dos cuerpos actúan sobre la bola: la cuerda y la Tierra.\n(b) La componente horizontal de la tensión.\n(c) En vertical, \\(T\\cos40^\\circ=mg\\), luego \\(T=\\dfrac{2{,}943}{\\cos40^\\circ}=3{,}84\\,\\mathrm{N}\\).\n(d) \\(F_R=T\\,\\mathrm{sen}\\,40^\\circ=mg\\tan40^\\circ=2{,}47\\,\\mathrm{N}\\), hacia el centro.\n\n«Centrípeta» es el nombre de la resultante cuando apunta al centro. Dibujarla junto a las otras fuerzas es contarla dos veces.",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]
