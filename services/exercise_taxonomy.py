@@ -11,6 +11,16 @@ TOPIC_TITLES = {
     "t4": "T4 · Rozamiento y aplicaciones",
     "t5": "T5 · Energía y trabajo",
     "t6": "T6 · Momento lineal, impulso y choques",
+    "t7": "T7 · Gravitación",
+    "t8": "T8 · Movimiento armónico y ondas",
+    "t9": "T9 · Sonido",
+    "t10": "T10 · Campo eléctrico y magnético",
+    "t11": "T11 · Inducción electromagnética",
+    "t12": "T12 · Ondas electromagnéticas",
+    "t13": "T13 · Relatividad",
+    "t14": "T14 · Física cuántica",
+    "t15": "T15 · Física nuclear",
+    "t16": "T16 · Óptica",
 }
 
 LEGACY_TYPE_TITLES = {
@@ -19,6 +29,13 @@ LEGACY_TYPE_TITLES = {
     "measurement": "Medida, error e incertidumbre",
     "calculus_graphs": "Cálculo y gráficas",
 }
+
+
+def topic_sort_key(topic):
+    """Order topics by number (t2 before t10); unknown names go last."""
+    name = str(topic)
+    number = name[1:]
+    return (0, int(number), name) if name[:1] == "t" and number.isdigit() else (1, 0, name)
 
 
 def exercise_topic_key(exercise):
