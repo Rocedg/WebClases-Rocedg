@@ -81,4 +81,4 @@ with tempfile.TemporaryDirectory(prefix='rocedg-lesson-smoke-') as folder:
         db.engine.dispose()
 Path('tmp/lesson-review/delivery-checks.json').write_text(json.dumps(summary,indent=2),encoding='utf8')
 print(json.dumps(summary,indent=2))
-print('PASS: page counts, footers, index destinations, source links, text margins; all seven viewers, inline/download and static PDF routes.')
+print('PASS: page counts, footers, index destinations, source links, text margins; all viewers, inline/download and static PDF routes.')

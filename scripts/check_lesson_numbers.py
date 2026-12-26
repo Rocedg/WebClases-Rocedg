@@ -201,6 +201,47 @@ for e, answers in [(0,(8,8,64)),(.5,(7,9,65)),(1,(6,10,68))]:
 for name,value,shown in zip(['v1','v2'],collision(1,4,10,6,1)[:2],(3.6,7.6)):
     check('T6','unequal elastic '+name,value,shown,1e-10)
 
+# T7 uses the data printed on its first page.
+GN, MT, RT, ML, RL = 6.67e-11, 5.97e24, 6.37e6, 7.35e22, 1.74e6
+GMT, GML, DAY = GN*MT, GN*ML, 86400
+moon = 3.84e8
+null = moon/(1+sqrt(ML/MT))
+asteroid = GN*1e15/5000**2
+perigee, apogee = 7.00e6, 2.10e7
+va = sqrt(GMT*(1/perigee-1/apogee)/4)
+fall = GMT*500*(1/RT-1/(RT+4e5))
+low, high = RT+4e5, RT+8e5
+year = 365.25*DAY
+for name,value,shown,tol in [
+    ('surface field',GMT/RT**2,9.81,.005), ('moon radius ratio',moon/RT,60.3,.05),
+    ('moon expected acceleration',9.81/60.3**2,2.70e-3,.005e-3),
+    ('moon real acceleration',(2*math.pi/(27.3*DAY))**2*moon,2.72e-3,.0051e-3),
+    ('field at 2R',9.81/4,2.45,.005), ('field at 3R',9.81/9,1.09,.005),
+    ('field at 400 km',GMT/low**2,8.69,.005), ('field fraction at 400 km',(RT/low)**2,.89,.007),
+    ('null point',null,3.46e8,.005e8), ('null point to moon',moon-null,3.84e7,.005e7),
+    ('null point potential',-GMT/null-GML/(moon-null),-1.28e6,.005e6),
+    ('asteroid field',asteroid,2.67e-3,.005e-3), ('asteroid total',1.6*asteroid,4.27e-3,.005e-3),
+    ('probe force',200*1.6*asteroid,.854,.0005),
+    ('fall energy',fall,1.85e9,.005e9), ('fall speed',sqrt(2*fall/500),2.72e3,.005e3),
+    ('mgh estimate',500*G*4e5,1.96e9,.005e9), ('mgh excess',500*G*4e5/fall-1,.06,.005),
+    ('orbit speed',sqrt(GMT/6.87e6),7.61e3,.005e3),
+    ('orbit period',2*math.pi*sqrt(6.87e6**3/GMT),5.67e3,.005e3),
+    ('orbit turns',DAY/(2*math.pi*sqrt(6.87e6**3/GMT)),15.2,.05),
+    ('geostationary radius',(GMT*DAY**2/(4*math.pi**2))**(1/3),4.22e7,.005e7),
+    ('geostationary height',(GMT*DAY**2/(4*math.pi**2))**(1/3)-RT,3.59e7,.005e7),
+    ('ellipse apogee speed',va,3.08e3,.005e3), ('ellipse perigee speed',3*va,9.24e3,.005e3),
+    ('ellipse period',2*math.pi*sqrt(((perigee+apogee)/2)**3/GMT),1.65e4,.005e4),
+    ('ellipse energy check',(3*va)**2/2-GMT/perigee,-GMT/(perigee+apogee),1),
+    ('circular at perigee',sqrt(GMT/perigee),7.54e3,.005e3),
+    ('sun mass',4*math.pi**2*1.5e11**3/(GN*year**2),2.01e30,.005e30), ('mars year',1.52**1.5,1.87,.005),
+    ('earth escape',sqrt(2*GMT/RT),1.12e4,.005e4), ('moon escape',sqrt(2*GML/RL),2.37e3,.005e3),
+    ('moon launch height',1/(1/RL-1500**2/(2*GML))-RL,1.16e6,.005e6),
+    ('moon launch residual speed',sqrt(3000**2-2*GML/RL),1.83e3,.005e3),
+    ('raise orbit energy',GMT*500*(1/low-1/high),1.64e9,.005e9),
+    ('raise orbit potential',GMT*1000*(1/low-1/high),3.28e9,.005e9),
+    ('low orbit speed',sqrt(GMT/low),7.67e3,.005e3), ('high orbit speed',sqrt(GMT/high),7.45e3,.005e3),
+]: check('T7',name,value,shown,tol)
+
 OUTPUT.write_text(json.dumps(checks,indent=2),encoding='utf8')
 failed=[c for c in checks if not c['passed']]
 print(f'{len(checks)} numerical checks; {len(failed)} failures')

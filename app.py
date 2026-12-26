@@ -1011,6 +1011,7 @@ def logout():
 def topics():
     lessons_data = load_lessons()
     y1_lessons = [lesson for lesson in lessons_data['lessons'] if lesson.get('year') == 'y1']
+    y2_lessons = [lesson for lesson in lessons_data['lessons'] if lesson.get('year') == 'y2']
     record_activity_event(
         current_username(),
         'topics_page_view',
@@ -1020,7 +1021,8 @@ def topics():
     )
     return render_template(
         'user/topics.html',
-        lessons=y1_lessons
+        lessons=y1_lessons,
+        y2_lessons=y2_lessons
     )
 
 

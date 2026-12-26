@@ -45,11 +45,13 @@
 
 \newcommand{\LessonCode}{T}
 \newcommand{\LessonVersion}{v0.1}
+% Curso de la leccion; las de 2.o lo cambian con \renewcommand antes de \lessonSetup.
+\newcommand{\LessonCourse}{1.\textordmasculine}
 \newcommand{\LessonFooter}{Web Clases Rocedg}
 \newcommand{\lessonSetup}[3]{%
   \renewcommand{\LessonCode}{#1}%
   \renewcommand{\LessonVersion}{#2}%
-  \renewcommand{\LessonFooter}{Web Clases Rocedg \textperiodcentered\ Fisica \textperiodcentered\ Leccion #1 #2 \textperiodcentered\ 1.\textordmasculine\ Bachillerato}%
+  \renewcommand{\LessonFooter}{Web Clases Rocedg \textperiodcentered\ Fisica \textperiodcentered\ Leccion #1 #2 \textperiodcentered\ \LessonCourse\ Bachillerato}%
   \hypersetup{pdftitle={#3}, pdfauthor={Web Clases Rocedg}}%
 }
 
@@ -91,7 +93,7 @@
 \newcommand{\coverHeader}[2]{%
   \begingroup
     {\scriptsize\bfseries\textcolor{BrandBlueDark}{Lecci\'on \LessonCode\ \textperiodcentered\ \LessonVersion}}\hfill
-    {\scriptsize\textcolor{Muted}{1.\textordmasculine\ Bachillerato}}\par\vspace{0.42em}
+    {\scriptsize\textcolor{Muted}{\LessonCourse\ Bachillerato}}\par\vspace{0.42em}
     {\LARGE\bfseries\textcolor{Ink}{#1}}\par
     {\normalsize\textcolor{Muted}{#2}}\par
     \vspace{0.4em}{\color{BrandBlue}\hrule height 0.8pt}\vspace{0.5em}
@@ -160,6 +162,16 @@
   boxed title style={boxrule=0pt,colback=ToolLine,arc=2mm,left=1.4mm,right=1.4mm,top=0.5mm,bottom=0.5mm},
   before upper={\setlength{\parskip}{0.22em}},#1}
 \newcommand{\toolpart}[1]{\par\textbf{\textcolor{ToolLine!75!black}{#1.}}\enspace}
+
+% Demostracion: deduccion corta que el alumno debe saber repetir.
+\newtcolorbox{demobox}[2][]{enhanced,breakable,colback=BlueSoft,colframe=BrandBlue!38,
+  title after break={Demostraci\'on (continuaci\'on): #2},lines before break=5,
+  borderline west={3.2pt}{0pt}{BrandBlue},boxrule=0.45pt,arc=3mm,
+  left=3.1mm,right=2.8mm,top=2.6mm,bottom=1.8mm,
+  title={Demostraci\'on: #2},
+  fonttitle=\bfseries\small\color{white},coltitle=white,colbacktitle=BrandBlueDark,
+  attach boxed title to top left={xshift=2mm,yshift=-2mm},
+  boxed title style={boxrule=0pt,colback=BrandBlueDark,arc=2mm,left=1.4mm,right=1.4mm,top=0.5mm,bottom=0.5mm},#1}
 
 % Definicion: una frase formal, como mucho dos lineas. Esquinas rectas.
 \newtcolorbox{defbox}[2][]{enhanced,colback=DefSoft,colframe=DefLine!32,

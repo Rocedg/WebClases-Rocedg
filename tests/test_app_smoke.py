@@ -121,3 +121,5 @@ def test_topics_page_lists_t0_lesson_after_login():
     assert b"/resource/lesson_pdf/T0-introduccion/download" in response.data
     assert b"/resource/lesson_pdf/T0-introduccion/open" not in response.data
     assert "Ver apunte".encode("utf-8") in response.data
+    assert "Segundo de Bachillerato".encode("utf-8") in response.data
+    assert b"/lesson/T7-gravitacion" in response.data

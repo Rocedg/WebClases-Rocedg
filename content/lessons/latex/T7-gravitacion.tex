@@ -1,0 +1,515 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{webclases-lesson}
+\renewcommand{\LessonCourse}{2.\textordmasculine}
+\lessonSetup{T7}{v0.1}{T7 - Gravitacion}
+\begin{document}
+\shorthandoff{<>}
+\color{Ink}
+\coverHeader{T7 --- Gravitaci\'on}{Una sola ley de partida y todo lo dem\'as, demostrado a partir de ella.}
+La misma ley hace caer una manzana y mantiene la Luna en \'orbita. En esta lecci\'on solo hay
+\textbf{una f\'ormula de partida}, la fuerza de Newton. El campo, la energ\'ia potencial, la
+velocidad orbital, las leyes de Kepler y la velocidad de escape se deducen de ella en pocas
+l\'ineas. Esas deducciones se piden en la PAU: las cajas
+\textbf{\textcolor{BrandBlueDark}{Demostraci\'on}} son las que debes saber repetir.
+\begin{lessonindex}
+\indexentry{sec:b1}{1. La fuerza: el punto de partida}
+\indexentry{sec:b2}{2. El campo: fuerza por cada kilogramo}
+\indexentry{sec:b3}{3. La energ\'ia: aqu\'i s\'i se integra}
+\indexentry{sec:b4}{4. \'Orbitas y leyes de Kepler}
+\indexentry{sec:b5}{5. Energ\'ia de una \'orbita y escape}
+\end{lessonindex}
+\precisionnote
+\textcolor{Muted}{Datos de toda la lecci\'on: $G=6{,}67\times10^{-11}\units{N\,m^2/kg^2}$,
+$M_T=5{,}97\times10^{24}\kg$, $R_T=6{,}37\times10^{6}\units{m}$,
+$M_L=7{,}35\times10^{22}\kg$, $R_L=1{,}74\times10^{6}\units{m}$.}
+
+\block{1}{La fuerza: el punto de partida}{sec:b1}
+\begin{formulabox}
+\textbf{Ley de la gravitaci\'on universal (Newton).} Dos masas puntuales se atraen con una
+fuerza dirigida seg\'un la recta que las une:
+\[
+F=G\,\frac{Mm}{r^2},\qquad \vec F=-G\,\frac{Mm}{r^2}\,\hat r .
+\]
+$\hat r$ es el vector unitario que va de $M$ hacia $m$. El signo menos dice que la fuerza
+sobre $m$ apunta al rev\'es, \textbf{hacia} $M$: es atractiva.
+\end{formulabox}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\fill[BrandBlue!18,draw=BrandBlue] (0,0) circle (.75) node[text=Ink] {$M$};
+\fill[AmberLine!30,draw=AmberLine] (7,0) circle (.32) node[text=Ink] {$m$};
+\draw[force] (.75,0)--(2.35,0) node[midway,above] {$\vec F'$};
+\draw[force] (6.68,0)--(5.08,0) node[midway,above] {$\vec F$};
+\draw[vectorgreen] (7.32,0)--(8.3,0) node[right] {$\hat r$};
+\draw[guide] (0,-.75)--(0,-1.25) (7,-.32)--(7,-1.25);
+\draw[<->,color=Muted] (0,-1.1)--(7,-1.1) node[midway,fill=white] {$r$ (de centro a centro)};
+\end{tikzpicture}
+\end{center}
+Tres detalles que evitan la mayor\'ia de errores:
+\begin{itemize}
+\item $\vec F$ y $\vec F'$ son una pareja de acci\'on y reacci\'on (T3): mismo m\'odulo, sentidos
+contrarios, cada una sobre un cuerpo. La Tierra tira de ti tanto como t\'u de ella.
+\item $r$ se mide \textbf{desde el centro}. A una altura $h$ sobre un planeta, $r=R+h$.
+Una esfera homog\'enea atrae desde fuera como si toda su masa estuviera en el centro.
+\item La fuerza cae con el \textbf{cuadrado}: al doble de distancia, la cuarta parte.
+\end{itemize}
+
+\begin{examplebox}{la manzana y la Luna}
+\origin{Elaboraci\'on propia a partir de la comprobaci\'on hist\'orica de Newton.}
+\step{Planteamiento} La Luna est\'a a $r=3{,}84\times10^{8}\units{m}$ del centro de la Tierra y
+da una vuelta en $27{,}3$ d\'ias. Comprueba si la gravedad que hace caer una manzana explica
+tambi\'en su \'orbita.
+\solutionblock
+\step{F\'isicamente} La Luna tambi\'en \guillemotleft cae\guillemotright: su aceleraci\'on centr\'ipeta
+curva la trayectoria. Si la fuerza decrece como $1/r^2$, esa aceleraci\'on debe ser menor que
+$9{,}81\mpss$ en el factor $(r/R_T)^2$.
+\step{Con la ley} $r/R_T=60{,}3$, as\'i que esperamos
+$a=\dfrac{9{,}81}{60{,}3^2}=2{,}70\times10^{-3}\mpss$.
+\step{Con el movimiento} $T=27{,}3\cdot86400=2{,}36\times10^{6}\units{s}$ y, como en T2,
+\[
+a=\omega^2r=\Big(\frac{2\pi}{T}\Big)^2r=(2{,}66\times10^{-6})^2\,(3{,}84\times10^{8})=2{,}72\times10^{-3}\mpss .
+\]
+\step{Interpretaci\'on} Coinciden con un error menor del $1$\,\%, aunque los dos c\'alculos usan
+datos distintos. La ca\'ida y la \'orbita son el mismo fen\'omeno.
+\end{examplebox}
+
+\block{2}{El campo: fuerza por cada kilogramo}{sec:b2}
+La fuerza depende de las dos masas. Si queremos describir qu\'e hace $M$ en cada punto del
+espacio, sin decidir a\'un qu\'e masa pondremos all\'i, dividimos por $m$.
+\begin{defbox}{campo gravitatorio}
+Fuerza gravitatoria por unidad de masa en un punto: $\vec g=\vec F/m$. Se mide en
+$\mathrm{N/kg}$, que es lo mismo que $\mathrm{m/s^2}$.
+\end{defbox}
+
+\begin{demobox}{el campo de una masa}
+\step{Partimos de} $F=GMm/r^2$ y de la definici\'on $g=F/m$.
+\[
+g=\frac Fm=\frac1m\,\frac{GMm}{r^2}
+\quad\Longrightarrow\quad
+\boxed{\,g=\frac{GM}{r^2}\,},\qquad \vec g=-\frac{GM}{r^2}\,\hat r .
+\]
+\step{Qu\'e significa} La masa $m$ se cancela: todos los cuerpos caen con la misma
+aceleraci\'on en el mismo punto. Aqu\'i \textbf{no hay ninguna integral}; solo se divide.
+\end{demobox}
+
+En la superficie de la Tierra:
+$g_0=\dfrac{GM_T}{R_T^2}=\dfrac{(6{,}67\times10^{-11})(5{,}97\times10^{24})}{(6{,}37\times10^{6})^2}=9{,}81\mpss$.
+Es el valor que usamos desde T1. De $g_0=GM/R^2$ sale un truco \'util si no te dan $G$ o $M$:
+$GM=g_0R^2$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\begin{scope}
+\fill[BrandBlue!18,draw=BrandBlue] (0,0) circle (.6) node[text=Ink] {$M$};
+\foreach \a in {0,45,...,315} \draw[vector] (\a:1.95)--(\a:.75);
+\node[text=Muted] at (0,-2.4) {L\'ineas de campo: entran en la masa};
+\end{scope}
+\begin{scope}[xshift=5.2cm,yshift=-1.7cm,x=1.35cm,y=.33cm]
+\draw[axis] (0,0)--(5.4,0) node[right] {$r$};
+\draw[axis] (0,0)--(0,11.3) node[above] {$g$ (m/s$^2$)};
+\fill[BrandBlue!10] (0,0) rectangle (1,10.8);
+\node[text=Muted,rotate=90] at (.5,5) {interior};
+\draw[BrandBlue,thick,domain=1:5.2,samples=80] plot(\x,{9.81/(\x*\x)});
+\draw[guide] (0,9.81)--(1,9.81) (0,2.45)--(2,2.45)--(2,0) (0,1.09)--(3,1.09)--(3,0);
+\node[left] at (0,9.81) {$9{,}81$}; \node[left] at (0,2.45) {$2{,}45$}; \node[left] at (0,1.09) {$1{,}09$};
+\foreach \n/\t in {1/R_T,2/2R_T,3/3R_T,4/4R_T,5/5R_T} \draw (\n,.15)--(\n,-.15) node[below] {$\t$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Las flechas est\'an m\'as separadas lejos de la masa: all\'i el campo es m\'as d\'ebil.
+La gr\'afica solo vale \textbf{fuera} del planeta.
+
+\begin{warnbox}
+\textbf{En \'orbita no hay \guillemotleft gravedad cero\guillemotright.} A $400\units{km}$ de altura
+$g=GM_T/(R_T+h)^2=8{,}69\mpss$, casi un $89$\,\% del valor en el suelo. Los astronautas flotan
+porque ellos y la nave caen juntos con esa misma aceleraci\'on.
+\end{warnbox}
+
+\heading{Varias masas: superposici\'on}
+Cada masa crea su campo como si las otras no existieran. El total es la \textbf{suma
+vectorial}, con las componentes de T0: $\vec g=\vec g_1+\vec g_2+\dots$
+
+\begin{examplebox}{d\'onde se compensan la Tierra y la Luna}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} La distancia entre los centros es $d=3{,}84\times10^{8}\units{m}$.
+Halla el punto entre las dos donde el campo total es cero.
+\solutionblock
+\step{F\'isicamente} Entre ambas, los dos campos tienen sentidos contrarios, as\'i que pueden
+anularse. Ser\'a m\'as cerca de la Luna, porque su masa es menor.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\fill[BrandBlue!18,draw=BrandBlue] (0,0) circle (.55) node[text=Ink] {T};
+\fill[Muted!25,draw=Muted] (10,0) circle (.25) node[text=Ink] {L};
+\fill (9,0) circle (.06) node[below=2pt] {P};
+\draw[vector] (9,0)--(7.9,0) node[above] {$\vec g_T$};
+\draw[vectoramber] (9,.0)--(9.7,0); \node[above] at (9.35,.05) {$\vec g_L$};
+\draw[<->,color=Muted] (0,-.85)--(9,-.85) node[midway,fill=white] {$x$};
+\draw[<->,color=Muted] (9,-.85)--(10,-.85) node[midway,below] {$d-x$};
+\end{tikzpicture}
+\end{center}
+\step{Matem\'aticamente} Igualamos m\'odulos. $G$ se cancela:
+\[
+\frac{GM_T}{x^2}=\frac{GM_L}{(d-x)^2}
+\;\Rightarrow\;
+\frac{d-x}{x}=\sqrt{\frac{M_L}{M_T}}=0{,}111
+\;\Rightarrow\;
+x=\frac{d}{1{,}111}=3{,}46\times10^{8}\units{m}.
+\]
+Tomar la ra\'iz evita la ecuaci\'on de segundo grado; se elige la positiva porque $x$ y $d-x$ son
+distancias.
+\step{Interpretaci\'on} El punto est\'a a $3{,}84\times10^{7}\units{m}$ de la Luna, un $10$\,\% del
+camino. El campo es cero, pero el potencial no: lo ver\'as en el bloque 3.
+\end{examplebox}
+
+\begin{exercisebox}{dos asteroides}
+Dos asteroides de $1{,}00\times10^{15}\kg$ est\'an en $(-3;\ 0)$ y $(3;\ 0)$, en km.
+Halla el campo total en el punto $(0;\ 4)$ y la fuerza sobre una sonda de $200\kg$.
+\solutionblock
+Cada distancia es $\sqrt{3^2+4^2}=5\units{km}$, y cada m\'odulo,
+$g_1=GM/r^2=2{,}67\times10^{-3}\units{N/kg}$. Las componentes $x$ se anulan por simetr\'ia.
+Las $y$ se suman, con $\cos\alpha=4/5$:
+$g=2\,g_1\cdot0{,}8=4{,}27\times10^{-3}\units{N/kg}$, hacia $-y$.
+Entonces $F=mg=0{,}854\N$, tambi\'en hacia $-y$.
+\end{exercisebox}
+
+\block{3}{La energ\'ia: aqu\'i s\'i se integra}{sec:b3}
+En T5 el trabajo de una fuerza constante era $F\,\Delta x\cos\theta$. La gravedad cambia con
+$r$, as\'i que sumamos trabajos peque\~nos: una integral.
+
+\begin{toolbox}{integrar $1/r^2$}
+\toolpart{Regla} Es la regla de la potencia de T0 con $n=-2$:
+$\displaystyle\int\frac{dr}{r^2}=\int r^{-2}\,dr=\frac{r^{-1}}{-1}=-\frac1r$.
+\toolpart{Comprobaci\'on} Al derivar $-1/r=-r^{-1}$ se obtiene $+r^{-2}=1/r^2$.
+\toolpart{Con l\'imites}
+$\displaystyle\int_{r_1}^{r_2}\frac{dr}{r^2}=\Big[-\frac1r\Big]_{r_1}^{r_2}=\frac1{r_1}-\frac1{r_2}$.
+\end{toolbox}
+
+\begin{demobox}{la energ\'ia potencial gravitatoria}
+\step{1. Trabajo de la gravedad} Movemos $m$ de $r_1$ a $r_2$. La fuerza apunta hacia $M$,
+as\'i que su componente en el sentido de $r$ creciente es $F_r=-GMm/r^2$:
+\[
+W=\int_{r_1}^{r_2}F_r\,dr=-GMm\int_{r_1}^{r_2}\frac{dr}{r^2}
+=GMm\Big(\frac1{r_2}-\frac1{r_1}\Big).
+\]
+Si el cuerpo se aleja ($r_2>r_1$), $W<0$: la gravedad frena.
+\step{2. Definici\'on de energ\'ia potencial} La gravedad es conservativa: $W=-\Delta E_p$. Entonces
+\[
+\Delta E_p=E_p(r_2)-E_p(r_1)=-\frac{GMm}{r_2}+\frac{GMm}{r_1}.
+\]
+\step{3. Elegir el cero} Solo importan las diferencias, as\'i que elegimos $E_p=0$ en el
+infinito, donde ya no hay atracci\'on. Con $r_1\to\infty$, $GMm/r_1\to0$ y queda
+\[
+\boxed{\,E_p(r)=-\frac{GMm}{r}\,}
+\]
+\end{demobox}
+
+\begin{keybox}
+\textbf{\textquestiondown Qu\'e ha pasado con el menos?} Hay tres y conviene no mezclarlos: uno sale de que la
+fuerza atrae, otro de integrar $1/r^2$ y el tercero de $W=-\Delta E_p$. Tres menos dan un menos.
+\textbf{Significado:} $E_p$ es negativa porque el cuerpo est\'a atrapado. Para llevarlo al
+infinito, donde $E_p=0$, hay que aportar $GMm/r$.
+\end{keybox}
+
+\textquestiondown Y si el camino no es radial? Cualquier curva se descompone en trocitos radiales y trocitos
+a $r$ constante. En estos \'ultimos la fuerza es perpendicular al movimiento y no hace trabajo.
+Por eso solo importan $r_1$ y $r_2$: eso es ser \textbf{conservativa}.
+
+\heading{Fuerza, campo, energ\'ia y potencial: no los confundas}
+Igual que el campo es la fuerza por kilogramo, el \textbf{potencial} $V$ es la energ\'ia
+potencial por kilogramo.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}p{4.1cm}YY@{}}
+\toprule
+ & Depende de $m$ & Por cada kilogramo\\
+\midrule
+Vectores, con $1/r^2$ & Fuerza $F=\dfrac{GMm}{r^2}$ (N) & Campo $g=\dfrac{GM}{r^2}$ (N/kg)\\[0.9em]
+Escalares, con $1/r$ & Energ\'ia $E_p=-\dfrac{GMm}{r}$ (J) & Potencial $V=-\dfrac{GM}{r}$ (J/kg)\\
+\bottomrule
+\end{tabularx}
+\par\medskip
+\textbf{Hacia la derecha se divide por $m$. Hacia abajo se integra} (y se cambia el signo). La integral de la fuerza
+da energ\'ia, nunca el campo. El camino inverso es derivar: $g_r=-dV/dr=-GM/r^2$.
+Los campos se suman como vectores; los potenciales, como n\'umeros con signo. En el punto P
+entre la Tierra y la Luna el campo es cero, pero
+$V=-GM_T/x-GM_L/(d-x)=-1{,}28\times10^{6}\units{J/kg}$.
+
+\begin{demobox}{de d\'onde sale $mgh$}
+\step{Partimos de} la f\'ormula general, entre el suelo ($r_1=R$) y una altura $h$ ($r_2=R+h$):
+\[
+\Delta E_p=GMm\Big(\frac1R-\frac1{R+h}\Big)=GMm\,\frac{h}{R(R+h)}.
+\]
+\step{Aproximaci\'on} Si $h\ll R$, entonces $R+h\approx R$. Usando $g_0=GM/R^2$:
+\[
+\Delta E_p\approx m\,\frac{GM}{R^2}\,h=mg_0h .
+\]
+La f\'ormula de T5 no era otra ley: es esta misma, cerca del suelo.
+\end{demobox}
+
+\begin{examplebox}{\textquestiondown cu\'anto falla $mgh$?}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Una pieza de $500\kg$ se suelta desde el reposo a $400\units{km}$ de
+altura. Sin aire, halla la energ\'ia potencial que pierde y su velocidad al llegar al suelo.
+Compara con $mgh$.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=2.1cm,y=.36cm]
+\draw[axis] (0,0)--(5.4,0) node[right] {$r$};
+\draw[axis] (0,-10.8)--(0,1.4) node[above] {$E_p$};
+\fill[BrandBlue!10] (0,-10.5) rectangle (1,0);
+\node[text=Muted] at (.5,-4.5) {planeta};
+\draw[BrandBlue,thick,domain=1:5.2,samples=80] plot(\x,{-10/\x});
+\draw[AmberLine!90!black,thick,dashed] (1,-10)--(1.9,-1);
+\node[right,text=AmberLine!60!black] at (1.95,-1.2) {recta $mg_0h$};
+\node[right,text=BrandBlueDark] at (2.2,-5.4) {$E_p=-GMm/r$};
+\draw[guide] (0,-10)--(1,-10); \node[left] at (0,-10) {$-GMm/R$};
+\node[above] at (1,0) {$R$}; \node[left] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+\solutionblock
+\step{Modelo} Solo act\'ua la gravedad: $E_c+E_p$ se conserva. $r_1=R_T+h=6{,}77\times10^{6}\units{m}$.
+\step{C\'alculo} La energ\'ia potencial perdida es
+\[
+GM_Tm\Big(\frac1{R_T}-\frac1{r_1}\Big)
+=(1{,}991\times10^{17})\,(9{,}276\times10^{-9})=1{,}85\times10^{9}\J .
+\]
+Se convierte en cin\'etica: $\tfrac12mv^2=1{,}85\times10^{9}\J$, y
+$v=\sqrt{2\cdot1{,}85\times10^{9}/500}=2{,}72\times10^{3}\mps$.
+\step{Comparaci\'on} $mg_0h=500\cdot9{,}81\cdot4{,}00\times10^{5}=1{,}96\times10^{9}\J$: un $6$\,\% de m\'as,
+porque supone que $g$ no disminuye con la altura.
+\step{Interpretaci\'on} En la gr\'afica, $mg_0h$ es la recta tangente en el suelo. Cerca de \'el se
+confunde con la curva; lejos, se separa. En problemas de sat\'elites usa siempre $-GMm/r$.
+\end{examplebox}
+
+\block{4}{\'Orbitas y leyes de Kepler}{sec:b4}
+En una \'orbita circular la gravedad es la \textbf{\'unica} fuerza. No hay otra fuerza
+\guillemotleft centr\'ipeta\guillemotright: la gravedad hace ese papel (T3).
+
+\begin{demobox}{velocidad orbital, periodo y tercera ley de Kepler}
+\step{Segunda ley de Newton} hacia el centro, con $a=v^2/r$:
+\[
+G\frac{Mm}{r^2}=m\,\frac{v^2}{r}
+\quad\Longrightarrow\quad
+\boxed{\,v=\sqrt{\frac{GM}{r}}\,}
+\]
+\step{Periodo} En una vuelta recorre $2\pi r$, as\'i que $T=2\pi r/v$. Elevamos al cuadrado y
+sustituimos $v^2=GM/r$:
+\[
+T^2=\frac{4\pi^2r^2}{v^2}
+\quad\Longrightarrow\quad
+\boxed{\,T^2=\frac{4\pi^2}{GM}\,r^3\,}
+\]
+\step{Qu\'e significa} $m$ no aparece: una tuerca y una estaci\'on espacial en la misma \'orbita
+van igual de r\'apido. M\'as lejos se va \textbf{m\'as despacio} y se tarda m\'as. El cociente
+$T^2/r^3$ es igual para todo lo que gira alrededor del mismo $M$.
+\end{demobox}
+
+\begin{examplebox}{un sat\'elite a 500 km}
+\origin{Elaboraci\'on propia, con el tipo de pregunta de la PAU de 2026.}
+\step{Planteamiento} Un sat\'elite describe una \'orbita circular a $500\units{km}$ de altura.
+Halla su velocidad, su periodo y las vueltas que da en un d\'ia.
+\solutionblock
+\step{Modelo} $r=R_T+h=6{,}37\times10^{6}+0{,}50\times10^{6}=6{,}87\times10^{6}\units{m}$.
+El error t\'ipico es usar $h$ en lugar de $r$.
+\step{C\'alculo}
+\[
+v=\sqrt{\frac{GM_T}{r}}=\sqrt{\frac{3{,}982\times10^{14}}{6{,}87\times10^{6}}}=7{,}61\times10^{3}\mps,
+\qquad
+T=\frac{2\pi r}{v}=5{,}67\times10^{3}\units{s}.
+\]
+Son $94{,}5\units{min}$, y $86400/5670=15{,}2$ vueltas al d\'ia.
+\step{Interpretaci\'on} Unos $7{,}6\units{km/s}$ y hora y media por vuelta es lo normal en una
+\'orbita baja. Si te sale otro orden de magnitud, revisa los kil\'ometros.
+\variation{Si el sat\'elite tuviera el doble de masa, nada cambiar\'ia: $m$ se cancela.}
+\end{examplebox}
+
+\begin{examplebox}{un sat\'elite que no se mueve del cielo}
+\origin{Elaboraci\'on propia; problema cl\'asico del sat\'elite geoestacionario.}
+\step{Planteamiento} Halla la altura de un sat\'elite que est\'e siempre sobre el mismo punto
+del ecuador. Toma $T=24{,}0\units{h}$.
+\solutionblock
+\step{Modelo} Debe girar a la vez que la Tierra: $T=86400\units{s}$. Despejamos $r$ de la
+tercera ley.
+\[
+r=\sqrt[3]{\frac{GM_TT^2}{4\pi^2}}
+=\sqrt[3]{\frac{(3{,}982\times10^{14})(86400)^2}{4\pi^2}}=4{,}22\times10^{7}\units{m}.
+\]
+\step{Resultado} $h=r-R_T=3{,}59\times10^{7}\units{m}$, unos $35\,900\units{km}$.
+\step{Interpretaci\'on} Solo hay una altura posible. Adem\'as la \'orbita debe estar en el plano del
+ecuador: su centro tiene que ser el centro de la Tierra.
+\end{examplebox}
+
+\heading{Las tres leyes de Kepler}
+Kepler las encontr\'o en 1609 y 1619 a partir de observaciones, antes de que existiera la ley de
+Newton. Valen para cualquier cuerpo que gire alrededor de otro mucho mayor.
+\begin{enumerate}
+\item \textbf{\'Orbitas.} Los planetas describen elipses con el Sol en uno de los focos.
+\item \textbf{\'Areas.} La recta que une el planeta y el Sol barre \'areas iguales en tiempos iguales.
+\item \textbf{Periodos.} $T^2/a^3$ es igual para todos los planetas, con $a$ el semieje mayor.
+En una circunferencia, $a=r$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\def\A{3.6}\def\B{2.4}\def\C{2.683}
+\fill[GreenLine!25] (\C,0)--(-32:{\A} and {\B}) arc[start angle=-32,end angle=32,x radius=\A,y radius=\B]--cycle;
+\fill[AmberLine!25] (\C,0)--(174.62:{\A} and {\B}) arc[start angle=174.62,end angle=185.38,x radius=\A,y radius=\B]--cycle;
+\draw[BrandBlue,thick] (0,0) ellipse[x radius=\A,y radius=\B];
+\fill[AmberLine] (\C,0) circle (.14); \node[below=4pt] at (\C-.15,0) {Sol};
+\draw[vector] (\A,0)--(\A,1.7) node[right] {$v_p$ (r\'apido)};
+\draw[vector] (-\A,0)--(-\A,-.75) node[left] {$v_a$ (lento)};
+\node[right] at (\A+.05,-.25) {perihelio}; \node[left] at (-\A-.05,.25) {afelio};
+\draw[<->,color=Muted] (-\A,-2.8)--(0,-2.8) node[midway,below] {$a$};
+\draw[guide] (0,-2.95)--(0,2.4) (-\A,-2.95)--(-\A,0);
+\draw[<->,color=Muted] (-\A+.1,.55)--(\C,.55) node[midway,fill=white] {$r_a$};
+\end{tikzpicture}
+\end{center}
+Los dos sectores tienen la misma \'area y se recorren en el mismo tiempo: cerca del Sol el
+planeta va m\'as deprisa. El semieje mayor es $a=(r_p+r_a)/2$.
+
+\begin{demobox}{la segunda ley es la conservaci\'on del momento angular}
+\step{Momento angular} Es $\vec L=\vec r\times m\vec v$, un producto vectorial de T0.
+Derivando y usando la segunda ley de Newton:
+\[
+\frac{d\vec L}{dt}
+=\underbrace{\vec v\times m\vec v}_{\vec 0\ \text{(paralelos)}}
++\underbrace{\vec r\times\vec F}_{\vec 0\ \text{(paralelos)}}=\vec 0 .
+\]
+$\vec r$ y $\vec F$ son paralelos porque la gravedad apunta siempre al centro.
+Por tanto, $\vec L$ es \textbf{constante}.
+\step{\'Areas} En un tiempo $dt$ se barre medio paralelogramo de lados $\vec r$ y $\vec v\,dt$:
+\[
+\frac{dA}{dt}=\tfrac12\,|\vec r\times\vec v|=\frac{|\vec L|}{2m}=\text{constante}.
+\]
+\step{Uso en problemas} En el perihelio y el afelio $\vec v\perp\vec r$, y queda
+$\boxed{\,r_pv_p=r_av_a\,}$. En otros puntos hace falta el seno del \'angulo.
+\end{demobox}
+
+\begin{examplebox}{una \'orbita el\'iptica con dos conservaciones}
+\origin{Elaboraci\'on propia, con el tipo de pregunta de la PAU de 2026.}
+\step{Planteamiento} Una sonda gira alrededor de la Tierra. Su punto m\'as cercano est\'a a
+$r_p=7{,}00\times10^{6}\units{m}$ del centro y el m\'as lejano a $r_a=2{,}10\times10^{7}\units{m}$.
+Halla las dos velocidades y el periodo.
+\solutionblock
+\step{Modelo} La f\'ormula $v=\sqrt{GM/r}$ \textbf{no sirve}: solo vale en \'orbitas circulares.
+Hay dos inc\'ognitas y usamos dos leyes de conservaci\'on.
+\step{Momento angular} $r_pv_p=r_av_a$ da $v_p=\dfrac{r_a}{r_p}\,v_a=3v_a$.
+\step{Energ\'ia} La masa se cancela:
+\[
+\tfrac12v_p^2-\frac{GM_T}{r_p}=\tfrac12v_a^2-\frac{GM_T}{r_a}
+\;\Rightarrow\;
+\tfrac12(9v_a^2-v_a^2)=GM_T\Big(\frac1{r_p}-\frac1{r_a}\Big).
+\]
+Entonces $4v_a^2=3{,}79\times10^{7}\units{m^2/s^2}$, $v_a=3{,}08\times10^{3}\mps$ y
+$v_p=9{,}24\times10^{3}\mps$.
+\step{Periodo} $a=(r_p+r_a)/2=1{,}40\times10^{7}\units{m}$. Con la tercera ley,
+$T=2\pi\sqrt{a^3/(GM_T)}=1{,}65\times10^{4}\units{s}$, unas $4{,}58\units{h}$.
+\step{Interpretaci\'on} En $r_p$ va m\'as r\'apida que en una \'orbita circular de ese radio
+($7{,}54\times10^{3}\mps$): por eso despu\'es se aleja.
+\end{examplebox}
+
+\begin{exercisebox}{pesar el Sol}
+La Tierra gira alrededor del Sol a $1{,}50\times10^{11}\units{m}$ en $365{,}25$ d\'ias.
+Halla la masa del Sol y el periodo de Marte, cuyo semieje mayor es $1{,}52$ veces el terrestre.
+\solutionblock
+De $T^2=4\pi^2r^3/(GM)$: $M=\dfrac{4\pi^2r^3}{GT^2}=2{,}01\times10^{30}\kg$, con
+$T=3{,}156\times10^{7}\units{s}$. Para Marte no hace falta $M$:
+$(T_M/T_T)^2=1{,}52^3$, y $T_M=1{,}52^{3/2}=1{,}87$ a\~nos.
+\end{exercisebox}
+
+\Needspace{16\baselineskip}
+\block{5}{Energ\'ia de una \'orbita y escape}{sec:b5}
+\begin{demobox}{la energ\'ia de una \'orbita circular}
+\step{Cin\'etica} De la velocidad orbital, $v^2=GM/r$:
+$\displaystyle E_c=\tfrac12mv^2=\frac{GMm}{2r}$.
+\step{Suma} Sumamos la potencial, que es el doble y negativa:
+\[
+E_m=E_c+E_p=\frac{GMm}{2r}-\frac{GMm}{r}
+\quad\Longrightarrow\quad
+\boxed{\,E_m=-\frac{GMm}{2r}\,}
+\]
+\step{Qu\'e significa} $E_c=-E_m$ y $E_p=2E_m$. En una elipse vale la misma expresi\'on con $a$ en
+lugar de $r$ (aqu\'i la aceptamos sin demostrarla).
+\end{demobox}
+
+El signo de la energ\'ia mec\'anica decide el destino del cuerpo:
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}p{2.2cm}p{4.6cm}Y@{}}
+\toprule
+Energ\'ia & Trayectoria & Qu\'e le pasa\\
+\midrule
+$E_m<0$ & Circunferencia o elipse & Est\'a ligado: no puede llegar al infinito\\
+$E_m=0$ & Par\'abola & Escapa justo: llega al infinito parado\\
+$E_m>0$ & Hip\'erbola & Escapa y le sobra velocidad\\
+\bottomrule
+\end{tabularx}
+
+\begin{demobox}{la velocidad de escape}
+\step{Condici\'on} Buscamos la velocidad \textbf{m\'inima} para no volver: llegar al infinito
+($E_p=0$) parado ($E_c=0$). La energ\'ia mec\'anica se conserva y vale cero:
+\[
+\tfrac12mv_e^2-\frac{GMm}{R}=0
+\quad\Longrightarrow\quad
+\boxed{\,v_e=\sqrt{\frac{2GM}{R}}\,}
+\]
+\step{Qu\'e significa} No depende de $m$ ni de la direcci\'on del lanzamiento (sin aire ni rotaci\'on).
+Es $\sqrt2$ veces la velocidad de una \'orbita circular con ese mismo radio.
+\end{demobox}
+Para la Tierra, $v_e=1{,}12\times10^{4}\mps$. Para la Luna, $v_e=2{,}37\times10^{3}\mps$.
+
+\begin{examplebox}{despegar de la Luna}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Desde la superficie lunar se lanza un objeto en vertical. \textquestiondown Qu\'e ocurre si
+sale a $1{,}50\times10^{3}\mps$? \textquestiondown Y a $3{,}00\times10^{3}\mps$?
+\solutionblock
+\step{Comparar primero} $v_e=2{,}37\times10^{3}\mps$. El primero vuelve; el segundo escapa.
+\step{Primer caso} Arriba $v=0$. La masa se cancela:
+\[
+\tfrac12v_0^2-\frac{GM_L}{R_L}=-\frac{GM_L}{r}
+\;\Rightarrow\;
+\frac1r=\frac1{R_L}-\frac{v_0^2}{2GM_L}=3{,}45\times10^{-7}\units{m^{-1}}.
+\]
+$r=2{,}90\times10^{6}\units{m}$, y la altura es $h=r-R_L=1{,}16\times10^{6}\units{m}$.
+\step{Segundo caso} En el infinito $E_p=0$ y queda energ\'ia cin\'etica:
+\[
+v_\infty=\sqrt{v_0^2-v_e^2}=\sqrt{(3{,}00\times10^{3})^2-(2{,}374\times10^{3})^2}=1{,}83\times10^{3}\mps .
+\]
+\step{Interpretaci\'on} Las velocidades no se restan: $3{,}00-2{,}37=0{,}63\units{km/s}$ ser\'ia
+incorrecto. Lo que se resta son energ\'ias, y por eso aparecen los cuadrados.
+\end{examplebox}
+
+\begin{examplebox}{subir de \'orbita}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Un sat\'elite de $1000\kg$ pasa de una \'orbita circular a $400\units{km}$ de
+altura a otra a $800\units{km}$. Halla la energ\'ia que hay que aportar y qu\'e pasa con su velocidad.
+\solutionblock
+\step{Modelo} $r_1=6{,}77\times10^{6}\units{m}$ y $r_2=7{,}17\times10^{6}\units{m}$. La energ\'ia
+aportada es el cambio de energ\'ia \textbf{mec\'anica}, no solo de la potencial.
+\step{C\'alculo}
+\[
+\Delta E_m=-\frac{GM_Tm}{2r_2}+\frac{GM_Tm}{2r_1}
+=-2{,}777\times10^{10}+2{,}941\times10^{10}=1{,}64\times10^{9}\J .
+\]
+Las velocidades son $v_1=7{,}67\times10^{3}\mps$ y $v_2=7{,}45\times10^{3}\mps$.
+\step{Interpretaci\'on} Hemos aportado energ\'ia y el sat\'elite va \textbf{m\'as despacio}. No es una
+contradicci\'on: $\Delta E_p=+3{,}28\times10^{9}\J$ y $\Delta E_c=-1{,}64\times10^{9}\J$. La potencial sube
+el doble de lo que baja la cin\'etica.
+\end{examplebox}
+
+\heading{Lo que debes saber deducir}
+\begin{tabularx}{\linewidth}{@{}p{4.4cm}YY@{}}
+\toprule
+Resultado & Se parte de & Paso clave\\
+\midrule
+Campo $g=GM/r^2$ & $F=GMm/r^2$ & Dividir por $m$\\
+Energ\'ia $E_p=-GMm/r$ & Trabajo de $\vec F$ & Integrar $1/r^2$; $W=-\Delta E_p$; cero en $\infty$\\
+Orbital $v=\sqrt{GM/r}$ & $F=ma$ & $a=v^2/r$\\
+Kepler $T^2=4\pi^2r^3/(GM)$ & Velocidad orbital & $T=2\pi r/v$\\
+\'Areas $r_pv_p=r_av_a$ & $\vec L=\vec r\times m\vec v$ & Fuerza central: $\vec L$ constante\\
+\'Orbita $E_m=-GMm/(2r)$ & $E_c+E_p$ & Sustituir $v^2=GM/r$\\
+Escape $v_e=\sqrt{2GM/R}$ & $E_m$ constante & $E_m=0$\\
+\bottomrule
+\end{tabularx}
+
+\heading{Fuentes y procedencia}
+Redacci\'on, demostraciones, ejemplos y dibujos propios. Se han consultado la selecci\'on de
+contenidos de FisQuiWeb y los ex\'amenes de la PAU de Catalunya de 2025 y 2026.
+\source{https://fisquiweb.es/Apuntes/apun2BFis.htm}{FisQuiWeb / IES La Magdalena: apuntes de F\'isica de 2.\textordmasculine\ (CC BY-NC-SA).}
+\source{https://openstax.org/books/university-physics-volume-1/pages/13-introduction}{OpenStax, University Physics 1, cap\'itulo 13: Gravitation.}
+\end{document}
