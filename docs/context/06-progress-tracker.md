@@ -1,8 +1,12 @@
 # Progress Tracker
 
+## 2026-12-26
+
+- T3 audit: the other 52 exercises rewritten in the same style as the sample of 8 (version 2), each with its own diagram. The teacher has not reviewed the style yet. T3 now has 14 easy, 31 PAU-level, 10 hard and 5 very hard exercises.
+
 ## 2026-12-25
 
-- T3 audit: 8 sample exercises rewritten (`t3_f_001`, `t3_f_007`, `t3_p_007`, `t3_p_011`, `t3_p_012`, `t3_c_006`, `t3_i_006`, `t3_i_012`) with new statements, worked solutions and diagrams, all at version 2. The other 52 are pending the teacher's review of this sample.
+- T3 audit: 8 sample exercises rewritten (`t3_f_001`, `t3_f_007`, `t3_p_007`, `t3_p_011`, `t3_p_012`, `t3_c_006`, `t3_i_006`, `t3_i_012`) with new statements, worked solutions and diagrams, all at version 2.
 - `tests/test_t3_rewritten_exercises.py` recomputes every answer of the rewritten exercises.
 - Difficulty scale for T2-T6: 1 easy (guided), 2 PAU question, 3 PAU problem, 4 hard, 5 very hard (beyond the lesson).
 

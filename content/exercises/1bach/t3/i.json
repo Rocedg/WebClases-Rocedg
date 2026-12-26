@@ -3,46 +3,82 @@
     {
       "id": "t3_i_001",
       "number": 49,
-      "version": 1,
-      "title": "Elegir sistema útil",
+      "version": 2,
+      "title": "Tres bloques en contacto",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Integración, diagnóstico y modelización",
       "family": "i",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 3,
+      "estimated_minutes": 14,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "aceleracion",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6,
+          "unit": "m/s²",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f_bc",
+          "label": "Fuerza entre B y C",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 18,
+          "unit": "N",
+          "tolerance": 0.09,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "sistema",
+          "label": "Conviene aislar…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Selección sistema conjunto para a, cuerpo individual para T; valores de p_006"
+              "id": "a",
+              "label": "los tres bloques"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "b",
+              "label": "B y C juntos"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "c",
+              "label": "A y C juntos"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "f_ab",
+          "label": "Fuerza de A sobre B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 30,
+          "unit": "N",
+          "tolerance": 0.15,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_i_001.svg",
-          "alt": "Capas de sistema resaltables."
+          "alt": "Bloques A de 1,0 kg, B de 2,0 kg y C de 3,0 kg en contacto sobre una mesa lisa. Una fuerza F de 36 N empuja A hacia la derecha."
         }
       ],
       "tags": [
@@ -55,31 +91,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Integración, diagnóstico y modelización: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Elegir el sistema que simplifica el cálculo de una fuerza interna.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Integración, diagnóstico y modelización"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Problema PAU: bloques en contacto, como en las pruebas oficiales.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia i"
+        "Suponer que los 36 N se transmiten enteros",
+        "Incluir fuerzas internas en la ecuación del sistema"
       ],
-      "parts_count": 1,
-      "statement_source": "Elegir sistema útil: dos bloques y cuerda sobre mesa ideal.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección sistema conjunto para \\(a\\), cuerpo individual para \\(T\\); valores de \\(p_006\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Tres bloques, A de \\(1{,}0\\,\\mathrm{kg}\\), B de \\(2{,}0\\,\\mathrm{kg}\\) y C de \\(3{,}0\\,\\mathrm{kg}\\), están en contacto sobre una mesa sin rozamiento. Una fuerza horizontal de \\(36\\,\\mathrm{N}\\) empuja A hacia la derecha (ver figura).\n\n(a) Calcula la aceleración del conjunto.\n(b) Calcula la fuerza de contacto entre B y C.\n(c) Indica qué sistema permite hallar la fuerza que A hace sobre B con una sola ecuación.\n(d) Calcula esa fuerza.",
+      "solution_source": "(a) \\(36=(1{,}0+2{,}0+3{,}0)\\,a\\), luego \\(a=6{,}00\\,\\mathrm{m/s^2}\\).\n(b) Solo C: la única fuerza horizontal es la que le hace B. \\(F_{BC}=3{,}0\\cdot6{,}00=18{,}0\\,\\mathrm{N}\\).\n(c) B y C juntos: la fuerza entre ellos es interna y no aparece.\n(d) \\(F_{AB}=(2{,}0+3{,}0)\\cdot6{,}00=30{,}0\\,\\mathrm{N}\\).\n\nLa fuerza se va reduciendo a lo largo de la fila: 36, 30 y 18 N. Cada contacto solo empuja lo que tiene delante.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_i_002",
       "number": 50,
-      "version": 1,
-      "title": "Del vídeo  de un carro 2 kg, inferir fuerza neta",
+      "version": 2,
+      "title": "Un carrito grabado en vídeo",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
@@ -87,7 +122,7 @@
       "family": "i",
       "subtype": "multi_step",
       "difficulty": 2,
-      "estimated_minutes": 10,
+      "estimated_minutes": 11,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
@@ -98,28 +133,52 @@
           "required": true,
           "expected_value": 1.5,
           "unit": "m/s²",
-          "tolerance": 0.01,
+          "tolerance": 0.0075,
           "significant_figures": 3,
           "part": "a",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "fuerza_resultante",
-          "label": "Fuerza resultante",
+          "id": "resultante",
+          "label": "Resultante",
           "type": "numeric",
           "required": true,
-          "expected_value": 3.0,
+          "expected_value": 3,
           "unit": "N",
           "tolerance": 0.015,
           "significant_figures": 3,
           "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "velocidad",
+          "label": "Velocidad a los 4,0 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6,
+          "unit": "m/s",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "oposicion",
+          "label": "Fuerza que se opone",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "N",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "d",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_i_002.svg",
-          "alt": "Trayectoria y gráfica x(t)."
+          "alt": "Gráfica x(t) de un carrito: una curva desde el origen que pasa por (1,0 s; 0,75 m), (2,0 s; 3,0 m), (3,0 s; 6,75 m) y (4,0 s; 12 m)."
         }
       ],
       "tags": [
@@ -132,31 +191,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Integración, diagnóstico y modelización: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Obtener la resultante a partir de la ecuación de la posición.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Integración, diagnóstico y modelización"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Cuestión PAU: derivar la posición y aplicar la segunda ley.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia i"
+        "Tomar 0,75 como aceleración",
+        "Confundir la fuerza del motor con la resultante"
       ],
-      "parts_count": 2,
-      "statement_source": "Del vídeo \\(x(t)=0,75t²\\) de un carro \\(2 kg\\), inferir fuerza neta.\n\n(a) Calcula: Aceleración.\n(b) Calcula: Fuerza resultante.",
-      "solution_source": "\\(a=1,5 m/s²\\); \\(F_R=3 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Se graba un carrito de \\(2{,}0\\,\\mathrm{kg}\\) que parte del reposo y se mueve en línea recta. Al analizar el vídeo se obtiene \\(x(t)=0{,}75\\,t^2\\), en unidades del SI (ver gráfica).\n\n(a) Calcula la aceleración.\n(b) Calcula la resultante de las fuerzas.\n(c) Calcula la velocidad en \\(t=4{,}0\\,\\mathrm{s}\\).\n(d) El motor del carrito empuja con \\(5{,}0\\,\\mathrm{N}\\). Calcula la fuerza que se opone al movimiento.",
+      "solution_source": "(a) Derivando dos veces, \\(v=1{,}5t\\) y \\(a=1{,}50\\,\\mathrm{m/s^2}\\).\n(b) \\(F_R=2{,}0\\cdot1{,}50=3{,}00\\,\\mathrm{N}\\).\n(c) \\(v(4)=1{,}5\\cdot4{,}0=6{,}00\\,\\mathrm{m/s}\\).\n(d) \\(5{,}0-R=3{,}0\\), luego \\(R=2{,}00\\,\\mathrm{N}\\).\n\nEl vídeo solo da la resultante. Para conocer cada fuerza hace falta algún dato más.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_i_003",
       "number": 51,
-      "version": 1,
-      "title": "Datos de F y a con una medida atípica",
+      "version": 2,
+      "title": "Una medida sospechosa",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
@@ -164,27 +222,63 @@
       "family": "i",
       "subtype": "multi_step",
       "difficulty": 2,
-      "estimated_minutes": 9,
+      "estimated_minutes": 11,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "masa_por_ajuste",
-          "label": "Masa por ajuste",
+          "id": "sospechosa",
+          "label": "Fuerza de la medida sospechosa",
           "type": "numeric",
           "required": true,
-          "expected_value": 2.0,
+          "expected_value": 8,
+          "unit": "N",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "masa",
+          "label": "Masa del carrito",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
           "unit": "kg",
           "tolerance": 0.01,
           "significant_figures": 3,
-          "part": "a",
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "aceleracion",
+          "label": "Aceleración esperada",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "m/s²",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "pesa",
+          "label": "Masa de la pesa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "kg",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "d",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_i_003.svg",
-          "alt": "Dispersión experimental."
+          "alt": "Gráfica de fuerza frente a aceleración con cinco puntos: (1,0; 2,0), (2,0; 4,0), (3,0; 6,0), (2,0; 8,0) y (5,0; 10). Cuatro están alineados con el origen y uno no."
         }
       ],
       "tags": [
@@ -197,69 +291,104 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Integración, diagnóstico y modelización: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Detectar y explicar una medida atípica con la segunda ley.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Integración, diagnóstico y modelización"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Cuestión PAU: lectura de datos experimentales con cálculos directos.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia i"
+        "Hacer la media de las cinco medidas",
+        "Descartar el dato sin explicarlo"
       ],
-      "parts_count": 1,
-      "statement_source": "Datos de \\(F\\) y \\(a\\) con una medida atípica.\n\n(a) Calcula: Masa por ajuste.",
-      "solution_source": "Masa por ajuste \\(2 kg\\); seleccionar punto atípico \\((8 N,2 m/s²)\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Un grupo mide la aceleración de un carrito con distintas fuerzas. Obtiene los puntos \\((a;F)\\) de la gráfica: \\((1{,}0;\\,2{,}0)\\), \\((2{,}0;\\,4{,}0)\\), \\((3{,}0;\\,6{,}0)\\), \\((2{,}0;\\,8{,}0)\\) y \\((5{,}0;\\,10)\\), en \\(\\mathrm{m/s^2}\\) y \\(\\mathrm{N}\\). No hay rozamiento apreciable. Una de las medidas no encaja con las demás.\n\n(a) Escribe la fuerza que se aplicó en la medida sospechosa.\n(b) Calcula la masa del carrito con las otras cuatro.\n(c) Calcula la aceleración que debería haberse obtenido en la medida sospechosa.\n(d) Después descubren que en esa medida el carrito llevaba una pesa olvidada encima. Calcula la masa de la pesa.",
+      "solution_source": "(a) La de \\(8{,}0\\,\\mathrm{N}\\): los otros cuatro puntos están en una recta que pasa por el origen y este no.\n(b) La pendiente de \\(F(a)\\) es la masa: \\(m=10/5{,}0=2{,}00\\,\\mathrm{kg}\\).\n(c) \\(a=8{,}0/2{,}0=4{,}00\\,\\mathrm{m/s^2}\\).\n(d) En esa medida la masa total era \\(8{,}0/2{,}0=4{,}0\\,\\mathrm{kg}\\). La pesa tenía \\(2{,}00\\,\\mathrm{kg}\\).\n\nUn dato que no encaja no se borra sin más: primero se busca la causa.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_i_004",
       "number": 52,
-      "version": 1,
-      "title": "Caja en camión que acelera",
+      "version": 2,
+      "title": "La cuña que acelera",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Integración, diagnóstico y modelización",
       "family": "i",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 5,
+      "estimated_minutes": 24,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "aceleracion",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.663806,
+          "unit": "m/s²",
+          "tolerance": 0.028,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "normal",
+          "label": "Normal sobre el bloque",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 22.655225,
+          "unit": "N",
+          "tolerance": 0.11,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "fuerza",
+          "label": "Fuerza sobre la cuña",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 33.982837,
+          "unit": "N",
+          "tolerance": 0.17,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "mas_fuerza",
+          "label": "El bloque…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Selección rozamiento estático hacia delante; mínimo requerido ma"
+              "id": "a",
+              "label": "sube por la cuña"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "b",
+              "label": "baja por la cuña"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "c",
+              "label": "sigue quieto respecto a la cuña"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "a",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_i_004.svg",
-          "alt": "Caja y camión, dos referencias."
+          "alt": "Bloque de 2,0 kg sobre la cara inclinada de una cuña lisa de 30° que baja hacia la derecha. Una fuerza F empuja la cuña hacia la derecha por su cara vertical izquierda."
         }
       ],
       "tags": [
@@ -272,69 +401,114 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Integración, diagnóstico y modelización: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Elegir los ejes según la aceleración y no según la superficie.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Integración, diagnóstico y modelización"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Muy difícil: obliga a abandonar los ejes habituales del plano inclinado.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia i"
+        "Usar N = mg cos 30°",
+        "Suponer que el bloque está en equilibrio"
       ],
-      "parts_count": 1,
-      "statement_source": "Caja en camión que acelera: identificar interacción que acelera la caja.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección rozamiento estático hacia delante; mínimo requerido \\(ma\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Un bloque de \\(2{,}0\\,\\mathrm{kg}\\) está sobre la cara lisa de una cuña de \\(4{,}0\\,\\mathrm{kg}\\) inclinada \\(30^\\circ\\). La cuña descansa en un suelo sin rozamiento. Si nadie la empuja, el bloque resbala. Pero si se empuja la cuña con la aceleración adecuada, el bloque no sube ni baja por ella (ver figura). Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\nEste ejercicio va más allá de la lección: el bloque está sobre un plano inclinado, pero su aceleración es horizontal.\n\n(a) Calcula la aceleración necesaria.\n(b) Calcula la fuerza normal de la cuña sobre el bloque.\n(c) Calcula la fuerza horizontal con que hay que empujar la cuña.\n(d) Si se empuja con más fuerza, indica qué le ocurre al bloque.",
+      "solution_source": "El bloque se mueve con la cuña, así que su aceleración es horizontal. Conviene usar los ejes horizontal y vertical. Las únicas fuerzas son el peso y la normal, que forma \\(30^\\circ\\) con la vertical.\n\n(a) Vertical: \\(N\\cos30^\\circ=mg\\). Horizontal: \\(N\\,\\mathrm{sen}\\,30^\\circ=ma\\). Al dividir, \\(a=g\\tan30^\\circ=5{,}66\\,\\mathrm{m/s^2}\\).\n(b) \\(N=\\dfrac{mg}{\\cos30^\\circ}=\\dfrac{19{,}62}{0{,}866}=22{,}7\\,\\mathrm{N}\\).\n(c) Conjunto: \\(F=(4{,}0+2{,}0)\\cdot5{,}664=34{,}0\\,\\mathrm{N}\\).\n(d) Sube por la cuña: con más aceleración, la normal aumenta y su componente vertical supera al peso.\n\nEn un plano fijo \\(N=mg\\cos30^\\circ\\). Aquí la normal es mayor, porque además de sostener el bloque lo acelera.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_i_005",
       "number": 53,
-      "version": 1,
-      "title": "Globo en coche acelerado como diagnóstico conceptual",
+      "version": 2,
+      "title": "El globo que va al revés",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Integración, diagnóstico y modelización",
       "family": "i",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 5,
+      "estimated_minutes": 20,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "bola",
+          "label": "La bola se desvía…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Selección de inclinación hacia delante; dirección del gradiente de presión"
+              "id": "a",
+              "label": "hacia delante"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "b",
+              "label": "hacia atrás"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "c",
+              "label": "no se desvía"
             }
           ],
-          "correct_option_id": "modelo_correcto",
+          "correct_option_id": "b",
           "part": "a"
+        },
+        {
+          "id": "angulo",
+          "label": "Ángulo del hilo de la bola",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 17.004177,
+          "unit": "°",
+          "tolerance": 0.15,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "globo",
+          "label": "El globo se desvía…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia delante"
+            },
+            {
+              "id": "b",
+              "label": "hacia atrás"
+            },
+            {
+              "id": "c",
+              "label": "no se desvía"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "aceleracion",
+          "label": "Aceleración para 25°",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.574478,
+          "unit": "m/s²",
+          "tolerance": 0.023,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_i_005.svg",
-          "alt": "Habitáculo con aire y globo."
+          "alt": "Interior de un coche cerrado que acelera hacia la derecha. Una bola cuelga del techo con un hilo vertical y un globo de helio está atado al suelo con otro hilo vertical, tal como estaban antes de acelerar."
         }
       ],
       "tags": [
@@ -347,24 +521,23 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Integración, diagnóstico y modelización: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar la segunda ley a un cuerpo colgado y a otro que flota en el mismo recinto acelerado.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Integración, diagnóstico y modelización"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Muy difícil: hay que extender la segunda ley al aire que rodea el globo.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia i"
+        "Suponer que el globo se comporta como la bola",
+        "Olvidar que el aire del coche también acelera"
       ],
-      "parts_count": 1,
-      "statement_source": "Globo en coche acelerado como diagnóstico conceptual.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección de inclinación hacia delante; dirección del gradiente de presión.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Dentro de un coche con las ventanillas cerradas, una bola cuelga del techo con un hilo y un globo de helio flota atado al suelo con otro. La figura los muestra con el coche parado. El coche arranca hacia la derecha con \\(3{,}0\\,\\mathrm{m/s^2}\\) constantes. Espera a que los dos hilos queden quietos respecto al coche. Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\nEste ejercicio va más allá de la lección. Pista: el aire del coche también tiene que acelerar hacia la derecha. Para eso se acumula un poco más de presión en la parte de atrás, y el aire empuja a todo lo que flota en él hacia arriba y hacia delante.\n\n(a) Indica hacia dónde se desvía la bola.\n(b) Calcula el ángulo del hilo de la bola con la vertical.\n(c) Indica hacia dónde se desvía el globo.\n(d) Con otra aceleración, los hilos forman \\(25^\\circ\\) con la vertical. Calcula esa aceleración.",
+      "solution_source": "(a) Hacia atrás. La bola solo puede acelerar hacia la derecha si el hilo tira de ella en ese sentido, y para eso tiene que quedar retrasada.\n(b) \\(T\\cos\\theta=mg\\) y \\(T\\,\\mathrm{sen}\\,\\theta=ma\\), luego \\(\\tan\\theta=a/g=0{,}306\\) y \\(\\theta=17{,}0^\\circ\\).\n(c) Hacia delante. El aire empuja el globo como empujaría al volumen de aire que ocupa, con la fuerza justa para darle \\(\\vec a\\) y sostenerlo. El globo pesa menos que ese aire, así que le sobra empuje hacia arriba y hacia delante. El hilo lo retiene y forma el mismo ángulo de \\(17{,}0^\\circ\\), pero en el otro sentido.\n(d) \\(a=g\\tan25^\\circ=4{,}57\\,\\mathrm{m/s^2}\\).\n\nEs la misma razón por la que el globo flota: el aire, más denso, ocupa el lugar «de abajo», que ahora está también un poco hacia atrás.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
@@ -471,46 +644,82 @@
     {
       "id": "t3_i_007",
       "number": 55,
-      "version": 1,
-      "title": "Comparar bajar y subir el mismo plano con igual rapidez instantánea",
+      "version": 2,
+      "title": "Dos bloques que se cruzan",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Integración, diagnóstico y modelización",
       "family": "i",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 4,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "concepto_1",
-          "label": "Sentido",
+          "id": "tiempo",
+          "label": "Tiempo hasta el cruce",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.833333,
+          "unit": "s",
+          "tolerance": 0.0042,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "distancia",
+          "label": "Distancia al pie del plano",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.560457,
+          "unit": "m",
+          "tolerance": 0.018,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "velocidad",
+          "label": "Velocidad de A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.545096,
+          "unit": "m/s",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "inclinacion",
+          "label": "Con más inclinación, el tiempo es…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "hacia_arriba",
-              "label": "Hacia arriba"
+              "id": "a",
+              "label": "menor"
             },
             {
-              "id": "hacia_abajo",
-              "label": "Hacia abajo"
+              "id": "b",
+              "label": "igual"
             },
             {
-              "id": "sin_direccion_preferente",
-              "label": "Sin dirección preferente"
+              "id": "c",
+              "label": "mayor"
             }
           ],
-          "correct_option_id": "hacia_abajo",
-          "part": "a"
+          "correct_option_id": "b",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_i_007.svg",
-          "alt": "Dos fotogramas, mismo DCL."
+          "alt": "Plano liso inclinado 25°. El bloque A está al pie y se lanza hacia arriba a 6,0 m/s; el bloque B está 5,0 m más arriba, medido sobre el plano, y se suelta."
         }
       ],
       "tags": [
@@ -523,31 +732,130 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Integración, diagnóstico y modelización: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Combinar la dinámica del plano con un problema de encuentro.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Integración, diagnóstico y modelización"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Difícil: une dinámica y encuentros, y el último apartado pide generalizar el resultado.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia i"
+        "Dar signos distintos a la aceleración al subir y al bajar",
+        "Creer que la inclinación cambia el tiempo de cruce"
       ],
-      "parts_count": 1,
-      "statement_source": "Comparar bajar y subir el mismo plano con igual rapidez instantánea.\n\n(a) Selecciona: Sentido.",
-      "solution_source": "Aceleración idéntica cuesta abajo \\(g sinθ\\); elección de signos según eje.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "En un plano liso inclinado \\(25^\\circ\\) hay dos bloques. A se lanza desde el pie hacia arriba a \\(6{,}0\\,\\mathrm{m/s}\\). En el mismo instante se suelta B desde el reposo, \\(5{,}0\\,\\mathrm{m}\\) más arriba, medidos sobre el plano (ver figura). Los bloques se mueven por carriles paralelos y no chocan. Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\n(a) Calcula el tiempo que tardan en cruzarse.\n(b) Calcula a qué distancia del pie del plano se cruzan.\n(c) Calcula la velocidad de A en ese instante, tomando como positivo el sentido cuesta arriba.\n(d) Se repite con más inclinación, sin cambiar los demás datos. Si aún se cruzan sobre el plano, indica cómo es el tiempo hasta el cruce.",
+      "solution_source": "Los dos tienen la misma aceleración, \\(a=-g\\,\\mathrm{sen}\\,25^\\circ=-4{,}146\\,\\mathrm{m/s^2}\\), suban o bajen.\n\n\\(x_A=6{,}0t+\\tfrac12at^2\\) y \\(x_B=5{,}0+\\tfrac12at^2\\).\n\n(a) Al igualar, el término con \\(a\\) se cancela: \\(6{,}0t=5{,}0\\), luego \\(t=0{,}833\\,\\mathrm{s}\\).\n(b) \\(x=5{,}0-\\tfrac12\\cdot4{,}146\\cdot0{,}833^2=3{,}56\\,\\mathrm{m}\\).\n(c) \\(v_A=6{,}0-4{,}146\\cdot0{,}833=2{,}55\\,\\mathrm{m/s}\\): todavía sube.\n(d) Es el mismo: la aceleración no aparece en \\(t=5{,}0/6{,}0\\).\n\nVisto desde B, A se acerca siempre a \\(6{,}0\\,\\mathrm{m/s}\\), porque la gravedad cambia por igual la velocidad de los dos.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_i_008",
       "number": 56,
-      "version": 1,
-      "title": "Para , a(t) vale 1 m/s² entre 0–2 s, -0,5 m/s² entre 2–4 s y 0 después",
+      "version": 2,
+      "title": "De la aceleración a la fuerza",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Integración, diagnóstico y modelización",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 14,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "fuerza_1",
+          "label": "Resultante entre 0 y 2,0 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "N",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "fuerza_2",
+          "label": "Resultante entre 2,0 y 4,0 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -2,
+          "unit": "N",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "velocidad",
+          "label": "Velocidad a los 6,0 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1,
+          "unit": "m/s",
+          "tolerance": 0.005,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "distancia",
+          "label": "Distancia recorrida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7,
+          "unit": "m",
+          "tolerance": 0.035,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_i_008.svg",
+          "alt": "Gráfica escalonada a(t): 1,0 m/s² entre 0 y 2,0 s, −0,50 m/s² entre 2,0 y 4,0 s y 0 a partir de 4,0 s."
+        }
+      ],
+      "tags": [
+        "t3",
+        "i",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Leer una gráfica a(t) y obtener fuerza, velocidad y distancia.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Integración, diagnóstico y modelización"
+      ],
+      "difficulty_reason": "Problema PAU: gráfica por tramos con dinámica y cinemática.",
+      "common_mistakes": [
+        "Creer que con aceleración nula el robot está parado",
+        "Olvidar el signo de la fuerza"
+      ],
+      "parts_count": 4,
+      "statement_source": "La gráfica muestra la aceleración de un robot de \\(4{,}0\\,\\mathrm{kg}\\) que parte del reposo y se mueve en línea recta.\n\n(a) Calcula la resultante entre 0 y \\(2{,}0\\,\\mathrm{s}\\).\n(b) Calcula la resultante entre \\(2{,}0\\,\\mathrm{s}\\) y \\(4{,}0\\,\\mathrm{s}\\), con su signo.\n(c) Calcula la velocidad en \\(t=6{,}0\\,\\mathrm{s}\\).\n(d) Calcula la distancia recorrida en los \\(6{,}0\\,\\mathrm{s}\\).",
+      "solution_source": "(a) \\(F=4{,}0\\cdot1{,}0=4{,}00\\,\\mathrm{N}\\).\n(b) \\(F=4{,}0\\cdot(-0{,}50)=-2{,}00\\,\\mathrm{N}\\).\n(c) \\(v(2)=2{,}0\\,\\mathrm{m/s}\\) y \\(v(4)=2{,}0-0{,}50\\cdot2{,}0=1{,}0\\,\\mathrm{m/s}\\). Después no hay aceleración: \\(v(6)=1{,}00\\,\\mathrm{m/s}\\).\n(d) Área bajo \\(v(t)\\): \\(\\dfrac{2{,}0\\cdot2{,}0}{2}+\\dfrac{2{,}0+1{,}0}{2}\\cdot2{,}0+1{,}0\\cdot2{,}0=2{,}0+3{,}0+2{,}0=7{,}00\\,\\mathrm{m}\\).\n\nLa gráfica de la fuerza tiene la misma forma que la de la aceleración, multiplicada por la masa.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_i_009",
+      "number": 57,
+      "version": 2,
+      "title": "Diseñar un arranque y una frenada",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
@@ -556,95 +864,6 @@
       "subtype": "multi_step",
       "difficulty": 3,
       "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "por_tramos",
-          "label": "Por tramos 1",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 4.0,
-          "unit": "N",
-          "tolerance": 0.02,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "por_tramos_2",
-          "label": "Por tramos 2",
-          "type": "numeric",
-          "required": true,
-          "expected_value": -2.0,
-          "unit": "N",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "por_tramos_3",
-          "label": "Por tramos 3",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 0.0,
-          "unit": "N",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "c",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_i_008.svg",
-          "alt": "Panel a(t)/F(t)."
-        }
-      ],
-      "tags": [
-        "t3",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Integración, diagnóstico y modelización: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Integración, diagnóstico y modelización"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 3,
-      "statement_source": "Para \\(m=4 kg\\), \\(a(t)\\) vale \\(1 m/s²\\) entre \\(0–2 s\\), \\(-0,5 m/s²\\) entre \\(2–4 s\\) y \\(0\\) después.\n\n(a) Calcula: Por tramos 1.\n(b) Calcula: Por tramos 2.\n(c) Calcula: Por tramos 3.",
-      "solution_source": "\\(F_R(t)\\) por tramos: \\(4 N\\), \\(-2 N\\), \\(0 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_i_009",
-      "number": 57,
-      "version": 1,
-      "title": "Diseñar fuerza para que un bloque recorra 8 m desde reposo en 4 s",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Integración, diagnóstico y modelización",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 12,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
@@ -653,30 +872,54 @@
           "label": "Aceleración",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.0,
+          "expected_value": 1,
           "unit": "m/s²",
-          "tolerance": 0.01,
+          "tolerance": 0.005,
           "significant_figures": 3,
           "part": "a",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "fuerza_resultante",
-          "label": "Fuerza resultante",
+          "id": "fuerza",
+          "label": "Fuerza de arranque",
           "type": "numeric",
           "required": true,
-          "expected_value": 5.0,
+          "expected_value": 5,
           "unit": "N",
           "tolerance": 0.025,
           "significant_figures": 3,
           "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "velocidad",
+          "label": "Velocidad al empezar a frenar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "m/s",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "frenado",
+          "label": "Fuerza de frenado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20,
+          "unit": "N",
+          "tolerance": 0.1,
+          "significant_figures": 3,
+          "part": "d",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_i_009.svg",
-          "alt": "Línea temporal y DCL."
+          "alt": "Pista recta con un robot de 5,0 kg: 8,0 m de aceleración, desde el reposo, seguidos de 2,0 m de frenada hasta detenerse."
         }
       ],
       "tags": [
@@ -689,69 +932,114 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Integración, diagnóstico y modelización: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Diseñar las fuerzas que producen un movimiento dado.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Integración, diagnóstico y modelización"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Problema PAU: cinemática y dinámica en dos fases encadenadas.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia i"
+        "Dividir 8,0 m entre 4,0 s y tomarlo como velocidad final",
+        "Usar la misma fuerza para frenar"
       ],
-      "parts_count": 2,
-      "statement_source": "Diseñar fuerza para que un bloque recorra \\(8 m\\) desde reposo en \\(4 s\\), \\(m=5 kg\\).\n\n(a) Calcula: Aceleración.\n(b) Calcula: Fuerza resultante.",
-      "solution_source": "\\(a=1 m/s²\\); \\(F_R=5 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Hay que programar un robot de \\(5{,}0\\,\\mathrm{kg}\\) para que recorra una pista recta. Parte del reposo y acelera durante \\(8{,}0\\,\\mathrm{m}\\) en \\(4{,}0\\,\\mathrm{s}\\) con una fuerza constante. Después frena con otra fuerza constante y se detiene en \\(2{,}0\\,\\mathrm{m}\\) (ver figura). No hay rozamiento.\n\n(a) Calcula la aceleración del primer tramo.\n(b) Calcula la fuerza del primer tramo.\n(c) Calcula la velocidad al empezar a frenar.\n(d) Calcula el módulo de la fuerza de frenado.",
+      "solution_source": "(a) \\(8{,}0=\\tfrac12a\\cdot4{,}0^2\\), luego \\(a=1{,}00\\,\\mathrm{m/s^2}\\).\n(b) \\(F=5{,}0\\cdot1{,}00=5{,}00\\,\\mathrm{N}\\).\n(c) \\(v=1{,}00\\cdot4{,}0=4{,}00\\,\\mathrm{m/s}\\).\n(d) La velocidad media de la frenada es \\(2{,}0\\,\\mathrm{m/s}\\), así que dura \\(2{,}0/2{,}0=1{,}0\\,\\mathrm{s}\\). La aceleración es de \\(4{,}0\\,\\mathrm{m/s^2}\\) hacia atrás y \\(F=5{,}0\\cdot4{,}0=20{,}0\\,\\mathrm{N}\\).\n\nLa distancia de frenado es la cuarta parte de la de arranque, y la fuerza necesaria es cuatro veces mayor.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_i_010",
       "number": 58,
-      "version": 1,
-      "title": "Diagrama de interacción de libro-mesa-Tierra y selección de pares de tercera",
+      "version": 2,
+      "title": "Libro, mesa y Tierra",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Integración, diagnóstico y modelización",
       "family": "i",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
+      "difficulty": 2,
+      "estimated_minutes": 11,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "reaccion_1",
+          "label": "La reacción es que…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Tres pares correctos en selección cerrada"
+              "id": "a",
+              "label": "la mesa empuja al libro"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "b",
+              "label": "el libro empuja a la mesa"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "c",
+              "label": "el libro atrae a la Tierra"
             }
           ],
-          "correct_option_id": "modelo_correcto",
+          "correct_option_id": "c",
           "part": "a"
+        },
+        {
+          "id": "reaccion_2",
+          "label": "La reacción es que…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la Tierra atrae al libro"
+            },
+            {
+              "id": "b",
+              "label": "el libro empuja a la mesa"
+            },
+            {
+              "id": "c",
+              "label": "el suelo empuja a la mesa"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "libro_mesa",
+          "label": "Fuerza del libro sobre la mesa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 19.62,
+          "unit": "N",
+          "tolerance": 0.098,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "suelo",
+          "label": "Fuerza del suelo sobre la mesa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 117.72,
+          "unit": "N",
+          "tolerance": 0.59,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_i_010.svg",
-          "alt": "Mapa de nodos con interacciones."
+          "alt": "Esquema con un libro de 2,0 kg sobre una mesa de 10 kg apoyada en el suelo. Debajo está la Tierra."
         }
       ],
       "tags": [
@@ -764,31 +1052,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Integración, diagnóstico y modelización: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Emparejar acciones y reacciones y calcular fuerzas de contacto en cadena.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Integración, diagnóstico y modelización"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Cuestión PAU: tercera ley con dos cálculos directos.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia i"
+        "Emparejar el peso con la normal",
+        "Decir que el peso del libro actúa sobre la mesa"
       ],
-      "parts_count": 1,
-      "statement_source": "Diagrama de interacción de libro-mesa-Tierra y selección de pares de tercera ley.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Tres pares correctos en selección cerrada.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Un libro de \\(2{,}0\\,\\mathrm{kg}\\) descansa sobre una mesa de \\(10\\,\\mathrm{kg}\\), que está apoyada en el suelo (ver figura). Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\n(a) La Tierra atrae al libro. Indica cuál es la reacción de esa fuerza.\n(b) La mesa empuja al libro hacia arriba. Indica cuál es la reacción de esa fuerza.\n(c) Calcula la fuerza que el libro hace sobre la mesa.\n(d) Calcula la fuerza total que el suelo hace sobre la mesa.",
+      "solution_source": "(a) El libro atrae a la Tierra. En un par solo intervienen dos cuerpos y la interacción es la misma: aquí, la gravedad.\n(b) El libro empuja a la mesa hacia abajo. Aquí la interacción es el contacto.\n(c) El libro está en reposo, así que la mesa lo empuja con \\(2{,}0\\cdot9{,}81=19{,}6\\,\\mathrm{N}\\). Por la tercera ley, él empuja a la mesa con lo mismo.\n(d) Sobre la mesa: \\(N_{suelo}=10\\,g+19{,}62=118\\,\\mathrm{N}\\).\n\nEl peso del libro no actúa sobre la mesa. Lo que actúa sobre ella es el empuje del libro, que en reposo vale lo mismo.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_i_011",
       "number": 59,
-      "version": 1,
-      "title": "Caso mixto plano-polea",
+      "version": 2,
+      "title": "¿Hacia qué lado se mueve?",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
@@ -796,37 +1083,73 @@
       "family": "i",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 13,
+      "estimated_minutes": 19,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "sentido",
+          "label": "El sistema se mueve…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Comparar m_2g con m_1g sinθ; selección del sentido y aceleración numérica"
+              "id": "a",
+              "label": "hacia A: A baja"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "b",
+              "label": "hacia B: B baja"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "c",
+              "label": "no se mueve"
             }
           ],
-          "correct_option_id": "modelo_correcto",
+          "correct_option_id": "a",
           "part": "a"
+        },
+        {
+          "id": "aceleracion",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.168313,
+          "unit": "m/s²",
+          "tolerance": 0.004,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "tension",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 28.420122,
+          "unit": "N",
+          "tolerance": 0.14,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "equilibrio",
+          "label": "Masa de B en equilibrio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.242641,
+          "unit": "kg",
+          "tolerance": 0.021,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_i_011.svg",
-          "alt": "Barras comparativas de fuerzas motrices."
+          "alt": "Dos planos lisos unidos por la cima, con una polea arriba. A la izquierda, un bloque A de 6,0 kg sobre una pendiente de 30°; a la derecha, un bloque B de 4,0 kg sobre una pendiente de 45°. Los une una cuerda."
         }
       ],
       "tags": [
@@ -839,24 +1162,23 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Integración, diagnóstico y modelización: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Decidir el sentido del movimiento antes de calcular y resolver un doble plano.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Integración, diagnóstico y modelización"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Difícil: el sentido no es evidente y la resultante es una diferencia pequeña que exige precisión.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia i"
+        "Decidir por la masa mayor o por el ángulo mayor",
+        "Redondear demasiado pronto las componentes"
       ],
-      "parts_count": 1,
-      "statement_source": "Caso mixto plano-polea: decidir primero el sentido sin asumirlo por la masa mayor. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Comparar \\(m_2g\\) con \\(m_1g sinθ\\); selección del sentido y aceleración numérica.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Dos bloques, A de \\(6{,}0\\,\\mathrm{kg}\\) y B de \\(4{,}0\\,\\mathrm{kg}\\), están sobre dos planos lisos unidos por la cima, con inclinaciones de \\(30^\\circ\\) y \\(45^\\circ\\). Los une una cuerda paralela a los planos que pasa por una polea ideal (ver figura). Se suelta el sistema desde el reposo. Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\n(a) Indica hacia qué lado se mueve el sistema.\n(b) Calcula el módulo de la aceleración.\n(c) Calcula la tensión de la cuerda.\n(d) Calcula la masa que debería tener B para que el sistema quedara en equilibrio.",
+      "solution_source": "(a) No basta con comparar las masas ni los ángulos: hay que comparar las componentes del peso a lo largo de cada plano. \\(6{,}0\\,g\\,\\mathrm{sen}\\,30^\\circ=29{,}4\\,\\mathrm{N}\\) y \\(4{,}0\\,g\\,\\mathrm{sen}\\,45^\\circ=27{,}7\\,\\mathrm{N}\\). Gana A: baja A y sube B.\n(b) \\(a=\\dfrac{29{,}43-27{,}75}{10}=0{,}168\\,\\mathrm{m/s^2}\\).\n(c) Bloque A: \\(29{,}43-T=6{,}0\\cdot0{,}168\\), luego \\(T=28{,}4\\,\\mathrm{N}\\).\n(d) \\(m_B\\,\\mathrm{sen}\\,45^\\circ=6{,}0\\,\\mathrm{sen}\\,30^\\circ\\), luego \\(m_B=4{,}24\\,\\mathrm{kg}\\).\n\nLa tensión queda entre las dos componentes, 27,7 y 29,4 N. Es una buena forma de comprobar el resultado.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {

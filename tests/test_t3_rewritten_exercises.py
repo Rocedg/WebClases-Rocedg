@@ -85,6 +85,213 @@ EXPECTED = {
 }
 
 
+# Resto del tema: un valor por campo, a partir de los datos del enunciado.
+
+
+def sin(deg: float) -> float:
+    return math.sin(math.radians(deg))
+
+
+def cos(deg: float) -> float:
+    return math.cos(math.radians(deg))
+
+
+def tan(deg: float) -> float:
+    return math.tan(math.radians(deg))
+
+
+def two_cables(load: float, left: float, right: float) -> tuple[float, float]:
+    """Teorema de Lami: cada tensión es proporcional al seno del ángulo opuesto."""
+    return tuple(load * sin(90 + other) / sin(180 - left - right) for other in (right, left))
+
+
+CABLE_1, CABLE_2 = two_cables(100, 30, 45)
+ATWOOD_A = 0.02 * G / 1.02
+A_B = 3 * G / (3 + 4 * 2)  # energía: 3·v²/2 + 2·(2v)²/2 = 3·g·d
+SLOPE_T = 5 / 6
+DOUBLE_A = (6 * sin(30) - 4 * sin(45)) * G / 10
+
+EXPECTED |= {
+    "t3_f_002": {"peso": 3 * G, "tension": 3 * G, "reaccion": "b"},
+    "t3_f_003": {"peso": 6 * G, "normal": 6 * G, "aceleracion": 18 / 6},
+    "t3_f_004": {"aceleracion": 0, "normal": 60 * G, "bajada": "c"},
+    "t3_f_005": {"peso": 60 * G, "resultante": 60 * 1.5, "normal": 60 * (G + 1.5)},
+    "t3_f_006": {
+        "normal_1": 70 * (G + 3 / 2),
+        "normal_2": 70 * G,
+        "normal_3": 70 * (G - 3 / 1.5),
+        "altura": (7.5 + 4) / 2 * 3,
+    },
+    "t3_f_008": {"fuerza_mutua": "b", "a_a": 80 / 50, "a_b": 80 / 80, "separacion": (80 / 50 + 80 / 80) * 0.5},
+    "t3_f_009": {"tension": 150 + 300 * 0.4, "suelo": 150 + 800 * 0.4, "reaccion": "c", "paradoja": "a"},
+    "t3_f_010": {"subiendo": "a", "arriba": "a", "aceleracion": G},
+    "t3_f_011": {"fuerza_a": "c", "velocidad_a": "a", "aceleracion_b": "b", "velocidad_b": "c"},
+    "t3_f_012": {"sobran": "c", "numero": 2, "resultante": 0, "velocidad": "b"},
+    "t3_n_001": {"resultante": 14 - 8, "sentido": "a", "aceleracion": (14 - 8) / 2},
+    "t3_n_002": {
+        "resultante": (6, 8),
+        "modulo": math.hypot(6, 8),
+        "angulo": math.degrees(math.atan2(8, 6)),
+        "aceleracion": math.hypot(6, 8) / 5,
+    },
+    "t3_n_003": {"aceleracion": (8 - 2) / 3, "resultante": 4 * (8 - 2) / 3, "aceleracion_2": 2 * (8 - 2) / 3},
+    "t3_n_004": {
+        "aceleracion": -12 / 3,
+        "tiempo": 10 / (12 / 3),
+        "distancia": 10**2 / (2 * 12 / 3),
+        "velocidad": 10 - 12 / 3 * 4,
+    },
+    "t3_n_005": {"masa_1": 10 / 5, "masa_2": 10 / 2, "cociente": 5 / 2, "aceleracion": 14 / (10 / 5 + 10 / 2)},
+    "t3_n_006": {
+        "masa": (5 - 2) / (1.75 - 0.25),
+        "resistencia": 2 - 2 * 0.25,
+        "aceleracion": (8 - 1.5) / 2,
+        "fuerza": 1.5 + 3 * 1,
+    },
+    "t3_n_007": {
+        "resultante": 0,
+        "resistencia": 500,
+        "aceleracion": 500 / 1200,
+        "tiempo": (90 - 72) / 3.6 / (500 / 1200),
+    },
+    "t3_n_008": {"resistencia": 60 - 20 * 2, "fuerza": 60 - 20 * 2, "aceleracion": (100 - 20) / 20, "movimiento": "b"},
+    "t3_n_009": {
+        "resultante": (3 * 2, 3 * -1),
+        "f2": (3 * 2 - 1, 3 * -1 - 4),
+        "modulo": math.hypot(3 * 2 - 1, 3 * -1 - 4),
+        "f3": (-3 * 2, 3 * 1),
+    },
+    "t3_n_010": {
+        "v3": 4 / 2 * 3,
+        "v8": 4 / 2 * 3 - 2 / 2 * 3,
+        "distancia": 6 * 3 / 2 + 6 * 2 + (6 + 3) / 2 * 3,
+        "parada": 5 + 6 / (2 / 2),
+    },
+    "t3_n_011": {"aceleracion": 735 / 70 - G, "movimiento": "b", "lectura": 2 * 70 * G - 735, "caida": 0},
+    "t3_n_012": {"compatibles": "b", "contraejemplo": "b", "velocidad": (14 - 2) / 6},
+    "t3_p_001": {"px": 4 * G * sin(30), "aceleracion": G * sin(30), "normal": 4 * G * cos(30), "doble_masa": "c"},
+    "t3_p_002": {
+        "aceleracion": 30 / 4 - G * sin(30),
+        "velocidad": 2 * (30 / 4 - G * sin(30)),
+        "distancia": (2 * (30 / 4 - G * sin(30))) ** 2 / (2 * G * sin(30)),
+        "equilibrio": 4 * G * sin(30),
+    },
+    "t3_p_003": {
+        "fuerza": 5 * G * tan(30),
+        "normal_1": 5 * G / cos(30),
+        "aceleracion": 40 * cos(30) / 5 - G * sin(30),
+        "normal_2": 5 * G * cos(30) + 40 * sin(30),
+    },
+    "t3_p_004": {"tension_45": 12 * G / (2 * sin(45)), "tension_10": 12 * G / (2 * sin(10)), "horizontal": "c"},
+    "t3_p_005": {
+        "tension_1": CABLE_1,
+        "tension_2": CABLE_2,
+        "carga": 100 * 200 / max(CABLE_1, CABLE_2),
+        "rotura": "b",
+    },
+    "t3_p_006": {
+        "aceleracion": 20 * cos(30) / 5,
+        "tension": 2 * 20 * cos(30) / 5,
+        "normal": 3 * G - 20 * sin(30),
+        "fuerza_maxima": 3 * G / sin(30),
+    },
+    "t3_p_008": {
+        "aceleracion": (3 - 2) * G / 5,
+        "tension": 2 * (G + G / 5),
+        "rapidez": math.sqrt(2 * G / 5 * 1.5),
+        "soporte": 2 * 2 * (G + G / 5),
+    },
+    "t3_p_009": {"aceleracion": ATWOOD_A, "rapidez": math.sqrt(2 * ATWOOD_A * 1), "despues": "a", "tension": 0.5 * G},
+    "t3_p_010": {
+        "aceleracion": G / 5,
+        "tension": 4 * G / 5,
+        "tiempo": math.sqrt(2 * 0.9 / (G / 5)),
+        "rapidez": math.sqrt(2 * 0.9 * G / 5),
+    },
+    "t3_p_013": {"cociente": 2, "a_b": A_B, "a_a": 2 * A_B, "tension": 3 * (G - A_B) / 2},
+    "t3_p_014": {"paso": "b", "error": "a", "tension": 6 * 50 / 10, "resultante": 4 * 50 / 10},
+    "t3_c_001": {"aceleracion": 4**2 / 2, "fuerza": 0.5 * 4**2 / 2, "sentido": "c", "rotura": "b"},
+    "t3_c_002": {
+        "aceleracion": G * tan(12),
+        "rapidez": math.sqrt(400 * G * tan(12)),
+        "normal": 1200 * G / cos(12),
+        "deslizar": "b",
+    },
+    "t3_c_003": {
+        "aceleracion": 6**2 / 0.8,
+        "tension": 0.2 * 6**2 / 0.8,
+        "v_max": math.sqrt(16 * 0.8 / 0.2),
+        "factor": 2**2,
+    },
+    "t3_c_004": {"aceleracion": 6**2 / 2, "tension": G + 6**2 / 2, "reposo": G, "aumenta": "b"},
+    "t3_c_005": {
+        "v_min": math.sqrt(G * 0.9),
+        "omega": math.sqrt(G / 0.9),
+        "fuerza": 0.8 * (4**2 / 0.9 - G),
+        "motivo": "c",
+    },
+    "t3_c_007": {
+        "normal_valle": 60 * (G + 12**2 / 10),
+        "factor": 1 + 12**2 / 10 / G,
+        "normal_cima": 60 * (G - 6**2 / 10),
+        "v_limite": math.sqrt(G * 10),
+    },
+    "t3_c_008": {
+        "radio": 1.2 * sin(30),
+        "tension": 0.5 * G / cos(30),
+        "horizontal": 0.5 * G * tan(30),
+        "rapidez": math.sqrt(1.2 * sin(30) * G * tan(30)),
+    },
+    "t3_c_009": {
+        "a_t": 2,
+        "a_n": (2 * 5) ** 2 / 50,
+        "resultante": 1000 * math.hypot(2, (2 * 5) ** 2 / 50),
+        "instante": math.sqrt(2 * 2 * 50) / 2,
+    },
+    "t3_c_010": {"sobra": "c", "causa": "a", "tension": 0.3 * G / cos(40), "resultante": 0.3 * G * tan(40)},
+    "t3_i_001": {"aceleracion": 36 / 6, "f_bc": 3 * 36 / 6, "sistema": "b", "f_ab": 5 * 36 / 6},
+    "t3_i_002": {"aceleracion": 2 * 0.75, "resultante": 2 * 2 * 0.75, "velocidad": 2 * 0.75 * 4, "oposicion": 5 - 3},
+    "t3_i_003": {"sospechosa": 8, "masa": 10 / 5, "aceleracion": 8 / (10 / 5), "pesa": 8 / 2 - 10 / 5},
+    "t3_i_004": {
+        "aceleracion": G * tan(30),
+        "normal": 2 * G / cos(30),
+        "fuerza": (2 + 4) * G * tan(30),
+        "mas_fuerza": "a",
+    },
+    "t3_i_005": {
+        "bola": "b",
+        "angulo": math.degrees(math.atan2(3, G)),
+        "globo": "a",
+        "aceleracion": G * tan(25),
+    },
+    "t3_i_007": {
+        "tiempo": SLOPE_T,
+        "distancia": 5 - G * sin(25) * SLOPE_T**2 / 2,
+        "velocidad": 6 - G * sin(25) * SLOPE_T,
+        "inclinacion": "b",
+    },
+    "t3_i_008": {
+        "fuerza_1": 4 * 1,
+        "fuerza_2": 4 * -0.5,
+        "velocidad": 1 * 2 - 0.5 * 2,
+        "distancia": 2 * 2 / 2 + (2 + 1) / 2 * 2 + 1 * 2,
+    },
+    "t3_i_009": {
+        "aceleracion": 2 * 8 / 4**2,
+        "fuerza": 5 * 2 * 8 / 4**2,
+        "velocidad": 2 * 8 / 4,
+        "frenado": 5 * (2 * 8 / 4) ** 2 / (2 * 2),
+    },
+    "t3_i_010": {"reaccion_1": "c", "reaccion_2": "b", "libro_mesa": 2 * G, "suelo": 12 * G},
+    "t3_i_011": {
+        "sentido": "a",
+        "aceleracion": DOUBLE_A,
+        "tension": 4 * (G * sin(45) + DOUBLE_A),
+        "equilibrio": 6 * sin(30) / sin(45),
+    },
+}
+
+
 def rewritten() -> dict[str, dict]:
     bank = load_topic_bank(ROOT / "content" / "exercises" / "1bach" / "t3")
     return {e["id"]: e for e in bank["exercises"] if e["version"] >= 2}
@@ -103,5 +310,8 @@ def test_recomputed_answers_match_the_bank(exercise_id):
         if field["type"] == "single_choice":
             assert field["correct_option_id"] == value
             continue
-        assert field["expected_value"] == pytest.approx(value, rel=1e-5)
+        if field["type"] == "vector":
+            assert field["expected_components"] == pytest.approx(list(value), rel=1e-5)
+            continue
+        assert field["expected_value"] == pytest.approx(value, rel=1e-5, abs=1e-6)
         assert abs(float(f"{value:.3g}") - field["expected_value"]) <= field["tolerance"], (exercise_id, field_id)

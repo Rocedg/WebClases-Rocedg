@@ -123,36 +123,70 @@
     {
       "id": "t3_f_002",
       "number": 2,
-      "version": 1,
-      "title": "Lámpara colgada de un cable vertical",
+      "version": 2,
+      "title": "Una lámpara que cuelga",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Fuerzas e interacciones",
       "family": "f",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "tension",
-          "label": "Tensión",
+          "id": "peso",
+          "label": "Peso de la lámpara",
           "type": "numeric",
           "required": true,
-          "expected_value": 29.4,
+          "expected_value": 29.43,
           "unit": "N",
-          "tolerance": 0.147,
+          "tolerance": 0.15,
           "significant_figures": 3,
           "part": "a",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "tension",
+          "label": "Tensión del cable",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 29.43,
+          "unit": "N",
+          "tolerance": 0.15,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "reaccion",
+          "label": "La lámpara tira del cable…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia arriba"
+            },
+            {
+              "id": "b",
+              "label": "hacia abajo"
+            },
+            {
+              "id": "c",
+              "label": "no tira de él"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_f_002.svg",
-          "alt": "Lámpara, cable y dos DCL alternativos."
+          "alt": "Lámpara colgada del techo por un cable y, al lado, la lámpara aislada con la tensión T hacia arriba y el peso P hacia abajo."
         }
       ],
       "tags": [
@@ -165,39 +199,126 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Fuerzas e interacciones: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Hallar la tensión de un cable en equilibrio y su reacción.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Fuerzas e interacciones"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Fácil: el enunciado nombra las dos fuerzas y guía cada paso.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia f"
+        "Tomar la tensión y el peso como acción y reacción",
+        "Pensar que el cable empuja"
       ],
-      "parts_count": 1,
-      "statement_source": "Lámpara colgada de un cable vertical, \\(m=3 kg\\), \\(g=9,81 m/s²\\).\n\n(a) Calcula: Tensión.",
-      "solution_source": "\\(T=29,4 N\\); par de reacción de la tensión: lámpara sobre cable.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Una lámpara de \\(3{,}0\\,\\mathrm{kg}\\) cuelga en reposo de un cable vertical. Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\nDibuja la lámpara sola. La toca el cable, que tira de ella hacia arriba (tensión, \\(T\\)), y la atrae la Tierra hacia abajo (peso, \\(P\\)). Un cable solo puede tirar, nunca empujar.\n\n(a) Calcula el peso con \\(P=mg\\).\n(b) La lámpara está en reposo: las dos fuerzas se compensan. Calcula la tensión.\n(c) El cable tira de la lámpara hacia arriba. Para encontrar la reacción, intercambia los cuerpos: la lámpara tira del cable. Indica hacia dónde.",
+      "solution_source": "(a) \\(P=3{,}0\\cdot9{,}81=29{,}4\\,\\mathrm{N}\\), hacia abajo.\n(b) \\(T-P=0\\), luego \\(T=29{,}4\\,\\mathrm{N}\\), hacia arriba.\n(c) La reacción tiene el mismo módulo y sentido opuesto: la lámpara tira del cable hacia abajo con \\(29{,}4\\,\\mathrm{N}\\).\n\nLa tensión y el peso no son un par de acción y reacción: las dos actúan sobre la lámpara.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_f_003",
       "number": 3,
-      "version": 1,
-      "title": "Caja empujada horizontalmente sin rozamiento con",
+      "version": 2,
+      "title": "Empujar una caja sin rozamiento",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Fuerzas e interacciones",
       "family": "f",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "peso",
+          "label": "Peso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 58.86,
+          "unit": "N",
+          "tolerance": 0.29,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "normal",
+          "label": "Normal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 58.86,
+          "unit": "N",
+          "tolerance": 0.29,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "aceleracion",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3,
+          "unit": "m/s²",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_f_003.svg",
+          "alt": "Caja de 6,0 kg sobre un suelo liso con cuatro ejes: la fuerza F de 18 N hacia la derecha, la normal N hacia arriba y el peso P hacia abajo."
+        }
+      ],
+      "tags": [
+        "t3",
+        "f",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la segunda ley eje a eje.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Fuerzas e interacciones"
+      ],
+      "difficulty_reason": "Fácil: el enunciado separa los ejes y da la ecuación de cada uno.",
+      "common_mistakes": [
+        "Mezclar fuerzas verticales y horizontales",
+        "Dividir el empuje entre el peso en lugar de la masa"
+      ],
+      "parts_count": 3,
+      "statement_source": "Se empuja una caja de \\(6{,}0\\,\\mathrm{kg}\\) con una fuerza horizontal de \\(18\\,\\mathrm{N}\\) sobre un suelo sin rozamiento. Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\nTrabaja los ejes por separado. En vertical están el peso y la normal, y la caja ni sube ni baja. En horizontal solo está el empuje.\n\n(a) Calcula el peso de la caja.\n(b) En vertical no hay aceleración, así que \\(N-P=0\\). Calcula la normal.\n(c) En horizontal, \\(F=ma\\). Calcula la aceleración.",
+      "solution_source": "(a) \\(P=6{,}0\\cdot9{,}81=58{,}9\\,\\mathrm{N}\\).\n(b) \\(N=P=58{,}9\\,\\mathrm{N}\\).\n(c) \\(a=\\dfrac{F}{m}=\\dfrac{18}{6{,}0}=3{,}00\\,\\mathrm{m/s^2}\\), en el sentido del empuje.\n\nEl peso no influye en la aceleración horizontal, porque la normal lo compensa.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_f_004",
+      "number": 4,
+      "version": 2,
+      "title": "Un ascensor que sube sin acelerar",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Fuerzas e interacciones",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
@@ -206,169 +327,52 @@
           "label": "Aceleración",
           "type": "numeric",
           "required": true,
-          "expected_value": 3.0,
+          "expected_value": 0,
           "unit": "m/s²",
-          "tolerance": 0.015,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_f_003.svg",
-          "alt": "Caja y flechas con ejes."
-        }
-      ],
-      "tags": [
-        "t3",
-        "f",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Fuerzas e interacciones: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Fuerzas e interacciones"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia f"
-      ],
-      "parts_count": 1,
-      "statement_source": "Caja empujada horizontalmente sin rozamiento con \\(F=18 N\\), \\(m=6 kg\\).\n\n(a) Calcula: Aceleración.",
-      "solution_source": "Fuerzas: peso, normal y empuje; \\(a=3 m/s²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_f_004",
-      "number": 4,
-      "version": 1,
-      "title": "Ascensor que sube a velocidad constante con persona de 60 kg",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Fuerzas e interacciones",
-      "family": "f",
-      "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "normal",
-          "label": "Normal",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 589.0,
-          "unit": "N",
-          "tolerance": 2.945,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_f_004.svg",
-          "alt": "Persona aislada dentro del ascensor."
-        }
-      ],
-      "tags": [
-        "t3",
-        "f",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Fuerzas e interacciones: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Fuerzas e interacciones"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia f"
-      ],
-      "parts_count": 1,
-      "statement_source": "Ascensor que sube a velocidad constante con persona de \\(60 kg\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Normal.",
-      "solution_source": "\\(N=589 N\\); selección: aceleración nula aunque se mueve.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_f_005",
-      "number": 5,
-      "version": 1,
-      "title": "Ascensor acelera hacia arriba a 1,5 m/s², persona 60 kg",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Fuerzas e interacciones",
-      "family": "f",
-      "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 10,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "normal",
-          "label": "Normal",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 679.0,
-          "unit": "N",
-          "tolerance": 3.395,
+          "tolerance": 0.01,
           "significant_figures": 3,
           "part": "a",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "vector",
-          "label": "Vector",
-          "type": "vector",
-          "response_kind": "vector",
+          "id": "normal",
+          "label": "Fuerza del suelo",
+          "type": "numeric",
           "required": true,
-          "expected_components": [
-            0.0,
-            90.0
-          ],
-          "accepted_forms": [
-            "(0; 90)"
-          ],
-          "component_order": [
-            "x",
-            "y"
-          ],
+          "expected_value": 588.6,
           "unit": "N",
-          "tolerance": 0.02,
-          "part": "b"
+          "tolerance": 2.9,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "bajada",
+          "label": "Al bajar, la fuerza del suelo es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "menor"
+            },
+            {
+              "id": "b",
+              "label": "mayor"
+            },
+            {
+              "id": "c",
+              "label": "igual"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "c"
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t3/assets/t3_f_005.svg",
-          "alt": "Comparación visual N>P."
+          "path": "static/exercises/1bach/t3/assets/t3_f_004.svg",
+          "alt": "Persona de pie dentro de un ascensor que sube con velocidad constante de 2,0 m/s. Al lado, la persona aislada con la normal N y el peso P de igual longitud."
         }
       ],
       "tags": [
@@ -381,31 +385,118 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Fuerzas e interacciones: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Reconocer que a velocidad constante la resultante es nula.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Fuerzas e interacciones"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Fácil: el enunciado recuerda la idea clave y da la ecuación.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia f"
+        "Suponer que N es mayor que P porque el ascensor sube",
+        "Confundir velocidad con aceleración"
       ],
-      "parts_count": 2,
-      "statement_source": "Ascensor acelera hacia arriba a \\(1,5 m/s²\\), persona \\(60 kg\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Normal.\n(b) Calcula: Vector.",
-      "solution_source": "\\(N=679 N\\); vector resultante \\((0;90) N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Una persona de \\(60\\,\\mathrm{kg}\\) va en un ascensor que sube a \\(2{,}0\\,\\mathrm{m/s}\\) constantes. Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\nMoverse no exige una fuerza en el sentido del movimiento. Lo que exige fuerza es cambiar la velocidad.\n\n(a) La velocidad no cambia. Indica cuánto vale la aceleración.\n(b) Con esa aceleración, \\(N-P=ma\\). Calcula la fuerza \\(N\\) que el suelo hace sobre la persona.\n(c) El ascensor baja ahora a \\(2{,}0\\,\\mathrm{m/s}\\) constantes. Indica cómo es la fuerza del suelo comparada con la del apartado (b).",
+      "solution_source": "(a) Velocidad constante significa \\(a=0\\).\n(b) \\(N-P=0\\), luego \\(N=mg=60\\cdot9{,}81=589\\,\\mathrm{N}\\).\n(c) Es igual: al bajar a velocidad constante la aceleración también es cero.\n\nCon resultante nula, el cuerpo puede estar quieto o moverse a velocidad constante. Las fuerzas no distinguen los dos casos.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_f_005",
+      "number": 5,
+      "version": 2,
+      "title": "El ascensor arranca",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Fuerzas e interacciones",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 9,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "peso",
+          "label": "Peso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 588.6,
+          "unit": "N",
+          "tolerance": 2.9,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "resultante",
+          "label": "Resultante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 90,
+          "unit": "N",
+          "tolerance": 0.45,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "normal",
+          "label": "Fuerza del suelo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 678.6,
+          "unit": "N",
+          "tolerance": 3.4,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_f_005.svg",
+          "alt": "Persona de pie en un ascensor que acelera hacia arriba a 1,5 m/s². Al lado, la persona aislada con una normal N más larga que el peso P."
+        }
+      ],
+      "tags": [
+        "t3",
+        "f",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar normal, peso y aceleración vertical.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Fuerzas e interacciones"
+      ],
+      "difficulty_reason": "Fácil: el enunciado indica el sentido de la resultante y la ecuación.",
+      "common_mistakes": [
+        "Restar ma en lugar de sumarlo",
+        "Dibujar la resultante como una fuerza más"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un ascensor arranca hacia arriba con una aceleración de \\(1{,}5\\,\\mathrm{m/s^2}\\). Dentro va una persona de \\(60\\,\\mathrm{kg}\\). Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\nPara que la persona acelere hacia arriba, la suma de fuerzas tiene que apuntar hacia arriba: el suelo debe empujar más de lo que pesa.\n\n(a) Calcula el peso de la persona.\n(b) La resultante vale \\(ma\\). Calcula su módulo.\n(c) Con el sentido positivo hacia arriba, \\(N-P=ma\\). Calcula la fuerza del suelo.",
+      "solution_source": "(a) \\(P=60\\cdot9{,}81=589\\,\\mathrm{N}\\).\n(b) \\(ma=60\\cdot1{,}5=90{,}0\\,\\mathrm{N}\\), hacia arriba.\n(c) \\(N=P+ma=588{,}6+90=679\\,\\mathrm{N}\\).\n\nEl peso no ha cambiado: lo que aumenta es el empuje del suelo, que es lo que se nota en los pies.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_f_006",
       "number": 6,
-      "version": 1,
-      "title": "Misma persona con aceleración descendente 2 m/s²",
+      "version": 2,
+      "title": "Un viaje completo en ascensor",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
@@ -413,27 +504,63 @@
       "family": "f",
       "subtype": "multi_step",
       "difficulty": 3,
-      "estimated_minutes": 11,
+      "estimated_minutes": 15,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "normal",
-          "label": "Normal",
+          "id": "normal_1",
+          "label": "Fuerza del suelo al arrancar",
           "type": "numeric",
           "required": true,
-          "expected_value": 469.0,
+          "expected_value": 791.7,
           "unit": "N",
-          "tolerance": 2.345,
+          "tolerance": 4.0,
           "significant_figures": 3,
           "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "normal_2",
+          "label": "Fuerza del suelo a velocidad constante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 686.7,
+          "unit": "N",
+          "tolerance": 3.4,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "normal_3",
+          "label": "Fuerza del suelo al frenar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 546.7,
+          "unit": "N",
+          "tolerance": 2.7,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "altura",
+          "label": "Altura recorrida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 17.25,
+          "unit": "m",
+          "tolerance": 0.086,
+          "significant_figures": 3,
+          "part": "d",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_f_006.svg",
-          "alt": "Comparación con el caso anterior."
+          "alt": "Gráfica v(t) de un ascensor que sube: la velocidad crece de 0 a 3,0 m/s en 2,0 s, se mantiene hasta los 6,0 s y baja a 0 a los 7,5 s."
         }
       ],
       "tags": [
@@ -446,24 +573,23 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Fuerzas e interacciones: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Pasar de una gráfica v(t) a la fuerza de contacto en cada tramo.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Fuerzas e interacciones"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Problema PAU: combina gráfica de cinemática y segunda ley en varios tramos.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia f"
+        "Usar el signo de la velocidad en vez del de la aceleración",
+        "Suponer que N es mayor que P siempre que sube"
       ],
-      "parts_count": 1,
-      "statement_source": "Misma persona con aceleración descendente \\(2 m/s²\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Normal.",
-      "solution_source": "\\(N=469 N\\); selección \\(N<P\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Una persona de \\(70\\,\\mathrm{kg}\\) sube en un ascensor. La gráfica muestra la velocidad del ascensor, con el sentido positivo hacia arriba. Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\n(a) Calcula la fuerza que el suelo hace sobre la persona mientras el ascensor arranca.\n(b) Calcula esa fuerza en el tramo de velocidad constante.\n(c) Calcula esa fuerza mientras el ascensor frena.\n(d) Calcula la altura que sube el ascensor.",
+      "solution_source": "En cada tramo la aceleración es la pendiente de \\(v(t)\\) y \\(N=m(g+a)\\).\n\n(a) \\(a=3{,}0/2{,}0=1{,}5\\,\\mathrm{m/s^2}\\) y \\(N=70\\,(9{,}81+1{,}5)=792\\,\\mathrm{N}\\).\n(b) \\(a=0\\) y \\(N=70\\cdot9{,}81=687\\,\\mathrm{N}\\).\n(c) \\(a=-3{,}0/1{,}5=-2{,}0\\,\\mathrm{m/s^2}\\) y \\(N=70\\,(9{,}81-2{,}0)=547\\,\\mathrm{N}\\).\n(d) Es el área bajo \\(v(t)\\): \\(3{,}0+12{,}0+2{,}25=17{,}3\\,\\mathrm{m}\\).\n\nAl frenar, el ascensor sigue subiendo, pero la aceleración apunta hacia abajo y por eso \\(N<P\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
@@ -570,36 +696,86 @@
     {
       "id": "t3_f_008",
       "number": 8,
-      "version": 1,
-      "title": "Dos patinadores se empujan con 80 N",
+      "version": 2,
+      "title": "Dos patinadores se empujan",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Fuerzas e interacciones",
       "family": "f",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 2,
+      "estimated_minutes": 10,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "fuerzas_mutuas",
-          "label": "Fuerzas mutuas",
+          "id": "fuerza_mutua",
+          "label": "La fuerza de B sobre A es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "menor, porque empuja A"
+            },
+            {
+              "id": "b",
+              "label": "de 80 N y sentido contrario"
+            },
+            {
+              "id": "c",
+              "label": "mayor, porque B tiene más masa"
+            },
+            {
+              "id": "d",
+              "label": "cero"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "a_a",
+          "label": "Aceleración de A",
           "type": "numeric",
           "required": true,
-          "expected_value": 80.0,
-          "unit": "N",
-          "tolerance": 0.4,
+          "expected_value": 1.6,
+          "unit": "m/s²",
+          "tolerance": 0.008,
           "significant_figures": 3,
-          "part": "a",
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a_b",
+          "label": "Aceleración de B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1,
+          "unit": "m/s²",
+          "tolerance": 0.005,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "separacion",
+          "label": "Rapidez de separación",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.3,
+          "unit": "m/s",
+          "tolerance": 0.0065,
+          "significant_figures": 3,
+          "part": "d",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_f_008.svg",
-          "alt": "Dos cuerpos y pares coloreados."
+          "alt": "Dos patinadores frente a frente, A de 50 kg y B de 80 kg, con las manos en contacto sobre hielo liso."
         }
       ],
       "tags": [
@@ -612,31 +788,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Fuerzas e interacciones: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Distinguir la igualdad de fuerzas de la tercera ley de la desigualdad de aceleraciones.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Fuerzas e interacciones"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Cuestión PAU: una situación breve con tercera y segunda ley.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia f"
+        "Pensar que quien empuja hace más fuerza",
+        "Restar las velocidades en lugar de sumarlas"
       ],
-      "parts_count": 1,
-      "statement_source": "Dos patinadores se empujan con \\(80 N\\).\n\n(a) Calcula: Fuerzas mutuas.",
-      "solution_source": "Fuerzas mutuas \\(80 N\\) y sentidos opuestos; selección del par correcto.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Dos patinadores, A de \\(50\\,\\mathrm{kg}\\) y B de \\(80\\,\\mathrm{kg}\\), están parados frente a frente sobre hielo sin rozamiento. A empuja a B con una fuerza horizontal constante de \\(80\\,\\mathrm{N}\\) durante \\(0{,}50\\,\\mathrm{s}\\).\n\n(a) Indica cómo es la fuerza que B hace sobre A.\n(b) Calcula el módulo de la aceleración de A.\n(c) Calcula el módulo de la aceleración de B.\n(d) Calcula la rapidez con que se separan uno de otro cuando dejan de tocarse.",
+      "solution_source": "(a) Por la tercera ley, B empuja a A con \\(80\\,\\mathrm{N}\\) en sentido contrario, aunque solo A quisiera empujar.\n(b) \\(a_A=80/50=1{,}60\\,\\mathrm{m/s^2}\\).\n(c) \\(a_B=80/80=1{,}00\\,\\mathrm{m/s^2}\\).\n(d) \\(v_A=1{,}60\\cdot0{,}50=0{,}80\\,\\mathrm{m/s}\\) y \\(v_B=1{,}00\\cdot0{,}50=0{,}50\\,\\mathrm{m/s}\\), en sentidos opuestos. Se separan a \\(0{,}80+0{,}50=1{,}30\\,\\mathrm{m/s}\\).\n\nLas fuerzas son iguales, pero los efectos no: a menos masa, más aceleración.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_f_009",
       "number": 9,
-      "version": 1,
-      "title": "Caballo tira de carro",
+      "version": 2,
+      "title": "El caballo y el carro",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
@@ -644,37 +819,83 @@
       "family": "f",
       "subtype": "multi_step",
       "difficulty": 3,
-      "estimated_minutes": 11,
+      "estimated_minutes": 15,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "tension",
+          "label": "Tensión de la cuerda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 270,
+          "unit": "N",
+          "tolerance": 1.4,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "suelo",
+          "label": "Fuerza del suelo sobre el caballo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 470,
+          "unit": "N",
+          "tolerance": 2.4,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "reaccion",
+          "label": "La reacción es la fuerza…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Selección: suelo sobre caballo; par cuerda-carro/carro-cuerda"
+              "id": "a",
+              "label": "del suelo sobre el caballo"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "b",
+              "label": "de la resistencia sobre el carro"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "c",
+              "label": "del carro sobre la cuerda"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "c",
+          "part": "c"
+        },
+        {
+          "id": "paradoja",
+          "label": "Se equivoca porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "las dos fuerzas actúan sobre cuerpos distintos"
+            },
+            {
+              "id": "b",
+              "label": "el caballo tira con más fuerza que el carro"
+            },
+            {
+              "id": "c",
+              "label": "la tercera ley solo vale en reposo"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_f_009.svg",
-          "alt": "Diagrama de interacciones de tres sistemas."
+          "alt": "Un caballo de 500 kg tira hacia la derecha de un carro de 300 kg mediante una cuerda horizontal. Una resistencia de 150 N frena el carro."
         }
       ],
       "tags": [
@@ -687,208 +908,102 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Fuerzas e interacciones: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Separar fuerzas internas y externas y aplicar la tercera ley en un sistema que acelera.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Fuerzas e interacciones"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Problema PAU: dos cuerpos, una fuerza desconocida y una cuestión sobre la tercera ley.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia f"
+        "Cancelar fuerzas que actúan sobre cuerpos distintos",
+        "Olvidar la resistencia al calcular la tensión"
       ],
-      "parts_count": 1,
-      "statement_source": "Caballo tira de carro: distinguir par acción-reacción y fuerza que acelera el sistema.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección: suelo sobre caballo; par cuerda-carro/carro-cuerda.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Un caballo de \\(500\\,\\mathrm{kg}\\) arrastra un carro de \\(300\\,\\mathrm{kg}\\) con una cuerda horizontal de masa despreciable. El conjunto acelera a \\(0{,}40\\,\\mathrm{m/s^2}\\). Sobre el carro actúa una resistencia de \\(150\\,\\mathrm{N}\\); la del caballo es despreciable.\n\n(a) Calcula la tensión de la cuerda.\n(b) Calcula la fuerza horizontal que el suelo hace sobre el caballo.\n(c) La cuerda tira del carro hacia delante. Indica cuál es la reacción de esa fuerza.\n(d) Alguien dice: «Si el carro tira del caballo con la misma fuerza con que el caballo tira del carro, no pueden moverse». Indica por qué se equivoca.",
+      "solution_source": "(a) Carro: \\(T-150=300\\cdot0{,}40\\), luego \\(T=270\\,\\mathrm{N}\\).\n(b) Caballo: \\(F-T=500\\cdot0{,}40\\), luego \\(F=270+200=470\\,\\mathrm{N}\\), hacia delante. Con el conjunto sale lo mismo: \\(F-150=800\\cdot0{,}40\\).\n(c) Es la fuerza del carro sobre la cuerda, hacia atrás.\n(d) Esas dos fuerzas actúan sobre cuerpos distintos y no se cancelan. El conjunto acelera porque el suelo empuja al caballo hacia delante más de lo que la resistencia frena al carro.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_f_010",
       "number": 10,
-      "version": 1,
-      "title": "Pelota ascendiendo tras abandonar la mano, sin aire",
+      "version": 2,
+      "title": "La pelota en el aire",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Fuerzas e interacciones",
       "family": "f",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
+      "difficulty": 1,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "vector",
-          "label": "Vector",
-          "type": "vector",
-          "response_kind": "vector",
-          "required": true,
-          "expected_components": [
-            0.0,
-            -9.81
-          ],
-          "accepted_forms": [
-            "(0; -9,81)"
-          ],
-          "component_order": [
-            "x",
-            "y"
-          ],
-          "unit": "m/s²",
-          "tolerance": 0.02,
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_f_010.svg",
-          "alt": "Tres DCL, dos con fuerzas inventadas."
-        }
-      ],
-      "tags": [
-        "t3",
-        "f",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Fuerzas e interacciones: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Fuerzas e interacciones"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia f"
-      ],
-      "parts_count": 1,
-      "statement_source": "Pelota ascendiendo tras abandonar la mano, sin aire. Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Vector.",
-      "solution_source": "Selección: solo peso; aceleración \\((0;-9,81) m/s²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_f_011",
-      "number": 11,
-      "version": 1,
-      "title": "Satélite ideal en órbita",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Fuerzas e interacciones",
-      "family": "f",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "concepto_1",
-          "label": "Dirección vectorial",
+          "id": "subiendo",
+          "label": "Mientras sube:",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "tangente",
-              "label": "Tangente"
+              "id": "a",
+              "label": "diagrama 1"
             },
             {
-              "id": "radial_hacia_fuera",
-              "label": "Radial hacia fuera"
+              "id": "b",
+              "label": "diagrama 2"
             },
             {
-              "id": "paralela_a_la_aceleracion",
-              "label": "Paralela a la aceleración"
+              "id": "c",
+              "label": "diagrama 3"
             }
           ],
-          "correct_option_id": "tangente",
+          "correct_option_id": "a",
           "part": "a"
-        }
-      ],
-      "assets": [
+        },
         {
-          "path": "static/exercises/1bach/t3/assets/t3_f_011.svg",
-          "alt": "Órbita con cuatro pares vectoriales candidatos."
-        }
-      ],
-      "tags": [
-        "t3",
-        "f",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Fuerzas e interacciones: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Fuerzas e interacciones"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia f"
-      ],
-      "parts_count": 1,
-      "statement_source": "Satélite ideal en órbita: fuerza y velocidad en un punto.\n\n(a) Selecciona: Dirección vectorial.",
-      "solution_source": "Selección: fuerza radial, velocidad tangente, perpendiculares.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_f_012",
-      "number": 12,
-      "version": 1,
-      "title": "Auditar un DCL con “fuerza del movimiento” y resultante añadida",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Fuerzas e interacciones",
-      "family": "f",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
+          "id": "arriba",
+          "label": "En el punto más alto:",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "diagrama 1"
+            },
+            {
+              "id": "b",
+              "label": "diagrama 2"
+            },
+            {
+              "id": "c",
+              "label": "diagrama 3"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
         {
-          "id": "numero_de_fuerzas_reales",
-          "label": "Número de fuerzas reales",
+          "id": "aceleracion",
+          "label": "Módulo de la aceleración arriba",
           "type": "numeric",
           "required": true,
-          "expected_value": 2.0,
-          "unit": "",
-          "tolerance": 0.01,
+          "expected_value": 9.81,
+          "unit": "m/s²",
+          "tolerance": 0.03,
           "significant_figures": 3,
-          "part": "a",
+          "part": "c",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t3/assets/t3_f_012.svg",
-          "alt": "DCL deliberadamente incorrecto y versión numerada."
+          "path": "static/exercises/1bach/t3/assets/t3_f_010.svg",
+          "alt": "Tres diagramas numerados de una pelota. El 1 tiene solo el peso hacia abajo. El 2 tiene el peso y otra fuerza hacia arriba. El 3 no tiene ninguna fuerza."
         }
       ],
       "tags": [
@@ -901,24 +1016,303 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Fuerzas e interacciones: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Reconocer que en el aire solo actúa el peso.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Fuerzas e interacciones"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Fácil: el enunciado guía la búsqueda de fuerzas con preguntas.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia f"
+        "Dibujar una fuerza de la mano después de soltar",
+        "Suponer aceleración nula en el punto más alto"
       ],
-      "parts_count": 1,
-      "statement_source": "Auditar un DCL con “fuerza del movimiento” y resultante añadida.\n\n(a) Calcula: Número de fuerzas reales.",
-      "solution_source": "Selección de dos flechas que deben eliminarse; número de fuerzas reales \\(2\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Lanzas una pelota hacia arriba y la sueltas. El aire no influye.\n\nUna vez fuera de la mano, pregúntate quién toca la pelota: nadie. ¿Y quién la atrae a distancia? Solo la Tierra. La mano ya no actúa, y la velocidad que lleva la pelota no es una fuerza.\n\n(a) Indica qué diagrama de la figura corresponde a la pelota mientras sube.\n(b) En el punto más alto la velocidad es cero, pero la Tierra sigue atrayéndola. Indica qué diagrama le corresponde.\n(c) La única fuerza es el peso: \\(mg=ma\\). Escribe el módulo de la aceleración en el punto más alto.",
+      "solution_source": "(a) El diagrama 1: solo el peso.\n(b) También el 1. Que la velocidad sea cero un instante no elimina la fuerza.\n(c) \\(a=g=9{,}81\\,\\mathrm{m/s^2}\\), hacia abajo, igual que durante la subida y la bajada.\n\nSi en el punto más alto no hubiera fuerza, la pelota se quedaría allí quieta.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_f_011",
+      "number": 11,
+      "version": 2,
+      "title": "Fuerza y velocidad de un satélite",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Fuerzas e interacciones",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "fuerza_a",
+          "label": "Fuerza en A",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "arriba"
+            },
+            {
+              "id": "b",
+              "label": "abajo"
+            },
+            {
+              "id": "c",
+              "label": "izquierda"
+            },
+            {
+              "id": "d",
+              "label": "derecha"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "velocidad_a",
+          "label": "Velocidad en A",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "arriba"
+            },
+            {
+              "id": "b",
+              "label": "abajo"
+            },
+            {
+              "id": "c",
+              "label": "izquierda"
+            },
+            {
+              "id": "d",
+              "label": "derecha"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "aceleracion_b",
+          "label": "Aceleración en B",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "arriba"
+            },
+            {
+              "id": "b",
+              "label": "abajo"
+            },
+            {
+              "id": "c",
+              "label": "izquierda"
+            },
+            {
+              "id": "d",
+              "label": "derecha"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "velocidad_b",
+          "label": "Velocidad en B",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "arriba"
+            },
+            {
+              "id": "b",
+              "label": "abajo"
+            },
+            {
+              "id": "c",
+              "label": "izquierda"
+            },
+            {
+              "id": "d",
+              "label": "derecha"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_f_011.svg",
+          "alt": "Órbita circular alrededor de la Tierra recorrida en sentido antihorario, con el punto A a la derecha y el punto B arriba."
+        }
+      ],
+      "tags": [
+        "t3",
+        "f",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Situar fuerza, aceleración y velocidad en un movimiento circular uniforme.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Fuerzas e interacciones"
+      ],
+      "difficulty_reason": "Cuestión PAU: razonamiento cualitativo sin cálculos.",
+      "common_mistakes": [
+        "Dibujar la fuerza en el sentido del movimiento",
+        "Dibujar una fuerza hacia fuera"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un satélite describe una órbita circular alrededor de la Tierra con rapidez constante, en el sentido que indica la figura. Solo actúa sobre él la atracción de la Tierra.\n\n(a) Indica hacia dónde apunta la fuerza cuando pasa por A.\n(b) Indica hacia dónde apunta su velocidad en A.\n(c) Indica hacia dónde apunta su aceleración cuando pasa por B.\n(d) Indica hacia dónde apunta su velocidad en B.",
+      "solution_source": "(a) La Tierra lo atrae hacia el centro: en A, hacia la izquierda.\n(b) La velocidad es tangente a la órbita. En sentido antihorario, en A apunta hacia arriba.\n(c) La aceleración tiene el sentido de la fuerza: en B, hacia abajo.\n(d) La velocidad es tangente: en B, hacia la izquierda.\n\nLa fuerza es siempre perpendicular a la velocidad. Por eso cambia su dirección, pero no su módulo.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_f_012",
+      "number": 12,
+      "version": 2,
+      "title": "Dos flechas de más",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Fuerzas e interacciones",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 9,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "sobran",
+          "label": "Sobran las flechas…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "1 y 2"
+            },
+            {
+              "id": "b",
+              "label": "2 y 4"
+            },
+            {
+              "id": "c",
+              "label": "3 y 4"
+            },
+            {
+              "id": "d",
+              "label": "1 y 3"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "numero",
+          "label": "Número de fuerzas reales",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "resultante",
+          "label": "Resultante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "N",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "velocidad",
+          "label": "La velocidad…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "disminuirá hasta cero"
+            },
+            {
+              "id": "b",
+              "label": "seguirá constante"
+            },
+            {
+              "id": "c",
+              "label": "aumentará"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_f_012.svg",
+          "alt": "Diagrama hecho por un alumno: un bloque sobre una mesa lisa con cuatro flechas numeradas. La 1 hacia arriba, normal; la 2 hacia abajo, peso; la 3 a la derecha, fuerza del movimiento; la 4 a la izquierda, rozamiento."
+        }
+      ],
+      "tags": [
+        "t3",
+        "f",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Detectar fuerzas inventadas en un diagrama.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Fuerzas e interacciones"
+      ],
+      "difficulty_reason": "Cuestión PAU: análisis de un diagrama y primera ley.",
+      "common_mistakes": [
+        "Creer que el movimiento necesita una fuerza",
+        "Añadir rozamiento en una superficie lisa"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un bloque de \\(2{,}0\\,\\mathrm{kg}\\) desliza hacia la derecha a \\(3{,}0\\,\\mathrm{m/s}\\) constantes sobre una mesa sin rozamiento. Hace rato que nadie lo toca. Un alumno ha dibujado el diagrama de la figura, con cuatro flechas numeradas.\n\n(a) Indica qué dos flechas sobran.\n(b) Escribe cuántas fuerzas actúan en realidad sobre el bloque.\n(c) Calcula el módulo de la resultante de las fuerzas reales.\n(d) Indica qué ocurrirá con la velocidad del bloque.",
+      "solution_source": "(a) Sobran la 3 y la 4. Nadie empuja el bloque, así que no hay «fuerza del movimiento». El alumno añadió un rozamiento para compensarla, pero la mesa es lisa.\n(b) Dos: el peso y la normal.\n(c) Se compensan: la resultante es cero.\n(d) Seguirá constante, por la primera ley.\n\nCada flecha de un diagrama debe tener un cuerpo que ejerza la fuerza. Si no puedes nombrarlo, la fuerza no existe.",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]
