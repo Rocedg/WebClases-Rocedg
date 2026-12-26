@@ -3,73 +3,106 @@
     {
       "id": "t6_s_001",
       "number": 13,
-      "version": 1,
-      "title": "Dos patinadores se empujan desde reposo",
+      "version": 2,
+      "title": "¿Quién puede cambiar el momento total?",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
       "block": "Sistemas y conservación",
       "family": "s",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 6,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "momento_total_inicial_final",
-          "label": "Momento total inicial/final",
+          "id": "empuje",
+          "label": "La fuerza entre los patinadores es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "externa",
+              "label": "externa"
+            },
+            {
+              "id": "interna",
+              "label": "interna"
+            }
+          ],
+          "correct_option_id": "interna",
+          "part": "a"
+        },
+        {
+          "id": "peso",
+          "label": "El peso es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "externa",
+              "label": "externa"
+            },
+            {
+              "id": "interna",
+              "label": "interna"
+            }
+          ],
+          "correct_option_id": "externa",
+          "part": "b"
+        },
+        {
+          "id": "p_f",
+          "label": "Momento total después",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.0,
-          "unit": "",
+          "expected_value": 0,
+          "unit": "kg·m/s",
           "tolerance": 0.01,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_s_001.svg",
-          "alt": "Frontera conjunta."
+          "alt": "Dos patinadores que se empujan dentro de una línea discontinua que marca el sistema."
         }
       ],
       "tags": [
         "t6",
         "s",
-        "comprension",
-        "diagrama",
-        "original"
+        "sistemas"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Sistemas y conservación: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Distinguir fuerzas internas y externas y relacionarlas con la conservación del momento.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Sistemas y conservación"
+        "T6: momento lineal y su conservación"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "El enunciado define cada término y guía cada respuesta.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia s"
+        "Creer que el empuje cambia el momento total",
+        "Pensar que cada patinador tiene momento nulo al final"
       ],
-      "parts_count": 1,
-      "statement_source": "Dos patinadores se empujan desde reposo.\n\n(a) Calcula: Momento total inicial/final.",
-      "solution_source": "Momento total inicial/final \\(0\\); relación \\(m_1v_1=-m_2v_2\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Dos patinadores están quietos, uno frente a otro, sobre una pista de hielo sin rozamiento. Se empujan con las manos y salen en sentidos contrarios. Elegimos como sistema a los dos patinadores juntos.\n\nUna fuerza es interna si la hace un cuerpo del sistema sobre otro cuerpo del sistema. Es externa si la hace algo de fuera, como la Tierra o el hielo. Solo las fuerzas externas pueden cambiar el momento total.\n\n(a) Clasifica la fuerza que hace un patinador sobre el otro. Pregúntate si los dos están dentro del sistema.\n(b) Clasifica el peso de cada patinador. Pregúntate qué cuerpo lo ejerce.\n(c) El peso y la normal se compensan y no hay rozamiento. Antes de empujarse los dos están quietos. Escribe cuánto vale el momento total después de empujarse.",
+      "solution_source": "(a) Es interna: los dos patinadores forman parte del sistema. Cada uno empuja al otro con una fuerza igual y opuesta.\n(b) Es externa: la ejerce la Tierra, que está fuera del sistema. La normal del hielo también es externa.\n(c) La suma de las fuerzas externas es cero, así que el momento total no cambia: \\(P_f=P_i=0\\). Cada patinador tiene momento al salir, pero los dos son opuestos y se cancelan.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_s_002",
       "number": 14,
-      "version": 1,
-      "title": "Elegir sistema para choque de dos carros durante 0,05 s",
+      "version": 2,
+      "title": "¿Se puede despreciar el rozamiento en un choque?",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
@@ -77,149 +110,612 @@
       "family": "s",
       "subtype": "multi_step",
       "difficulty": 2,
-      "estimated_minutes": 9,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "p_i",
+          "label": "Momento total inicial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6,
+          "unit": "kg·m/s",
+          "tolerance": 0.06,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "i_ext",
+          "label": "Impulso del rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1,
+          "unit": "N·s",
+          "tolerance": 0.001,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "pct",
+          "label": "Porcentaje del momento inicial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.666667,
+          "unit": "%",
+          "tolerance": 0.0167,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "modelo",
+          "label": "¿Se conserva el momento en el choque?",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Selección conjunto de carros; impulso externo despreciable"
+              "id": "nunca",
+              "label": "No: si hay rozamiento no se puede usar nunca"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "siempre",
+              "label": "Sí, y también en los segundos siguientes"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "aprox",
+              "label": "Sí, de forma aproximada, entre justo antes y justo después"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "aprox",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_s_002.svg",
-          "alt": "Fronteras candidatas."
+          "alt": "Un carro de 2,0 kg a 3,0 m/s va hacia otro parado; el rozamiento total de 2,0 N apunta en contra."
         }
       ],
       "tags": [
         "t6",
         "s",
-        "comprension",
-        "diagrama",
-        "original"
+        "sistemas"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Sistemas y conservación: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Justificar con números cuándo se desprecia un impulso externo.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Sistemas y conservación"
+        "T6: momento lineal y su conservación"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Nivel de cuestión PAU: dos cálculos cortos y una justificación.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia s"
+        "Decir que con rozamiento nunca se conserva",
+        "Creer que se conserva todo el tiempo"
       ],
-      "parts_count": 1,
-      "statement_source": "Elegir sistema para choque de dos carros durante \\(0,05 s\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección conjunto de carros; impulso externo despreciable.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un carro de \\(2{,}0\\,\\mathrm{kg}\\) que va a \\(3{,}0\\,\\mathrm{m/s}\\) choca con otro que está parado. El choque dura \\(0{,}050\\,\\mathrm{s}\\). Mientras chocan, el rozamiento con el suelo ejerce sobre el conjunto una fuerza total de \\(2{,}0\\,\\mathrm{N}\\) en contra del movimiento.\n\n(a) Calcula el momento total del sistema justo antes del choque.\n(b) Calcula el módulo del impulso del rozamiento durante el choque y qué porcentaje representa del momento inicial.\n(c) Indica si se puede usar la conservación del momento en este choque.",
+      "solution_source": "(a) Solo se mueve el primer carro: \\(P_i=2{,}0\\cdot3{,}0=6{,}00\\,\\mathrm{kg\\,m/s}\\).\n(b) \\(|I_{ext}|=F\\,\\Delta t=2{,}0\\cdot0{,}050=0{,}100\\,\\mathrm{N\\,s}\\). Comparado con el momento inicial: \\(\\dfrac{0{,}100}{6{,}00}=0{,}0167\\), es decir, un 1,67 %.\n(c) Sí, como aproximación. El rozamiento cambia el momento total en menos de un 2 %, así que justo antes y justo después del choque es casi el mismo. Si dejamos pasar varios segundos, ese mismo rozamiento sí lo cambia mucho.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_s_003",
       "number": 15,
-      "version": 1,
-      "title": "Persona camina dentro de barca inicialmente en reposo",
+      "version": 2,
+      "title": "Caminar en una barca",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
       "block": "Sistemas y conservación",
       "family": "s",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 5,
+      "estimated_minutes": 16,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "barca",
+          "label": "La barca…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Centro de masas fijo; velocidades opuestas con relación de masas"
+              "id": "quieta",
+              "label": "no se mueve"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "derecha",
+              "label": "se mueve hacia la derecha, arrastrada por la persona"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "izquierda",
+              "label": "se mueve hacia la izquierda"
             }
           ],
-          "correct_option_id": "modelo_correcto",
+          "correct_option_id": "izquierda",
           "part": "a"
+        },
+        {
+          "id": "d_barca",
+          "label": "Distancia que recorre la barca",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1,
+          "unit": "m",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "d_persona",
+          "label": "Distancia que recorre la persona respecto al agua",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "m",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "rapido",
+          "label": "Si camina el doble de rápido, la barca se desplaza…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "doble",
+              "label": "el doble"
+            },
+            {
+              "id": "igual",
+              "label": "lo mismo"
+            },
+            {
+              "id": "mitad",
+              "label": "la mitad"
+            }
+          ],
+          "correct_option_id": "igual",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_s_003.svg",
-          "alt": "Persona/barca y orilla."
+          "alt": "Persona de 60 kg que camina 3,00 m sobre una barca de 120 kg, antes y después; la barca se desplaza una distancia d."
         }
       ],
       "tags": [
         "t6",
         "s",
-        "comprension",
-        "diagrama",
-        "original"
+        "sistemas"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Sistemas y conservación: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Pasar de la conservación del momento a una relación entre desplazamientos.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Sistemas y conservación"
+        "T6: momento lineal y su conservación"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Va más allá de la lección: hay que deducir la relación entre desplazamientos y usar un movimiento relativo.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia s"
+        "Tomar los 3,00 m como desplazamiento respecto al agua",
+        "Creer que la barca vuelve a su sitio al pararse"
       ],
-      "parts_count": 1,
-      "statement_source": "Persona camina dentro de barca inicialmente en reposo.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Centro de masas fijo; velocidades opuestas con relación de masas.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 4,
+      "statement_source": "Una persona de \\(60{,}0\\,\\mathrm{kg}\\) está en un extremo de una barca de \\(120\\,\\mathrm{kg}\\). Todo está en reposo y el rozamiento de la barca con el agua es despreciable. La persona camina \\(3{,}00\\,\\mathrm{m}\\) hacia la derecha, medidos sobre la barca, y se para.\n\nLa lección trabaja con velocidades. Aquí tienes que decidir qué ocurre con los desplazamientos.\n\n(a) Indica qué hace la barca mientras la persona camina.\n(b) Calcula cuánto se desplaza la barca respecto al agua.\n(c) Calcula cuánto se desplaza la persona respecto al agua.\n(d) Indica qué cambia si la persona camina el doble de rápido.",
+      "solution_source": "(a) El momento total es cero en todo momento. Si la persona va hacia la derecha, la barca tiene que ir hacia la izquierda.\n(b) En cada instante \\(m_pv_p+m_bv_b=0\\). Como se cumple siempre, también se cumple para los desplazamientos: \\(m_p\\,\\Delta x_p+m_b\\,\\Delta x_b=0\\).\nLos \\(3{,}00\\,\\mathrm{m}\\) son respecto a la barca: \\(\\Delta x_p-\\Delta x_b=3{,}00\\,\\mathrm{m}\\).\nSustituyendo \\(\\Delta x_p=3{,}00+\\Delta x_b\\): \\(60(3{,}00+\\Delta x_b)+120\\,\\Delta x_b=0\\Rightarrow\\Delta x_b=-1{,}00\\,\\mathrm{m}\\). La barca se mueve \\(1{,}00\\,\\mathrm{m}\\) hacia la izquierda.\n(c) \\(\\Delta x_p=3{,}00-1{,}00=+2{,}00\\,\\mathrm{m}\\).\n(d) Nada. En las ecuaciones de los desplazamientos no aparece el tiempo. Lo que no se mueve es el centro de masas del sistema.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_s_004",
       "number": 16,
-      "version": 1,
-      "title": "Dos masas con fuerza interna variable",
+      "version": 2,
+      "title": "Leer un choque en la gráfica p–t",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Sistemas y conservación",
+      "family": "s",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 7,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "p_total",
+          "label": "Momento total antes",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6,
+          "unit": "kg·m/s",
+          "tolerance": 0.06,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "i_2",
+          "label": "Impulso sobre el carro 2",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "N·s",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "f_2",
+          "label": "Fuerza media sobre el carro 2",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 40,
+          "unit": "N",
+          "tolerance": 0.4,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_s_004.svg",
+          "alt": "Gráfica momento–tiempo: el carro 1 baja de 6 a 2 kg·m/s y el carro 2 sube de 0 a 4 kg·m/s entre 0,10 y 0,20 s."
+        }
+      ],
+      "tags": [
+        "t6",
+        "s",
+        "sistemas",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Leer en una gráfica p–t la conservación del momento y el impulso.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "T6: momento lineal y su conservación"
+      ],
+      "difficulty_reason": "Lectura directa de la gráfica con los pasos indicados.",
+      "common_mistakes": [
+        "Usar 0,20 s como duración del choque",
+        "Confundir la gráfica p–t con la gráfica F–t"
+      ],
+      "parts_count": 3,
+      "statement_source": "La gráfica muestra el momento lineal de dos carros, 1 y 2, antes, durante y después de un choque sin fuerzas externas. El choque empieza en \\(t=0{,}10\\,\\mathrm{s}\\) y acaba en \\(t=0{,}20\\,\\mathrm{s}\\).\n\n(a) Lee en la gráfica los momentos de los dos carros antes del choque y súmalos.\n(b) Lee el momento del carro 2 antes y después. El impulso que recibe es la diferencia, \\(I_2=p_{2f}-p_{2i}\\). Calcúlalo.\n(c) La fuerza media es el impulso dividido entre lo que dura el choque. Calcula la fuerza media sobre el carro 2.",
+      "solution_source": "(a) Antes, \\(p_1=6{,}0\\) y \\(p_2=0\\): \\(P=6{,}00\\,\\mathrm{kg\\,m/s}\\). Después, \\(p_1=2{,}0\\) y \\(p_2=4{,}0\\), que también suman \\(6{,}0\\). El total se conserva aunque cambie el de cada carro.\n(b) \\(I_2=4{,}0-0=+4{,}00\\,\\mathrm{N\\,s}\\). El carro 1 recibe el impulso opuesto, \\(2{,}0-6{,}0=-4{,}00\\,\\mathrm{N\\,s}\\).\n(c) \\(\\Delta t=0{,}20-0{,}10=0{,}10\\,\\mathrm{s}\\) y \\(F=\\dfrac{4{,}00}{0{,}10}=40{,}0\\,\\mathrm{N}\\). Es también la pendiente de la línea del carro 2 durante el choque.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
+    },
+    {
+      "id": "t6_s_005",
+      "number": 17,
+      "version": 2,
+      "title": "Un impulso que frena",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Sistemas y conservación",
+      "family": "s",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 7,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "p_f",
+          "label": "Momento final",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.5,
+          "unit": "kg·m/s",
+          "tolerance": 0.025,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v_f",
+          "label": "Velocidad final",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.25,
+          "unit": "m/s",
+          "tolerance": 0.0125,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "dec",
+          "label": "Variación de energía cinética",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -2.4375,
+          "unit": "J",
+          "tolerance": 0.0244,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_s_005.svg",
+          "alt": "Carro de 2,0 kg con momento de 4,0 kg·m/s hacia la derecha que recibe un impulso de 1,5 N·s hacia la izquierda."
+        }
+      ],
+      "tags": [
+        "t6",
+        "s",
+        "sistemas"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Actualizar el momento con un impulso externo y relacionarlo con la energía cinética.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "T6: momento lineal y su conservación",
+        "T5: energía cinética"
+      ],
+      "difficulty_reason": "Nivel de cuestión PAU: tres pasos directos.",
+      "common_mistakes": [
+        "Tratar el impulso como una energía",
+        "Calcular ½m(Δv)² en vez de la diferencia de energías"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un carro de \\(2{,}0\\,\\mathrm{kg}\\) se mueve en el sentido \\(+x\\) con un momento lineal de \\(4{,}0\\,\\mathrm{kg\\,m/s}\\). Una persona lo frena un poco y le comunica un impulso de \\(-1{,}5\\,\\mathrm{N\\,s}\\).\n\n(a) Calcula el momento lineal del carro después del impulso.\n(b) Calcula su velocidad final.\n(c) Calcula la variación de su energía cinética.",
+      "solution_source": "(a) \\(p_f=p_i+I=4{,}0-1{,}5=2{,}50\\,\\mathrm{kg\\,m/s}\\).\n(b) \\(v_f=\\dfrac{p_f}{m}=\\dfrac{2{,}50}{2{,}0}=1{,}25\\,\\mathrm{m/s}\\).\n(c) Antes iba a \\(v_i=4{,}0/2{,}0=2{,}00\\,\\mathrm{m/s}\\).\n\\(\\Delta E_c=\\tfrac12\\cdot2{,}0\\,(1{,}25^2-2{,}00^2)=-2{,}44\\,\\mathrm{J}\\). Es negativa: la persona le quita energía al carro.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
+    },
+    {
+      "id": "t6_s_006",
+      "number": 18,
+      "version": 2,
+      "title": "Un cohete de feria que estalla al caer",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Sistemas y conservación",
+      "family": "s",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 12,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "v_b",
+          "label": "Velocidad del trozo B",
+          "type": "vector",
+          "response_kind": "vector",
+          "required": true,
+          "expected_components": [
+            3,
+            -22.5
+          ],
+          "component_order": [
+            "x",
+            "y"
+          ],
+          "unit": "m/s",
+          "tolerance": 0.15,
+          "part": "a"
+        },
+        {
+          "id": "i_peso",
+          "label": "Impulso del peso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2943,
+          "unit": "N·s",
+          "tolerance": 0.00294,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "desprecia",
+          "label": "¿Se puede despreciar el peso?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "no_ext",
+              "label": "No, porque el peso es una fuerza externa"
+            },
+            {
+              "id": "si",
+              "label": "Sí, su impulso es muy pequeño comparado con el momento"
+            },
+            {
+              "id": "si_cero",
+              "label": "Sí, porque el peso es cero mientras cae"
+            }
+          ],
+          "correct_option_id": "si",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_s_006.svg",
+          "alt": "Cohete de 3,0 kg con velocidad (12; −15) m/s; tras estallar, el trozo A de 1,0 kg sale a (30; 0) m/s y el trozo B, de 2,0 kg, tiene velocidad desconocida."
+        }
+      ],
+      "tags": [
+        "t6",
+        "s",
+        "sistemas"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Conservar el momento por componentes y justificar que se desprecia el peso.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "T6: momento lineal y su conservación",
+        "T2: vectores y componentes"
+      ],
+      "difficulty_reason": "Nivel de problema PAU: conservación en dos ejes y una estimación.",
+      "common_mistakes": [
+        "Conservar el módulo en vez de cada componente",
+        "Olvidar la velocidad vertical inicial"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un cohete de feria de \\(3{,}0\\,\\mathrm{kg}\\) estalla mientras cae y se parte en dos trozos. Justo antes de estallar, su velocidad es \\((12;\\,-15)\\,\\mathrm{m/s}\\), con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Justo después, el trozo A, de \\(1{,}0\\,\\mathrm{kg}\\), tiene velocidad \\((30;\\,0)\\,\\mathrm{m/s}\\). El trozo B es de \\(2{,}0\\,\\mathrm{kg}\\). La explosión dura \\(0{,}010\\,\\mathrm{s}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad del trozo B justo después de la explosión.\n(b) Calcula el módulo del impulso del peso durante la explosión.\n(c) Indica si está justificado despreciar el peso durante la explosión.",
+      "solution_source": "(a) El momento se conserva en cada eje por separado.\nEje x: \\(3{,}0\\cdot12=1{,}0\\cdot30+2{,}0\\,v_x\\Rightarrow v_x=3{,}00\\,\\mathrm{m/s}\\).\nEje y: \\(3{,}0\\cdot(-15)=1{,}0\\cdot0+2{,}0\\,v_y\\Rightarrow v_y=-22{,}5\\,\\mathrm{m/s}\\).\n\\(\\vec v_B=(3{,}00;\\,-22{,}5)\\,\\mathrm{m/s}\\).\n(b) \\(I=mg\\,\\Delta t=3{,}0\\cdot9{,}81\\cdot0{,}010=0{,}294\\,\\mathrm{N\\,s}\\), hacia abajo.\n(c) Sí. En el eje y el momento es de \\(45{,}0\\,\\mathrm{kg\\,m/s}\\) en módulo, y el peso lo cambia en \\(0{,}294\\), un 0,65 %. La explosión es tan breve que el peso no tiene tiempo de actuar.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
+    },
+    {
+      "id": "t6_s_007",
+      "number": 19,
+      "version": 2,
+      "title": "Cuando el peso no se puede despreciar",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Sistemas y conservación",
+      "family": "s",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 14,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "dp",
+          "label": "Variación del momento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.5,
+          "unit": "kg·m/s",
+          "tolerance": 0.055,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "f_breve",
+          "label": "Fuerza en el contacto breve",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 554.905,
+          "unit": "N",
+          "tolerance": 5.55,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "f_largo",
+          "label": "Fuerza en el contacto largo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 32.405,
+          "unit": "N",
+          "tolerance": 0.324,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "err_breve",
+          "label": "Error en el contacto breve",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.883935,
+          "unit": "%",
+          "tolerance": 0.00884,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "d"
+        },
+        {
+          "id": "err_largo",
+          "label": "Error en el contacto largo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15.136553,
+          "unit": "%",
+          "tolerance": 0.151,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_s_007.svg",
+          "alt": "La misma pelota de 0,50 kg llega a 6,0 m/s y sale a 5,0 m/s: sobre suelo duro el contacto dura 0,010 s y sobre colchoneta 0,20 s."
+        }
+      ],
+      "tags": [
+        "t6",
+        "s",
+        "sistemas"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Valorar con números cuándo es válida la aproximación de despreciar el peso.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "T6: momento lineal y su conservación"
+      ],
+      "difficulty_reason": "Más allá de la PAU: no basta con aplicar la aproximación, hay que medir su error.",
+      "common_mistakes": [
+        "Restar el peso en vez de sumarlo",
+        "Restar las rapideces y dar Δp = −0,50"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una pelota de \\(0{,}50\\,\\mathrm{kg}\\) llega al suelo a \\(6{,}0\\,\\mathrm{m/s}\\) y rebota verticalmente a \\(5{,}0\\,\\mathrm{m/s}\\). Queremos saber qué error se comete al olvidar el peso durante el contacto. Comparamos un contacto breve, de \\(0{,}010\\,\\mathrm{s}\\), con uno largo sobre una colchoneta, de \\(0{,}20\\,\\mathrm{s}\\). Toma \\(+y\\) hacia arriba y \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la variación del momento de la pelota.\n(b) Calcula la fuerza media que hace el suelo en el contacto breve, teniendo en cuenta el peso.\n(c) Calcula la fuerza media en el contacto largo.\n(d) Calcula, en cada caso, qué porcentaje de la fuerza del suelo se pierde si se olvida el peso.",
+      "solution_source": "(a) \\(\\Delta p=0{,}50\\cdot(5{,}0+6{,}0)=+5{,}50\\,\\mathrm{kg\\,m/s}\\).\n(b) El impulso es el de la fuerza neta: \\((F-mg)\\,\\Delta t=\\Delta p\\Rightarrow F=\\dfrac{\\Delta p}{\\Delta t}+mg\\), con \\(mg=4{,}905\\,\\mathrm{N}\\).\n\\(F=\\dfrac{5{,}50}{0{,}010}+4{,}905=555\\,\\mathrm{N}\\).\n(c) \\(F=\\dfrac{5{,}50}{0{,}20}+4{,}905=32{,}4\\,\\mathrm{N}\\).\n(d) Lo que se olvida es siempre \\(mg=4{,}905\\,\\mathrm{N}\\).\nBreve: \\(4{,}905/554{,}9=0{,}00884\\), un 0,884 %. Largo: \\(4{,}905/32{,}4=0{,}151\\), un 15,1 %.\nDespreciar el peso no depende solo de la pelota: depende de lo que dure el contacto.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
+    },
+    {
+      "id": "t6_s_008",
+      "number": 20,
+      "version": 2,
+      "title": "Carros que se enganchan",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
@@ -232,373 +728,81 @@
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "concepto_1",
-          "label": "Conclusión",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "se_conserva",
-              "label": "Se conserva"
-            },
-            {
-              "id": "aumenta_necesariamente",
-              "label": "Aumenta necesariamente"
-            },
-            {
-              "id": "disminuye_necesariamente",
-              "label": "Disminuye necesariamente"
-            }
-          ],
-          "correct_option_id": "se_conserva",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t6/assets/t6_s_004.svg",
-          "alt": "Gráficas p_1, p_2, p_total."
-        }
-      ],
-      "tags": [
-        "t6",
-        "s",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Sistemas y conservación: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Sistemas y conservación"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia s"
-      ],
-      "parts_count": 1,
-      "statement_source": "Dos masas con fuerza interna variable.\n\n(a) Selecciona: Conclusión.",
-      "solution_source": "Momento total constante; momentos individuales cambian.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t6_s_005",
-      "number": 17,
-      "version": 1,
-      "title": "Carro de 2 kg tiene  y recibe",
-      "course": "1bach",
-      "topic": "t6",
-      "concept": "Momento lineal, impulso y choques",
-      "block": "Sistemas y conservación",
-      "family": "s",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 12,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "p_f",
-          "label": "p f",
+          "id": "p",
+          "label": "Momento total",
           "type": "numeric",
           "required": true,
-          "expected_value": 2.5,
+          "expected_value": 5,
           "unit": "kg·m/s",
-          "tolerance": 0.0125,
+          "tolerance": 0.05,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
         },
         {
-          "id": "v_f",
-          "label": "v f",
+          "id": "v",
+          "label": "Velocidad del conjunto",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.25,
+          "expected_value": 1,
           "unit": "m/s",
           "tolerance": 0.01,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t6/assets/t6_s_005.svg",
-          "alt": "Frontera y flecha externa."
-        }
-      ],
-      "tags": [
-        "t6",
-        "s",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Sistemas y conservación: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Sistemas y conservación"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia s"
-      ],
-      "parts_count": 2,
-      "statement_source": "Carro de \\(2 kg\\) tiene \\(p_i=4 kg·m/s\\) y recibe \\(J_ext=-1,5 N·s\\).\n\n(a) Calcula: p f.\n(b) Calcula: v f.",
-      "solution_source": "\\(p_f=2,5 kg·m/s\\); \\(v_f=1,25 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t6_s_006",
-      "number": 18,
-      "version": 1,
-      "title": "Explosión durante caída",
-      "course": "1bach",
-      "topic": "t6",
-      "concept": "Momento lineal, impulso y choques",
-      "block": "Sistemas y conservación",
-      "family": "s",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "concepto_1",
-          "label": "Conclusión",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "se_conserva",
-              "label": "Se conserva"
-            },
-            {
-              "id": "aumenta_necesariamente",
-              "label": "Aumenta necesariamente"
-            },
-            {
-              "id": "disminuye_necesariamente",
-              "label": "Disminuye necesariamente"
-            }
-          ],
-          "correct_option_id": "se_conserva",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t6/assets/t6_s_006.svg",
-          "alt": "Vectores 2D y gravedad."
-        }
-      ],
-      "tags": [
-        "t6",
-        "s",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Sistemas y conservación: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Sistemas y conservación"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia s"
-      ],
-      "parts_count": 1,
-      "statement_source": "Explosión durante caída: componente horizontal. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión.",
-      "solution_source": "\\(p_x\\) se conserva; \\(p_y\\) cambia por gravedad.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t6_s_007",
-      "number": 19,
-      "version": 1,
-      "title": "Comparar intervalo muy corto y largo bajo el mismo peso",
-      "course": "1bach",
-      "topic": "t6",
-      "concept": "Momento lineal, impulso y choques",
-      "block": "Sistemas y conservación",
-      "family": "s",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Selección cuándo despreciar impulso externo; valores de mgΔt"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t6/assets/t6_s_007.svg",
-          "alt": "Dos escalas temporales."
-        }
-      ],
-      "tags": [
-        "t6",
-        "s",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Sistemas y conservación: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Sistemas y conservación"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia s"
-      ],
-      "parts_count": 1,
-      "statement_source": "Comparar intervalo muy corto y largo bajo el mismo peso. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección cuándo despreciar impulso externo; valores de \\(mg\\Delta t\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t6_s_008",
-      "number": 20,
-      "version": 1,
-      "title": "Carros de 2 y 3 kg llevan velocidades 4 y -1 m/s antes de interactuar",
-      "course": "1bach",
-      "topic": "t6",
-      "concept": "Momento lineal, impulso y choques",
-      "block": "Sistemas y conservación",
-      "family": "s",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 12,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "p_total",
-          "label": "p total",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 5.0,
-          "unit": "kg·m/s",
-          "tolerance": 0.025,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
         },
         {
-          "id": "v_cm",
-          "label": "v CM",
+          "id": "perdida",
+          "label": "Energía cinética perdida",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.0,
-          "unit": "m/s",
-          "tolerance": 0.01,
+          "expected_value": 15,
+          "unit": "J",
+          "tolerance": 0.15,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_s_008.svg",
-          "alt": "Eje y marcador CM."
+          "alt": "Carro de 2,0 kg hacia la derecha a 4,0 m/s y carro de 3,0 kg hacia la izquierda a 1,0 m/s, con enganches."
         }
       ],
       "tags": [
         "t6",
         "s",
-        "comprension",
-        "diagrama",
-        "original"
+        "sistemas"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Sistemas y conservación: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar la conservación del momento con velocidades de signo contrario.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Sistemas y conservación"
+        "T6: momento lineal y su conservación",
+        "T5: energía cinética"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Nivel de cuestión PAU: un choque inelástico y su balance de energía.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia s"
+        "Olvidar el signo del segundo carro",
+        "Restar la energía cinética del que va hacia la izquierda"
       ],
-      "parts_count": 2,
-      "statement_source": "Carros de \\(2\\) y \\(3 kg\\) llevan velocidades \\(4\\) y \\(-1 m/s\\) antes de interactuar.\n\n(a) Calcula: p total.\n(b) Calcula: v CM.",
-      "solution_source": "\\(p_total=5 kg·m/s\\); \\(v_CM=1 m/s\\), igual antes y después.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Dos carros se mueven por el mismo carril sin rozamiento. El primero, de \\(2{,}0\\,\\mathrm{kg}\\), va a \\(+4{,}0\\,\\mathrm{m/s}\\) y el segundo, de \\(3{,}0\\,\\mathrm{kg}\\), a \\(-1{,}0\\,\\mathrm{m/s}\\). Al encontrarse quedan enganchados.\n\n(a) Calcula el momento total del sistema.\n(b) Calcula la velocidad de los carros enganchados.\n(c) Calcula la energía cinética que se pierde.",
+      "solution_source": "(a) \\(P=2{,}0\\cdot4{,}0+3{,}0\\cdot(-1{,}0)=+5{,}00\\,\\mathrm{kg\\,m/s}\\).\n(b) Se mueven juntos \\(5{,}0\\,\\mathrm{kg}\\): \\(v=\\dfrac{5{,}00}{5{,}0}=+1{,}00\\,\\mathrm{m/s}\\), en el sentido del primer carro.\n(c) Antes: \\(E_c=\\tfrac12\\cdot2{,}0\\cdot4{,}0^2+\\tfrac12\\cdot3{,}0\\cdot1{,}0^2=17{,}5\\,\\mathrm{J}\\). Después: \\(\\tfrac12\\cdot5{,}0\\cdot1{,}00^2=2{,}50\\,\\mathrm{J}\\). Se pierden \\(15{,}0\\,\\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_s_009",
       "number": 21,
-      "version": 1,
-      "title": "Sistema abierto expulsa masa de forma discreta",
+      "version": 2,
+      "title": "Lanzar los balones a la vez o de uno en uno",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
@@ -606,143 +810,209 @@
       "family": "s",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 13,
+      "estimated_minutes": 16,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "v_1",
+          "label": "Velocidad tras el primer balón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.333333,
+          "unit": "m/s",
+          "tolerance": 0.00333,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v_2",
+          "label": "Velocidad tras el segundo balón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.69697,
+          "unit": "m/s",
+          "tolerance": 0.00697,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v_junto",
+          "label": "Velocidad si los lanza a la vez",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.666667,
+          "unit": "m/s",
+          "tolerance": 0.00667,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "motivo",
+          "label": "De uno en uno llega a más velocidad porque…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Balance de momento para dos fragmentos, no fórmula continua"
+              "id": "masa",
+              "label": "el segundo lanzamiento mueve menos masa"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "tiempo",
+              "label": "los lanzamientos duran más tiempo"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "conserva",
+              "label": "al lanzarlos a la vez no se conserva el momento"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "masa",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_s_009.svg",
-          "alt": "Antes/después con frontera."
+          "alt": "Patinador de 50,0 kg con dos balones de 5,0 kg que los lanza hacia atrás a 4,0 m/s respecto a él."
         }
       ],
       "tags": [
         "t6",
         "s",
-        "comprension",
-        "diagrama",
-        "original"
+        "sistemas"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Sistemas y conservación: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar la conservación por etapas con velocidades relativas al cuerpo que lanza.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Sistemas y conservación"
+        "T6: momento lineal y su conservación",
+        "T1: movimiento relativo"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Más allá de la PAU: velocidades relativas y dos etapas con masas distintas.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia s"
+        "Tomar 4,0 m/s respecto al hielo",
+        "Olvidar que el segundo balón viaja con el patinador en la primera etapa"
       ],
-      "parts_count": 1,
-      "statement_source": "Sistema abierto expulsa masa de forma discreta.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Balance de momento para dos fragmentos, no fórmula continua.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 4,
+      "statement_source": "Un patinador de \\(50{,}0\\,\\mathrm{kg}\\) está quieto sobre hielo sin rozamiento con dos balones de \\(5{,}0\\,\\mathrm{kg}\\) cada uno. Los lanza hacia atrás para coger velocidad. Cada balón sale a \\(4{,}0\\,\\mathrm{m/s}\\) respecto al patinador, medidos cuando ya se ha separado de él. Toma como positivo el sentido en que avanza el patinador.\n\n(a) Lanza el primer balón y se queda con el segundo. Calcula su velocidad.\n(b) Después lanza el segundo balón. Calcula su velocidad final.\n(c) Calcula la velocidad que tendría si hubiera lanzado los dos balones a la vez.\n(d) Indica por qué los resultados de (b) y (c) son distintos.",
+      "solution_source": "Si el patinador va a \\(V\\), un balón que sale a \\(4{,}0\\,\\mathrm{m/s}\\) hacia atrás respecto a él va a \\(V-4{,}0\\) respecto al hielo.\n\n(a) Se mueven con el patinador \\(55{,}0\\,\\mathrm{kg}\\): \\(0=55{,}0\\,V_1+5{,}0\\,(V_1-4{,}0)\\Rightarrow V_1=\\dfrac{20{,}0}{60{,}0}=0{,}333\\,\\mathrm{m/s}\\).\n(b) Ahora el sistema de \\(55{,}0\\,\\mathrm{kg}\\) ya se mueve a \\(V_1\\): \\(55{,}0\\,V_1=50{,}0\\,V_2+5{,}0\\,(V_2-4{,}0)\\Rightarrow V_2=V_1+\\dfrac{20{,}0}{55{,}0}=0{,}697\\,\\mathrm{m/s}\\).\n(c) \\(0=50{,}0\\,V+10{,}0\\,(V-4{,}0)\\Rightarrow V=\\dfrac{40{,}0}{60{,}0}=0{,}667\\,\\mathrm{m/s}\\).\n(d) El segundo balón se lanza cuando el patinador ya no arrastra el primero. Con menos masa que mover, el mismo lanzamiento le da más velocidad. Un cohete aprovecha esta idea: expulsa la masa poco a poco.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_s_010",
       "number": 22,
-      "version": 1,
-      "title": "Auditar conservación aplicada a un solo objeto durante choque",
+      "version": 2,
+      "title": "Encuentra el error: un carro solo",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
       "block": "Sistemas y conservación",
       "family": "s",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
+      "difficulty": 1,
+      "estimated_minutes": 7,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "error",
+          "label": "El error es…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Sistema correcto seleccionado; fuerza interna identificada"
+              "id": "formula",
+              "label": "usar \\(p=mv\\), que no vale en un choque"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "sistema",
+              "label": "aplicar la conservación a un solo carro"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "conserva",
+              "label": "creer que el momento se conserva en un choque"
             }
           ],
-          "correct_option_id": "modelo_correcto",
+          "correct_option_id": "sistema",
           "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad del conjunto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "m/s",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "i_a",
+          "label": "Impulso sobre el carro A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -4,
+          "unit": "N·s",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "i_b",
+          "label": "Impulso sobre el carro B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "N·s",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_s_010.svg",
-          "alt": "Dos soluciones paralelas."
+          "alt": "Carro A de 1,0 kg a 6,0 m/s y carro B de 2,0 kg parado; una línea discontinua rodea solo al carro A, como hace el alumno."
         }
       ],
       "tags": [
         "t6",
         "s",
-        "comprension",
-        "diagrama",
-        "original"
+        "sistemas"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Sistemas y conservación: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Elegir el sistema correcto para conservar el momento.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Sistemas y conservación"
+        "T6: momento lineal y su conservación"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "El enunciado explica la idea y guía el cálculo.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia s"
+        "Conservar el momento de cada cuerpo por separado"
       ],
-      "parts_count": 1,
-      "statement_source": "Auditar conservación aplicada a un solo objeto durante choque.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Sistema correcto seleccionado; fuerza interna identificada.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un carro A de \\(1{,}0\\,\\mathrm{kg}\\) va a \\(6{,}0\\,\\mathrm{m/s}\\) y choca con un carro B de \\(2{,}0\\,\\mathrm{kg}\\) que está parado. Quedan pegados. Un alumno escribe: «El momento se conserva, así que el carro A sigue con \\(p=6\\,\\mathrm{kg\\,m/s}\\) y su velocidad sigue siendo \\(6\\,\\mathrm{m/s}\\)».\n\nEl momento se conserva en un sistema sin fuerzas externas. Durante el choque, el carro B empuja al A, y B no forma parte del sistema «carro A».\n\n(a) Elige cuál es el error del alumno.\n(b) Toma como sistema los dos carros: antes solo se mueve A y después se mueven \\(3{,}0\\,\\mathrm{kg}\\) juntos. Calcula la velocidad del conjunto.\n(c) Calcula el impulso que recibe cada carro: su momento final menos su momento inicial. Comprueba que son opuestos.",
+      "solution_source": "(a) Aplica la conservación a un solo carro. Para el carro A, la fuerza que hace B es externa y cambia su momento.\n(b) \\(1{,}0\\cdot6{,}0+0=3{,}0\\,v\\Rightarrow v=2{,}00\\,\\mathrm{m/s}\\).\n(c) Carro A: \\(I_A=1{,}0\\cdot2{,}00-1{,}0\\cdot6{,}0=-4{,}00\\,\\mathrm{N\\,s}\\).\nCarro B: \\(I_B=2{,}0\\cdot2{,}00-0=+4{,}00\\,\\mathrm{N\\,s}\\).\nLo que pierde uno lo gana el otro, y por eso el total no cambia.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     }
   ]
 }

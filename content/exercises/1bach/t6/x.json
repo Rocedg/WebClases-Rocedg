@@ -3,268 +3,479 @@
     {
       "id": "t6_x_001",
       "number": 23,
-      "version": 1,
-      "title": "Patinadores 50 y 75 kg",
+      "version": 2,
+      "title": "Empujón entre patinadores",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
       "block": "Separaciones y retroceso",
       "family": "x",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 1,
+      "estimated_minutes": 6,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "segundo",
-          "label": "Segundo",
+          "id": "p_1",
+          "label": "Momento del primer patinador",
           "type": "numeric",
           "required": true,
-          "expected_value": -2.0,
-          "unit": "m/s",
-          "tolerance": 0.01,
+          "expected_value": 150,
+          "unit": "kg·m/s",
+          "tolerance": 1.5,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "p_2",
+          "label": "Momento del segundo patinador",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -150,
+          "unit": "kg·m/s",
+          "tolerance": 1.5,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v_2",
+          "label": "Velocidad del segundo patinador",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -2,
+          "unit": "m/s",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_x_001.svg",
-          "alt": "Antes/después."
+          "alt": "Dos patinadores de 50 y 75 kg: antes, juntos y quietos; después, el de 50 kg va hacia la derecha a 3,0 m/s."
         }
       ],
       "tags": [
         "t6",
         "x",
-        "comprension",
-        "diagrama",
-        "original"
+        "separaciones"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Separaciones y retroceso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar la conservación del momento a una separación desde el reposo.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Separaciones y retroceso"
+        "T6: momento lineal y su conservación"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Tres pasos indicados, uno detrás de otro.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia x"
+        "Dar la velocidad del segundo sin signo",
+        "Creer que los dos salen a la misma velocidad"
       ],
-      "parts_count": 1,
-      "statement_source": "Patinadores \\(50\\) y \\(75 kg\\); primero sale a \\(3 m/s\\).\n\n(a) Calcula: Segundo.",
-      "solution_source": "Segundo \\(-2 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Dos patinadores están quietos y juntos sobre hielo sin rozamiento. El primero tiene \\(50\\,\\mathrm{kg}\\) y el segundo, \\(75\\,\\mathrm{kg}\\). Se empujan y el primero sale a \\(+3{,}0\\,\\mathrm{m/s}\\).\n\nAl principio todo está quieto, así que el momento total es cero. Como no hay fuerzas externas horizontales, sigue siendo cero después.\n\n(a) Calcula el momento del primer patinador después del empujón.\n(b) Escribe el momento del segundo: tiene que sumar cero con el anterior.\n(c) Divide entre la masa del segundo patinador para obtener su velocidad. El signo te dice hacia dónde va.",
+      "solution_source": "(a) \\(p_1=50\\cdot3{,}0=+150\\,\\mathrm{kg\\,m/s}\\).\n(b) \\(p_1+p_2=0\\Rightarrow p_2=-150\\,\\mathrm{kg\\,m/s}\\).\n(c) \\(v_2=\\dfrac{-150}{75}=-2{,}00\\,\\mathrm{m/s}\\). Va en sentido contrario al primero y más despacio, porque tiene más masa.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_x_002",
       "number": 24,
-      "version": 1,
-      "title": "Cañón 500 kg, proyectil 5 kg a 100 m/s",
+      "version": 2,
+      "title": "El retroceso de un cañón",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
       "block": "Separaciones y retroceso",
       "family": "x",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 2,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "retroceso",
-          "label": "Retroceso",
+          "id": "v",
+          "label": "Velocidad de retroceso",
           "type": "numeric",
           "required": true,
-          "expected_value": -1.0,
+          "expected_value": -1,
           "unit": "m/s",
           "tolerance": 0.01,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "e_canon",
+          "label": "Energía cinética del cañón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 250,
+          "unit": "J",
+          "tolerance": 2.5,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "e_bala",
+          "label": "Energía cinética de la bala",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 25000,
+          "unit": "J",
+          "tolerance": 250.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "motivo",
+          "label": "La bala tiene más energía porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "masa",
+              "label": "tiene el mismo momento en módulo, pero menos masa"
+            },
+            {
+              "id": "momento",
+              "label": "tiene más momento que el cañón"
+            },
+            {
+              "id": "fuerza",
+              "label": "recibe una fuerza mayor que el cañón"
+            }
+          ],
+          "correct_option_id": "masa",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_x_002.svg",
-          "alt": "Vectores de distinto tamaño/escala."
+          "alt": "Cañón de 500 kg que dispara una bala de 5,0 kg a 100 m/s hacia la derecha."
         }
       ],
       "tags": [
         "t6",
         "x",
-        "comprension",
-        "diagrama",
-        "original"
+        "separaciones"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Separaciones y retroceso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Calcular un retroceso y repartir la energía entre dos cuerpos con igual momento.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Separaciones y retroceso"
+        "T6: momento lineal y su conservación",
+        "T5: energía cinética"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Nivel de cuestión PAU: conservación y comparación de energías.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia x"
+        "Creer que la fuerza sobre la bala es mayor",
+        "Dar el retroceso con signo positivo"
       ],
-      "parts_count": 1,
-      "statement_source": "Cañón \\(500 kg\\), proyectil \\(5 kg\\) a \\(100 m/s\\).\n\n(a) Calcula: Retroceso.",
-      "solution_source": "Retroceso \\(-1 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un cañón de \\(500\\,\\mathrm{kg}\\) está en reposo sobre un suelo horizontal sin rozamiento. Dispara en horizontal una bala de \\(5{,}0\\,\\mathrm{kg}\\) a \\(+100\\,\\mathrm{m/s}\\) respecto al suelo.\n\n(a) Calcula la velocidad de retroceso del cañón.\n(b) Calcula la energía cinética del cañón y la de la bala.\n(c) Indica por qué la bala se lleva casi toda la energía.",
+      "solution_source": "(a) \\(0=500\\,V+5{,}0\\cdot100\\Rightarrow V=-1{,}00\\,\\mathrm{m/s}\\).\n(b) Cañón: \\(\\tfrac12\\cdot500\\cdot1{,}00^2=250\\,\\mathrm{J}\\). Bala: \\(\\tfrac12\\cdot5{,}0\\cdot100^2=25\\,000\\,\\mathrm{J}\\).\n(c) Los dos momentos tienen el mismo módulo. Como \\(E_c=\\dfrac{p^2}{2m}\\), con el mismo \\(p\\) tiene más energía el que tiene menos masa: la bala, cien veces más.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_x_003",
       "number": 25,
-      "version": 1,
-      "title": "Carro 6 kg se divide en 2 y 4 kg",
+      "version": 2,
+      "title": "Un muelle que separa dos carros",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
       "block": "Separaciones y retroceso",
       "family": "x",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 1,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "fragmento_pesado",
-          "label": "Fragmento pesado",
+          "id": "p",
+          "label": "Momento del carro ligero",
           "type": "numeric",
           "required": true,
-          "expected_value": -4.0,
-          "unit": "m/s",
-          "tolerance": 0.02,
+          "expected_value": 16,
+          "unit": "kg·m/s",
+          "tolerance": 0.16,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad del carro pesado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -4,
+          "unit": "m/s",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "e",
+          "label": "Energía del muelle",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 96,
+          "unit": "J",
+          "tolerance": 0.96,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_x_003.svg",
-          "alt": "Separación en eje."
+          "alt": "Carros de 2,0 y 4,0 kg con un muelle comprimido entre ellos; al soltarlo, el ligero sale hacia la derecha a 8,0 m/s."
         }
       ],
       "tags": [
         "t6",
         "x",
-        "comprension",
-        "diagrama",
-        "original"
+        "separaciones"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Separaciones y retroceso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Relacionar la separación por un muelle con el momento y la energía.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Separaciones y retroceso"
+        "T6: momento lineal y su conservación",
+        "T5: energía cinética y elástica"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "El enunciado indica la operación de cada apartado.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia x"
+        "Restar las energías por el signo de la velocidad"
       ],
-      "parts_count": 1,
-      "statement_source": "Carro \\(6 kg\\) se divide en \\(2\\) y \\(4 kg\\); fragmento ligero \\(+8\\).\n\n(a) Calcula: Fragmento pesado.",
-      "solution_source": "Fragmento pesado \\(-4 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un carro de \\(2{,}0\\,\\mathrm{kg}\\) y otro de \\(4{,}0\\,\\mathrm{kg}\\) están juntos y en reposo, con un muelle comprimido entre ellos. Se suelta el muelle y el carro ligero sale a \\(+8{,}0\\,\\mathrm{m/s}\\). No hay rozamiento.\n\nEl momento total era cero y sigue siendo cero. La energía, en cambio, aumenta: sale del muelle.\n\n(a) Calcula el momento del carro ligero.\n(b) El carro pesado tiene el momento opuesto. Divide entre su masa y calcula su velocidad, con signo.\n(c) Suma las energías cinéticas de los dos carros, \\(\\tfrac12mv^2\\) cada una. Esa es la energía que tenía el muelle.",
+      "solution_source": "(a) \\(p=2{,}0\\cdot8{,}0=+16{,}0\\,\\mathrm{kg\\,m/s}\\).\n(b) \\(4{,}0\\,v=-16{,}0\\Rightarrow v=-4{,}00\\,\\mathrm{m/s}\\).\n(c) \\(E=\\tfrac12\\cdot2{,}0\\cdot8{,}0^2+\\tfrac12\\cdot4{,}0\\cdot4{,}00^2=64{,}0+32{,}0=96{,}0\\,\\mathrm{J}\\). El signo de la velocidad no importa en la energía, porque va al cuadrado.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_x_004",
       "number": 26,
-      "version": 1,
-      "title": "Objeto en movimiento ,  se separa en 4 y 6 kg",
+      "version": 2,
+      "title": "Un trozo que se queda parado",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
       "block": "Separaciones y retroceso",
       "family": "x",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
+      "difficulty": 2,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "otro",
-          "label": "Otro",
+          "id": "v",
+          "label": "Velocidad del trozo de 6,0 kg",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.67,
+          "expected_value": 6.666667,
           "unit": "m/s",
-          "tolerance": 0.03335,
+          "tolerance": 0.0667,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "e",
+          "label": "Energía aportada por la explosión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 53.333333,
+          "unit": "J",
+          "tolerance": 0.533,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_x_004.svg",
-          "alt": "Momento inicial y final."
+          "alt": "Cuerpo de 10 kg a 4,0 m/s que se parte: el trozo de 4,0 kg queda parado y el de 6,0 kg sigue."
         }
       ],
       "tags": [
         "t6",
         "x",
-        "comprension",
-        "diagrama",
-        "original"
+        "separaciones"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Separaciones y retroceso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar la conservación cuando el sistema ya se movía.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Separaciones y retroceso"
+        "T6: momento lineal y su conservación",
+        "T5: energía cinética"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Nivel de cuestión PAU: conservación con momento inicial no nulo y balance de energía.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia x"
+        "Suponer que el momento inicial es cero",
+        "Redondear la velocidad antes de elevarla al cuadrado"
       ],
-      "parts_count": 1,
-      "statement_source": "Objeto en movimiento \\(M=10\\), \\(v=4\\) se separa en \\(4\\) y \\(6 kg\\); uno queda en reposo.\n\n(a) Calcula: Otro.",
-      "solution_source": "Otro \\(6,67 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 2,
+      "statement_source": "Un cuerpo de \\(10\\,\\mathrm{kg}\\) se mueve a \\(+4{,}0\\,\\mathrm{m/s}\\) sin rozamiento. Una pequeña explosión lo parte en dos trozos, de \\(4{,}0\\) y \\(6{,}0\\,\\mathrm{kg}\\). Justo después, el trozo de \\(4{,}0\\,\\mathrm{kg}\\) queda en reposo.\n\n(a) Calcula la velocidad del trozo de \\(6{,}0\\,\\mathrm{kg}\\).\n(b) Calcula la energía cinética que ha aportado la explosión.",
+      "solution_source": "(a) \\(10\\cdot4{,}0=4{,}0\\cdot0+6{,}0\\,v\\Rightarrow v=\\dfrac{40}{6{,}0}=6{,}67\\,\\mathrm{m/s}\\), en el sentido inicial.\n(b) Antes: \\(\\tfrac12\\cdot10\\cdot4{,}0^2=80{,}0\\,\\mathrm{J}\\). Después: \\(\\tfrac12\\cdot6{,}0\\cdot6{,}67^2=133\\,\\mathrm{J}\\). La explosión aporta \\(133{,}3-80{,}0=53{,}3\\,\\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_x_005",
       "number": 27,
-      "version": 1,
-      "title": "Dos fragmentos salen perpendiculares desde reposo imposible sin tercero",
+      "version": 2,
+      "title": "El fragmento que falta",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Separaciones y retroceso",
+      "family": "x",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 10,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "dos",
+          "label": "¿Puede haber solo dos fragmentos?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "si_igual",
+              "label": "Sí, porque tienen la misma masa y rapidez"
+            },
+            {
+              "id": "no",
+              "label": "No, porque sus momentos no suman cero"
+            },
+            {
+              "id": "si_energia",
+              "label": "Sí, si la explosión libera suficiente energía"
+            }
+          ],
+          "correct_option_id": "no",
+          "part": "a"
+        },
+        {
+          "id": "v_3",
+          "label": "Velocidad del tercer fragmento",
+          "type": "vector",
+          "response_kind": "vector",
+          "required": true,
+          "expected_components": [
+            -6,
+            6
+          ],
+          "component_order": [
+            "x",
+            "y"
+          ],
+          "unit": "m/s",
+          "tolerance": 0.05,
+          "part": "b"
+        },
+        {
+          "id": "modulo",
+          "label": "Módulo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.485281,
+          "unit": "m/s",
+          "tolerance": 0.0849,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "angulo",
+          "label": "Ángulo con +x",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 135,
+          "unit": "°",
+          "tolerance": 1.35,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_x_005.svg",
+          "alt": "Vista superior: un fragmento sale hacia +x a 6,0 m/s y otro hacia −y a 6,0 m/s; falta el tercero."
+        }
+      ],
+      "tags": [
+        "t6",
+        "x",
+        "separaciones"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la suma vectorial nula de momentos para hallar un fragmento desconocido.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "T6: momento lineal y su conservación",
+        "T0: vectores"
+      ],
+      "difficulty_reason": "Nivel de cuestión PAU: conservación en dos ejes desde el reposo.",
+      "common_mistakes": [
+        "Sumar los módulos",
+        "Dar −45° por no mirar el cuadrante"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un disco en reposo sobre una mesa horizontal lisa estalla en fragmentos. Una cámara graba dos de ellos, de \\(1{,}0\\,\\mathrm{kg}\\) cada uno, con velocidades \\(\\vec v_1=(6{,}0;\\,0)\\,\\mathrm{m/s}\\) y \\(\\vec v_2=(0;\\,-6{,}0)\\,\\mathrm{m/s}\\).\n\n(a) Indica si es posible que solo haya esos dos fragmentos.\n(b) Se encuentra un tercer fragmento, también de \\(1{,}0\\,\\mathrm{kg}\\), y no hay más. Calcula su velocidad en componentes.\n(c) Calcula el módulo de esa velocidad y el ángulo que forma con el eje \\(+x\\), entre 0 y 180 grados.",
+      "solution_source": "(a) No. El disco estaba en reposo, así que los momentos tienen que sumar cero. Dos vectores perpendiculares nunca se cancelan: falta al menos un fragmento.\n(b) \\(\\vec p_1+\\vec p_2+\\vec p_3=0\\Rightarrow\\vec p_3=-(6{,}0;\\,-6{,}0)=(-6{,}0;\\,6{,}0)\\,\\mathrm{kg\\,m/s}\\). Con \\(1{,}0\\,\\mathrm{kg}\\): \\(\\vec v_3=(-6{,}00;\\,6{,}00)\\,\\mathrm{m/s}\\).\n(c) \\(|\\vec v_3|=\\sqrt{6{,}0^2+6{,}0^2}=8{,}49\\,\\mathrm{m/s}\\). Está en el segundo cuadrante: \\(\\theta=180^\\circ-45^\\circ=135^\\circ\\).",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
+    },
+    {
+      "id": "t6_x_006",
+      "number": 28,
+      "version": 2,
+      "title": "Dos trozos con ángulos conocidos",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
@@ -272,74 +483,87 @@
       "family": "x",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 13,
+      "estimated_minutes": 16,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
+          "id": "v_a",
+          "label": "Rapidez del trozo A",
+          "type": "numeric",
           "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Selección: momento vectorial no suma cero; vector tercero requerido"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
+          "expected_value": 7.320508,
+          "unit": "m/s",
+          "tolerance": 0.0732,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "part": "a"
+        },
+        {
+          "id": "v_b",
+          "label": "Rapidez del trozo B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.450921,
+          "unit": "m/s",
+          "tolerance": 0.0345,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "e",
+          "label": "Energía liberada",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 31.453118,
+          "unit": "J",
+          "tolerance": 0.315,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t6/assets/t6_x_005.svg",
-          "alt": "Polígono de momentos."
+          "path": "static/exercises/1bach/t6/assets/t6_x_006.svg",
+          "alt": "Vista superior: disco de 5,0 kg a 4,0 m/s; el trozo A sale 30° por encima del eje y el trozo B 45° por debajo."
         }
       ],
       "tags": [
         "t6",
         "x",
-        "comprension",
-        "diagrama",
-        "original"
+        "separaciones"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Separaciones y retroceso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Resolver un sistema de dos ecuaciones con la conservación del momento en dos ejes.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Separaciones y retroceso"
+        "T6: momento lineal y su conservación",
+        "T0: trigonometría y vectores",
+        "T5: energía cinética"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Más allá de la PAU: dos incógnitas y dos ángulos, con un sistema trigonométrico.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia x"
+        "Usar el coseno en el eje y",
+        "Conservar la suma de rapideces"
       ],
-      "parts_count": 1,
-      "statement_source": "Dos fragmentos salen perpendiculares desde reposo imposible sin tercero.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección: momento vectorial no suma cero; vector tercero requerido.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 2,
+      "statement_source": "Un disco de \\(5{,}0\\,\\mathrm{kg}\\) se desliza sin rozamiento por una mesa horizontal a \\(4{,}0\\,\\mathrm{m/s}\\) en el sentido \\(+x\\). Se parte en dos trozos. El A, de \\(2{,}0\\,\\mathrm{kg}\\), sale a \\(30^\\circ\\) por encima del eje x. El B, de \\(3{,}0\\,\\mathrm{kg}\\), sale a \\(45^\\circ\\) por debajo.\n\n(a) Calcula la rapidez de cada trozo.\n(b) Calcula la energía cinética liberada en la rotura.",
+      "solution_source": "(a) Conservamos el momento en cada eje.\nEje y (al principio es cero): \\(2{,}0\\,v_A\\sin30^\\circ=3{,}0\\,v_B\\sin45^\\circ\\Rightarrow v_A=2{,}121\\,v_B\\).\nEje x: \\(5{,}0\\cdot4{,}0=2{,}0\\,v_A\\cos30^\\circ+3{,}0\\,v_B\\cos45^\\circ\\).\nSustituyendo: \\(20{,}0=(3{,}674+2{,}121)\\,v_B\\Rightarrow v_B=3{,}45\\,\\mathrm{m/s}\\) y \\(v_A=2{,}121\\cdot3{,}451=7{,}32\\,\\mathrm{m/s}\\).\n(b) Antes: \\(\\tfrac12\\cdot5{,}0\\cdot4{,}0^2=40{,}0\\,\\mathrm{J}\\). Después: \\(\\tfrac12\\cdot2{,}0\\cdot7{,}32^2+\\tfrac12\\cdot3{,}0\\cdot3{,}45^2=53{,}6+17{,}9=71{,}5\\,\\mathrm{J}\\). Se liberan \\(31{,}5\\,\\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
-      "id": "t6_x_006",
-      "number": 28,
-      "version": 1,
-      "title": "Explosión 2D",
+      "id": "t6_x_007",
+      "number": 29,
+      "version": 2,
+      "title": "¿Quién se queda con la energía del muelle?",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
@@ -352,155 +576,103 @@
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "p_3",
-          "label": "p_3",
-          "type": "vector",
-          "response_kind": "vector",
+          "id": "v_1",
+          "label": "Velocidad del carro ligero",
+          "type": "numeric",
           "required": true,
-          "expected_components": [
-            -6.0,
-            -8.0
-          ],
-          "accepted_forms": [
-            "(-6; -8)"
-          ],
-          "component_order": [
-            "x",
-            "y"
-          ],
-          "unit": "",
-          "tolerance": 0.02,
+          "expected_value": 12,
+          "unit": "m/s",
+          "tolerance": 0.12,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "part": "a"
         },
         {
-          "id": "modulo",
-          "label": "Módulo",
+          "id": "v_2",
+          "label": "Velocidad del carro pesado",
           "type": "numeric",
           "required": true,
-          "expected_value": 10.0,
-          "unit": "",
-          "tolerance": 0.05,
+          "expected_value": -4,
+          "unit": "m/s",
+          "tolerance": 0.04,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
         {
-          "path": "static/exercises/1bach/t6/assets/t6_x_006.svg",
-          "alt": "Triángulo cerrado."
-        }
-      ],
-      "tags": [
-        "t6",
-        "x",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Separaciones y retroceso: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Separaciones y retroceso"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia x"
-      ],
-      "parts_count": 2,
-      "statement_source": "Explosión 2D: \\(p_1=(6;0)\\), \\(p_2=(0;8)\\), inicial cero.\n\n(a) Calcula: p_3.\n(b) Calcula: Módulo.",
-      "solution_source": "\\(p_3=(-6;-8)\\); módulo \\(10\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t6_x_007",
-      "number": 29,
-      "version": 1,
-      "title": "Energía aumenta en separación desde reposo",
-      "course": "1bach",
-      "topic": "t6",
-      "concept": "Momento lineal, impulso y choques",
-      "block": "Separaciones y retroceso",
-      "family": "x",
-      "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 15,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
+          "id": "pct",
+          "label": "Energía del carro ligero",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 75,
+          "unit": "%",
+          "tolerance": 0.75,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "reparto",
+          "label": "La energía se reparte…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Selección: energía interna se transforma; ΔK numérico"
+              "id": "igual",
+              "label": "a partes iguales"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "directa",
+              "label": "en proporción a las masas"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "inversa",
+              "label": "en proporción inversa a las masas"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "inversa",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_x_007.svg",
-          "alt": "Barras de energía y momento."
+          "alt": "Carros de 1,0 y 3,0 kg en reposo con un muelle comprimido de 96 J entre ellos."
         }
       ],
       "tags": [
         "t6",
         "x",
-        "comprension",
-        "diagrama",
-        "original"
+        "separaciones"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Separaciones y retroceso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Combinar momento y energía para obtener dos velocidades y generalizar el reparto.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Separaciones y retroceso"
+        "T6: momento lineal y su conservación",
+        "T5: energía elástica"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Más allá de la PAU: sistema de dos ecuaciones y una conclusión general.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia x"
+        "Repartir la energía a partes iguales",
+        "Olvidar la segunda ecuación"
       ],
-      "parts_count": 1,
-      "statement_source": "Energía aumenta en separación desde reposo.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección: energía interna se transforma; \\(\\Delta K\\) numérico.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un muelle comprimido almacena \\(96\\,\\mathrm{J}\\) entre dos carros en reposo, de \\(1{,}0\\) y \\(3{,}0\\,\\mathrm{kg}\\). Al soltarlo, toda esa energía pasa a los carros. No hay rozamiento y el carro ligero sale en el sentido \\(+x\\).\n\n(a) Calcula la velocidad de cada carro.\n(b) Calcula qué porcentaje de la energía se lleva el carro ligero.\n(c) Indica cómo se reparte la energía en general, para dos masas cualesquiera.",
+      "solution_source": "(a) Hacen falta dos ecuaciones.\nMomento: \\(1{,}0\\,v_1+3{,}0\\,v_2=0\\Rightarrow v_1=-3{,}0\\,v_2\\).\nEnergía: \\(\\tfrac12\\cdot1{,}0\\,v_1^2+\\tfrac12\\cdot3{,}0\\,v_2^2=96\\).\nSustituyendo: \\(4{,}5\\,v_2^2+1{,}5\\,v_2^2=96\\Rightarrow v_2^2=16\\). El ligero va hacia \\(+x\\), así que \\(v_2=-4{,}00\\,\\mathrm{m/s}\\) y \\(v_1=+12{,}0\\,\\mathrm{m/s}\\).\n(b) \\(\\tfrac12\\cdot1{,}0\\cdot12{,}0^2=72{,}0\\,\\mathrm{J}\\), y \\(72{,}0/96=0{,}750\\): el 75,0 %.\n(c) Los dos tienen el mismo momento en módulo y \\(E_c=\\dfrac{p^2}{2m}\\), así que \\(\\dfrac{E_1}{E_2}=\\dfrac{m_2}{m_1}\\). El que tiene un tercio de la masa se lleva el triple de energía.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_x_008",
       "number": 30,
-      "version": 1,
-      "title": "Auditar signos de retroceso cuando ambos resultados se dan positivos",
+      "version": 2,
+      "title": "La misma explosión vista desde el andén",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
@@ -508,68 +680,115 @@
       "family": "x",
       "subtype": "multi_step",
       "difficulty": 5,
-      "estimated_minutes": 15,
+      "estimated_minutes": 16,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
+          "id": "v_1",
+          "label": "Velocidad del carro de 1,0 kg",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 17,
+          "unit": "m/s",
+          "tolerance": 0.17,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v_2",
+          "label": "Velocidad del carro de 3,0 kg",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1,
+          "unit": "m/s",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "e_i",
+          "label": "Energía cinética antes",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 50,
+          "unit": "J",
+          "tolerance": 0.5,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "e_f",
+          "label": "Energía cinética después",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 146,
+          "unit": "J",
+          "tolerance": 1.46,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
           "id": "conclusion",
-          "label": "Conclusión física",
+          "label": "Los dos observadores miden…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Velocidad con signo corregida y comprobación de suma cero"
+              "id": "todo",
+              "label": "la misma energía cinética y el mismo aumento"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "igual_de",
+              "label": "energías cinéticas distintas, pero el mismo aumento"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "distinto",
+              "label": "energías cinéticas distintas y aumentos distintos"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "igual_de",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_x_008.svg",
-          "alt": "Eje y tabla de signos."
+          "alt": "Vagón que avanza a 5,0 m/s con dos carros de 1,0 y 3,0 kg y un muelle; un observador mira desde el andén."
         }
       ],
       "tags": [
         "t6",
         "x",
-        "comprension",
-        "diagrama",
-        "original"
+        "separaciones"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Separaciones y retroceso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Comprobar que la energía liberada no depende del sistema de referencia y relacionarlo con la conservación del momento.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
-        "Separaciones y retroceso"
+        "T6: momento lineal y su conservación",
+        "T1: movimiento relativo",
+        "T5: energía cinética"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Va más allá de la lección: cambia de sistema de referencia y pide una conclusión general.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia x"
+        "Creer que la energía cinética es la misma para todos",
+        "Olvidar que antes de soltar el muelle los carros ya se mueven"
       ],
-      "parts_count": 1,
-      "statement_source": "Auditar signos de retroceso cuando ambos resultados se dan positivos.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Velocidad con signo corregida y comprobación de suma cero.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "En un tren que avanza a \\(5{,}0\\,\\mathrm{m/s}\\) constantes, dos carros de \\(1{,}0\\) y \\(3{,}0\\,\\mathrm{kg}\\) están quietos sobre el suelo del vagón, con un muelle comprimido entre ellos. Al soltarlo, una pasajera ve que el de \\(1{,}0\\,\\mathrm{kg}\\) sale a \\(+12{,}0\\,\\mathrm{m/s}\\) y el de \\(3{,}0\\,\\mathrm{kg}\\) a \\(-4{,}0\\,\\mathrm{m/s}\\), tomando como positivo el sentido del tren. No hay rozamiento.\n\nUn observador mira la escena desde el andén.\n\n(a) Calcula la velocidad de cada carro para el observador del andén.\n(b) Calcula, para el observador del andén, la energía cinética de los carros antes y después.\n(c) Compara el aumento de energía que mide cada uno e indica la conclusión.",
+      "solution_source": "(a) A cada velocidad se le suma la del tren: \\(v_1=12{,}0+5{,}0=17{,}0\\,\\mathrm{m/s}\\) y \\(v_2=-4{,}0+5{,}0=1{,}00\\,\\mathrm{m/s}\\).\n(b) Antes, los dos carros van con el tren: \\(E_i=\\tfrac12\\cdot4{,}0\\cdot5{,}0^2=50{,}0\\,\\mathrm{J}\\).\nDespués: \\(E_f=\\tfrac12\\cdot1{,}0\\cdot17{,}0^2+\\tfrac12\\cdot3{,}0\\cdot1{,}00^2=144{,}5+1{,}5=146\\,\\mathrm{J}\\).\n(c) En el andén: \\(146-50{,}0=96{,}0\\,\\mathrm{J}\\). En el tren: \\(\\tfrac12\\cdot1{,}0\\cdot12{,}0^2+\\tfrac12\\cdot3{,}0\\cdot4{,}0^2=96{,}0\\,\\mathrm{J}\\). Coinciden.\nEn general, al sumar \\(V\\) a todas las velocidades, el cambio de energía es \\(\\Delta E'=\\Delta E+V\\,\\Delta P\\). Como el momento se conserva, \\(\\Delta P=0\\) y los dos miden lo mismo. La energía cinética depende del observador; la energía que libera el muelle, no.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     }
   ]
 }

@@ -3,227 +3,437 @@
     {
       "id": "t6_i_001",
       "number": 1,
-      "version": 1,
-      "title": "Pelota 0,4 kg a 5 m/s hacia +x",
+      "version": 2,
+      "title": "Un balón que rebota en el poste",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
       "block": "Momento e impulso",
       "family": "i",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 6,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "momento_lineal",
-          "label": "Momento lineal",
+          "id": "p_antes",
+          "label": "Momento antes",
           "type": "numeric",
           "required": true,
-          "expected_value": 2.0,
+          "expected_value": 2,
           "unit": "kg·m/s",
-          "tolerance": 0.01,
+          "tolerance": 0.02,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "p_despues",
+          "label": "Momento después",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -1.2,
+          "unit": "kg·m/s",
+          "tolerance": 0.012,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "dp",
+          "label": "Variación del momento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -3.2,
+          "unit": "kg·m/s",
+          "tolerance": 0.032,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_i_001.svg",
-          "alt": "Vector sobre eje."
+          "alt": "Balón de 0,40 kg junto a un poste: antes va hacia la derecha a 5,0 m/s y después hacia la izquierda a 3,0 m/s."
         }
       ],
       "tags": [
         "t6",
         "i",
-        "comprension",
-        "diagrama",
-        "original"
+        "impulso"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Momento e impulso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Calcular el momento lineal con signo y su variación en un rebote.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Momento e impulso"
+        "T0: unidades, signos y áreas",
+        "T6: momento lineal e impulso"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Un solo cuerpo, con la fórmula y los signos explicados en el enunciado.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia i"
+        "Escribir la velocidad de vuelta como positiva",
+        "Restar los módulos y obtener 0,80 en vez de −3,20"
       ],
-      "parts_count": 1,
-      "statement_source": "Pelota \\(0,4 kg\\) a \\(5 m/s\\) hacia \\(+x\\).\n\n(a) Calcula: Momento lineal.",
-      "solution_source": "\\(p=+2 kg·m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un balón de \\(0{,}40\\,\\mathrm{kg}\\) rueda hacia la derecha a \\(5{,}0\\,\\mathrm{m/s}\\), choca con un poste y vuelve hacia la izquierda a \\(3{,}0\\,\\mathrm{m/s}\\). Tomamos \\(+x\\) hacia la derecha.\n\nEl momento lineal es \\(p=mv\\) y tiene signo: positivo si el balón va hacia la derecha y negativo si va hacia la izquierda.\n\n(a) Calcula el momento antes del choque. La velocidad es \\(v=+5{,}0\\,\\mathrm{m/s}\\).\n(b) Calcula el momento después del choque. Fíjate en el sentido: ahora la velocidad es negativa.\n(c) Calcula la variación del momento, \\(\\Delta p=p_{\\text{después}}-p_{\\text{antes}}\\). Restar un número positivo a uno negativo da un número todavía más negativo.",
+      "solution_source": "(a) \\(p_{\\text{antes}}=0{,}40\\cdot(+5{,}0)=+2{,}00\\,\\mathrm{kg\\,m/s}\\).\n(b) El balón va hacia la izquierda: \\(v=-3{,}0\\,\\mathrm{m/s}\\). \\(p_{\\text{después}}=0{,}40\\cdot(-3{,}0)=-1{,}20\\,\\mathrm{kg\\,m/s}\\).\n(c) \\(\\Delta p=-1{,}20-(+2{,}00)=-3{,}20\\,\\mathrm{kg\\,m/s}\\). Es negativa porque el poste empuja el balón hacia la izquierda. En módulo es mayor que \\(p_{\\text{antes}}\\): el poste primero lo para y después lo lanza hacia atrás.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_i_002",
       "number": 2,
-      "version": 1,
-      "title": "Dos objetos",
+      "version": 2,
+      "title": "Momento total de dos carros",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
       "block": "Momento e impulso",
       "family": "i",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 11,
+      "difficulty": 1,
+      "estimated_minutes": 6,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "momento_1",
-          "label": "Momento 1",
+          "id": "p_a",
+          "label": "Momento del carro A",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.0,
+          "expected_value": 6,
           "unit": "kg·m/s",
-          "tolerance": 0.03,
+          "tolerance": 0.06,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
         },
         {
-          "id": "momento_2",
-          "label": "Momento 2",
+          "id": "p_b",
+          "label": "Momento del carro B",
           "type": "numeric",
           "required": true,
-          "expected_value": -4.0,
+          "expected_value": -4,
+          "unit": "kg·m/s",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "p_total",
+          "label": "Momento total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
           "unit": "kg·m/s",
           "tolerance": 0.02,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         },
         {
-          "id": "total",
-          "label": "Total",
-          "type": "numeric",
+          "id": "sentido",
+          "label": "Sentido del momento total",
+          "type": "single_choice",
           "required": true,
-          "expected_value": 2.0,
-          "unit": "kg·m/s",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "c",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "options": [
+            {
+              "id": "izquierda",
+              "label": "Hacia la izquierda, porque el carro B es más rápido"
+            },
+            {
+              "id": "derecha",
+              "label": "Hacia la derecha"
+            },
+            {
+              "id": "ninguno",
+              "label": "No tiene sentido: los momentos se anulan"
+            }
+          ],
+          "correct_option_id": "derecha",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_i_002.svg",
-          "alt": "Barras/vector suma."
+          "alt": "Carro A de 2,0 kg hacia la derecha a 3,0 m/s y carro B de 1,0 kg hacia la izquierda a 4,0 m/s, uno frente a otro."
         }
       ],
       "tags": [
         "t6",
         "i",
-        "comprension",
-        "diagrama",
-        "original"
+        "impulso"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Momento e impulso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Sumar momentos con signo para obtener el momento total de un sistema.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Momento e impulso"
+        "T0: unidades, signos y áreas",
+        "T6: momento lineal e impulso"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Dos productos y una suma, con los signos indicados.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia i"
+        "Sumar los módulos y obtener 10",
+        "Creer que manda el cuerpo más rápido"
       ],
       "parts_count": 3,
-      "statement_source": "Dos objetos: \\(2 kg\\) a \\(3 m/s\\), \\(1 kg\\) a \\(-4 m/s\\).\n\n(a) Calcula: Momento 1.\n(b) Calcula: Momento 2.\n(c) Calcula: Total.",
-      "solution_source": "Momentos \\(6\\), \\(-4\\); total \\(+2 kg·m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "statement_source": "Dos carros se acercan por el mismo carril. El carro A, de \\(2{,}0\\,\\mathrm{kg}\\), va hacia la derecha a \\(3{,}0\\,\\mathrm{m/s}\\). El carro B, de \\(1{,}0\\,\\mathrm{kg}\\), va hacia la izquierda a \\(4{,}0\\,\\mathrm{m/s}\\). Tomamos \\(+x\\) hacia la derecha.\n\nEl momento total de un sistema es la suma de los momentos de sus cuerpos, cada uno con su signo.\n\n(a) Calcula el momento del carro A, que va en el sentido positivo.\n(b) Calcula el momento del carro B. Su velocidad es \\(-4{,}0\\,\\mathrm{m/s}\\).\n(c) Suma los dos resultados para obtener el momento total. El signo indica hacia dónde apunta: elígelo.",
+      "solution_source": "(a) \\(p_A=2{,}0\\cdot(+3{,}0)=+6{,}00\\,\\mathrm{kg\\,m/s}\\).\n(b) \\(p_B=1{,}0\\cdot(-4{,}0)=-4{,}00\\,\\mathrm{kg\\,m/s}\\).\n(c) \\(P=p_A+p_B=6{,}00-4{,}00=+2{,}00\\,\\mathrm{kg\\,m/s}\\). Es positivo, así que apunta hacia la derecha. El carro B es más rápido, pero el A tiene más momento porque su masa es mayor.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_i_003",
       "number": 3,
-      "version": 1,
-      "title": "Cambiar velocidad de -2 a +6 m/s",
+      "version": 2,
+      "title": "Impulso para dar la vuelta a un disco",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
       "block": "Momento e impulso",
       "family": "i",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 6,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "j",
-          "label": "J",
+          "id": "dv",
+          "label": "Variación de la velocidad",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.0,
-          "unit": "N·s",
-          "tolerance": 0.02,
+          "expected_value": 8,
+          "unit": "m/s",
+          "tolerance": 0.08,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "impulso",
+          "label": "Impulso sobre el disco",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "N·s",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_i_003.svg",
-          "alt": "Antes/después."
+          "alt": "Disco de 0,50 kg que antes del golpe va hacia la izquierda a 2,0 m/s y después hacia la derecha a 6,0 m/s."
         }
       ],
       "tags": [
         "t6",
         "i",
-        "comprension",
-        "diagrama",
-        "original"
+        "impulso"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Momento e impulso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Relacionar el impulso con la variación del momento cuando cambia el sentido.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Momento e impulso"
+        "T0: unidades, signos y áreas",
+        "T6: momento lineal e impulso"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Dos pasos indicados, con el signo de la velocidad inicial dado.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia i"
+        "Hacer 6 − 2 = 4 m/s y perder el cambio de sentido"
       ],
-      "parts_count": 1,
-      "statement_source": "Cambiar velocidad de \\(-2\\) a \\(+6 m/s\\), \\(m=0,5\\).\n\n(a) Calcula: J.",
-      "solution_source": "\\(J=+4 N·s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 2,
+      "statement_source": "Un disco de hockey de \\(0{,}50\\,\\mathrm{kg}\\) se mueve hacia la izquierda a \\(2{,}0\\,\\mathrm{m/s}\\). Un jugador lo golpea y sale hacia la derecha a \\(6{,}0\\,\\mathrm{m/s}\\). El rozamiento con el hielo es despreciable y \\(+x\\) apunta hacia la derecha.\n\nEl impulso que recibe un cuerpo es igual a la variación de su momento: \\(I=\\Delta p=m\\,\\Delta v\\).\n\n(a) Calcula \\(\\Delta v=v_f-v_i\\). La velocidad inicial es negativa, \\(v_i=-2{,}0\\,\\mathrm{m/s}\\), y restar un negativo es sumar.\n(b) Multiplica por la masa y calcula el impulso que da el palo al disco.",
+      "solution_source": "(a) \\(\\Delta v=v_f-v_i=6{,}0-(-2{,}0)=+8{,}00\\,\\mathrm{m/s}\\).\n(b) \\(I=m\\,\\Delta v=0{,}50\\cdot8{,}00=+4{,}00\\,\\mathrm{N\\,s}\\). Es positivo: el palo empuja hacia la derecha. Una parte del impulso (\\(1{,}00\\,\\mathrm{N\\,s}\\)) sirve para parar el disco y el resto (\\(3{,}00\\,\\mathrm{N\\,s}\\)) para lanzarlo.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_i_004",
       "number": 4,
-      "version": 1,
-      "title": "Fuerza constante 20 N durante 0,3 s",
+      "version": 2,
+      "title": "El impulso es el área de la gráfica",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Momento e impulso",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 7,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "impulso",
+          "label": "Impulso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6,
+          "unit": "N·s",
+          "tolerance": 0.06,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad final",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "m/s",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_i_004.svg",
+          "alt": "Gráfica fuerza–tiempo: 20 N constantes entre 0 y 0,30 s; la zona bajo la línea es un rectángulo."
+        }
+      ],
+      "tags": [
+        "t6",
+        "i",
+        "impulso",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Interpretar el impulso como el área bajo la gráfica F–t.",
+      "prerequisites": [
+        "T0: unidades, signos y áreas",
+        "T6: momento lineal e impulso"
+      ],
+      "difficulty_reason": "Área de un rectángulo y un despeje, los dos indicados.",
+      "common_mistakes": [
+        "Dividir la fuerza entre el tiempo",
+        "Olvidar que el carro parte del reposo"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un carro de \\(1{,}5\\,\\mathrm{kg}\\) está en reposo en un carril sin rozamiento. Se le aplica una fuerza horizontal constante de \\(20\\,\\mathrm{N}\\) durante \\(0{,}30\\,\\mathrm{s}\\), como muestra la gráfica.\n\nEn una gráfica fuerza–tiempo, el área bajo la línea es el impulso. Aquí esa área es un rectángulo: base por altura.\n\n(a) Calcula el área del rectángulo, \\(I=F\\,\\Delta t\\). Es el impulso que recibe el carro.\n(b) El carro parte del reposo, así que todo el impulso es su momento final: \\(I=mv\\). Despeja \\(v\\) y calcula la velocidad final.",
+      "solution_source": "(a) \\(I=F\\,\\Delta t=20\\cdot0{,}30=6{,}00\\,\\mathrm{N\\,s}\\).\n(b) \\(I=mv-0\\Rightarrow v=\\dfrac{I}{m}=\\dfrac{6{,}00}{1{,}5}=4{,}00\\,\\mathrm{m/s}\\), en el sentido de la fuerza.\n\nComprobación con la segunda ley: \\(a=20/1{,}5=13{,}3\\,\\mathrm{m/s^2}\\) y \\(v=at=13{,}3\\cdot0{,}30=4{,}00\\,\\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
+    },
+    {
+      "id": "t6_i_005",
+      "number": 5,
+      "version": 2,
+      "title": "Golpe de golf",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Momento e impulso",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "impulso",
+          "label": "Impulso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "N·s",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "f_media",
+          "label": "Fuerza media",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 50,
+          "unit": "N",
+          "tolerance": 0.5,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad de salida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 40,
+          "unit": "m/s",
+          "tolerance": 0.4,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_i_005.svg",
+          "alt": "Gráfica fuerza–tiempo triangular: sube de 0 a 100 N en 0,020 s y baja a 0 en 0,040 s."
+        }
+      ],
+      "tags": [
+        "t6",
+        "i",
+        "impulso",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener impulso, fuerza media y velocidad a partir de un pulso triangular.",
+      "prerequisites": [
+        "T0: unidades, signos y áreas",
+        "T6: momento lineal e impulso"
+      ],
+      "difficulty_reason": "Nivel de cuestión PAU: lectura de una gráfica y dos relaciones directas.",
+      "common_mistakes": [
+        "Usar los 100 N como si fueran constantes",
+        "Confundir la fuerza media con la máxima"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un palo golpea una pelota de golf de \\(0{,}050\\,\\mathrm{kg}\\) que está en reposo. La fuerza horizontal durante el contacto se aproxima por el pulso triangular de la gráfica: sube hasta \\(100\\,\\mathrm{N}\\) y vuelve a cero, y dura \\(0{,}040\\,\\mathrm{s}\\) en total. Durante el golpe se desprecian las demás fuerzas.\n\n(a) Calcula el impulso que recibe la pelota.\n(b) Calcula la fuerza media durante el contacto.\n(c) Calcula la velocidad con que sale la pelota.",
+      "solution_source": "(a) El impulso es el área del triángulo: \\(I=\\tfrac12\\cdot0{,}040\\cdot100=2{,}00\\,\\mathrm{N\\,s}\\).\n(b) \\(F_{\\text{med}}=\\dfrac{I}{\\Delta t}=\\dfrac{2{,}00}{0{,}040}=50{,}0\\,\\mathrm{N}\\). En un pulso triangular la fuerza media es la mitad del máximo.\n(c) Parte del reposo: \\(v=\\dfrac{I}{m}=\\dfrac{2{,}00}{0{,}050}=40{,}0\\,\\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
+    },
+    {
+      "id": "t6_i_006",
+      "number": 6,
+      "version": 2,
+      "title": "Una fuerza que cambia de sentido",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
@@ -236,483 +446,94 @@
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "impulso",
-          "label": "Impulso",
+          "id": "i_1",
+          "label": "Impulso en el primer tramo",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.0,
+          "expected_value": 6,
+          "unit": "N·s",
+          "tolerance": 0.06,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "i_2",
+          "label": "Impulso en el segundo tramo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -3,
           "unit": "N·s",
           "tolerance": 0.03,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t6/assets/t6_i_004.svg",
-          "alt": "Rectángulo F-t."
-        }
-      ],
-      "tags": [
-        "t6",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Momento e impulso: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Momento e impulso"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 1,
-      "statement_source": "Fuerza constante \\(20 N\\) durante \\(0,3 s\\).\n\n(a) Calcula: Impulso.",
-      "solution_source": "Impulso \\(6 N·s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t6_i_005",
-      "number": 5,
-      "version": 1,
-      "title": "Pulso triangular, pico 100 N, duración 0,04 s",
-      "course": "1bach",
-      "topic": "t6",
-      "concept": "Momento lineal, impulso y choques",
-      "block": "Momento e impulso",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 10,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "impulso",
-          "label": "Impulso",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 2.0,
-          "unit": "N·s",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
         },
         {
-          "id": "fuerza_media",
-          "label": "Fuerza media",
+          "id": "i_total",
+          "label": "Impulso total",
           "type": "numeric",
           "required": true,
-          "expected_value": 50.0,
-          "unit": "N",
-          "tolerance": 0.25,
+          "expected_value": 3,
+          "unit": "N·s",
+          "tolerance": 0.03,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
         {
-          "path": "static/exercises/1bach/t6/assets/t6_i_005.svg",
-          "alt": "Triángulo F-t."
-        }
-      ],
-      "tags": [
-        "t6",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Momento e impulso: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Momento e impulso"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 2,
-      "statement_source": "Pulso triangular, pico \\(100 N\\), duración \\(0,04 s\\).\n\n(a) Calcula: Impulso.\n(b) Calcula: Fuerza media.",
-      "solution_source": "Impulso \\(2 N·s\\); fuerza media \\(50 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t6_i_006",
-      "number": 6,
-      "version": 1,
-      "title": "Fuerza cambia de signo en dos tramos",
-      "course": "1bach",
-      "topic": "t6",
-      "concept": "Momento lineal, impulso y choques",
-      "block": "Momento e impulso",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
+          "id": "v_f",
+          "label": "Velocidad final",
+          "type": "numeric",
           "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Áreas positiva/negativa y neta"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "expected_value": 3,
+          "unit": "m/s",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t6/assets/t6_i_006.svg",
-          "alt": "F-t bicolor."
+          "alt": "Gráfica fuerza–tiempo: +30 N entre 0 y 0,20 s, y −10 N entre 0,20 y 0,50 s."
         }
       ],
       "tags": [
         "t6",
         "i",
-        "comprension",
-        "diagrama",
-        "original"
+        "impulso",
+        "grafica"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Momento e impulso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Sumar áreas con signo en una gráfica F–t y aplicar el teorema del impulso con velocidad inicial.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Momento e impulso"
+        "T0: unidades, signos y áreas",
+        "T6: momento lineal e impulso"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Nivel de cuestión PAU: dos áreas con signo y una velocidad inicial no nula.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia i"
+        "Sumar las dos áreas como positivas",
+        "Olvidar la velocidad inicial",
+        "Tomar 0,50 s como duración del segundo tramo"
       ],
-      "parts_count": 1,
-      "statement_source": "Fuerza cambia de signo en dos tramos.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Áreas positiva/negativa y neta.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un carro de \\(1{,}50\\,\\mathrm{kg}\\) avanza a \\(+1{,}00\\,\\mathrm{m/s}\\) por un carril sin rozamiento. En \\(t=0\\) un motor empieza a aplicarle la fuerza neta de la gráfica: \\(+30\\,\\mathrm{N}\\) durante \\(0{,}20\\,\\mathrm{s}\\) y después \\(-10\\,\\mathrm{N}\\) hasta \\(t=0{,}50\\,\\mathrm{s}\\).\n\n(a) Calcula el impulso en cada uno de los dos tramos, con su signo.\n(b) Calcula el impulso total.\n(c) Calcula la velocidad del carro en \\(t=0{,}50\\,\\mathrm{s}\\).",
+      "solution_source": "(a) El área por encima del eje es positiva y la de debajo, negativa.\nPrimer tramo: \\(I_1=30\\cdot0{,}20=+6{,}00\\,\\mathrm{N\\,s}\\).\nSegundo tramo: \\(I_2=-10\\cdot(0{,}50-0{,}20)=-3{,}00\\,\\mathrm{N\\,s}\\).\n(b) \\(I=I_1+I_2=+3{,}00\\,\\mathrm{N\\,s}\\).\n(c) \\(I=m(v_f-v_i)\\Rightarrow v_f=v_i+\\dfrac{I}{m}=1{,}00+\\dfrac{3{,}00}{1{,}50}=+3{,}00\\,\\mathrm{m/s}\\).\n\nEl carro llega a \\(5{,}00\\,\\mathrm{m/s}\\) al final del primer tramo y después frena, sin llegar a pararse.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
       "id": "t6_i_007",
       "number": 7,
-      "version": 1,
-      "title": "Misma variación de momento con 0,02 y 0,10 s",
-      "course": "1bach",
-      "topic": "t6",
-      "concept": "Momento lineal, impulso y choques",
-      "block": "Momento e impulso",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "razon_de_fuerzas_medias",
-          "label": "Razón de fuerzas medias",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 5.0,
-          "unit": "",
-          "tolerance": 0.025,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t6/assets/t6_i_007.svg",
-          "alt": "Dos pulsos con igual área."
-        }
-      ],
-      "tags": [
-        "t6",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Momento e impulso: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Momento e impulso"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 1,
-      "statement_source": "Misma variación de momento con \\(0,02\\) y \\(0,10 s\\).\n\n(a) Calcula: Razón de fuerzas medias.",
-      "solution_source": "Razón de fuerzas medias \\(5\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t6_i_008",
-      "number": 8,
-      "version": 1,
-      "title": "Airbag alarga impacto de 0,03 a 0,15 s",
-      "course": "1bach",
-      "topic": "t6",
-      "concept": "Momento lineal, impulso y choques",
-      "block": "Momento e impulso",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "media_se_reduce_a",
-          "label": "Media se reduce a",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 1.0,
-          "unit": "",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t6/assets/t6_i_008.svg",
-          "alt": "Pulsos ancho/alto."
-        }
-      ],
-      "tags": [
-        "t6",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Momento e impulso: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Momento e impulso"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 1,
-      "statement_source": "Airbag alarga impacto de \\(0,03\\) a \\(0,15 s\\).\n\n(a) Calcula: Media se reduce a.",
-      "solution_source": "Fuerza media se reduce a \\(1/5\\); impulso igual.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t6_i_009",
-      "number": 9,
-      "version": 1,
-      "title": "Pelota llega a pared a +8 y sale a -6 m/s",
-      "course": "1bach",
-      "topic": "t6",
-      "concept": "Momento lineal, impulso y choques",
-      "block": "Momento e impulso",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 12,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "p",
-          "label": "Δp",
-          "type": "numeric",
-          "required": true,
-          "expected_value": -2.8,
-          "unit": "N·s",
-          "tolerance": 0.013999999999999999,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "impulso_sobre_pared",
-          "label": "Impulso sobre pared",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 2.8,
-          "unit": "N·s",
-          "tolerance": 0.013999999999999999,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t6/assets/t6_i_009.svg",
-          "alt": "Pares de impulso."
-        }
-      ],
-      "tags": [
-        "t6",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Momento e impulso: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Momento e impulso"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 2,
-      "statement_source": "Pelota llega a pared a \\(+8\\) y sale a \\(-6 m/s\\), \\(m=0,2\\).\n\n(a) Calcula: Δp.\n(b) Calcula: Impulso sobre pared.",
-      "solution_source": "\\(\\Delta p=-2,8\\); impulso sobre pared \\(+2,8 N·s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t6_i_010",
-      "number": 10,
-      "version": 1,
-      "title": "Hallar velocidad final desde impulso -12 N·s",
-      "course": "1bach",
-      "topic": "t6",
-      "concept": "Momento lineal, impulso y choques",
-      "block": "Momento e impulso",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "v_f",
-          "label": "v f",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 1.0,
-          "unit": "m/s",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t6/assets/t6_i_010.svg",
-          "alt": "Línea temporal."
-        }
-      ],
-      "tags": [
-        "t6",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Momento e impulso: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Momento e impulso"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 1,
-      "statement_source": "Hallar velocidad final desde impulso \\(-12 N·s\\), \\(m=3\\), \\(v_i=5\\).\n\n(a) Calcula: v f.",
-      "solution_source": "\\(v_f=1 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t6_i_011",
-      "number": 11,
-      "version": 1,
-      "title": "Fuerza , 0–2 s, cuerpo 2 kg desde reposo",
+      "version": 2,
+      "title": "¿Se rompe el huevo?",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
@@ -725,71 +546,376 @@
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "j",
-          "label": "J",
+          "id": "v",
+          "label": "Rapidez al llegar al suelo",
           "type": "numeric",
           "required": true,
-          "expected_value": 12.0,
-          "unit": "N·s",
-          "tolerance": 0.06,
+          "expected_value": 4.852216,
+          "unit": "m/s",
+          "tolerance": 0.0485,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
         },
         {
-          "id": "v_f",
-          "label": "v f",
+          "id": "f_baldosa",
+          "label": "Fuerza media de la baldosa",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.0,
-          "unit": "m/s",
-          "tolerance": 0.03,
+          "expected_value": 58.815192,
+          "unit": "N",
+          "tolerance": 0.3,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "f_espuma",
+          "label": "Fuerza media de la espuma",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.227762,
+          "unit": "N",
+          "tolerance": 0.0423,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "t_min",
+          "label": "Tiempo mínimo de frenada",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 14.99804,
+          "unit": "ms",
+          "tolerance": 0.15,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t6/assets/t6_i_011.svg",
-          "alt": "Curva F-t y área."
+          "path": "static/exercises/1bach/t6/assets/t6_i_007.svg",
+          "alt": "Dos huevos de 60 g que caen 1,20 m: uno sobre baldosa, que lo para en 5,0 ms, y otro sobre espuma, que lo para en 80 ms."
         }
       ],
       "tags": [
         "t6",
         "i",
-        "comprension",
-        "diagrama",
-        "original"
+        "impulso"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Momento e impulso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar el teorema del impulso con la fuerza neta, sin olvidar el peso, e invertirlo para hallar un tiempo límite.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Momento e impulso"
+        "T0: unidades, signos y áreas",
+        "T6: momento lineal e impulso",
+        "T1: caída libre"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Más allá de la PAU: hay que incluir el peso en el impulso y resolver el problema inverso.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia i"
+        "Olvidar el peso y dar 3,64 N para la espuma",
+        "No pasar los gramos o los milisegundos al SI",
+        "Restar el peso en vez de sumarlo"
       ],
-      "parts_count": 2,
-      "statement_source": "Fuerza \\(F(t)=6t\\), \\(0–2 s\\), cuerpo \\(2 kg\\) desde reposo.\n\n(a) Calcula: J.\n(b) Calcula: v f.",
-      "solution_source": "\\(J=12 N·s\\); \\(v_f=6 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un huevo de \\(60\\,\\mathrm{g}\\) cae desde el reposo y recorre \\(1{,}20\\,\\mathrm{m}\\) hasta tocar el suelo. Si cae sobre baldosa, se detiene en \\(5{,}0\\,\\mathrm{ms}\\). Si cae sobre una espuma gruesa, tarda \\(80\\,\\mathrm{ms}\\) en detenerse. La cáscara se rompe cuando la fuerza media que recibe del suelo supera \\(20\\,\\mathrm{N}\\).\n\nDesprecia el rozamiento con el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\). Durante el contacto actúan el suelo y también el peso.\n\n(a) Calcula la rapidez del huevo justo antes de tocar el suelo.\n(b) Calcula el módulo de la fuerza media que ejerce la baldosa y el de la que ejerce la espuma.\n(c) Calcula el tiempo mínimo de frenada, en milisegundos, para que el huevo no se rompa.",
+      "solution_source": "(a) Caída libre: \\(v=\\sqrt{2gh}=\\sqrt{2\\cdot9{,}81\\cdot1{,}20}=4{,}85\\,\\mathrm{m/s}\\).\n(b) Tomamos \\(+y\\) hacia arriba. El huevo llega con \\(v_i=-v\\) y acaba en reposo: \\(\\Delta p=0-(-mv)=mv=0{,}291\\,\\mathrm{N\\,s}\\). El impulso es el de la fuerza neta, suelo menos peso:\n\\[(F-mg)\\,\\Delta t=mv\\Rightarrow F=\\dfrac{mv}{\\Delta t}+mg,\\qquad mg=0{,}589\\,\\mathrm{N}.\\]\nBaldosa: \\(F=\\dfrac{0{,}291}{0{,}0050}+0{,}589=58{,}8\\,\\mathrm{N}\\). Se rompe.\nEspuma: \\(F=\\dfrac{0{,}291}{0{,}080}+0{,}589=4{,}23\\,\\mathrm{N}\\). No se rompe.\n(c) Con \\(F=20\\,\\mathrm{N}\\): \\(\\Delta t=\\dfrac{mv}{F-mg}=\\dfrac{0{,}291}{20-0{,}589}=0{,}0150\\,\\mathrm{s}=15{,}0\\,\\mathrm{ms}\\).\n\nEn la baldosa el peso apenas cuenta (un 1 %). En la espuma es el 14 % de la fuerza: cuanto más largo es el contacto, menos se puede despreciar.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     },
     {
-      "id": "t6_i_012",
-      "number": 12,
-      "version": 1,
-      "title": "Auditar,15 s",
+      "id": "t6_i_008",
+      "number": 8,
+      "version": 2,
+      "title": "Volante o airbag",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Momento e impulso",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "impulso",
+          "label": "Impulso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 63,
+          "unit": "N·s",
+          "tolerance": 0.63,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "f_volante",
+          "label": "Fuerza media con el volante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2100,
+          "unit": "N",
+          "tolerance": 21.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "f_airbag",
+          "label": "Fuerza media con el airbag",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 420,
+          "unit": "N",
+          "tolerance": 4.2,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "motivo",
+          "label": "El airbag protege porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "impulso",
+              "label": "reduce el impulso que recibe la cabeza"
+            },
+            {
+              "id": "velocidad",
+              "label": "la cabeza acaba con una velocidad menor"
+            },
+            {
+              "id": "tiempo",
+              "label": "el impulso es el mismo, pero dura más y la fuerza media es menor"
+            }
+          ],
+          "correct_option_id": "tiempo",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_i_008.svg",
+          "alt": "Gráfica fuerza–tiempo con dos pulsos: uno alto y breve, de 0,030 s (volante), y otro bajo y largo, de 0,15 s (airbag)."
+        }
+      ],
+      "tags": [
+        "t6",
+        "i",
+        "impulso",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Comparar fuerzas medias para un mismo impulso y distinto tiempo de contacto.",
+      "prerequisites": [
+        "T0: unidades, signos y áreas",
+        "T6: momento lineal e impulso"
+      ],
+      "difficulty_reason": "Nivel de cuestión PAU: cálculo directo y justificación conceptual.",
+      "common_mistakes": [
+        "Creer que el airbag reduce el impulso",
+        "Multiplicar por el tiempo en vez de dividir"
+      ],
+      "parts_count": 3,
+      "statement_source": "En un choque frontal, la cabeza de un conductor, de \\(4{,}5\\,\\mathrm{kg}\\), se mueve a \\(14\\,\\mathrm{m/s}\\) y acaba en reposo. Si golpea el volante, se detiene en \\(0{,}030\\,\\mathrm{s}\\). Si la frena el airbag, tarda \\(0{,}15\\,\\mathrm{s}\\).\n\n(a) Calcula el módulo del impulso que recibe la cabeza.\n(b) Calcula el módulo de la fuerza media en cada caso.\n(c) Indica por qué protege el airbag.",
+      "solution_source": "(a) \\(|I|=|\\Delta p|=m|0-v|=4{,}5\\cdot14=63{,}0\\,\\mathrm{N\\,s}\\). Es el mismo en los dos casos, porque las velocidades inicial y final son las mismas.\n(b) \\(F_{\\text{med}}=\\dfrac{|I|}{\\Delta t}\\).\nVolante: \\(\\dfrac{63{,}0}{0{,}030}=2100\\,\\mathrm{N}\\). Airbag: \\(\\dfrac{63{,}0}{0{,}15}=420\\,\\mathrm{N}\\).\n(c) El airbag no cambia el impulso: lo reparte en un tiempo cinco veces mayor, y la fuerza media es cinco veces menor.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
+    },
+    {
+      "id": "t6_i_009",
+      "number": 9,
+      "version": 2,
+      "title": "Pelota contra la pared",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Momento e impulso",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "dp",
+          "label": "Variación del momento de la pelota",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -2.8,
+          "unit": "kg·m/s",
+          "tolerance": 0.028,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "i_pared",
+          "label": "Impulso sobre la pared",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.8,
+          "unit": "N·s",
+          "tolerance": 0.028,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "f_media",
+          "label": "Fuerza media sobre la pelota",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -280,
+          "unit": "N",
+          "tolerance": 2.8,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_i_009.svg",
+          "alt": "Tres instantes de una pelota de 0,20 kg: llega a la pared a 8,0 m/s, está en contacto 0,010 s y se aleja a 6,0 m/s."
+        }
+      ],
+      "tags": [
+        "t6",
+        "i",
+        "impulso"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar la variación del momento con la tercera ley de Newton en un rebote.",
+      "prerequisites": [
+        "T0: unidades, signos y áreas",
+        "T6: momento lineal e impulso"
+      ],
+      "difficulty_reason": "Nivel de cuestión PAU: signos en el rebote y par acción–reacción.",
+      "common_mistakes": [
+        "Calcular 8 − 6 = 2 m/s de variación",
+        "Dar el mismo signo al impulso sobre la pared"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una pelota de \\(0{,}20\\,\\mathrm{kg}\\) llega perpendicularmente a una pared a \\(8{,}0\\,\\mathrm{m/s}\\) y rebota en la misma dirección a \\(6{,}0\\,\\mathrm{m/s}\\). El contacto dura \\(0{,}010\\,\\mathrm{s}\\). Tomamos \\(+x\\) hacia la pared.\n\n(a) Calcula la variación del momento lineal de la pelota.\n(b) Calcula el impulso que la pelota ejerce sobre la pared.\n(c) Calcula la fuerza media que la pared ejerce sobre la pelota, con su signo.",
+      "solution_source": "(a) Antes, \\(v_i=+8{,}0\\,\\mathrm{m/s}\\); después, \\(v_f=-6{,}0\\,\\mathrm{m/s}\\).\n\\(\\Delta p=0{,}20\\,(-6{,}0-8{,}0)=-2{,}80\\,\\mathrm{kg\\,m/s}\\).\n(b) La pared da a la pelota un impulso de \\(-2{,}80\\,\\mathrm{N\\,s}\\). Por la tercera ley, la pelota da a la pared el opuesto: \\(+2{,}80\\,\\mathrm{N\\,s}\\).\n(c) \\(F_{\\text{med}}=\\dfrac{\\Delta p}{\\Delta t}=\\dfrac{-2{,}80}{0{,}010}=-280\\,\\mathrm{N}\\). El signo negativo indica que empuja la pelota alejándola de la pared.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
+    },
+    {
+      "id": "t6_i_010",
+      "number": 10,
+      "version": 2,
+      "title": "Frenar por rozamiento",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Momento e impulso",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 11,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "v_f",
+          "label": "Velocidad tras el impulso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1,
+          "unit": "m/s",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "t_1",
+          "label": "Tiempo transcurrido",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.038736,
+          "unit": "s",
+          "tolerance": 0.0204,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "t_parada",
+          "label": "Instante en que se detiene",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.54842,
+          "unit": "s",
+          "tolerance": 0.0255,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_i_010.svg",
+          "alt": "Bloque de 3,0 kg que desliza hacia la derecha a 5,0 m/s sobre una superficie con coeficiente de rozamiento 0,20."
+        }
+      ],
+      "tags": [
+        "t6",
+        "i",
+        "impulso"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar el teorema del impulso con la fuerza de rozamiento para obtener velocidades y tiempos.",
+      "prerequisites": [
+        "T0: unidades, signos y áreas",
+        "T6: momento lineal e impulso",
+        "T4: rozamiento"
+      ],
+      "difficulty_reason": "Nivel de problema PAU: une el impulso con el rozamiento del T4.",
+      "common_mistakes": [
+        "Olvidar el signo negativo del impulso",
+        "Usar μm en vez de μmg como fuerza"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un bloque de \\(3{,}0\\,\\mathrm{kg}\\) desliza por una superficie horizontal. En \\(t=0\\) su velocidad es \\(+5{,}0\\,\\mathrm{m/s}\\) y, desde entonces, la única fuerza horizontal es el rozamiento, con \\(\\mu=0{,}20\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad del bloque cuando el rozamiento le ha comunicado un impulso de \\(-12\\,\\mathrm{N\\,s}\\).\n(b) Calcula cuánto tiempo ha pasado hasta ese momento.\n(c) Calcula en qué instante se detiene.",
+      "solution_source": "(a) \\(I=m(v_f-v_i)\\Rightarrow v_f=5{,}0+\\dfrac{-12}{3{,}0}=+1{,}00\\,\\mathrm{m/s}\\).\n(b) En una superficie horizontal \\(N=mg\\), así que la fuerza de rozamiento es constante: \\(F_r=-\\mu mg=-0{,}20\\cdot3{,}0\\cdot9{,}81=-5{,}89\\,\\mathrm{N}\\).\n\\(\\Delta t=\\dfrac{I}{F_r}=\\dfrac{-12}{-5{,}89}=2{,}04\\,\\mathrm{s}\\).\n(c) Para detenerlo hace falta un impulso \\(I=0-mv_i=-15{,}0\\,\\mathrm{N\\,s}\\).\n\\(t=\\dfrac{-15{,}0}{-5{,}89}=2{,}55\\,\\mathrm{s}\\).\n\nComprobación: \\(a=-\\mu g=-1{,}96\\,\\mathrm{m/s^2}\\) y \\(t=5{,}0/1{,}96=2{,}55\\,\\mathrm{s}\\).",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
+    },
+    {
+      "id": "t6_i_011",
+      "number": 11,
+      "version": 2,
+      "title": "Una fuerza creciente contra el rozamiento",
       "course": "1bach",
       "topic": "t6",
       "concept": "Momento lineal, impulso y choques",
@@ -797,58 +923,181 @@
       "family": "i",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 13,
+      "estimated_minutes": 15,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "resultado",
-          "label": "Resultado",
+          "id": "t_0",
+          "label": "Instante en que empieza a moverse",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.0,
-          "unit": "N·s",
-          "tolerance": 0.03,
+          "expected_value": 0.981,
+          "unit": "s",
+          "tolerance": 0.01,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "impulso",
+          "label": "Impulso neto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.115083,
+          "unit": "N·s",
+          "tolerance": 0.0312,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad en t = 2,0 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.557541,
+          "unit": "m/s",
+          "tolerance": 0.016,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t6/assets/t6_i_012.svg",
-          "alt": "Tarjetas dimensionales."
+          "path": "static/exercises/1bach/t6/assets/t6_i_011.svg",
+          "alt": "Gráfica fuerza–tiempo: la fuerza aplicada crece desde 0 hasta 12 N en 2,0 s y una línea horizontal discontinua marca el rozamiento máximo."
         }
       ],
       "tags": [
         "t6",
         "i",
-        "comprension",
-        "diagrama",
-        "original"
+        "impulso",
+        "grafica"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T6 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Momento e impulso: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Integrar una fuerza neta variable a partir del instante en que se vence el rozamiento estático.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Momento e impulso"
+        "T0: unidades, signos y áreas",
+        "T6: momento lineal e impulso",
+        "T4: rozamiento",
+        "T0: integrales"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Más allá de la PAU: hay que decidir desde qué instante se integra y combinar fuerza variable con rozamiento.",
       "common_mistakes": [
-        "conservar el momento de un objeto aislado durante el choque",
-        "conservar energía cinética en cualquier interacción",
-        "ignorar la representación específica de la familia i"
+        "Integrar desde t = 0",
+        "Olvidar el rozamiento y dar 6 m/s",
+        "Creer que el rozamiento vale μmg antes de arrancar"
       ],
-      "parts_count": 1,
-      "statement_source": "Auditar impulso=\\(F/t\\) para \\(F=40 N\\) durante \\(0,15 s\\).\n\n(a) Calcula: Resultado.",
-      "solution_source": "Seleccionar \\(J=F\\Delta t\\); unidad \\(N·s\\); resultado \\(6 N·s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Una caja de \\(2{,}0\\,\\mathrm{kg}\\) está en reposo sobre una mesa horizontal. Desde \\(t=0\\) se tira de ella con una fuerza horizontal que crece con el tiempo, \\(F(t)=6t\\) (en newtons, con \\(t\\) en segundos). Los coeficientes de rozamiento estático y cinético son iguales, \\(\\mu=0{,}30\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula en qué instante empieza a moverse la caja.\n(b) Calcula el impulso de la fuerza neta entre ese instante y \\(t=2{,}0\\,\\mathrm{s}\\).\n(c) Calcula la velocidad de la caja en \\(t=2{,}0\\,\\mathrm{s}\\).",
+      "solution_source": "(a) Mientras \\(F\\) no supera el rozamiento máximo, la caja no se mueve. \\(F_{r}=\\mu mg=0{,}30\\cdot2{,}0\\cdot9{,}81=5{,}89\\,\\mathrm{N}\\).\n\\(6t_0=5{,}89\\Rightarrow t_0=0{,}981\\,\\mathrm{s}\\).\n(b) Desde \\(t_0\\) la fuerza neta es \\(6t-5{,}886\\):\n\\[I=\\int_{t_0}^{2{,}0}(6t-5{,}886)\\,dt=\\left[3t^2-5{,}886\\,t\\right]_{0{,}981}^{2{,}0}=0{,}228-(-2{,}887)=3{,}12\\,\\mathrm{N\\,s}.\\]\nTambién es el área del triángulo entre las dos líneas: base \\(2{,}0-0{,}981=1{,}019\\,\\mathrm{s}\\) y altura \\(12-5{,}886=6{,}114\\,\\mathrm{N}\\).\n(c) Parte del reposo: \\(v=\\dfrac{I}{m}=\\dfrac{3{,}12}{2{,}0}=1{,}56\\,\\mathrm{m/s}\\).\n\nAntes de \\(t_0\\) la fuerza neta es cero: el rozamiento estático compensa exactamente a \\(F\\). Integrar desde \\(t=0\\) daría un resultado sin sentido físico.",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
+    },
+    {
+      "id": "t6_i_012",
+      "number": 12,
+      "version": 2,
+      "title": "La fuerza de un chorro de agua",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Momento e impulso",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 16,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "f_a",
+          "label": "Fuerza sin rebote",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 30,
+          "unit": "N",
+          "tolerance": 0.3,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "f_b",
+          "label": "Fuerza con rebote",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 60,
+          "unit": "N",
+          "tolerance": 0.6,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "m_c",
+          "label": "Masa que alcanza la placa cada segundo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.666667,
+          "unit": "kg",
+          "tolerance": 0.0167,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "f_c",
+          "label": "Fuerza con la placa en movimiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 13.333333,
+          "unit": "N",
+          "tolerance": 0.133,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_i_012.svg",
+          "alt": "Tres casos de un chorro de agua a 12 m/s contra una placa: fija sin rebote, fija con rebote y alejándose a 4,0 m/s."
+        }
+      ],
+      "tags": [
+        "t6",
+        "i",
+        "impulso"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del T6 tras la auditoría del 2026-12-25",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Extender el teorema del impulso a un flujo continuo de masa y a una placa en movimiento.",
+      "prerequisites": [
+        "T0: unidades, signos y áreas",
+        "T6: momento lineal e impulso"
+      ],
+      "difficulty_reason": "Va más allá de la lección: no hay un cuerpo de masa fija y en (c) cambian la masa que llega y su variación de velocidad.",
+      "common_mistakes": [
+        "Usar 2,5 kg/s también en (c)",
+        "Olvidar que al rebotar el cambio de velocidad es el doble"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una manguera lanza un chorro horizontal de agua a \\(12\\,\\mathrm{m/s}\\). Cada segundo salen \\(2{,}5\\,\\mathrm{kg}\\) de agua. El chorro choca perpendicularmente con una placa plana. Desprecia el peso del agua.\n\nEn la lección, el impulso se aplica a un cuerpo de masa fija. Aquí no hay un cuerpo, sino agua que llega sin parar: piensa en la masa que choca durante un segundo.\n\n(a) La placa está fija y el agua no rebota: pierde toda su velocidad en la dirección del chorro. Calcula la fuerza que recibe la placa.\n(b) La placa está fija y el agua rebota hacia atrás a \\(12\\,\\mathrm{m/s}\\). Calcula la fuerza que recibe la placa.\n(c) El agua no rebota, pero la placa se aleja a \\(4{,}0\\,\\mathrm{m/s}\\) en el sentido del chorro y el agua se queda con la velocidad de la placa. Calcula la masa de agua que alcanza la placa cada segundo y la fuerza que recibe.",
+      "solution_source": "En un tiempo \\(\\Delta t\\) choca una masa \\(\\Delta m\\), y la fuerza es \\(F=\\dfrac{\\Delta p}{\\Delta t}=\\dfrac{\\Delta m}{\\Delta t}\\,|\\Delta v|\\). Por la tercera ley, la placa recibe la misma fuerza en el sentido del chorro.\n\n(a) \\(|\\Delta v|=12\\,\\mathrm{m/s}\\): \\(F=2{,}5\\cdot12=30{,}0\\,\\mathrm{N}\\).\n(b) El agua pasa de \\(+12\\) a \\(-12\\,\\mathrm{m/s}\\), \\(|\\Delta v|=24\\,\\mathrm{m/s}\\): \\(F=2{,}5\\cdot24=60{,}0\\,\\mathrm{N}\\). Rebotar duplica la fuerza.\n(c) Cambian dos cosas a la vez. El agua se acerca a la placa a \\(12-4{,}0=8{,}0\\,\\mathrm{m/s}\\), así que cada segundo la alcanza menos agua: \\(2{,}5\\cdot\\dfrac{8{,}0}{12}=1{,}67\\,\\mathrm{kg}\\). Además, cada kilogramo pierde solo \\(12-4{,}0=8{,}0\\,\\mathrm{m/s}\\).\n\\(F=1{,}67\\cdot8{,}0=13{,}3\\,\\mathrm{N}\\).\n\nLa fuerza depende del cuadrado de la velocidad relativa: \\(30{,}0\\cdot(8/12)^2=13{,}3\\,\\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; respuestas recalculadas en scripts/validate_t6_math.py."
     }
   ]
 }
