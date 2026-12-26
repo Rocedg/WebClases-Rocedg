@@ -1,0 +1,334 @@
+{
+  "exercises": [
+    {
+      "id": "t7_e_001",
+      "number": 8,
+      "version": 1,
+      "title": "Subir un satélite de órbita",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Energía y escape",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v1",
+          "label": "Velocidad a 400 km",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7669.3,
+          "unit": "m/s",
+          "tolerance": 20.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v2",
+          "label": "Velocidad a 800 km",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7452.3,
+          "unit": "m/s",
+          "tolerance": 20.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "w",
+          "label": "Energía aportada",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 820340000.0,
+          "unit": "J",
+          "tolerance": 20000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Al subir…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "aumentan la cinética y la potencial"
+            },
+            {
+              "id": "b",
+              "label": "aumenta la cinética y disminuye la potencial"
+            },
+            {
+              "id": "c",
+              "label": "disminuye la cinética y aumenta la potencial"
+            },
+            {
+              "id": "d",
+              "label": "disminuyen las dos"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "e",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el trabajo necesario para cambiar de órbita.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Problema PAU: balance de energía entre dos órbitas.",
+      "common_mistakes": [
+        "Usar mgh con g constante",
+        "Pensar que al aportar energía la velocidad debe aumentar"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un satélite de \\(500\\,\\mathrm{kg}\\) está en órbita circular a \\(400\\,\\mathrm{km}\\) de altura y se quiere pasar a otra a \\(800\\,\\mathrm{km}\\). Datos: \\(G=6{,}67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\), \\(M_T=5{,}97\\times10^{24}\\,\\mathrm{kg}\\), \\(R_T=6{,}37\\times10^{6}\\,\\mathrm{m}\\).\n\n(a) Calcula la velocidad en cada órbita.\n(b) Calcula la energía que hay que aportar.\n(c) Al pasar a la órbita alta, indica qué ocurre con las energías.",
+      "solution_source": "Los radios son \\(r_1=6{,}77\\times10^{6}\\,\\mathrm{m}\\) y \\(r_2=7{,}17\\times10^{6}\\,\\mathrm{m}\\).\n\n(a) Con \\(v=\\sqrt{GM/r}\\): \\(v_1=7{,}67\\times10^{3}\\,\\mathrm{m/s}\\) y \\(v_2=7{,}45\\times10^{3}\\,\\mathrm{m/s}\\).\n(b) En una órbita circular \\(E=-\\dfrac{GMm}{2r}\\). Entonces \\(\\Delta E=\\dfrac{GMm}2\\left(\\dfrac1{r_1}-\\dfrac1{r_2}\\right)=8{,}20\\times10^{8}\\,\\mathrm{J}\\).\n(c) La velocidad baja, y con ella la energía cinética. La potencial sube el doble de lo que baja la cinética, y por eso hay que aportar energía aunque el satélite acabe yendo más despacio.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_e_002",
+      "number": 9,
+      "version": 1,
+      "title": "Un proyectil lanzado desde la Luna",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Energía y escape",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ve",
+          "label": "Velocidad de escape",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2373.8,
+          "unit": "m/s",
+          "tolerance": 23.7,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "hm",
+          "label": "Altura máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4256900.0,
+          "unit": "m",
+          "tolerance": 100000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "hf",
+          "label": "Altura con g constante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1235100.0,
+          "unit": "m",
+          "tolerance": 12400.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Es menor porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "supone que la gravedad no disminuye al subir"
+            },
+            {
+              "id": "b",
+              "label": "no tiene en cuenta la masa de la sonda"
+            },
+            {
+              "id": "c",
+              "label": "la sonda alcanza la velocidad de escape"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "e",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la conservación de la energía con campo variable y valorar cuándo falla la aproximación mgh.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: la altura es comparable al radio y hay que comparar dos modelos.",
+      "common_mistakes": [
+        "Usar mgh lejos de la superficie",
+        "Dar la distancia al centro como altura"
+      ],
+      "parts_count": 4,
+      "statement_source": "Desde la superficie de la Luna, que no tiene atmósfera, se lanza verticalmente una sonda a \\(2{,}00\\,\\mathrm{km/s}\\). Datos: \\(G=6{,}67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\), \\(M_L=7{,}35\\times10^{22}\\,\\mathrm{kg}\\), \\(R_L=1{,}74\\times10^{6}\\,\\mathrm{m}\\).\n\n(a) Calcula la velocidad de escape de la Luna.\n(b) Calcula la altura máxima que alcanza la sonda.\n(c) Calcula qué altura saldría, por error, con \\(h=\\dfrac{v^2}{2g_L}\\), donde \\(g_L\\) es el campo en la superficie.\n(d) Indica por qué ese resultado es menor que el correcto.",
+      "solution_source": "(a) \\(v_e=\\sqrt{\\dfrac{2GM_L}{R_L}}=2{,}37\\times10^{3}\\,\\mathrm{m/s}\\). La sonda sale más despacio, así que volverá a caer.\n(b) Se conserva la energía y arriba la velocidad es cero: \\(\\dfrac{v^2}2-\\dfrac{GM_L}{R_L}=-\\dfrac{GM_L}{r}\\).\n\\(\\dfrac1r=\\dfrac1{R_L}-\\dfrac{v^2}{2GM_L}\\), de donde \\(r=6{,}00\\times10^{6}\\,\\mathrm{m}\\) y \\(h=r-R_L=4{,}26\\times10^{6}\\,\\mathrm{m}\\).\n(c) \\(g_L=1{,}62\\,\\mathrm{m/s^2}\\) y \\(h=1{,}24\\times10^{6}\\,\\mathrm{m}\\).\n(d) Con \\(g\\) constante la Luna frenaría siempre igual. En realidad la atracción baja con la altura y la sonda llega mucho más lejos.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_e_003",
+      "number": 10,
+      "version": 1,
+      "title": "Un túnel a través de la Tierra",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Energía y escape",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "m",
+          "label": "La piedra hace…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "un movimiento uniformemente acelerado"
+            },
+            {
+              "id": "b",
+              "label": "un movimiento armónico simple"
+            },
+            {
+              "id": "c",
+              "label": "un movimiento uniforme"
+            },
+            {
+              "id": "d",
+              "label": "un movimiento circular"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "t",
+          "label": "Tiempo hasta la otra boca",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 42.192,
+          "unit": "min",
+          "tolerance": 0.422,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad en el centro",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7905.0,
+          "unit": "m/s",
+          "tolerance": 79.1,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "Llega antes…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la piedra, porque va en línea recta"
+            },
+            {
+              "id": "b",
+              "label": "el satélite, porque va más rápido"
+            },
+            {
+              "id": "c",
+              "label": "llegan a la vez"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t7/assets/t7_e_003.svg",
+          "alt": "Sección de la Tierra con un túnel vertical que pasa por el centro. Una piedra está a una distancia r del centro, con la fuerza hacia el centro. Una línea discontinua marca el satélite rasante."
+        }
+      ],
+      "tags": [
+        "t7",
+        "e",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Reconocer un movimiento armónico en un problema de gravitación y relacionarlo con una órbita.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Muy difícil, más allá de la lección: une gravitación, movimiento armónico y órbitas con una ley de campo nueva.",
+      "common_mistakes": [
+        "Suponer aceleración constante",
+        "Usar el periodo completo en lugar de medio"
+      ],
+      "parts_count": 4,
+      "statement_source": "Imagina un túnel recto que cruza la Tierra pasando por el centro. Se deja caer una piedra en una de sus bocas, sin rozamiento. Si la Tierra fuera homogénea, en el interior el campo no aumentaría al acercarse al centro: sería proporcional a la distancia al centro, \\(g(r)=g_0\\,\\dfrac r{R_T}\\). Datos: \\(g_0=9{,}81\\,\\mathrm{m/s^2}\\), \\(R_T=6{,}37\\times10^{6}\\,\\mathrm{m}\\).\n\n(a) Indica qué movimiento hace la piedra.\n(b) Calcula cuánto tarda en llegar a la otra boca, en minutos.\n(c) Calcula su velocidad al pasar por el centro.\n(d) Un satélite rasante, de radio \\(R_T\\), sale a la vez de la misma boca. Indica quién llega antes al otro lado.",
+      "solution_source": "(a) La fuerza es \\(F=-\\dfrac{mg_0}{R_T}\\,r\\): proporcional a la distancia al centro y dirigida hacia él. Es la ley de un muelle con \\(k=mg_0/R_T\\), y el movimiento es armónico simple.\n(b) \\(\\omega=\\sqrt{\\dfrac km}=\\sqrt{\\dfrac{g_0}{R_T}}=1{,}24\\times10^{-3}\\,\\mathrm{rad/s}\\). De una boca a la otra pasa medio periodo: \\(t=\\dfrac\\pi\\omega=2{,}53\\times10^{3}\\,\\mathrm{s}=42{,}2\\,\\mathrm{min}\\).\n(c) En el centro la velocidad es máxima, y la amplitud es \\(R_T\\): \\(v=\\omega R_T=\\sqrt{g_0R_T}=7{,}91\\times10^{3}\\,\\mathrm{m/s}\\).\n(d) El satélite rasante cumple \\(\\dfrac{v^2}{R_T}=g_0\\), así que también \\(\\omega=\\sqrt{g_0/R_T}\\). Tarda lo mismo en dar media vuelta: llegan a la vez. El movimiento de la piedra es la proyección del movimiento circular del satélite.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}
