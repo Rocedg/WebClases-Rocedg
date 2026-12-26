@@ -3,7 +3,7 @@
     {
       "id": "t2_i_001",
       "number": 53,
-      "version": 2,
+      "version": 3,
       "title": "Rumbo de un dron para llegar exactamente al norte",
       "course": "1bach",
       "topic": "t2",
@@ -22,10 +22,6 @@
           "type": "vector",
           "response_kind": "vector",
           "required": true,
-          "accepted_forms": [
-            "(-6; 8)",
-            "-6 i + (8) j"
-          ],
           "correction_criteria": "Comprobar por separado ambas componentes, signos, orden x; y y unidad. Aceptar pareja ordenada o notación con i y j.",
           "grading": "pending_review",
           "component_order": [
@@ -33,11 +29,11 @@
             "y"
           ],
           "expected_components": [
-            -6,
-            8
+            -8,
+            15
           ],
           "unit": "m/s",
-          "tolerance": 0.1,
+          "tolerance": 0.17,
           "rounding": "Tres cifras significativas.",
           "part": "a"
         },
@@ -46,7 +42,7 @@
           "label": "Rumbo propio desde \\(+x\\)",
           "type": "numeric",
           "required": true,
-          "expected_value": 126.86989765,
+          "expected_value": 118.07248693585296,
           "unit": "°",
           "tolerance": 0.5,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
@@ -59,10 +55,6 @@
           "type": "vector",
           "response_kind": "vector",
           "required": true,
-          "accepted_forms": [
-            "(0; 8)",
-            "0 i + (8) j"
-          ],
           "correction_criteria": "Comprobar por separado ambas componentes, signos, orden x; y y unidad. Aceptar pareja ordenada o notación con i y j.",
           "grading": "pending_review",
           "component_order": [
@@ -71,10 +63,10 @@
           ],
           "expected_components": [
             0,
-            8
+            15
           ],
           "unit": "m/s",
-          "tolerance": 0.08,
+          "tolerance": 0.15,
           "rounding": "Tres cifras significativas.",
           "part": "b"
         },
@@ -83,9 +75,9 @@
           "label": "Tiempo de llegada",
           "type": "numeric",
           "required": true,
-          "expected_value": 30,
+          "expected_value": 16,
           "unit": "s",
-          "tolerance": 0.3,
+          "tolerance": 0.16,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "b"
@@ -94,7 +86,7 @@
       "assets": [
         {
           "path": "static/exercises/1bach/t2/assets/t2_i_001.svg",
-          "alt": "Esquema sin escala en vista horizontal, con +x hacia el este y +y hacia el norte. El dron sale del origen O y debe llegar al punto (0; 240) m, justo al norte; una línea discontinua marca ese trayecto. Sopla un viento de (6; 0) m/s hacia el este. No se dibuja la velocidad del dron respecto al aire."
+          "alt": "Esquema sin escala en vista horizontal, con +x hacia el este y +y hacia el norte. El dron sale del origen O y debe llegar al punto (0; 240) m, justo al norte; una línea discontinua marca ese trayecto. Sopla un viento de (8; 0) m/s hacia el este. No se dibuja la velocidad del dron respecto al aire."
         }
       ],
       "tags": [
@@ -120,13 +112,12 @@
         "Aceptar la raíz negativa de v_y para llegar al norte"
       ],
       "parts_count": 2,
-      "statement_source": "Un dron vuela a \\(10\\,\\mathrm{m/s}\\) respecto al aire. Sopla un viento constante de \\((6;0)\\,\\mathrm{m/s}\\). En vista horizontal, \\(+x\\) apunta al este, \\(+y\\) al norte y el origen es el punto de salida. El dron debe llegar a \\((0;240)\\,\\mathrm{m}\\), justo al norte.\n\n(a) Calcula la velocidad propia (respecto al aire) que necesita y su rumbo medido desde \\(+x\\).\n(b) Calcula su velocidad respecto a tierra y el tiempo que tarda en llegar.",
-      "solution_source": "(a) Para no derivar hacia el este, la componente \\(x\\) de la velocidad propia debe compensar el viento: \\(-6\\,\\mathrm{m/s}\\). Con módulo \\(10\\): \\(v_y=+\\sqrt{100-36}=8\\,\\mathrm{m/s}\\). \\(\\vec v_{\\text{propia}}=(-6;8)\\,\\mathrm{m/s}\\), con rumbo \\(126{,}9^\\circ\\) desde \\(+x\\).\n(b) \\(\\vec v_{\\text{tierra}}=(-6;8)+(6;0)=(0;8)\\,\\mathrm{m/s}\\) y \\(t=240/8=30{,}0\\,\\mathrm{s}\\).\n\nSi el viento superara los \\(10\\,\\mathrm{m/s}\\), no existiría ningún rumbo que lo compensara.",
+      "statement_source": "Un dron vuela a \\(17\\,\\mathrm{m/s}\\) respecto al aire. Sopla un viento constante de \\((8;0)\\,\\mathrm{m/s}\\). En vista horizontal, \\(+x\\) apunta al este, \\(+y\\) al norte y el origen es el punto de salida. El dron debe llegar a \\((0;240)\\,\\mathrm{m}\\), justo al norte.\n\n(a) Calcula la velocidad propia (respecto al aire) que necesita y su rumbo medido desde \\(+x\\).\n(b) Calcula su velocidad respecto a tierra y el tiempo que tarda en llegar.",
+      "solution_source": "(a) La velocidad respecto a tierra es la propia más la del viento, y debe apuntar hacia \\(+y\\). Para no derivar hacia el este, la componente \\(x\\) de la velocidad propia debe compensar el viento: \\(-8\\,\\mathrm{m/s}\\). Con módulo \\(17\\): \\(v_y=+\\sqrt{289-64}=15\\,\\mathrm{m/s}\\). \\(\\vec v_{\\text{propia}}=(-8;15)\\,\\mathrm{m/s}\\), con rumbo \\(118{,}1^\\circ\\) desde \\(+x\\).\n(b) \\(\\vec v_{\\text{tierra}}=(-8;15)+(8;0)=(0;15)\\,\\mathrm{m/s}\\) y \\(t=240/15=16{,}0\\,\\mathrm{s}\\).\n\nSi el viento superara los \\(17\\,\\mathrm{m/s}\\), no existiría ningún rumbo que lo compensara.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t2_i_002",
-      "number": 54,
       "version": 2,
       "title": "Pelota desde una grada",
       "course": "1bach",
@@ -243,7 +234,8 @@
         "source": "Tabla orientativa inicial del T2 (eliminada el 2026-11-22; el JSON es la fuente)",
         "adaptation_note": "Enunciado, datos, solución y diagramas propios."
       },
-      "status": "draft",
+      "status": "retired",
+      "retired_reason": "Repetía el procedimiento de otros problemas del bloque; sustituido por t2_i_009.",
       "learning_objective": "Resolver un tiro oblicuo desde una grada: máximo, vuelo, alcance y velocidad de impacto.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
@@ -260,9 +252,107 @@
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
+      "id": "t2_i_009",
+      "number": 54,
+      "version": 1,
+      "title": "La curvatura de una parábola",
+      "course": "1bach",
+      "topic": "t2",
+      "concept": "Movimiento en el plano",
+      "block": "Problemas integradores",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "at",
+          "label": "Aceleración tangencial \\(a_t\\) al salir",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -7.848000000000001,
+          "unit": "m/s²",
+          "tolerance": 0.079,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "an",
+          "label": "Aceleración normal \\(a_n\\) al salir",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.886,
+          "unit": "m/s²",
+          "tolerance": 0.059,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "r0",
+          "label": "Radio de curvatura al salir",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 67.95786612300374,
+          "unit": "m",
+          "tolerance": 0.68,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "rtop",
+          "label": "Radio de curvatura en el punto más alto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 14.678899082568806,
+          "unit": "m",
+          "tolerance": 0.15,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t2/assets/t2_i_009.svg",
+          "alt": "Esquema sin escala del plano vertical. El balón sale de O, en el suelo, con velocidad (12; 16) m/s y describe una parábola. Están marcados el punto de salida y el punto más alto, y en este último una circunferencia discontinua se ajusta por dentro a la curva; su radio se llama ρ. La gravedad apunta hacia abajo."
+        }
+      ],
+      "tags": [
+        "t2",
+        "i",
+        "cinematica"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T2 (26/12/2026)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar las componentes intrínsecas de la aceleración a un tiro parabólico.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Problemas integradores"
+      ],
+      "difficulty_reason": "La lección solo usa las componentes tangencial y normal en circunferencias. Aquí se llevan a una trayectoria que no lo es.",
+      "common_mistakes": [
+        "Decir que en un tiro parabólico no hay aceleración normal",
+        "Usar g como aceleración normal en todos los puntos"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un balón sale del suelo con \\(\\vec v_0=(12;16)\\,\\mathrm{m/s}\\). El origen está en el punto de lanzamiento, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nEn cada punto de una trayectoria curva, la aceleración se puede separar en una parte tangente a la velocidad, \\(a_t\\), y otra perpendicular a ella, \\(a_n\\), igual que en un movimiento circular. El radio de curvatura \\(\\rho\\) es el radio de la circunferencia que mejor se ajusta a la curva en ese punto, y cumple \\(a_n=v^2/\\rho\\).\n\n(a) Calcula \\(a_t\\), con su signo, y \\(a_n\\) justo después del lanzamiento.\n(b) Calcula el radio de curvatura en ese punto.\n(c) Calcula el radio de curvatura en el punto más alto.",
+      "solution_source": "(a) La aceleración es siempre \\(\\vec g\\), vertical hacia abajo. La velocidad inicial tiene módulo \\(\\sqrt{12^2+16^2}=20\\,\\mathrm{m/s}\\) y forma con la horizontal un ángulo con \\(\\sin\\theta=0{,}8\\) y \\(\\cos\\theta=0{,}6\\). La parte de \\(\\vec g\\) a lo largo de la velocidad es \\(a_t=-g\\sin\\theta=-7{,}85\\,\\mathrm{m/s^2}\\): negativa, porque el balón frena al subir. La parte perpendicular es \\(a_n=g\\cos\\theta=5{,}89\\,\\mathrm{m/s^2}\\).\n(b) \\(\\rho=\\dfrac{v^2}{a_n}=\\dfrac{400}{5{,}886}=68{,}0\\,\\mathrm{m}\\).\n(c) En la cima la velocidad es horizontal, \\((12;0)\\,\\mathrm{m/s}\\), así que toda la gravedad es normal: \\(a_n=9{,}81\\,\\mathrm{m/s^2}\\), \\(a_t=0\\) y \\(\\rho=\\dfrac{144}{9{,}81}=14{,}7\\,\\mathrm{m}\\).\n\nLa parábola se curva más en la cima, donde el balón va más lento y la gravedad es perpendicular a la velocidad. Comprobación al salir: \\(\\sqrt{7{,}85^2+5{,}89^2}=9{,}81\\,\\mathrm{m/s^2}\\).",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
       "id": "t2_i_003",
       "number": 55,
-      "version": 2,
+      "version": 3,
       "title": "Diana elevada y techo limitante",
       "course": "1bach",
       "topic": "t2",
@@ -280,7 +370,7 @@
           "label": "Ángulo bajo",
           "type": "numeric",
           "required": true,
-          "expected_value": 29.979000872921407,
+          "expected_value": 39.71765452837721,
           "unit": "°",
           "tolerance": 0.5,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
@@ -292,7 +382,7 @@
           "label": "Ángulo alto",
           "type": "numeric",
           "required": true,
-          "expected_value": 74.05724259500508,
+          "expected_value": 68.71729429454481,
           "unit": "°",
           "tolerance": 0.5,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
@@ -304,9 +394,9 @@
           "label": "Altura máxima del tiro bajo",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.2725925866281287,
+          "expected_value": 2.081178459035331,
           "unit": "m",
-          "tolerance": 0.013,
+          "tolerance": 0.021,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "b"
@@ -316,9 +406,9 @@
           "label": "Altura máxima del tiro alto",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.712296781963344,
+          "expected_value": 4.4253454961124765,
           "unit": "m",
-          "tolerance": 0.048,
+          "tolerance": 0.045,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "b"
@@ -354,9 +444,9 @@
           "label": "Tiempo hasta la diana del tiro viable",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.5772281658284999,
+          "expected_value": 0.7800284680835533,
           "unit": "s",
-          "tolerance": 0.0058,
+          "tolerance": 0.0079,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "c"
@@ -365,7 +455,7 @@
       "assets": [
         {
           "path": "static/exercises/1bach/t2/assets/t2_i_003.svg",
-          "alt": "Esquema sin escala del plano vertical. Un lanzador en O, en el suelo, dispara proyectiles a 10 m/s con un ángulo θ por determinar. Hay una diana en (5; 1,25) m y un techo horizontal a y = 4 m. No se dibujan trayectorias."
+          "alt": "Esquema sin escala del plano vertical. Un lanzador en O, en el suelo, dispara proyectiles a 10 m/s con un ángulo θ por determinar. Hay una diana en (6; 2) m y un techo horizontal a y = 4 m. No se dibujan trayectorias."
         }
       ],
       "tags": [
@@ -391,15 +481,15 @@
         "Comparar altura de la diana y techo en vez del máximo"
       ],
       "parts_count": 3,
-      "statement_source": "Un lanzador situado en el origen, en el suelo, dispara proyectiles a \\(10\\,\\mathrm{m/s}\\). Hay una diana en \\((5;1{,}25)\\,\\mathrm{m}\\) y un techo horizontal a \\(y=4\\,\\mathrm{m}\\). Los ejes son \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula los dos ángulos de lanzamiento con los que el proyectil pasa por la diana.\n(b) Calcula la altura máxima de cada tiro y elige cuál llega a la diana sin tocar el techo.\n(c) Calcula el tiempo que tarda en llegar a la diana el tiro viable.",
-      "solution_source": "(a) Con \\(x=v_0t\\cos\\theta\\) e \\(y=v_0t\\sin\\theta-\\tfrac12gt^2\\), se elimina \\(t\\) y se usa \\(\\dfrac{1}{\\cos^2\\theta}=1+\\tan^2\\theta\\). Con \\(u=\\tan\\theta\\) queda \\(y=xu-\\dfrac{g x^2}{2v_0^2}(1+u^2)\\). En la diana: \\(1{,}25=5u-1{,}22625(1+u^2)\\), es decir, \\(1{,}22625u^2-5u+2{,}47625=0\\). \\(u=0{,}577\\) o \\(3{,}501\\): \\(\\theta\\simeq30{,}0^\\circ\\) o \\(74{,}1^\\circ\\).\n(b) \\(H=\\dfrac{v_{0y}^2}{2g}\\): \\(1{,}27\\,\\mathrm{m}\\) para el tiro bajo y \\(4{,}71\\,\\mathrm{m}\\) para el alto. Los dos máximos se alcanzan antes de \\(x=5\\,\\mathrm{m}\\), así que el tiro alto toca el techo antes de llegar. Solo es viable el tiro bajo.\n(c) \\(t=\\dfrac{5}{10\\cos\\theta}=0{,}5\\sqrt{1+u^2}\\simeq0{,}577\\,\\mathrm{s}\\). Llega bajando ligeramente (\\(v_y\\simeq-0{,}67\\,\\mathrm{m/s}\\)).",
+      "statement_source": "Un lanzador situado en el origen, en el suelo, dispara proyectiles a \\(10\\,\\mathrm{m/s}\\). Hay una diana en \\((6;2)\\,\\mathrm{m}\\) y un techo horizontal a \\(y=4\\,\\mathrm{m}\\). Los ejes son \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula los dos ángulos de lanzamiento con los que el proyectil pasa por la diana.\n(b) Calcula la altura máxima de cada tiro y elige cuál llega a la diana sin tocar el techo.\n(c) Calcula el tiempo que tarda en llegar a la diana el tiro viable.",
+      "solution_source": "(a) Con \\(x=v_0t\\cos\\theta\\) e \\(y=v_0t\\sin\\theta-\\tfrac12gt^2\\), se elimina \\(t\\) y se usa \\(\\dfrac{1}{\\cos^2\\theta}=1+\\tan^2\\theta\\). Con \\(u=\\tan\\theta\\) queda \\(y=xu-\\dfrac{g x^2}{2v_0^2}(1+u^2)\\). En la diana: \\(2=6u-1{,}7658(1+u^2)\\), es decir, \\(1{,}7658u^2-6u+3{,}7658=0\\). \\(u=0{,}831\\) o \\(2{,}567\\): \\(\\theta\\simeq39{,}7^\\circ\\) o \\(68{,}7^\\circ\\).\n(b) \\(H=\\dfrac{v_{0y}^2}{2g}\\): \\(2{,}08\\,\\mathrm{m}\\) para el tiro bajo y \\(4{,}42\\,\\mathrm{m}\\) para el alto. Los dos máximos se alcanzan antes de \\(x=6\\,\\mathrm{m}\\), así que el tiro alto toca el techo antes de llegar. Solo es viable el tiro bajo.\n(c) \\(t=\\dfrac{6}{10\\cos\\theta}=0{,}6\\sqrt{1+u^2}\\simeq0{,}780\\,\\mathrm{s}\\). Llega bajando (\\(v_y\\simeq-1{,}26\\,\\mathrm{m/s}\\)).",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t2_i_004",
       "number": 56,
       "version": 2,
-      "title": "Lanzamiento horizontal hacia una rampa descendente",
+      "title": "Salto de esquí sobre una pista descendente",
       "course": "1bach",
       "topic": "t2",
       "concept": "Movimiento en el plano",
@@ -487,7 +577,7 @@
         },
         {
           "id": "angle",
-          "label": "Ángulo agudo con la rampa",
+          "label": "Ángulo agudo con la pista",
           "type": "numeric",
           "required": true,
           "expected_value": 49.39811175154425,
@@ -501,7 +591,7 @@
       "assets": [
         {
           "path": "static/exercises/1bach/t2/assets/t2_i_004.svg",
-          "alt": "Esquema sin escala del plano vertical. La bola sale horizontalmente hacia +x a 5 m/s desde (0; 8) m, en lo alto de una plataforma cuya cara derecha está sobre el eje y. Desde el origen O baja hacia la derecha una rampa recta, y = −0,4x. La bola describe media parábola hasta tocar la rampa; el punto de contacto no se indica. La gravedad apunta hacia abajo."
+          "alt": "Esquema sin escala del plano vertical. El esquiador sale horizontalmente hacia +x a 5 m/s desde (0; 8) m, en lo alto de un trampolín cuya cara derecha está sobre el eje y. Desde el origen O baja hacia la derecha una pista recta, y = −0,4x. El esquiador describe media parábola hasta tocar la pista; el punto de contacto no se indica. La gravedad apunta hacia abajo."
         }
       ],
       "tags": [
@@ -516,7 +606,7 @@
         "adaptation_note": "Enunciado, datos, solución y diagramas propios."
       },
       "status": "draft",
-      "learning_objective": "Calcular el impacto sobre una rampa descendente y el ángulo con la superficie.",
+      "learning_objective": "Calcular el impacto sobre una pista descendente y el ángulo con la superficie.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Problemas integradores"
@@ -527,8 +617,8 @@
         "Sumar ángulos que bajan en el mismo sentido"
       ],
       "parts_count": 3,
-      "statement_source": "Una bola sale horizontalmente a \\(5\\,\\mathrm{m/s}\\) desde \\(y=8\\,\\mathrm{m}\\). El origen está al pie del punto de salida, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\). Debajo hay una rampa que baja desde el origen: su superficie es \\(y=-0{,}4x\\) para \\(x\\ge0\\).\n\n(a) Calcula el instante y el punto del primer contacto con la rampa.\n(b) Calcula el vector velocidad y la rapidez en el impacto.\n(c) Calcula el ángulo agudo que forma la velocidad de impacto con la rampa.",
-      "solution_source": "(a) \\(x=5t\\), \\(y=8-4{,}905t^2\\). Sobre la rampa: \\(8-4{,}905t^2=-2t\\), luego \\(t=\\dfrac{2\\pm\\sqrt{160{,}96}}{9{,}81}\\); la raíz física es \\(1{,}50\\,\\mathrm{s}\\). Punto: \\((7{,}49;-2{,}99)\\,\\mathrm{m}\\).\n(b) \\(\\vec v=(5;-14{,}7)\\,\\mathrm{m/s}\\) y rapidez \\(\\simeq15{,}5\\,\\mathrm{m/s}\\); su dirección está \\(71{,}2^\\circ\\) por debajo de \\(+x\\).\n(c) La rampa baja \\(\\arctan0{,}4\\simeq21{,}8^\\circ\\): el ángulo entre ambas es \\(71{,}2-21{,}8\\simeq49{,}4^\\circ\\).\n\nLa separación \\(y+0{,}4x=8+2t-4{,}905t^2\\) es positiva hasta esa raíz: no hubo contacto antes.",
+      "statement_source": "Un esquiador sale horizontalmente de un trampolín a \\(5\\,\\mathrm{m/s}\\) desde \\(y=8\\,\\mathrm{m}\\). El origen está al pie del punto de salida, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\). Debajo empieza una pista recta que baja desde el origen: su superficie es \\(y=-0{,}4x\\) para \\(x\\ge0\\).\n\n(a) Calcula el instante y el punto del primer contacto con la pista.\n(b) Calcula el vector velocidad y la rapidez en el impacto.\n(c) Calcula el ángulo agudo que forma la velocidad de impacto con la pista.",
+      "solution_source": "(a) \\(x=5t\\), \\(y=8-4{,}905t^2\\). Sobre la pista: \\(8-4{,}905t^2=-2t\\), luego \\(t=\\dfrac{2\\pm\\sqrt{160{,}96}}{9{,}81}\\); la raíz física es \\(1{,}50\\,\\mathrm{s}\\). Punto: \\((7{,}49;-2{,}99)\\,\\mathrm{m}\\).\n(b) \\(\\vec v=(5;-14{,}7)\\,\\mathrm{m/s}\\) y rapidez \\(\\simeq15{,}5\\,\\mathrm{m/s}\\); su dirección está \\(71{,}2^\\circ\\) por debajo de \\(+x\\).\n(c) La pista baja \\(\\arctan0{,}4\\simeq21{,}8^\\circ\\): el ángulo entre ambas es \\(71{,}2-21{,}8\\simeq49{,}4^\\circ\\).\n\nLa separación \\(y+0{,}4x=8+2t-4{,}905t^2\\) es positiva hasta esa raíz: no hubo contacto antes.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
@@ -804,7 +894,7 @@
         "Usar rapidez 13 como velocidad horizontal"
       ],
       "parts_count": 2,
-      "statement_source": "Una bola sale horizontalmente desde una altura desconocida. Al llegar al suelo, bajando, su rapidez es \\(13\\,\\mathrm{m/s}\\) y su componente horizontal es \\(+5\\,\\mathrm{m/s}\\). El origen está al pie del punto de salida, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la componente vertical de la velocidad final, el tiempo de caída, la altura inicial y el alcance.\n(b) Calcula el ángulo que forma la velocidad final con la horizontal.",
+      "statement_source": "Una cámara de alta velocidad graba la caída de una bola que salió horizontalmente desde una altura desconocida. Al llegar al suelo, bajando, su rapidez es \\(13\\,\\mathrm{m/s}\\) y su componente horizontal es \\(+5\\,\\mathrm{m/s}\\). El origen está al pie del punto de salida, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la componente vertical de la velocidad final, el tiempo de caída, la altura inicial y el alcance.\n(b) Calcula el ángulo que forma la velocidad final con la horizontal.",
       "solution_source": "(a) \\(v_y^2=13^2-5^2=144\\) y, como baja, \\(v_y=-12{,}0\\,\\mathrm{m/s}\\). \\(v_y=-9{,}81t\\Rightarrow t=1{,}22\\,\\mathrm{s}\\). \\(h=4{,}905t^2=7{,}34\\,\\mathrm{m}\\) y alcance \\(=5t=6{,}12\\,\\mathrm{m}\\).\n(b) \\(\\arctan(12/5)=67{,}4^\\circ\\) por debajo de la horizontal.\n\nComprobación: en \\(t=1{,}22\\,\\mathrm{s}\\), \\(y=0\\) y \\(|\\vec v|=\\sqrt{25+144}=13\\,\\mathrm{m/s}\\).",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
@@ -900,7 +990,7 @@
       "assets": [
         {
           "path": "static/exercises/1bach/t2/assets/t2_i_007.svg",
-          "alt": "Dos paneles. Izquierda: esquema sin escala de un disco de radio 0,5 m que gira alrededor de su centro O en sentido antihorario, con un punto del borde marcado. Derecha: gráfica a escala de la velocidad angular ω(t) = 2 + 2t, en rad/s, entre 0 y 3 s: una recta que sube de 2 rad/s a 8 rad/s."
+          "alt": "Dos paneles. Izquierda: esquema sin escala de un disco de radio 0,5 m que gira alrededor de su centro O en sentido antihorario, con un punto del borde marcado. Derecha: gráfica a escala de la velocidad angular ω(t), en rad/s, entre 0 y 3 s: una recta que sube de 2 rad/s a 8 rad/s."
         }
       ],
       "tags": [
@@ -926,8 +1016,8 @@
         "Confundir arco Rθ con desplazamiento vectorial"
       ],
       "parts_count": 2,
-      "statement_source": "Un disco de radio \\(0{,}5\\,\\mathrm{m}\\) gira alrededor de su centro \\(O\\), con el giro antihorario como positivo. Entre \\(0\\) y \\(3\\,\\mathrm{s}\\) su velocidad angular es \\(\\omega(t)=2+2t\\) (en \\(\\mathrm{rad/s}\\)) y \\(\\theta(0)=0\\). Seguimos un punto del borde.\n\n(a) Calcula el ángulo girado y el arco recorrido por el punto en los \\(3\\,\\mathrm{s}\\).\n(b) En \\(t=1\\,\\mathrm{s}\\), calcula la rapidez del punto, la aceleración tangencial \\(a_t\\), la aceleración normal \\(a_n\\) y el módulo de la aceleración total.",
-      "solution_source": "(a) \\(\\alpha=d\\omega/dt=2\\,\\mathrm{rad/s^2}\\) y \\(\\theta=\\int(2+2t)\\,dt=2t+t^2\\). En \\(3\\,\\mathrm{s}\\): \\(\\theta=15{,}0\\,\\mathrm{rad}\\) y arco \\(=R\\theta=7{,}50\\,\\mathrm{m}\\).\n(b) En \\(t=1\\,\\mathrm{s}\\), \\(\\omega=4\\,\\mathrm{rad/s}\\): rapidez \\(=R\\omega=2{,}00\\,\\mathrm{m/s}\\), \\(a_t=R\\alpha=1{,}00\\,\\mathrm{m/s^2}\\), \\(a_n=R\\omega^2=8{,}00\\,\\mathrm{m/s^2}\\) y \\(|\\vec a|=\\sqrt{65}\\simeq8{,}06\\,\\mathrm{m/s^2}\\).\n\nAunque \\(\\alpha\\) es constante, \\(a_n\\) crece con \\(\\omega\\): la aceleración total no es constante.",
+      "statement_source": "Un disco de radio \\(0{,}5\\,\\mathrm{m}\\) gira alrededor de su centro \\(O\\), con el giro antihorario como positivo. Entre \\(0\\) y \\(3\\,\\mathrm{s}\\) su velocidad angular cambia como muestra la gráfica, y \\(\\theta(0)=0\\). Seguimos un punto del borde.\n\n(a) Calcula el ángulo girado y el arco recorrido por el punto en los \\(3\\,\\mathrm{s}\\).\n(b) En \\(t=1\\,\\mathrm{s}\\), calcula la rapidez del punto, la aceleración tangencial \\(a_t\\), la aceleración normal \\(a_n\\) y el módulo de la aceleración total.",
+      "solution_source": "(a) La gráfica es una recta que pasa de \\(2\\) a \\(8\\,\\mathrm{rad/s}\\) en \\(3\\,\\mathrm{s}\\): \\(\\omega(t)=2+2t\\). \\(\\alpha=d\\omega/dt=2\\,\\mathrm{rad/s^2}\\) y \\(\\theta=\\int(2+2t)\\,dt=2t+t^2\\). En \\(3\\,\\mathrm{s}\\): \\(\\theta=15{,}0\\,\\mathrm{rad}\\) y arco \\(=R\\theta=7{,}50\\,\\mathrm{m}\\).\n(b) En \\(t=1\\,\\mathrm{s}\\), \\(\\omega=4\\,\\mathrm{rad/s}\\): rapidez \\(=R\\omega=2{,}00\\,\\mathrm{m/s}\\), \\(a_t=R\\alpha=1{,}00\\,\\mathrm{m/s^2}\\), \\(a_n=R\\omega^2=8{,}00\\,\\mathrm{m/s^2}\\) y \\(|\\vec a|=\\sqrt{65}\\simeq8{,}06\\,\\mathrm{m/s^2}\\).\n\nAunque \\(\\alpha\\) es constante, \\(a_n\\) crece con \\(\\omega\\): la aceleración total no es constante.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {

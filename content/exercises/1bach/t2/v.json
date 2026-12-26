@@ -102,7 +102,7 @@
     {
       "id": "t2_v_002",
       "number": 2,
-      "version": 2,
+      "version": 3,
       "title": "Desplazarse no es medir desde el origen",
       "course": "1bach",
       "topic": "t2",
@@ -121,10 +121,6 @@
           "type": "vector",
           "response_kind": "vector",
           "required": true,
-          "accepted_forms": [
-            "(-6; 8)",
-            "-6 i + (8) j"
-          ],
           "correction_criteria": "Comprobar por separado ambas componentes, signos, orden x; y y unidad. Aceptar pareja ordenada o notación con i y j.",
           "grading": "pending_review",
           "component_order": [
@@ -132,11 +128,11 @@
             "y"
           ],
           "expected_components": [
-            -6,
-            8
+            -5,
+            12
           ],
           "unit": "m",
-          "tolerance": 0.1,
+          "tolerance": 0.13,
           "rounding": "Tres cifras significativas.",
           "part": "a"
         },
@@ -145,9 +141,9 @@
           "label": "Módulo del desplazamiento",
           "type": "numeric",
           "required": true,
-          "expected_value": 10,
+          "expected_value": 13,
           "unit": "m",
-          "tolerance": 0.1,
+          "tolerance": 0.13,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "a"
@@ -157,7 +153,7 @@
           "label": "Ángulo desde \\(+x\\)",
           "type": "numeric",
           "required": true,
-          "expected_value": 126.86989765,
+          "expected_value": 112.61986494804043,
           "unit": "°",
           "tolerance": 0.5,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
@@ -168,7 +164,7 @@
       "assets": [
         {
           "path": "static/exercises/1bach/t2/assets/t2_v_002.svg",
-          "alt": "Plano xy a escala, en metros, con +x hacia el este y +y hacia el norte. Están marcados el punto inicial A (2; −1) m, en el cuarto cuadrante, y el punto final B (−4; 7) m, en el segundo cuadrante. No se dibuja el desplazamiento."
+          "alt": "Plano xy a escala, en metros, con +x hacia el este y +y hacia el norte. Están marcados el punto inicial A (2; −1) m, en el cuarto cuadrante, y el punto final B (−3; 11) m, en el segundo cuadrante. No se dibuja el desplazamiento."
         }
       ],
       "tags": [
@@ -194,8 +190,8 @@
         "Restar los módulos de posición"
       ],
       "parts_count": 2,
-      "statement_source": "En un plano con \\(+x\\) hacia el este y \\(+y\\) hacia el norte, un móvil pasa del punto \\(A=(2;-1)\\,\\mathrm{m}\\) al punto \\(B=(-4;7)\\,\\mathrm{m}\\).\n\nEl desplazamiento es la posición final menos la inicial. Resta componente a componente.\n\n(a) Calcula el vector desplazamiento de A a B y su módulo.\n(b) Calcula el ángulo que forma el desplazamiento con \\(+x\\), medido en sentido antihorario.",
-      "solution_source": "(a) \\(\\Delta\\vec r=\\vec r_B-\\vec r_A=(-4-2;7-(-1))=(-6;8)\\,\\mathrm{m}\\) y \\(|\\Delta\\vec r|=10{,}0\\,\\mathrm{m}\\).\n(b) Segundo cuadrante: \\(126{,}9^\\circ\\) desde \\(+x\\).\n\n\\(\\Delta\\vec r\\) no es \\(\\vec r_B=(-4;7)\\,\\mathrm{m}\\): el desplazamiento se mide desde A, no desde el origen.",
+      "statement_source": "En un plano con \\(+x\\) hacia el este y \\(+y\\) hacia el norte, un móvil pasa del punto \\(A=(2;-1)\\,\\mathrm{m}\\) al punto \\(B=(-3;11)\\,\\mathrm{m}\\).\n\nEl desplazamiento es la posición final menos la inicial. Resta componente a componente.\n\n(a) Calcula el vector desplazamiento de A a B y su módulo.\n(b) Calcula el ángulo que forma el desplazamiento con \\(+x\\), medido en sentido antihorario.",
+      "solution_source": "(a) \\(\\Delta\\vec r=\\vec r_B-\\vec r_A=(-3-2;11-(-1))=(-5;12)\\,\\mathrm{m}\\) y \\(|\\Delta\\vec r|=\\sqrt{25+144}=13{,}0\\,\\mathrm{m}\\).\n(b) Segundo cuadrante: \\(\\arctan(12/(-5))=-67{,}4^\\circ\\) en la calculadora y, al sumar \\(180^\\circ\\), \\(112{,}6^\\circ\\) desde \\(+x\\).\n\n\\(\\Delta\\vec r\\) no es \\(\\vec r_B=(-3;11)\\,\\mathrm{m}\\): el desplazamiento se mide desde A, no desde el origen.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
@@ -322,7 +318,7 @@
     {
       "id": "t2_v_004",
       "number": 4,
-      "version": 2,
+      "version": 3,
       "title": "Aceleración media de un giro",
       "course": "1bach",
       "topic": "t2",
@@ -341,10 +337,6 @@
           "type": "vector",
           "response_kind": "vector",
           "required": true,
-          "accepted_forms": [
-            "(-3; 4)",
-            "-3 i + (4) j"
-          ],
           "correction_criteria": "Comprobar por separado ambas componentes, signos, orden x; y y unidad. Aceptar pareja ordenada o notación con i y j.",
           "grading": "pending_review",
           "component_order": [
@@ -352,11 +344,11 @@
             "y"
           ],
           "expected_components": [
-            -3,
-            4
+            -2.5,
+            -6
           ],
           "unit": "m/s²",
-          "tolerance": 0.05,
+          "tolerance": 0.065,
           "rounding": "Tres cifras significativas.",
           "part": "a"
         },
@@ -365,9 +357,9 @@
           "label": "Módulo de la aceleración media",
           "type": "numeric",
           "required": true,
-          "expected_value": 5,
+          "expected_value": 6.5,
           "unit": "m/s²",
-          "tolerance": 0.05,
+          "tolerance": 0.065,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "a"
@@ -377,7 +369,7 @@
           "label": "Ángulo desde \\(+x\\)",
           "type": "numeric",
           "required": true,
-          "expected_value": 126.86989765,
+          "expected_value": 247.38013505195957,
           "unit": "°",
           "tolerance": 0.5,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
@@ -388,7 +380,7 @@
       "assets": [
         {
           "path": "static/exercises/1bach/t2/assets/t2_v_004.svg",
-          "alt": "Plano de velocidades a escala, con ejes vx y vy en m/s; +x hacia el este y +y hacia el norte. Desde el origen salen dos flechas: la velocidad inicial (6; 0) m/s, sobre el semieje +vx, y la velocidad 2 s después, (0; 8) m/s, sobre el semieje +vy. No se dibuja la variación de velocidad."
+          "alt": "Plano de velocidades a escala, con ejes vx y vy en m/s; +x hacia el este y +y hacia el norte. Desde el origen salen dos flechas: la velocidad inicial (9; 0) m/s, sobre el semieje +vx, y la velocidad 2 s después, (4; −12) m/s, en el cuarto cuadrante. No se dibuja la variación de velocidad."
         }
       ],
       "tags": [
@@ -414,8 +406,8 @@
         "Suponer a constante sin dato"
       ],
       "parts_count": 1,
-      "statement_source": "En un plano con \\(+x\\) hacia el este y \\(+y\\) hacia el norte, la velocidad de un móvil pasa de \\((6;0)\\,\\mathrm{m/s}\\) a \\((0;8)\\,\\mathrm{m/s}\\) en \\(2\\,\\mathrm{s}\\).\n\nLa aceleración media es el cambio de velocidad dividido entre el tiempo. Resta primero los vectores: final menos inicial.\n\n(a) Calcula la aceleración media, su módulo y el ángulo que forma con \\(+x\\).",
-      "solution_source": "(a) \\(\\Delta\\vec v=(0-6;8-0)=(-6;8)\\,\\mathrm{m/s}\\). Dividiendo entre \\(2\\,\\mathrm{s}\\): \\(\\vec a_m=(-3;4)\\,\\mathrm{m/s^2}\\), con módulo \\(\\sqrt{9+16}=5{,}00\\,\\mathrm{m/s^2}\\) y ángulo \\(126{,}9^\\circ\\) desde \\(+x\\).\n\nSolo es la aceleración media: con estos datos no se puede reconstruir \\(\\vec v(t)\\) ni \\(\\vec r(t)\\).",
+      "statement_source": "En un plano con \\(+x\\) hacia el este y \\(+y\\) hacia el norte, la velocidad de un móvil pasa de \\((9;0)\\,\\mathrm{m/s}\\) a \\((4;-12)\\,\\mathrm{m/s}\\) en \\(2\\,\\mathrm{s}\\).\n\nLa aceleración media es el cambio de velocidad dividido entre el tiempo. Resta primero los vectores: final menos inicial.\n\n(a) Calcula la aceleración media, su módulo y el ángulo que forma con \\(+x\\), medido en sentido antihorario entre \\(0^\\circ\\) y \\(360^\\circ\\).",
+      "solution_source": "(a) \\(\\Delta\\vec v=(4-9;-12-0)=(-5;-12)\\,\\mathrm{m/s}\\). Dividiendo entre \\(2\\,\\mathrm{s}\\): \\(\\vec a_m=(-2{,}5;-6)\\,\\mathrm{m/s^2}\\), con módulo \\(\\sqrt{6{,}25+36}=6{,}50\\,\\mathrm{m/s^2}\\). Las dos componentes son negativas, así que está en el tercer cuadrante: \\(180^\\circ+67{,}4^\\circ=247{,}4^\\circ\\) desde \\(+x\\).\n\nSolo es la aceleración media: con estos datos no se puede reconstruir \\(\\vec v(t)\\) ni \\(\\vec r(t)\\).",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
@@ -885,13 +877,12 @@
         "Usar la rapidez oblicua para cruzar el ancho"
       ],
       "parts_count": 2,
-      "statement_source": "Una barca cruza un río de \\(60\\,\\mathrm{m}\\) de ancho. En vista en planta, \\(+x\\) apunta aguas abajo y \\(+y\\) hacia la otra orilla. El agua se mueve a \\((2;0)\\,\\mathrm{m/s}\\) respecto a tierra y la barca, que apunta a la otra orilla, va a \\((0;3)\\,\\mathrm{m/s}\\) respecto al agua.\n\n(a) Calcula la velocidad de la barca respecto a tierra, su módulo y su rumbo desde \\(+x\\).\n(b) Calcula el tiempo que tarda en cruzar y cuánto se desplaza aguas abajo (deriva).",
+      "statement_source": "Una barca cruza un río y apunta siempre a la otra orilla. La figura da el ancho del río, la rapidez del agua respecto a tierra y la de la barca respecto al agua. En vista en planta, \\(+x\\) apunta aguas abajo y \\(+y\\) hacia la otra orilla.\n\n(a) Calcula la velocidad de la barca respecto a tierra, su módulo y su rumbo desde \\(+x\\).\n(b) Calcula el tiempo que tarda en cruzar y cuánto se desplaza aguas abajo (deriva).",
       "solution_source": "(a) \\(\\vec v_{\\text{tierra}}=\\vec v_{\\text{barca/agua}}+\\vec v_{\\text{agua}}=(2;3)\\,\\mathrm{m/s}\\), de módulo \\(\\sqrt{13}\\simeq3{,}61\\,\\mathrm{m/s}\\) y rumbo \\(56{,}3^\\circ\\) desde \\(+x\\).\n(b) \\(y=3t=60\\Rightarrow t=20{,}0\\,\\mathrm{s}\\); deriva \\(x=2\\cdot20=40{,}0\\,\\mathrm{m}\\).\n\nLa corriente no cambia la componente transversal: no hay que dividir el ancho entre \\(\\sqrt{13}\\).",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t2_v_009",
-      "number": 9,
       "version": 2,
       "title": "Elegir ejes sin cambiar la física",
       "course": "1bach",
@@ -997,7 +988,8 @@
         "source": "Tabla orientativa inicial del T2 (eliminada el 2026-11-22; el JSON es la fuente)",
         "adaptation_note": "Enunciado, datos, solución y diagramas propios."
       },
-      "status": "draft",
+      "status": "retired",
+      "retired_reason": "Describía el mismo cruce de río que t2_v_008; sustituido por t2_v_011.",
       "learning_objective": "Comprobar que cambiar de ejes cambia las componentes, pero no el tiempo ni el punto de llegada.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
@@ -1011,6 +1003,104 @@
       "parts_count": 2,
       "statement_source": "Una barca cruza un río de \\(40\\,\\mathrm{m}\\) de ancho. La corriente va a \\(1{,}5\\,\\mathrm{m/s}\\) aguas abajo y la barca va a \\(2{,}5\\,\\mathrm{m/s}\\) respecto al agua, apuntando perpendicularmente a las orillas. Comparamos dos referencias:\n\nA: \\(+x\\) en el sentido de la corriente, \\(+y\\) hacia la otra orilla.\nB: \\(+x\\) hacia la otra orilla, \\(+y\\) contra la corriente.\n\n(a) Escribe las componentes de la velocidad de la barca respecto a tierra en la referencia A y en la B.\n(b) Calcula el tiempo que tarda en cruzar y la deriva aguas abajo.",
       "solution_source": "(a) En A: \\(\\vec v=(1{,}5;2{,}5)\\,\\mathrm{m/s}\\). En B: \\(\\vec v\\,'=(2{,}5;-1{,}5)\\,\\mathrm{m/s}\\).\n(b) \\(t=40/2{,}5=16{,}0\\,\\mathrm{s}\\) y deriva \\(=1{,}5\\cdot16=24{,}0\\,\\mathrm{m}\\). En B el punto de llegada es \\((40;-24)\\,\\mathrm{m}\\): las coordenadas cambian, pero el tiempo y el punto físico de llegada son los mismos.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t2_v_011",
+      "number": 9,
+      "version": 1,
+      "title": "Un río más rápido que la barca",
+      "course": "1bach",
+      "topic": "t2",
+      "concept": "Movimiento en el plano",
+      "block": "Vectores y composición",
+      "family": "v",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "d0",
+          "label": "Desplazamiento aguas abajo apuntando recto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 90,
+          "unit": "m",
+          "tolerance": 0.9,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "phi",
+          "label": "Rumbo con menor desplazamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 131.81031489577862,
+          "unit": "°",
+          "tolerance": 1.0,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "t",
+          "label": "Tiempo de cruce con ese rumbo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 40.249223594996224,
+          "unit": "s",
+          "tolerance": 0.41,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "dmin",
+          "label": "Menor desplazamiento aguas abajo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 67.0820393249937,
+          "unit": "m",
+          "tolerance": 0.68,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t2/assets/t2_v_011.svg",
+          "alt": "Esquema sin escala en vista en planta. El río, de 60 m de ancho, ocupa la franja entre dos orillas paralelas al eje x; +x apunta aguas abajo y +y hacia la otra orilla. El agua fluye hacia +x a 3 m/s respecto a tierra. La barca sale de O, en una orilla, a 2 m/s respecto al agua, con un ángulo φ por determinar medido desde +x."
+        }
+      ],
+      "tags": [
+        "t2",
+        "v",
+        "cinematica"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T2 (26/12/2026)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Optimizar el rumbo de una barca cuando la corriente es más rápida que ella.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Vectores y composición"
+      ],
+      "difficulty_reason": "La lección compone velocidades, pero no busca el rumbo óptimo. Hay que escribir la deriva en función del ángulo y minimizarla.",
+      "common_mistakes": [
+        "Buscar un rumbo que anule la deriva, que aquí no existe",
+        "Confundir el cruce más rápido con el de menor deriva"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una barca debe cruzar un río de \\(60\\,\\mathrm{m}\\) de ancho. El agua baja a \\(3\\,\\mathrm{m/s}\\) respecto a tierra y la barca solo alcanza \\(2\\,\\mathrm{m/s}\\) respecto al agua, así que la corriente siempre la arrastra. En vista en planta, \\(+x\\) apunta aguas abajo y \\(+y\\) hacia la otra orilla.\n\n(a) Calcula cuánto se desplaza aguas abajo si apunta directamente a la otra orilla.\n(b) Calcula hacia dónde debe apuntar para que ese desplazamiento sea el menor posible. Da el ángulo \\(\\varphi\\) de su velocidad respecto al agua, medido desde \\(+x\\) en sentido antihorario.\n(c) Calcula el tiempo de cruce y el desplazamiento aguas abajo con ese rumbo.",
+      "solution_source": "(a) Cruza con \\(v_y=2\\,\\mathrm{m/s}\\): \\(t=60/2=30{,}0\\,\\mathrm{s}\\), y la corriente la arrastra \\(3\\cdot30=90{,}0\\,\\mathrm{m}\\).\n(b) Si apunta con un ángulo \\(\\varphi\\), la velocidad respecto a tierra es \\(\\vec v=(3+2\\cos\\varphi;2\\sin\\varphi)\\,\\mathrm{m/s}\\). Cruza en \\(t=\\dfrac{60}{2\\sin\\varphi}\\) y se desplaza \\(D(\\varphi)=60\\,\\dfrac{3+2\\cos\\varphi}{2\\sin\\varphi}\\). Derivando e igualando a cero: \\(-2\\sin^2\\varphi-\\cos\\varphi\\,(3+2\\cos\\varphi)=0\\), es decir, \\(-2-3\\cos\\varphi=0\\). Por tanto \\(\\cos\\varphi=-2/3\\) y \\(\\varphi=131{,}8^\\circ\\): apunta en parte contra la corriente.\n(c) \\(\\sin\\varphi=\\sqrt5/3=0{,}745\\): \\(t=\\dfrac{60}{2\\cdot0{,}745}=40{,}2\\,\\mathrm{s}\\) y \\(D=(3-\\tfrac43)\\cdot40{,}25=67{,}1\\,\\mathrm{m}\\).\n\nTarda más que apuntando recto, pero se desvía menos. En el rumbo óptimo, la velocidad respecto al agua es perpendicular a la velocidad respecto a tierra.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {

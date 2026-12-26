@@ -216,7 +216,7 @@
         "Igualar arco a módulo de desplazamiento"
       ],
       "parts_count": 2,
-      "statement_source": "Una rueda de radio \\(0{,}25\\,\\mathrm{m}\\) gira con MCU alrededor de su centro \\(O\\) y da \\(10\\) vueltas en \\(5\\,\\mathrm{s}\\). Tomamos \\(+x\\) hacia la derecha, \\(+y\\) hacia arriba y el giro antihorario como positivo. Un punto del borde empieza en \\((0{,}25;0)\\,\\mathrm{m}\\).\n\n(a) Calcula la velocidad angular \\(\\omega\\) y la rapidez de un punto del borde.\n(b) Calcula la distancia que recorre ese punto en los \\(5\\,\\mathrm{s}\\) y su vector desplazamiento.",
+      "statement_source": "La rueda de un patinete, levantada del suelo, tiene radio \\(0{,}25\\,\\mathrm{m}\\). Gira con MCU alrededor de su centro \\(O\\) y da \\(10\\) vueltas en \\(5\\,\\mathrm{s}\\). Tomamos \\(+x\\) hacia la derecha, \\(+y\\) hacia arriba y el giro antihorario como positivo. Un punto del borde empieza en \\((0{,}25;0)\\,\\mathrm{m}\\).\n\n(a) Calcula la velocidad angular \\(\\omega\\) y la rapidez de un punto del borde.\n(b) Calcula la distancia que recorre ese punto en los \\(5\\,\\mathrm{s}\\) y su vector desplazamiento.",
       "solution_source": "(a) \\(f=10/5=2\\,\\mathrm{Hz}\\), así que \\(\\omega=2\\pi f=4\\pi\\simeq12{,}6\\,\\mathrm{rad/s}\\). Rapidez del borde: \\(v=R\\omega=0{,}25\\cdot4\\pi=\\pi\\simeq3{,}14\\,\\mathrm{m/s}\\).\n(b) Distancia: \\(10\\cdot2\\pi\\cdot0{,}25=5\\pi\\simeq15{,}7\\,\\mathrm{m}\\). Tras diez vueltas completas vuelve al punto de partida: \\(\\Delta\\vec r=(0;0)\\,\\mathrm{m}\\), aunque la distancia recorrida no sea cero.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
@@ -514,7 +514,7 @@
       "assets": [
         {
           "path": "static/exercises/1bach/t2/assets/t2_c_004.svg",
-          "alt": "Circunferencia a escala de radio 3 m centrada en O, con ejes x e y en metros. El móvil gira en sentido antihorario con rapidez constante de 6 m/s. Están marcados los dos puntos del apartado (b): (3; 0) m, sobre el semieje +x, y (0; −3) m, sobre el semieje −y. No se dibujan los vectores velocidad ni aceleración."
+          "alt": "Circunferencia a escala de radio 3 m centrada en O, con ejes x e y en metros. El coche gira en sentido antihorario con rapidez constante de 6 m/s. Están marcados los dos puntos del apartado (b): (3; 0) m, sobre el semieje +x, y (0; −3) m, sobre el semieje −y. No se dibujan los vectores velocidad ni aceleración."
         }
       ],
       "tags": [
@@ -540,7 +540,7 @@
         "Afirmar a=0 por rapidez constante"
       ],
       "parts_count": 2,
-      "statement_source": "Un móvil describe un MCU de radio \\(3\\,\\mathrm{m}\\) con rapidez \\(6\\,\\mathrm{m/s}\\), centrado en \\(O\\) y en sentido antihorario. Los ejes son \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba.\n\n(a) Calcula el módulo de la aceleración centrípeta \\(a_n\\).\n(b) Escribe los vectores velocidad y aceleración cuando el móvil pasa por \\((3;0)\\) y por \\((0;-3)\\,\\mathrm{m}\\).",
+      "statement_source": "Un coche teledirigido recorre una pista circular de radio \\(3\\,\\mathrm{m}\\) y centro \\(O\\), a \\(6\\,\\mathrm{m/s}\\) constantes y en sentido antihorario. Los ejes son \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba.\n\n(a) Calcula el módulo de la aceleración centrípeta \\(a_n\\).\n(b) Escribe los vectores velocidad y aceleración cuando el coche pasa por \\((3;0)\\) y por \\((0;-3)\\,\\mathrm{m}\\).",
       "solution_source": "(a) \\(a_n=\\dfrac{v^2}{R}=\\dfrac{36}{3}=12{,}0\\,\\mathrm{m/s^2}\\).\n(b) La aceleración apunta hacia \\(O\\): \\(\\vec a=(-12;0)\\,\\mathrm{m/s^2}\\) en \\((3;0)\\) y \\(\\vec a=(0;12)\\,\\mathrm{m/s^2}\\) en \\((0;-3)\\). La velocidad es tangente y antihoraria: \\(\\vec v=(0;6)\\) y \\((6;0)\\,\\mathrm{m/s}\\).\n\nEn los dos puntos \\(\\vec v\\cdot\\vec a=0\\): la aceleración cambia la dirección de la velocidad sin cambiar la rapidez.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
@@ -947,7 +947,7 @@
     {
       "id": "t2_c_008",
       "number": 52,
-      "version": 2,
+      "version": 3,
       "title": "Rueda frenada: aceleración total variable",
       "course": "1bach",
       "topic": "t2",
@@ -955,7 +955,7 @@
       "block": "Movimiento circular",
       "family": "c",
       "subtype": "written_upload",
-      "difficulty": 3,
+      "difficulty": 4,
       "estimated_minutes": 20,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
@@ -1043,12 +1043,24 @@
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "b"
+        },
+        {
+          "id": "teq",
+          "label": "Instante en que \\(a_n=|a_t|\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.292893218813452,
+          "unit": "s",
+          "tolerance": 0.043,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t2/assets/t2_c_008.svg",
-          "alt": "Esquema sin escala. Una rueda de radio 0,4 m gira alrededor de su centro fijo O; el sentido antihorario es positivo. Está marcado el punto del borde que parte de (0,4; 0) m. En t = 0 gira a 10 rad/s en sentido antihorario y frena con aceleración angular constante de −2 rad/s² hasta pararse."
+          "alt": "Esquema sin escala. Una rueda de bicicleta de radio 0,4 m gira alrededor de su centro fijo O; el sentido antihorario es positivo. Está marcado el punto del borde que parte de (0,4; 0) m. En t = 0 gira a 10 rad/s en sentido antihorario y frena con aceleración angular constante de −2 rad/s² hasta pararse."
         }
       ],
       "tags": [
@@ -1068,14 +1080,14 @@
         "T0: unidades, signos y álgebra",
         "Movimiento circular"
       ],
-      "difficulty_reason": "Conecta el modelo con la representación y exige comprobar prolongar a giro horario tras la parada.",
+      "difficulty_reason": "El último apartado obliga a comparar las dos componentes de la aceleración, que varían de forma distinta.",
       "common_mistakes": [
         "Prolongar a giro horario tras la parada",
         "Usar solo a_t como aceleración total"
       ],
-      "parts_count": 2,
-      "statement_source": "Una rueda de radio \\(0{,}4\\,\\mathrm{m}\\) gira alrededor de su centro fijo \\(O\\), con el ángulo positivo en sentido antihorario. En \\(t=0\\) gira a \\(\\omega_0=10\\,\\mathrm{rad/s}\\) y frena con aceleración angular constante \\(\\alpha=-2\\,\\mathrm{rad/s^2}\\) hasta pararse; después queda en reposo. Seguimos un punto del borde que parte de \\((0{,}4;0)\\,\\mathrm{m}\\).\n\n(a) Calcula el tiempo que tarda en pararse, el ángulo girado hasta entonces y el número de vueltas.\n(b) En \\(t=2\\,\\mathrm{s}\\), calcula la rapidez del punto, la aceleración tangencial \\(a_t\\) con su signo, la aceleración normal \\(a_n\\) y el módulo de la aceleración total.",
-      "solution_source": "(a) \\(\\omega=10-2t=0\\Rightarrow t=5{,}00\\,\\mathrm{s}\\). \\(\\theta=10t-t^2\\), así que \\(\\theta(5)=25{,}0\\,\\mathrm{rad}\\), que son \\(25/(2\\pi)\\simeq3{,}98\\) vueltas. Después \\(\\theta\\) se queda en \\(25\\,\\mathrm{rad}\\).\n(b) En \\(t=2\\,\\mathrm{s}\\), \\(\\omega=6\\,\\mathrm{rad/s}\\): rapidez \\(v=0{,}4\\cdot6=2{,}40\\,\\mathrm{m/s}\\); \\(a_t=R\\alpha=-0{,}800\\,\\mathrm{m/s^2}\\); \\(a_n=R\\omega^2=14{,}4\\,\\mathrm{m/s^2}\\); \\(|\\vec a|=\\sqrt{0{,}64+207{,}36}\\simeq14{,}4\\,\\mathrm{m/s^2}\\).\n\n\\(a_t\\) se opone a la velocidad y \\(a_n\\) apunta al centro. Aunque \\(\\alpha\\) sea constante, \\(a_n\\) no lo es: disminuye a medida que la rueda frena.",
+      "parts_count": 3,
+      "statement_source": "Una rueda de bicicleta, con la bici colgada para repararla, tiene radio \\(0{,}4\\,\\mathrm{m}\\) y gira alrededor de su centro fijo \\(O\\), con el ángulo positivo en sentido antihorario. En \\(t=0\\) gira a \\(\\omega_0=10\\,\\mathrm{rad/s}\\) y frena con aceleración angular constante \\(\\alpha=-2\\,\\mathrm{rad/s^2}\\) hasta pararse; después queda en reposo. Seguimos un punto del borde que parte de \\((0{,}4;0)\\,\\mathrm{m}\\).\n\n(a) Calcula el tiempo que tarda en pararse, el ángulo girado hasta entonces y el número de vueltas.\n(b) En \\(t=2\\,\\mathrm{s}\\), calcula la rapidez del punto, la aceleración tangencial \\(a_t\\) con su signo, la aceleración normal \\(a_n\\) y el módulo de la aceleración total.\n(c) Calcula en qué instante, antes de pararse, la aceleración normal y la tangencial tienen el mismo módulo.",
+      "solution_source": "(a) \\(\\omega=10-2t=0\\Rightarrow t=5{,}00\\,\\mathrm{s}\\). \\(\\theta=10t-t^2\\), así que \\(\\theta(5)=25{,}0\\,\\mathrm{rad}\\), que son \\(25/(2\\pi)\\simeq3{,}98\\) vueltas. Después \\(\\theta\\) se queda en \\(25\\,\\mathrm{rad}\\).\n(b) En \\(t=2\\,\\mathrm{s}\\), \\(\\omega=6\\,\\mathrm{rad/s}\\): rapidez \\(v=0{,}4\\cdot6=2{,}40\\,\\mathrm{m/s}\\); \\(a_t=R\\alpha=-0{,}800\\,\\mathrm{m/s^2}\\); \\(a_n=R\\omega^2=14{,}4\\,\\mathrm{m/s^2}\\); \\(|\\vec a|=\\sqrt{0{,}64+207{,}36}\\simeq14{,}4\\,\\mathrm{m/s^2}\\).\n(c) \\(R\\omega^2=R|\\alpha|\\Rightarrow\\omega=\\sqrt{|\\alpha|}=\\sqrt2=1{,}41\\,\\mathrm{rad/s}\\). De \\(10-2t=1{,}41\\) sale \\(t=4{,}29\\,\\mathrm{s}\\). El radio no influye.\n\n\\(a_t\\) se opone a la velocidad y \\(a_n\\) apunta al centro. Aunque \\(\\alpha\\) sea constante, \\(a_n\\) no lo es: disminuye a medida que la rueda frena.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     }
   ]

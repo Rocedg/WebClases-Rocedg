@@ -580,7 +580,7 @@
     {
       "id": "t2_f_005",
       "number": 15,
-      "version": 2,
+      "version": 3,
       "title": "Eliminar tiempo sin perder el dominio físico",
       "course": "1bach",
       "topic": "t2",
@@ -600,15 +600,15 @@
           "response_kind": "function",
           "required": true,
           "accepted_forms": [
-            "20-4.905*x^2/16"
+            "12-4.905*x^2/36"
           ],
           "correction_criteria": "Aceptar cualquier expresión algebraicamente equivalente en el dominio indicado, con unidades y condiciones de tramo correctas. Revisión docente; no comparar cadenas literalmente.",
           "grading": "pending_review",
           "variable": "x",
           "variable_unit": "m",
           "unit": "m",
-          "domain": "0≤x≤8,08",
-          "canonical_expression": "20-4.905*x^2/16",
+          "domain": "0≤x≤9,39",
+          "canonical_expression": "12-4.905*x^2/36",
           "part": "a"
         },
         {
@@ -616,35 +616,31 @@
           "label": "Mayor valor de \\(x\\) en el vuelo",
           "type": "numeric",
           "required": true,
-          "expected_value": 8.077100437538435,
+          "expected_value": 9.3847426440693,
           "unit": "m",
-          "tolerance": 0.081,
+          "tolerance": 0.094,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "a"
         },
         {
-          "id": "x15",
-          "label": "Coordenada \\(x\\) a \\(15\\,\\mathrm{m}\\) de altura",
+          "id": "x4",
+          "label": "Coordenada \\(x\\) a \\(4\\,\\mathrm{m}\\) de altura",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.038550218769218,
+          "expected_value": 7.662610281769211,
           "unit": "m",
-          "tolerance": 0.041,
+          "tolerance": 0.077,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "b"
         },
         {
           "id": "v",
-          "label": "Velocidad a \\(15\\,\\mathrm{m}\\) de altura",
+          "label": "Velocidad a \\(4\\,\\mathrm{m}\\) de altura",
           "type": "vector",
           "response_kind": "vector",
           "required": true,
-          "accepted_forms": [
-            "(4; -9.904544411531507)",
-            "4 i + (-9.904544411531507) j"
-          ],
           "correction_criteria": "Comprobar por separado ambas componentes, signos, orden x; y y unidad. Aceptar pareja ordenada o notación con i y j.",
           "grading": "pending_review",
           "component_order": [
@@ -652,11 +648,11 @@
             "y"
           ],
           "expected_components": [
-            4,
-            -9.904544411531507
+            6,
+            -12.52836781069266
           ],
           "unit": "m/s",
-          "tolerance": 0.11,
+          "tolerance": 0.14,
           "rounding": "Tres cifras significativas.",
           "part": "b"
         }
@@ -664,7 +660,7 @@
       "assets": [
         {
           "path": "static/exercises/1bach/t2/assets/t2_f_005.svg",
-          "alt": "Esquema sin escala del plano vertical. Una plataforma de 20 m de altura tiene su cara derecha sobre el eje y y el origen O a su pie. La bola sale horizontalmente hacia +x desde (0; 20) m a 4 m/s y describe media parábola hasta el suelo. Una línea discontinua marca la altura y = 15 m. La gravedad apunta hacia abajo."
+          "alt": "Esquema sin escala del plano vertical. Una plataforma de 12 m de altura tiene su cara derecha sobre el eje y y el origen O a su pie. La bola sale horizontalmente hacia +x desde (0; 12) m a 6 m/s y describe media parábola hasta el suelo. Una línea discontinua marca la altura y = 4 m. La gravedad apunta hacia abajo."
         }
       ],
       "tags": [
@@ -690,8 +686,8 @@
         "Extender la curva después del primer impacto"
       ],
       "parts_count": 2,
-      "statement_source": "Una bola sale horizontalmente desde lo alto de una plataforma. El origen está al pie de la plataforma, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Sin rozamiento con el aire y con \\(g=9{,}81\\,\\mathrm{m/s^2}\\), su movimiento hasta llegar al suelo es, en SI,\n\\[x=4t,\\qquad y=20-4{,}905t^2.\\]\n\n(a) Elimina \\(t\\) para obtener la trayectoria \\(y(x)\\) y calcula hasta qué valor de \\(x\\) es válida.\n(b) Calcula la coordenada \\(x\\) cuando la bola está a \\(15\\,\\mathrm{m}\\) de altura y su vector velocidad en ese instante.",
-      "solution_source": "(a) \\(t=x/4\\), luego \\(y=20-\\dfrac{4{,}905x^2}{16}\\). Llega al suelo cuando \\(t=\\sqrt{20/4{,}905}=2{,}02\\,\\mathrm{s}\\), en \\(x=8{,}08\\,\\mathrm{m}\\): el dominio es \\(0\\le x\\le8{,}08\\,\\mathrm{m}\\).\n(b) \\(15=20-4{,}905t^2\\) da \\(t=1{,}01\\,\\mathrm{s}\\) (la raíz negativa no pertenece al vuelo), así que \\(x=4{,}04\\,\\mathrm{m}\\). \\(\\vec v=(4;-9{,}81t)=(4;-9{,}90)\\,\\mathrm{m/s}\\).\n\nComprobación: la pendiente \\(dy/dx=-9{,}81x/16\\) en \\(x=4{,}04\\) vale \\(-2{,}48\\), igual que \\(v_y/v_x\\).",
+      "statement_source": "Una bola sale horizontalmente desde lo alto de una plataforma. El origen está al pie de la plataforma, con \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. Sin rozamiento con el aire y con \\(g=9{,}81\\,\\mathrm{m/s^2}\\), su movimiento hasta llegar al suelo es, en SI,\n\\[x=6t,\\qquad y=12-4{,}905t^2.\\]\n\n(a) Elimina \\(t\\) para obtener la trayectoria \\(y(x)\\) y calcula hasta qué valor de \\(x\\) es válida.\n(b) Calcula la coordenada \\(x\\) cuando la bola está a \\(4\\,\\mathrm{m}\\) de altura y su vector velocidad en ese instante.",
+      "solution_source": "(a) \\(t=x/6\\), luego \\(y=12-\\dfrac{4{,}905x^2}{36}\\). Llega al suelo cuando \\(t=\\sqrt{12/4{,}905}=1{,}56\\,\\mathrm{s}\\), en \\(x=9{,}38\\,\\mathrm{m}\\): la ecuación es válida para \\(0\\le x\\le9{,}38\\,\\mathrm{m}\\).\n(b) \\(4=12-4{,}905t^2\\) da \\(t=1{,}28\\,\\mathrm{s}\\) (la raíz negativa no pertenece al vuelo), así que \\(x=7{,}66\\,\\mathrm{m}\\). \\(\\vec v=(6;-9{,}81t)=(6;-12{,}5)\\,\\mathrm{m/s}\\).\n\nComprobación: la pendiente \\(dy/dx=-9{,}81x/36\\) en \\(x=7{,}66\\) vale \\(-2{,}09\\), igual que \\(v_y/v_x\\).",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
@@ -1108,7 +1104,7 @@
         "Confundir mínimo de y con reposo total"
       ],
       "parts_count": 2,
-      "statement_source": "Un móvil se mueve en el plano con \\(+x\\) hacia el este y \\(+y\\) hacia el norte. En \\(t=0\\) está en \\(\\vec r_0=(1;-2)\\,\\mathrm{m}\\). Entre \\(0\\) y \\(4\\,\\mathrm{s}\\), \\(v_x=3\\,\\mathrm{m/s}\\) es constante y \\(v_y\\) pasa de \\(-2\\) a \\(+6\\,\\mathrm{m/s}\\) de forma lineal.\n\n(a) Calcula el vector aceleración y escribe las coordenadas \\(x(t)\\) e \\(y(t)\\).\n(b) Calcula la posición final, en \\(t=4\\,\\mathrm{s}\\), y el instante en que \\(y\\) es mínima.",
+      "statement_source": "Un móvil se mueve en el plano con \\(+x\\) hacia el este y \\(+y\\) hacia el norte. En \\(t=0\\) está en \\(\\vec r_0=(1;-2)\\,\\mathrm{m}\\). Las gráficas muestran las dos componentes de su velocidad entre \\(0\\) y \\(4\\,\\mathrm{s}\\).\n\n(a) Calcula el vector aceleración y escribe las coordenadas \\(x(t)\\) e \\(y(t)\\).\n(b) Calcula la posición final, en \\(t=4\\,\\mathrm{s}\\), y el instante en que \\(y\\) es mínima.",
       "solution_source": "(a) \\(a_y=\\dfrac{6-(-2)}{4}=2\\,\\mathrm{m/s^2}\\), así que \\(\\vec a=(0;2)\\,\\mathrm{m/s^2}\\) y \\(v_y=-2+2t\\). Integrando con \\(\\vec r_0\\): \\(x=1+3t\\) e \\(y=-2-2t+t^2\\).\n(b) \\(\\vec r(4)=(13;6)\\,\\mathrm{m}\\). Comprobación con el área bajo \\(v_y(t)\\): \\(\\tfrac12(-2+6)\\cdot4=8\\,\\mathrm{m}\\), y \\(-2+8=6\\,\\mathrm{m}\\). \\(y\\) es mínima cuando \\(v_y=0\\): \\(t=1{,}00\\,\\mathrm{s}\\), con \\(y=-3\\,\\mathrm{m}\\).",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
