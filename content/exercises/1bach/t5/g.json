@@ -3,48 +3,60 @@
     {
       "id": "t5_g_001",
       "number": 27,
-      "version": 1,
-      "title": "Subir 5 m",
+      "version": 2,
+      "title": "Subir la mochila",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía potencial gravitatoria",
       "family": "g",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 10,
+      "difficulty": 1,
+      "estimated_minutes": 6,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "u_g",
-          "label": "ΔU g",
+          "id": "u",
+          "label": "Energía potencial arriba",
           "type": "numeric",
           "required": true,
-          "expected_value": 147.0,
+          "expected_value": 147.15,
           "unit": "J",
-          "tolerance": 0.735,
+          "tolerance": 1.47,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
         },
         {
-          "id": "trabajo_del_peso",
+          "id": "du",
+          "label": "Variación \\(\\Delta U_g\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 147.15,
+          "unit": "J",
+          "tolerance": 1.47,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "wp",
           "label": "Trabajo del peso",
           "type": "numeric",
           "required": true,
-          "expected_value": -147.0,
+          "expected_value": -147.15,
           "unit": "J",
-          "tolerance": 0.735,
+          "tolerance": 1.47,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_g_001.svg",
-          "alt": "Dos niveles."
+          "alt": "Escalera entre dos pisos separados 5 m en vertical, con una mochila de 3 kg abajo y arriba; h = 0 en el piso de salida."
         }
       ],
       "tags": [
@@ -57,69 +69,104 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía potencial gravitatoria: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Calcular la energía potencial y relacionarla con el trabajo del peso.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía potencial gravitatoria"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "El enunciado da las fórmulas, el cero y el orden de los pasos.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia g"
+        "Usar la longitud de la escalera en vez del desnivel",
+        "Olvidar el cambio de signo"
       ],
-      "parts_count": 2,
-      "statement_source": "\\(m=3 kg\\), subir \\(5 m\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: ΔU g.\n(b) Calcula: Trabajo del peso.",
-      "solution_source": "\\(\\Delta U_g=147 J\\); trabajo del peso \\(-147 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Subes una mochila de \\(3\\,\\mathrm{kg}\\) por una escalera hasta un piso que está \\(5\\,\\mathrm{m}\\) más arriba. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nLa energía potencial gravitatoria es \\(U_g=mgh\\). Pon el cero, \\(h=0\\), en el piso de salida.\n\n(a) Calcula la energía potencial al llegar arriba.\n(b) Réstale la inicial, que es cero, para obtener la variación \\(\\Delta U_g\\).\n(c) El trabajo del peso es esa variación con el signo cambiado: \\(W_P=-\\Delta U_g\\). Calcúlalo.",
+      "solution_source": "(a) \\(U_g=3\\cdot9{,}81\\cdot5\\) \\(=147\\,\\mathrm{J}\\).\n(b) \\(\\Delta U_g=147-0\\) \\(=147\\,\\mathrm{J}\\).\n(c) \\(W_P=-147\\,\\mathrm{J}\\). Es negativo porque el peso va hacia abajo y la mochila sube. Da igual la forma de la escalera: solo cuenta el desnivel.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_g_002",
       "number": 28,
-      "version": 1,
-      "title": "Cambiar referencia de suelo a mesa",
+      "version": 2,
+      "title": "¿Dónde está el cero?",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía potencial gravitatoria",
       "family": "g",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "us",
+          "label": "Energía potencial desde el suelo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 21.1896,
+          "unit": "J",
+          "tolerance": 0.212,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "um",
+          "label": "Energía potencial desde la mesa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 11.772,
+          "unit": "J",
+          "tolerance": 0.118,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "du",
+          "label": "Variación \\(\\Delta U_g\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -11.772,
+          "unit": "J",
+          "tolerance": 0.118,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "cero",
+          "label": "Con el cero en el suelo, la variación",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Dos valores absolutos, misma ΔU"
+              "id": "mayor",
+              "label": "Sería mayor"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "igual",
+              "label": "Sería la misma"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "menor",
+              "label": "Sería menor"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "igual",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_g_002.svg",
-          "alt": "Ejes de energía con ceros distintos."
+          "alt": "Estante a 1,80 m del suelo con un libro y mesa a 0,80 m; se marcan los dos ceros posibles, en el suelo y en la mesa."
         }
       ],
       "tags": [
@@ -132,59 +179,92 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía potencial gravitatoria: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Comprobar que la variación de energía potencial no depende del cero.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía potencial gravitatoria"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Cada apartado indica la altura que hay que usar.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia g"
+        "Pensar que U_g tiene un único valor correcto",
+        "Mezclar dos ceros en el mismo cálculo"
       ],
-      "parts_count": 1,
-      "statement_source": "Cambiar referencia de suelo a mesa.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Dos valores absolutos, misma \\(\\Delta U\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Un libro de \\(1{,}2\\,\\mathrm{kg}\\) está en un estante a \\(1{,}80\\,\\mathrm{m}\\) del suelo. Debajo hay una mesa de \\(0{,}80\\,\\mathrm{m}\\) de altura. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nLa altura \\(h\\) de \\(U_g=mgh\\) se mide desde el cero que tú elijas.\n\n(a) Pon el cero en el suelo, \\(h=1{,}80\\,\\mathrm{m}\\). Calcula la energía potencial del libro.\n(b) Pon ahora el cero en la mesa. El libro está a \\(1{,}80-0{,}80=1{,}00\\,\\mathrm{m}\\) de ella. Calcula su energía potencial.\n(c) El libro cae del estante a la mesa. Calcula \\(\\Delta U_g=U_{\\mathrm{final}}-U_{\\mathrm{inicial}}\\) con el cero en la mesa.\n(d) ¿Y si hubieras puesto el cero en el suelo?",
+      "solution_source": "(a) \\(U_g=1{,}2\\cdot9{,}81\\cdot1{,}80\\) \\(=21{,}2\\,\\mathrm{J}\\).\n(b) \\(U_g=1{,}2\\cdot9{,}81\\cdot1{,}00\\) \\(=11{,}8\\,\\mathrm{J}\\).\n(c) En la mesa \\(U_g=0\\), luego \\(\\Delta U_g=0-11{,}8\\) \\(=-11{,}8\\,\\mathrm{J}\\).\n(d) La misma: \\(1{,}2\\cdot9{,}81\\cdot0{,}80-21{,}2=-11{,}8\\,\\mathrm{J}\\). El valor de \\(U_g\\) depende del cero elegido, pero su variación no.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_g_003",
       "number": 29,
-      "version": 1,
-      "title": "Caída desde 20 m, sin aire",
+      "version": 2,
+      "title": "Caída desde una torre",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía potencial gravitatoria",
       "family": "g",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "rapidez",
-          "label": "Rapidez",
+          "id": "v1",
+          "label": "Rapidez a mitad de caída",
           "type": "numeric",
           "required": true,
-          "expected_value": 19.8,
+          "expected_value": 14.0071410359,
           "unit": "m/s",
-          "tolerance": 0.099,
+          "tolerance": 0.14,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v2",
+          "label": "Rapidez al llegar al suelo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 19.8090888231,
+          "unit": "m/s",
+          "tolerance": 0.198,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "masa",
+          "label": "La piedra del doble de masa llega",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "igual",
+              "label": "Con la misma rapidez"
+            },
+            {
+              "id": "doble",
+              "label": "Con el doble de rapidez"
+            },
+            {
+              "id": "raiz",
+              "label": "Con √2 veces más rapidez"
+            }
+          ],
+          "correct_option_id": "igual",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_g_003.svg",
-          "alt": "Torre y energía."
+          "alt": "Torre de 20 m con la piedra en tres posiciones: arriba en reposo, a mitad de altura y en el suelo."
         }
       ],
       "tags": [
@@ -197,31 +277,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía potencial gravitatoria: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar la conservación de la energía a una caída libre.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía potencial gravitatoria"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "El enunciado deduce la fórmula y los apartados solo cambian la altura.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia g"
+        "Usar la altura que queda en vez de la que ha bajado",
+        "Pensar que cae más rápido lo más pesado"
       ],
-      "parts_count": 1,
-      "statement_source": "Caída desde \\(20 m\\), sin aire. Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Rapidez.",
-      "solution_source": "Rapidez \\(19,8 m/s\\); barras inicial/final.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Se deja caer una piedra desde lo alto de una torre de \\(20\\,\\mathrm{m}\\). No hay resistencia del aire. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nSin rozamiento, la energía potencial que pierde se convierte en energía cinética: \\(mg\\,\\Delta h=\\tfrac12mv^2\\), donde \\(\\Delta h\\) es lo que ha bajado. La masa está en los dos lados y se simplifica, así que \\(v=\\sqrt{2g\\,\\Delta h}\\).\n\n(a) Calcula la rapidez cuando ha bajado \\(10\\,\\mathrm{m}\\).\n(b) Calcula la rapidez al llegar al suelo, tras bajar \\(20\\,\\mathrm{m}\\).\n(c) Una piedra con el doble de masa, ¿cómo llegaría al suelo?",
+      "solution_source": "(a) \\(v=\\sqrt{2\\cdot9{,}81\\cdot10}\\) \\(=14{,}0\\,\\mathrm{m/s}\\).\n(b) \\(v=\\sqrt{2\\cdot9{,}81\\cdot20}\\) \\(=19{,}8\\,\\mathrm{m/s}\\). A mitad de altura ya lleva más de la mitad de la rapidez final.\n(c) Con la misma rapidez: la masa se simplifica. Lo que se duplica es su energía.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_g_004",
       "number": 30,
-      "version": 1,
-      "title": "Rampa sin rozamiento con desnivel 3 m",
+      "version": 2,
+      "title": "Dos toboganes de la misma altura",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
@@ -229,27 +308,49 @@
       "family": "g",
       "subtype": "multi_step",
       "difficulty": 2,
-      "estimated_minutes": 9,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "rapidez_final",
-          "label": "Rapidez final",
+          "id": "v",
+          "label": "Rapidez al final del recto",
           "type": "numeric",
           "required": true,
-          "expected_value": 7.67,
+          "expected_value": 7.9284298572,
           "unit": "m/s",
-          "tolerance": 0.03835,
+          "tolerance": 0.0793,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "curvo",
+          "label": "Rapidez al final del curvo",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "igual",
+              "label": "La misma"
+            },
+            {
+              "id": "mayor",
+              "label": "Mayor, porque recorre más distancia"
+            },
+            {
+              "id": "menor",
+              "label": "Menor, porque recorre más distancia"
+            }
+          ],
+          "correct_option_id": "igual",
+          "part": "b"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_g_004.svg",
-          "alt": "Dos rampas."
+          "alt": "Dos toboganes con 3 m de desnivel, uno recto y otro curvo, con la misma velocidad de salida de 2 m/s."
         }
       ],
       "tags": [
@@ -262,59 +363,92 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía potencial gravitatoria: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar la conservación de la energía con velocidad inicial.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía potencial gravitatoria"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Balance de energía de un paso con velocidad inicial y una pregunta sobre el camino.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia g"
+        "Sumar 2 m/s a la rapidez de una caída desde el reposo",
+        "Pensar que el camino más largo da más rapidez"
       ],
-      "parts_count": 1,
-      "statement_source": "Rampa sin rozamiento con desnivel \\(3 m\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Rapidez final.",
-      "solution_source": "Rapidez final \\(7,67 m/s\\), independiente de forma.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 2,
+      "statement_source": "En un parque acuático hay dos toboganes sin rozamiento con el mismo desnivel, \\(3\\,\\mathrm{m}\\). Uno es recto y el otro es curvo y más largo. Dos niños salen de arriba con una velocidad de \\(2\\,\\mathrm{m/s}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la rapidez al final del tobogán recto.\n(b) ¿Cómo es la rapidez al final del tobogán curvo?",
+      "solution_source": "(a) \\(\\tfrac12mv_i^2+mgh=\\tfrac12mv_f^2\\), luego \\(v_f=\\sqrt{v_i^2+2gh}\\) \\(=\\sqrt{2^2+2\\cdot9{,}81\\cdot3}\\) \\(=7{,}93\\,\\mathrm{m/s}\\).\n(b) La misma: la normal no hace trabajo y el del peso solo depende del desnivel. Lo que cambia es el tiempo de bajada.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_g_005",
       "number": 31,
-      "version": 1,
-      "title": "Lanzamiento vertical",
+      "version": 2,
+      "title": "Una pelota hacia arriba",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía potencial gravitatoria",
       "family": "g",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 2,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "altura_adicional",
-          "label": "Altura adicional",
+          "id": "h",
+          "label": "Altura máxima",
           "type": "numeric",
           "required": true,
-          "expected_value": 9.99,
+          "expected_value": 9.9898063201,
           "unit": "m",
-          "tolerance": 0.04995,
+          "tolerance": 0.0999,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez a 5 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.8944428848,
+          "unit": "m/s",
+          "tolerance": 0.0989,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "sentido",
+          "label": "El balance de energía",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "sube",
+              "label": "Indica que sube"
+            },
+            {
+              "id": "baja",
+              "label": "Indica que baja"
+            },
+            {
+              "id": "no",
+              "label": "No distingue los dos casos"
+            }
+          ],
+          "correct_option_id": "no",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_g_005.svg",
-          "alt": "Estados salida/cima."
+          "alt": "Lanzamiento vertical a 14 m/s con las alturas h = 0, 5 m y la máxima; a 5 m hay una flecha hacia arriba y otra hacia abajo."
         }
       ],
       "tags": [
@@ -327,124 +461,92 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía potencial gravitatoria: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Hallar alturas y rapideces en un lanzamiento vertical con energía.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía potencial gravitatoria"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Dos balances de energía y la interpretación del signo de la velocidad.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia g"
+        "Usar la rapidez inicial a 5 m",
+        "Creer que la energía da el sentido del movimiento"
       ],
-      "parts_count": 1,
-      "statement_source": "Lanzamiento vertical \\(v_0=14 m/s\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Altura adicional.",
-      "solution_source": "Altura adicional \\(9,99 m\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_g_006",
-      "number": 32,
-      "version": 1,
-      "title": "Montaña rusa",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Energía potencial gravitatoria",
-      "family": "g",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "rapidez",
-          "label": "Rapidez",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 17.2,
-          "unit": "m/s",
-          "tolerance": 0.086,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_g_006.svg",
-          "alt": "Perfil con niveles."
-        }
-      ],
-      "tags": [
-        "t5",
-        "g",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Energía potencial gravitatoria: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Energía potencial gravitatoria"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia g"
-      ],
-      "parts_count": 1,
-      "statement_source": "Montaña rusa: alturas \\(20\\to 5 m\\), parte del reposo. Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Rapidez.",
-      "solution_source": "\\(v=17,2 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Se lanza una pelota verticalmente hacia arriba a \\(14\\,\\mathrm{m/s}\\). No hay resistencia del aire. Toma \\(h=0\\) en el punto de salida y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la altura máxima.\n(b) Calcula la rapidez de la pelota cuando está a \\(5\\,\\mathrm{m}\\) de altura.\n(c) ¿El balance de energía permite saber si en ese momento la pelota sube o baja?",
+      "solution_source": "(a) En lo más alto \\(v=0\\): \\(\\tfrac12mv_0^2=mgh\\), luego \\(h=\\dfrac{14^2}{2\\cdot9{,}81}\\) \\(=9{,}99\\,\\mathrm{m}\\).\n(b) \\(v=\\sqrt{v_0^2-2gh}\\) \\(=\\sqrt{196-98{,}1}\\) \\(=9{,}89\\,\\mathrm{m/s}\\).\n(c) No. La energía da la rapidez, y la pelota pasa por \\(5\\,\\mathrm{m}\\) dos veces con la misma: a \\(+9{,}89\\,\\mathrm{m/s}\\) al subir y a \\(-9{,}89\\,\\mathrm{m/s}\\) al bajar.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_g_007",
-      "number": 33,
-      "version": 1,
-      "title": "Velocidad mínima para superar colina de 8 m",
+      "number": 32,
+      "version": 2,
+      "title": "Superar la colina",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía potencial gravitatoria",
       "family": "g",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 2,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "v_min",
-          "label": "v min",
+          "id": "vmin",
+          "label": "Rapidez mínima",
           "type": "numeric",
           "required": true,
-          "expected_value": 12.5,
+          "expected_value": 12.5283678107,
           "unit": "m/s",
-          "tolerance": 0.0625,
+          "tolerance": 0.125,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "h",
+          "label": "Altura que alcanza a 11 m/s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.1671763507,
+          "unit": "m",
+          "tolerance": 0.0617,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "despues",
+          "label": "Después, la vagoneta",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "vuelve",
+              "label": "Vuelve hacia atrás y sale a 11 m/s"
+            },
+            {
+              "id": "pasa",
+              "label": "Pasa al otro lado de la colina"
+            },
+            {
+              "id": "queda",
+              "label": "Se queda parada en ese punto"
+            }
+          ],
+          "correct_option_id": "vuelve",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_g_007.svg",
-          "alt": "Perfil y punto de retorno."
+          "alt": "Vía horizontal que sube a una colina de 8 m, con la vagoneta al pie y su velocidad por determinar."
         }
       ],
       "tags": [
@@ -457,31 +559,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía potencial gravitatoria: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Interpretar la energía como condición para superar un obstáculo.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía potencial gravitatoria"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Un balance, su inverso y una conclusión física.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia g"
+        "Pensar que se queda parada en la cuesta",
+        "Comparar velocidades sin pasar por la altura"
       ],
-      "parts_count": 1,
-      "statement_source": "Velocidad mínima para superar colina de \\(8 m\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: v min.",
-      "solution_source": "\\(v_min=12,5 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Una vagoneta sin motor llega por una vía horizontal al pie de una colina de \\(8\\,\\mathrm{m}\\) de altura. No hay rozamiento. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la rapidez mínima con la que debe llegar para alcanzar la cima.\n(b) Si llega a \\(11\\,\\mathrm{m/s}\\), ¿hasta qué altura sube?\n(c) ¿Qué hace después de alcanzar esa altura?",
+      "solution_source": "(a) En el caso límite llega a la cima con \\(v=0\\): \\(v_{\\min}=\\sqrt{2gh}\\) \\(=\\sqrt{2\\cdot9{,}81\\cdot8}\\) \\(=12{,}5\\,\\mathrm{m/s}\\).\n(b) \\(h=\\dfrac{v^2}{2g}\\) \\(=\\dfrac{121}{19{,}62}\\) \\(=6{,}17\\,\\mathrm{m}\\), menos que la colina.\n(c) Se para un instante, y como está en una cuesta, retrocede. Al volver al pie tiene la misma energía cinética y, por tanto, \\(11\\,\\mathrm{m/s}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
-      "id": "t5_g_008",
-      "number": 34,
-      "version": 1,
-      "title": "Elegir gráfico U_g(h) para varios ceros",
+      "id": "t5_g_006",
+      "number": 33,
+      "version": 2,
+      "title": "La montaña rusa",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
@@ -489,37 +590,161 @@
       "family": "g",
       "subtype": "multi_step",
       "difficulty": 3,
-      "estimated_minutes": 11,
+      "estimated_minutes": 14,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "concepto_1",
-          "label": "Conclusión",
+          "id": "vb",
+          "label": "Rapidez en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 17.1551741466,
+          "unit": "m/s",
+          "tolerance": 0.172,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "vc",
+          "label": "Rapidez en C",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12.5283678107,
+          "unit": "m/s",
+          "tolerance": 0.125,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "n",
+          "label": "Fuerza de la vía en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 11772,
+          "unit": "N",
+          "tolerance": 118.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "cima",
+          "label": "Una cima de 22 m",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "se_conserva",
-              "label": "Se conserva"
+              "id": "si",
+              "label": "Sí, porque en C todavía se mueve"
             },
             {
-              "id": "aumenta_necesariamente",
-              "label": "Aumenta necesariamente"
+              "id": "depende",
+              "label": "Depende de la masa"
             },
             {
-              "id": "disminuye_necesariamente",
-              "label": "Disminuye necesariamente"
+              "id": "no",
+              "label": "No, porque es más alta que A"
             }
           ],
-          "correct_option_id": "se_conserva",
+          "correct_option_id": "no",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_g_006.svg",
+          "alt": "Perfil de una montaña rusa: A a 20 m, B a 5 m en el fondo de un arco de 15 m de radio y C a 12 m."
+        }
+      ],
+      "tags": [
+        "t5",
+        "g",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar la conservación de la energía con la dinámica circular.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Energía potencial gravitatoria"
+      ],
+      "difficulty_reason": "Es la estructura de un problema de PAU: energía, normal en el punto más bajo y una conclusión.",
+      "common_mistakes": [
+        "Escribir N = mg en el fondo de la curva",
+        "Usar la altura de B en vez del desnivel A–B"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una vagoneta de \\(400\\,\\mathrm{kg}\\) sale del reposo en el punto A, a \\(20\\,\\mathrm{m}\\) de altura. Baja al punto B, a \\(5\\,\\mathrm{m}\\), y sube al punto C, a \\(12\\,\\mathrm{m}\\). El rozamiento es despreciable. En B la vía es un arco de circunferencia de \\(15\\,\\mathrm{m}\\) de radio. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la rapidez de la vagoneta en B y en C.\n(b) Calcula la fuerza que hace la vía sobre la vagoneta en B, el punto más bajo del arco.\n(c) ¿Podría superar después de C una cima de \\(22\\,\\mathrm{m}\\) sin motor?",
+      "solution_source": "(a) \\(v=\\sqrt{2g(h_A-h)}\\). \\(v_B=\\sqrt{2\\cdot9{,}81\\cdot15}\\) \\(=17{,}2\\,\\mathrm{m/s}\\) y \\(v_C=\\sqrt{2\\cdot9{,}81\\cdot8}\\) \\(=12{,}5\\,\\mathrm{m/s}\\).\n(b) En B la resultante apunta al centro, hacia arriba: \\(N-mg=\\dfrac{mv_B^2}{R}\\). \\(N=400\\left(9{,}81+\\dfrac{294{,}3}{15}\\right)\\) \\(=11\\,800\\,\\mathrm{N}\\), tres veces el peso.\n(c) No. Salió del reposo a \\(20\\,\\mathrm{m}\\): su energía mecánica no alcanza para estar a \\(22\\,\\mathrm{m}\\), ni siquiera parada.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_g_008",
+      "number": 34,
+      "version": 2,
+      "title": "Caer en otro planeta",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Energía potencial gravitatoria",
+      "family": "g",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 12,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "g",
+          "label": "Gravedad del planeta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15,
+          "unit": "m/s²",
+          "tolerance": 0.15,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "part": "a"
+        },
+        {
+          "id": "h0",
+          "label": "Altura del cero",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "m",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez en h = 0",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10.9544511501,
+          "unit": "m/s",
+          "tolerance": 0.11,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_g_008.svg",
-          "alt": "Tres rectas paralelas."
+          "alt": "Gráfica de la energía potencial frente a la altura: recta de −60 J en h = 0 a 60 J en h = 4 m."
         }
       ],
       "tags": [
@@ -532,31 +757,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía potencial gravitatoria: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Obtener información física de la pendiente y el corte de una gráfica U(h).",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía potencial gravitatoria"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "La PAU de septiembre de 2004 usa una gráfica parecida; aquí se añade una caída.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia g"
+        "Tomar la pendiente directamente como g",
+        "Pensar que una energía potencial negativa es imposible"
       ],
-      "parts_count": 1,
-      "statement_source": "Elegir gráfico \\(U_g(h)\\) para varios ceros.\n\n(a) Selecciona: Conclusión.",
-      "solution_source": "Pendiente \\(mg\\); opciones equivalentes por constante.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Una sonda mide la energía potencial gravitatoria de un objeto de \\(2\\,\\mathrm{kg}\\) cerca de la superficie de un planeta sin atmósfera. La gráfica \\(U_g(h)\\) es una recta que pasa por \\((0;\\,-60\\,\\mathrm{J})\\) y por \\((4\\,\\mathrm{m};\\,60\\,\\mathrm{J})\\).\n\n(a) Calcula la gravedad del planeta a partir de la pendiente.\n(b) ¿A qué altura se ha puesto el cero de energía potencial?\n(c) El objeto se suelta desde el reposo a \\(4\\,\\mathrm{m}\\). Calcula la rapidez con que llega a \\(h=0\\).",
+      "solution_source": "(a) \\(U_g=mgh+C\\), así que la pendiente es \\(mg\\): \\(mg=\\dfrac{60-(-60)}{4}\\) \\(=30\\,\\mathrm{N}\\) y \\(g=\\dfrac{30}{2}\\) \\(=15\\,\\mathrm{m/s^2}\\).\n(b) La recta corta el eje en \\(h=2\\,\\mathrm{m}\\).\n(c) Pierde \\(120\\,\\mathrm{J}\\) de energía potencial, que pasan a cinética: \\(120=\\tfrac12\\cdot2\\,v^2\\) y \\(v=11{,}0\\,\\mathrm{m/s}\\). Que \\(U_g\\) sea negativa en el suelo no cambia nada: solo cuenta la diferencia.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_g_009",
       "number": 35,
-      "version": 1,
-      "title": "Plano inclinado",
+      "version": 2,
+      "title": "Ida y vuelta por una rampa",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
@@ -564,37 +788,51 @@
       "family": "g",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 13,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
+          "id": "d",
+          "label": "Distancia recorrida al subir",
+          "type": "numeric",
           "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Función U(s)=mg s sinθ+C"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
+          "expected_value": 2.7255622956,
+          "unit": "m",
+          "tolerance": 0.0273,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez al volver",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.180374653,
+          "unit": "m/s",
+          "tolerance": 0.0418,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "perd",
+          "label": "Energía cinética perdida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 51.4568548895,
+          "unit": "%",
+          "tolerance": 0.515,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_g_009.svg",
-          "alt": "Geometría de rampa."
+          "alt": "Rampa de 30° con el bloque lanzado hacia arriba a 6 m/s y su posición más alta, a una distancia d por determinar."
         }
       ],
       "tags": [
@@ -607,31 +845,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía potencial gravitatoria: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Hacer el balance de un recorrido de ida y vuelta con rozamiento.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía potencial gravitatoria"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Un paso más que la PAU: hay que encadenar dos balances en los que el rozamiento cambia de sentido.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia g"
+        "Suponer que vuelve con la misma rapidez",
+        "Dejar el rozamiento en el mismo sentido al bajar"
       ],
-      "parts_count": 1,
-      "statement_source": "Plano inclinado: relacionar recorrido \\(s\\) y altura \\(s sinθ\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Función \\(U(s)=mg s sinθ+C\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Se lanza un bloque hacia arriba por una rampa de \\(30^\\circ\\) con una rapidez de \\(6\\,\\mathrm{m/s}\\). El coeficiente de rozamiento es \\(\\mu=0{,}2\\) y la rampa es lo bastante larga. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la distancia que recorre sobre la rampa hasta pararse.\n(b) Justifica que después baja y calcula la rapidez con que vuelve al punto de partida.\n(c) ¿Qué porcentaje de la energía cinética inicial se ha perdido en la ida y la vuelta?",
+      "solution_source": "(a) Al subir, el peso y el rozamiento frenan: \\(\\tfrac12mv_0^2=mgd\\sin30^\\circ\\) \\(+\\,\\mu mgd\\cos30^\\circ\\). La masa se simplifica: \\(d=\\dfrac{6^2}{2\\cdot9{,}81\\,(0{,}5+0{,}2\\cdot0{,}866)}\\) \\(=2{,}73\\,\\mathrm{m}\\).\n(b) Baja porque \\(\\tan30^\\circ=0{,}577\\gt0{,}2\\). Al bajar, el rozamiento va hacia arriba: \\(\\tfrac12mv^2=mgd\\sin30^\\circ\\) \\(-\\,\\mu mgd\\cos30^\\circ\\), \\(v=\\sqrt{2\\cdot9{,}81\\cdot2{,}726\\,(0{,}5-0{,}173)}\\) \\(=4{,}18\\,\\mathrm{m/s}\\).\n(c) \\(1-\\left(\\dfrac{4{,}18}{6}\\right)^2=0{,}515\\), un \\(51{,}5\\,\\mathrm{\\%}\\). El rozamiento trabaja en contra tanto al subir como al bajar.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_g_010",
       "number": 36,
-      "version": 1,
-      "title": "Auditar afirmación “la energía potencial pertenece al objeto”",
+      "version": 2,
+      "title": "Dos masas y una polea",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
@@ -639,37 +876,63 @@
       "family": "g",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 13,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
+          "id": "v",
+          "label": "Rapidez de los bloques",
+          "type": "numeric",
           "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Selección: pertenece al sistema de interacción; ΔU numérico"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
+          "expected_value": 2.4261079943,
+          "unit": "m/s",
+          "tolerance": 0.0243,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "part": "a"
+        },
+        {
+          "id": "w2",
+          "label": "Trabajo de la cuerda sobre el de 2 kg",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 35.316,
+          "unit": "J",
+          "tolerance": 0.353,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "w3",
+          "label": "Trabajo de la cuerda sobre el de 3 kg",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -35.316,
+          "unit": "J",
+          "tolerance": 0.353,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "t",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 23.544,
+          "unit": "N",
+          "tolerance": 0.235,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_g_010.svg",
-          "alt": "Fronteras objeto/Tierra."
+          "alt": "Polea con dos bloques colgados, de 3 kg y 2 kg; el de 3 kg baja 1,5 m. Una línea discontinua rodea el sistema."
         }
       ],
       "tags": [
@@ -682,24 +945,23 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía potencial gravitatoria: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Elegir el sistema adecuado y comparar los trabajos internos.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía potencial gravitatoria"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Hay que pasar del sistema completo a cada bloque, algo que la PAU no suele pedir con energía.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia g"
+        "Conservar la energía de un solo bloque",
+        "Tomar la tensión igual a uno de los pesos"
       ],
-      "parts_count": 1,
-      "statement_source": "Auditar afirmación “la energía potencial pertenece al objeto”.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección: pertenece al sistema de interacción; \\(\\Delta U\\) numérico.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Dos bloques de \\(3\\,\\mathrm{kg}\\) y \\(2\\,\\mathrm{kg}\\) cuelgan de los extremos de una cuerda que pasa por una polea. La cuerda y la polea tienen masa despreciable y no hay rozamiento. Se sueltan desde el reposo y el de \\(3\\,\\mathrm{kg}\\) baja \\(1{,}5\\,\\mathrm{m}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nCada bloque por separado gana o pierde energía por culpa de la cuerda. El sistema formado por los dos bloques y la Tierra, no.\n\n(a) Aplica la conservación de la energía al sistema y calcula la rapidez de los bloques.\n(b) Calcula el trabajo de la cuerda sobre el bloque de \\(2\\,\\mathrm{kg}\\) y sobre el de \\(3\\,\\mathrm{kg}\\).\n(c) Calcula la tensión de la cuerda.",
+      "solution_source": "(a) \\(m_1gh-m_2gh=\\tfrac12(m_1+m_2)v^2\\), luego \\(v=\\sqrt{\\dfrac{2\\cdot9{,}81\\cdot1{,}5\\,(3-2)}{5}}\\) \\(=2{,}43\\,\\mathrm{m/s}\\).\n(b) Para el de \\(2\\,\\mathrm{kg}\\), \\(W_T=\\Delta K+\\Delta U_g\\) \\(=\\tfrac12\\cdot2\\cdot5{,}886+2\\cdot9{,}81\\cdot1{,}5\\) \\(=35{,}3\\,\\mathrm{J}\\). Para el de \\(3\\,\\mathrm{kg}\\), \\(W_T=\\tfrac12\\cdot3\\cdot5{,}886-3\\cdot9{,}81\\cdot1{,}5\\) \\(=-35{,}3\\,\\mathrm{J}\\).\n(c) \\(T=\\dfrac{35{,}3}{1{,}5}\\) \\(=23{,}5\\,\\mathrm{N}\\). Está entre los dos pesos, \\(19{,}6\\,\\mathrm{N}\\) y \\(29{,}4\\,\\mathrm{N}\\). Los dos trabajos se anulan, y por eso la energía del sistema se conserva.",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]

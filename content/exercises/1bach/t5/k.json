@@ -3,36 +3,60 @@
     {
       "id": "t5_k_001",
       "number": 15,
-      "version": 1,
-      "title": "Rapidez 3 m/s",
+      "version": 2,
+      "title": "La energía de una bola",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía cinética y potencia",
       "family": "k",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 5,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "energia_cinetica",
-          "label": "Energía cinética",
+          "id": "v2",
+          "label": "Valor de \\(v^2\\)",
           "type": "numeric",
           "required": true,
-          "expected_value": 9.0,
-          "unit": "J",
-          "tolerance": 0.045,
+          "expected_value": 9,
+          "unit": "m²/s²",
+          "tolerance": 0.09,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "k1",
+          "label": "Energía cinética hacia la derecha",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9,
+          "unit": "J",
+          "tolerance": 0.09,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "k2",
+          "label": "Energía cinética hacia la izquierda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9,
+          "unit": "J",
+          "tolerance": 0.09,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_k_001.svg",
-          "alt": "Barra de energía cinética."
+          "alt": "Bola de 2 kg con una flecha de velocidad de 3 m/s a la derecha y la misma bola con 3 m/s a la izquierda."
         }
       ],
       "tags": [
@@ -45,59 +69,94 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía cinética y potencia: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Calcular la energía cinética y ver que no depende del sentido.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía cinética y potencia"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Una sustitución guiada paso a paso.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia k"
+        "Olvidar elevar la velocidad al cuadrado",
+        "Poner energía cinética negativa al ir hacia la izquierda"
       ],
-      "parts_count": 1,
-      "statement_source": "\\(m=2 kg\\), rapidez \\(3 m/s\\).\n\n(a) Calcula: Energía cinética.",
-      "solution_source": "\\(K=9 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Una bola de \\(2\\,\\mathrm{kg}\\) rueda por una pista. Su energía cinética es \\(K=\\tfrac12mv^2\\), con la masa en kilogramos y la velocidad en metros por segundo.\n\n(a) Calcula primero \\(v^2\\) si la bola va a \\(3\\,\\mathrm{m/s}\\) hacia la derecha.\n(b) Calcula ahora su energía cinética.\n(c) La bola rebota y vuelve a \\(3\\,\\mathrm{m/s}\\) hacia la izquierda. ¿Cuánto vale su energía cinética? Recuerda que la velocidad está al cuadrado.",
+      "solution_source": "(a) \\(v^2=3^2\\) \\(=9\\,\\mathrm{m^2/s^2}\\).\n(b) \\(K=\\tfrac12\\cdot2\\cdot9\\) \\(=9\\,\\mathrm{J}\\).\n(c) \\(v^2=(-3)^2\\) \\(=9\\,\\mathrm{m^2/s^2}\\), así que \\(K=9\\,\\mathrm{J}\\) otra vez. La energía cinética no tiene dirección ni puede ser negativa.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_k_002",
       "number": 16,
-      "version": 1,
-      "title": "Duplicar rapidez con masa fija",
+      "version": 2,
+      "title": "El ciclista que dobla su velocidad",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía cinética y potencia",
       "family": "k",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 7,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "k_2_k_1",
-          "label": "K 2/K 1",
+          "id": "k1",
+          "label": "Energía cinética a 5 m/s",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.0,
-          "unit": "",
-          "tolerance": 0.02,
+          "expected_value": 1000,
+          "unit": "J",
+          "tolerance": 10.0,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "k2",
+          "label": "Energía cinética a 10 m/s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4000,
+          "unit": "J",
+          "tolerance": 40.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "razon",
+          "label": "Energía final entre inicial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "w",
+          "label": "Trabajo total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3000,
+          "unit": "J",
+          "tolerance": 30.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_k_002.svg",
-          "alt": "Barras comparativas."
+          "alt": "Ciclista a 5 m/s y a 10 m/s, con la flecha de velocidad el doble de larga en el segundo caso."
         }
       ],
       "tags": [
@@ -110,59 +169,82 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía cinética y potencia: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Ver que la energía cinética crece con el cuadrado de la velocidad.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía cinética y potencia"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Cada apartado es una operación y la comparación viene explicada.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia k"
+        "Pensar que al doblar la velocidad se dobla la energía",
+        "Calcular el trabajo con la diferencia de velocidades al cuadrado sin la masa"
       ],
-      "parts_count": 1,
-      "statement_source": "Duplicar rapidez con masa fija.\n\n(a) Calcula: K 2/K 1.",
-      "solution_source": "Razón \\(K_2/K_1=4\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Una ciclista y su bici suman \\(80\\,\\mathrm{kg}\\). Pasa de \\(5\\,\\mathrm{m/s}\\) a \\(10\\,\\mathrm{m/s}\\) en un tramo llano.\n\n(a) Calcula su energía cinética a \\(5\\,\\mathrm{m/s}\\) con \\(K=\\tfrac12mv^2\\).\n(b) Calcula su energía cinética a \\(10\\,\\mathrm{m/s}\\).\n(c) Divide la segunda entre la primera. La velocidad se ha multiplicado por 2; ¿por cuánto se ha multiplicado la energía?\n(d) Resta las dos energías: es el trabajo total que ha hecho falta.",
+      "solution_source": "(a) \\(K_1=\\tfrac12\\cdot80\\cdot5^2\\) \\(=1000\\,\\mathrm{J}\\).\n(b) \\(K_2=\\tfrac12\\cdot80\\cdot10^2\\) \\(=4000\\,\\mathrm{J}\\).\n(c) \\(K_2/K_1=4\\). La energía va con el cuadrado de la velocidad: \\(2^2=4\\).\n(d) \\(W_{\\mathrm{total}}=K_2-K_1\\) \\(=3000\\,\\mathrm{J}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_k_003",
       "number": 17,
-      "version": 1,
-      "title": "Trabajo neto 50 J desde reposo",
+      "version": 2,
+      "title": "Dos empujones iguales",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía cinética y potencia",
       "family": "k",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 7,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "rapidez",
-          "label": "Rapidez",
+          "id": "v1",
+          "label": "Velocidad tras el primer empujón",
           "type": "numeric",
           "required": true,
-          "expected_value": 5.0,
+          "expected_value": 5,
           "unit": "m/s",
-          "tolerance": 0.025,
+          "tolerance": 0.05,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "k2",
+          "label": "Energía cinética tras el segundo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 100,
+          "unit": "J",
+          "tolerance": 1.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v2",
+          "label": "Velocidad tras el segundo empujón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.0710678119,
+          "unit": "m/s",
+          "tolerance": 0.0707,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_k_003.svg",
-          "alt": "Flujo trabajo→cinética."
+          "alt": "Tres posiciones de un carrito de 4 kg: en reposo, tras un primer empujón de 50 J y tras un segundo de 50 J."
         }
       ],
       "tags": [
@@ -175,264 +257,104 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía cinética y potencia: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar el teorema de la energía cinética en dos etapas.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía cinética y potencia"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "El primer apartado da la ecuación ya planteada.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia k"
+        "Sumar las velocidades de los dos empujones",
+        "Olvidar la raíz cuadrada"
       ],
-      "parts_count": 1,
-      "statement_source": "Trabajo neto \\(50 J\\) desde reposo, \\(m=4 kg\\).\n\n(a) Calcula: Rapidez.",
-      "solution_source": "\\(v=5 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_k_004",
-      "number": 18,
-      "version": 1,
-      "title": "Problema estructurado",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Energía cinética y potencia",
-      "family": "k",
-      "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "trabajo_neto",
-          "label": "Trabajo neto",
-          "type": "numeric",
-          "required": true,
-          "expected_value": -150.0,
-          "unit": "kJ",
-          "tolerance": 0.75,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_k_004.svg",
-          "alt": "Estados y barras K."
-        }
-      ],
-      "tags": [
-        "t5",
-        "k",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Energía cinética y potencia: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Energía cinética y potencia"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia k"
-      ],
-      "parts_count": 1,
-      "statement_source": "\\(m=1000 kg\\), \\(v_i=20\\), \\(v_f=10 m/s\\).\n\n(a) Calcula: Trabajo neto.",
-      "solution_source": "Trabajo neto \\(-150 kJ\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_k_005",
-      "number": 19,
-      "version": 1,
-      "title": "Frenada con fuerza constante 6000 N del coche anterior",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Energía cinética y potencia",
-      "family": "k",
-      "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "distancia",
-          "label": "Distancia",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 25.0,
-          "unit": "m",
-          "tolerance": 0.125,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_k_005.svg",
-          "alt": "Trayectoria de frenada."
-        }
-      ],
-      "tags": [
-        "t5",
-        "k",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Energía cinética y potencia: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Energía cinética y potencia"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia k"
-      ],
-      "parts_count": 1,
-      "statement_source": "Frenada con fuerza constante \\(6000 N\\) del coche anterior.\n\n(a) Calcula: Distancia.",
-      "solution_source": "Distancia \\(25 m\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_k_006",
-      "number": 20,
-      "version": 1,
-      "title": "Fuerza neta variable dada por F-x",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Energía cinética y potencia",
-      "family": "k",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Trabajo por área y rapidez final"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_k_006.svg",
-          "alt": "Gráfica más estados."
-        }
-      ],
-      "tags": [
-        "t5",
-        "k",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Energía cinética y potencia: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Energía cinética y potencia"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia k"
-      ],
-      "parts_count": 1,
-      "statement_source": "Fuerza neta variable dada por \\(F-x\\); partir con \\(v_0=2\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Trabajo por área y rapidez final.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un carrito de \\(4\\,\\mathrm{kg}\\) está en reposo en un carril sin rozamiento. Recibe un empujón que hace un trabajo de \\(50\\,\\mathrm{J}\\) y, más adelante, otro igual de \\(50\\,\\mathrm{J}\\).\n\nEl trabajo total cambia la energía cinética: \\(W_{\\mathrm{total}}=\\Delta K\\).\n\n(a) Parte del reposo, así que tras el primer empujón \\(K=50\\,\\mathrm{J}\\). Despeja la velocidad de \\(50=\\tfrac12\\cdot4\\,v^2\\).\n(b) Tras el segundo empujón, ¿cuánta energía cinética tiene?\n(c) Calcula la velocidad que tiene entonces.",
+      "solution_source": "(a) \\(v^2=\\dfrac{2\\cdot50}{4}\\) \\(=25\\), luego \\(v=5\\,\\mathrm{m/s}\\).\n(b) \\(K=50+50\\) \\(=100\\,\\mathrm{J}\\).\n(c) \\(v=\\sqrt{\\dfrac{2\\cdot100}{4}}\\) \\(=\\sqrt{50}\\) \\(=7{,}07\\,\\mathrm{m/s}\\). No llega a \\(10\\,\\mathrm{m/s}\\): se suman las energías, no las velocidades.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_k_007",
-      "number": 21,
-      "version": 1,
-      "title": "Máquina hace 12 kJ en 8 s",
+      "number": 18,
+      "version": 2,
+      "title": "Potencia de una máquina",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía cinética y potencia",
       "family": "k",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 1,
+      "estimated_minutes": 7,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "potencia_media",
+          "id": "w",
+          "label": "Trabajo en julios",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12000,
+          "unit": "J",
+          "tolerance": 120.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "p",
           "label": "Potencia media",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.5,
-          "unit": "kW",
-          "tolerance": 0.01,
+          "expected_value": 1500,
+          "unit": "W",
+          "tolerance": 15.0,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "e",
+          "label": "Energía en una hora",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5,
+          "unit": "kWh",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "mag",
+          "label": "El kilovatio hora mide",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "e",
+              "label": "Energía"
+            },
+            {
+              "id": "p",
+              "label": "Potencia"
+            },
+            {
+              "id": "t",
+              "label": "Tiempo"
+            }
+          ],
+          "correct_option_id": "e",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_k_007.svg",
-          "alt": "Línea temporal."
+          "alt": "Máquina con una flecha de energía de 12 kJ y un cronómetro que marca 8 s."
         }
       ],
       "tags": [
@@ -445,59 +367,82 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía cinética y potencia: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Calcular una potencia media y distinguir kW de kWh.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía cinética y potencia"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Conversión y división guiadas.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia k"
+        "Confundir kilovatio con kilovatio hora",
+        "Dividir sin pasar los kilojulios a julios"
       ],
-      "parts_count": 1,
-      "statement_source": "Máquina hace \\(12 kJ\\) en \\(8 s\\).\n\n(a) Calcula: Potencia media.",
-      "solution_source": "Potencia media \\(1,5 kW\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Una máquina hace un trabajo de \\(12\\,\\mathrm{kJ}\\) en \\(8\\,\\mathrm{s}\\).\n\nLa potencia dice cuánta energía se transfiere cada segundo: \\(P=W/\\Delta t\\).\n\n(a) Pasa el trabajo a julios: \\(1\\,\\mathrm{kJ}\\) son \\(1000\\,\\mathrm{J}\\).\n(b) Divide entre el tiempo para obtener la potencia media en vatios.\n(c) Si la máquina trabaja una hora a esa potencia, ¿cuántos kilovatios hora transfiere? Multiplica la potencia en kilovatios por el tiempo en horas.\n(d) ¿Qué mide el kilovatio hora?",
+      "solution_source": "(a) \\(W=12\\cdot1000\\) \\(=12000\\,\\mathrm{J}\\).\n(b) \\(P=\\dfrac{12000}{8}\\) \\(=1500\\,\\mathrm{W}\\), es decir, \\(1{,}5\\,\\mathrm{kW}\\).\n(c) \\(E=1{,}5\\,\\mathrm{kW}\\)\\(\\cdot1\\,\\mathrm{h}\\) \\(=1{,}5\\,\\mathrm{kWh}\\).\n(d) Es una potencia multiplicada por un tiempo: mide energía. \\(1\\,\\mathrm{kWh}\\) equivale a \\(3{,}6\\,\\mathrm{MJ}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
-      "id": "t5_k_008",
-      "number": 22,
-      "version": 1,
-      "title": "Elevador 500 kg sube a 2 m/s constante",
+      "id": "t5_k_004",
+      "number": 19,
+      "version": 2,
+      "title": "Un coche que frena",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía cinética y potencia",
       "family": "k",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 2,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "potencia",
-          "label": "Potencia",
+          "id": "w",
+          "label": "Trabajo total",
           "type": "numeric",
           "required": true,
-          "expected_value": 9.81,
-          "unit": "kW",
-          "tolerance": 0.04905,
+          "expected_value": -150,
+          "unit": "kJ",
+          "tolerance": 1.5,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "f",
+          "label": "Módulo de la fuerza de frenado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6000,
+          "unit": "N",
+          "tolerance": 60.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "d",
+          "label": "Distancia hasta pararse",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.3333333333,
+          "unit": "m",
+          "tolerance": 0.0833,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t5/assets/t5_k_008.svg",
-          "alt": "Ascensor y flujo energético."
+          "path": "static/exercises/1bach/t5/assets/t5_k_004.svg",
+          "alt": "Coche en dos posiciones separadas 25 m: a 20 m/s al empezar a frenar y a 10 m/s después, con la fuerza de frenado hacia atrás."
         }
       ],
       "tags": [
@@ -510,59 +455,172 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía cinética y potencia: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Relacionar trabajo total, variación de energía cinética y fuerza de frenado.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía cinética y potencia"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Teorema de la energía cinética aplicado dos veces.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia k"
+        "Calcular la energía con la diferencia de velocidades al cuadrado (10²)",
+        "Poner positivo el trabajo de frenado"
       ],
-      "parts_count": 1,
-      "statement_source": "Elevador \\(500 kg\\) sube a \\(2 m/s\\) constante. Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Potencia.",
-      "solution_source": "Potencia \\(9,81 kW\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un coche de \\(1000\\,\\mathrm{kg}\\) circula por una recta horizontal a \\(20\\,\\mathrm{m/s}\\). El conductor frena y, tras recorrer \\(25\\,\\mathrm{m}\\), va a \\(10\\,\\mathrm{m/s}\\).\n\n(a) Calcula el trabajo total de las fuerzas que actúan sobre el coche durante la frenada.\n(b) Calcula la fuerza de frenado, si se supone constante.\n(c) Si mantiene la misma fuerza, ¿qué distancia más recorre hasta pararse?",
+      "solution_source": "(a) \\(W=\\Delta K\\) \\(=\\tfrac12\\cdot1000\\,(10^2-20^2)\\) \\(=-150\\,000\\,\\mathrm{J}\\) \\(=-150\\,\\mathrm{kJ}\\).\n(b) La fuerza se opone al movimiento: \\(-F\\cdot25=-150\\,000\\), luego \\(F=6000\\,\\mathrm{N}\\).\n(c) Quedan \\(K=\\tfrac12\\cdot1000\\cdot10^2\\) \\(=50\\,000\\,\\mathrm{J}\\). \\(d=\\dfrac{50\\,000}{6000}\\) \\(=8{,}33\\,\\mathrm{m}\\). Es la tercera parte de los primeros \\(25\\,\\mathrm{m}\\), aunque la velocidad baja lo mismo.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
-      "id": "t5_k_009",
-      "number": 23,
-      "version": 1,
-      "title": "Vehículo  a",
+      "id": "t5_k_005",
+      "number": 20,
+      "version": 2,
+      "title": "Distancia de frenado y velocidad",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía cinética y potencia",
       "family": "k",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 2,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "potencia_instantanea",
-          "label": "Potencia instantánea",
+          "id": "d1",
+          "label": "Distancia a 20 m/s",
           "type": "numeric",
           "required": true,
-          "expected_value": 12.0,
-          "unit": "kW",
+          "expected_value": 33.3333333333,
+          "unit": "m",
+          "tolerance": 0.333,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "d2",
+          "label": "Distancia a 40 m/s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 133.3333333333,
+          "unit": "m",
+          "tolerance": 1.33,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "comp",
+          "label": "La distancia de frenado",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "igual",
+              "label": "no cambia"
+            },
+            {
+              "id": "doble",
+              "label": "se multiplica por 2"
+            },
+            {
+              "id": "cuatro",
+              "label": "se multiplica por 4"
+            },
+            {
+              "id": "raiz",
+              "label": "se multiplica por √2"
+            }
+          ],
+          "correct_option_id": "cuatro",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_k_005.svg",
+          "alt": "Dos carreteras con un coche que frena con la misma fuerza, a 20 m/s y a 40 m/s; las distancias están por calcular."
+        }
+      ],
+      "tags": [
+        "t5",
+        "k",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir cómo depende la distancia de frenado de la velocidad.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Energía cinética y potencia"
+      ],
+      "difficulty_reason": "Dos aplicaciones del teorema y una conclusión sobre la proporcionalidad.",
+      "common_mistakes": [
+        "Suponer que la distancia es proporcional a la velocidad",
+        "Incluir una distancia de reacción que el enunciado no pide"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un coche de \\(1000\\,\\mathrm{kg}\\) frena con una fuerza constante de \\(6000\\,\\mathrm{N}\\) en una carretera horizontal. Se compara la distancia que necesita para pararse si circula a \\(20\\,\\mathrm{m/s}\\) y si circula a \\(40\\,\\mathrm{m/s}\\).\n\n(a) Calcula la distancia de frenado a \\(20\\,\\mathrm{m/s}\\).\n(b) Calcula la distancia de frenado a \\(40\\,\\mathrm{m/s}\\).\n(c) Al doblar la velocidad, la distancia de frenado…",
+      "solution_source": "Al pararse, \\(-Fd=0-\\tfrac12mv^2\\), luego \\(d=\\dfrac{mv^2}{2F}\\).\n\n(a) \\(d=\\dfrac{1000\\cdot20^2}{2\\cdot6000}\\) \\(=33{,}3\\,\\mathrm{m}\\).\n(b) \\(d=\\dfrac{1000\\cdot40^2}{2\\cdot6000}\\) \\(=133\\,\\mathrm{m}\\).\n(c) Se multiplica por 4, porque la distancia depende de \\(v^2\\). Aquí no se cuenta la distancia de reacción.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_k_006",
+      "number": 21,
+      "version": 2,
+      "title": "Fuerza variable con velocidad inicial",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Energía cinética y potencia",
+      "family": "k",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "w",
+          "label": "Trabajo de 0 a 5 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 32,
+          "unit": "J",
+          "tolerance": 0.32,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad en x = 5 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6,
+          "unit": "m/s",
           "tolerance": 0.06,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t5/assets/t5_k_009.svg",
-          "alt": "Vectores paralelos."
+          "path": "static/exercises/1bach/t5/assets/t5_k_006.svg",
+          "alt": "Gráfica fuerza–posición: recta de 0 a 8 N entre 0 y 2 m y 8 N constantes hasta 5 m."
         }
       ],
       "tags": [
@@ -575,59 +633,82 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía cinética y potencia: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Combinar el área F–x con una energía cinética inicial.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía cinética y potencia"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Área en dos tramos y energía inicial distinta de cero.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia k"
+        "Olvidar la energía cinética inicial",
+        "Sumar la velocidad inicial a la que se obtiene desde el reposo"
       ],
-      "parts_count": 1,
-      "statement_source": "Vehículo \\(F=800 N\\) a \\(v=15 m/s\\).\n\n(a) Calcula: Potencia instantánea.",
-      "solution_source": "Potencia instantánea \\(12 kW\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 2,
+      "statement_source": "Un carrito de \\(2\\,\\mathrm{kg}\\) pasa por \\(x=0\\) a \\(2\\,\\mathrm{m/s}\\) en el sentido positivo. La gráfica muestra la fuerza neta que recibe: crece en línea recta de \\(0\\) a \\(8\\,\\mathrm{N}\\) entre \\(0\\) y \\(2\\,\\mathrm{m}\\), y vale \\(8\\,\\mathrm{N}\\) hasta \\(x=5\\,\\mathrm{m}\\).\n\n(a) Calcula el trabajo de la fuerza entre \\(0\\) y \\(5\\,\\mathrm{m}\\).\n(b) Calcula la velocidad del carrito en \\(x=5\\,\\mathrm{m}\\).",
+      "solution_source": "(a) Área del triángulo más el rectángulo: \\(W=\\tfrac12\\cdot2\\cdot8+3\\cdot8\\) \\(=8+24\\) \\(=32\\,\\mathrm{J}\\).\n(b) \\(K_i=\\tfrac12\\cdot2\\cdot2^2\\) \\(=4\\,\\mathrm{J}\\) y \\(K_f=4+32\\) \\(=36\\,\\mathrm{J}\\). \\(36=\\tfrac12\\cdot2\\,v^2\\), luego \\(v=6\\,\\mathrm{m/s}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_k_010",
-      "number": 24,
-      "version": 1,
-      "title": "Fuerza a 60° respecto de v",
+      "number": 22,
+      "version": 2,
+      "title": "Remolcar una barca desde la orilla",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía cinética y potencia",
       "family": "k",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
+      "difficulty": 2,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
           "id": "p",
-          "label": "P",
+          "label": "Potencia del cabo a 60°",
           "type": "numeric",
           "required": true,
-          "expected_value": 200.0,
+          "expected_value": 200,
           "unit": "W",
-          "tolerance": 1.0,
+          "tolerance": 2.0,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "w",
+          "label": "Trabajo en 30 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6000,
+          "unit": "J",
+          "tolerance": 60.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "p0",
+          "label": "Potencia con el cabo paralelo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 400,
+          "unit": "W",
+          "tolerance": 4.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_k_010.svg",
-          "alt": "Ángulo fuerza-velocidad."
+          "alt": "Vista desde arriba de una barca en un canal, con la velocidad de 4 m/s paralela a la orilla y un cabo que tira con 100 N a 60°."
         }
       ],
       "tags": [
@@ -640,31 +721,218 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía cinética y potencia: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Calcular la potencia de una fuerza que no es paralela a la velocidad.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía cinética y potencia"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Producto escalar con la velocidad y paso de potencia a trabajo.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia k"
+        "Olvidar el coseno",
+        "Confundir potencia con trabajo"
       ],
-      "parts_count": 1,
-      "statement_source": "Fuerza a \\(60°\\) respecto de \\(v\\), \\(F=100\\), \\(v=4\\).\n\n(a) Calcula: P.",
-      "solution_source": "\\(P=200 W\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un caballo camina por la orilla de un canal y remolca una barca con un cabo. El cabo tira con \\(100\\,\\mathrm{N}\\) y forma \\(60^\\circ\\) con la velocidad de la barca, que es constante y vale \\(4\\,\\mathrm{m/s}\\).\n\n(a) Calcula la potencia que transmite el cabo a la barca.\n(b) Calcula el trabajo que hace el cabo en \\(30\\,\\mathrm{s}\\).\n(c) ¿Qué potencia transmitiría la misma fuerza si el cabo fuese paralelo a la velocidad?",
+      "solution_source": "(a) \\(P=\\vec F\\cdot\\vec v\\) \\(=Fv\\cos60^\\circ\\) \\(=100\\cdot4\\cdot0{,}5\\) \\(=200\\,\\mathrm{W}\\).\n(b) La potencia es constante: \\(W=P\\,\\Delta t\\) \\(=200\\cdot30\\) \\(=6000\\,\\mathrm{J}\\).\n(c) \\(P=100\\cdot4\\) \\(=400\\,\\mathrm{W}\\), el doble: a \\(60^\\circ\\) solo se aprovecha la mitad de la fuerza.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_k_008",
+      "number": 23,
+      "version": 2,
+      "title": "El motor de un ascensor",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Energía cinética y potencia",
+      "family": "k",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 12,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "pu",
+          "label": "Potencia útil",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.81,
+          "unit": "kW",
+          "tolerance": 0.0981,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "pe",
+          "label": "Potencia consumida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 13.08,
+          "unit": "kW",
+          "tolerance": 0.131,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "ee",
+          "label": "Energía consumida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 130.8,
+          "unit": "kJ",
+          "tolerance": 1.31,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "ep",
+          "label": "Energía perdida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 32.7,
+          "unit": "kJ",
+          "tolerance": 0.327,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_k_008.svg",
+          "alt": "Ascensor de 500 kg que sube a 2 m/s colgado de un cable; el motor de arriba tiene un rendimiento del 75 %."
+        }
+      ],
+      "tags": [
+        "t5",
+        "k",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Encadenar potencia útil, rendimiento y energía.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Energía cinética y potencia"
+      ],
+      "difficulty_reason": "Tres apartados encadenados con rendimiento, como en los problemas de PAU con motores.",
+      "common_mistakes": [
+        "Multiplicar por el rendimiento en vez de dividir",
+        "Olvidar que a velocidad constante la fuerza es igual al peso"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un ascensor de \\(500\\,\\mathrm{kg}\\) sube a velocidad constante de \\(2\\,\\mathrm{m/s}\\) durante \\(10\\,\\mathrm{s}\\). El motor tiene un rendimiento del \\(75\\,\\%\\): de cada \\(100\\,\\mathrm{J}\\) que consume, solo \\(75\\,\\mathrm{J}\\) llegan al ascensor. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la potencia útil, la que recibe el ascensor.\n(b) Calcula la potencia que consume el motor.\n(c) Calcula la energía que consume el motor durante la subida y la que se pierde.",
+      "solution_source": "(a) A velocidad constante, el cable tira con \\(F=mg\\) \\(=4905\\,\\mathrm{N}\\). \\(P_u=Fv\\) \\(=4905\\cdot2\\) \\(=9810\\,\\mathrm{W}\\) \\(=9{,}81\\,\\mathrm{kW}\\).\n(b) \\(P_c=\\dfrac{P_u}{0{,}75}\\) \\(=13{,}1\\,\\mathrm{kW}\\).\n(c) \\(E_c=13{,}08\\cdot10\\) \\(=131\\,\\mathrm{kJ}\\). La útil es \\(98{,}1\\,\\mathrm{kJ}\\), así que se pierden \\(32{,}7\\,\\mathrm{kJ}\\), sobre todo en calentar el motor.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_k_009",
+      "number": 24,
+      "version": 2,
+      "title": "El coche en la cuesta",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Energía cinética y potencia",
+      "family": "k",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 14,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "p1",
+          "label": "Potencia en llano",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12,
+          "unit": "kW",
+          "tolerance": 0.12,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "p2",
+          "label": "Potencia en la cuesta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 19.3575,
+          "unit": "kW",
+          "tolerance": 0.194,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad en la cuesta con la potencia de (a)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.2987214258,
+          "unit": "m/s",
+          "tolerance": 0.093,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_k_009.svg",
+          "alt": "Coche en un tramo llano y en una cuesta que sube 5 m por cada 100 m de carretera, con la resistencia de 800 N hacia atrás."
+        }
+      ],
+      "tags": [
+        "t5",
+        "k",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar P = Fv a velocidad constante en llano y en cuesta.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Energía cinética y potencia"
+      ],
+      "difficulty_reason": "Mezcla potencia con el equilibrio de fuerzas en un plano inclinado.",
+      "common_mistakes": [
+        "Usar la tangente o el ángulo de 5°",
+        "Sumar el peso entero en lugar de su componente"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un coche de \\(1000\\,\\mathrm{kg}\\) circula a \\(15\\,\\mathrm{m/s}\\) constantes. El aire y las ruedas lo frenan con una fuerza total de \\(800\\,\\mathrm{N}\\), que suponemos igual en llano y en cuesta. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la potencia del motor en una carretera llana.\n(b) Llega a una cuesta en la que sube \\(5\\,\\mathrm{m}\\) por cada \\(100\\,\\mathrm{m}\\) de carretera. ¿Qué potencia necesita para mantener los \\(15\\,\\mathrm{m/s}\\)?\n(c) Si en la cuesta el motor solo diera la potencia del apartado (a), ¿a qué velocidad constante podría subir?",
+      "solution_source": "(a) A velocidad constante la fuerza del motor equilibra la resistencia: \\(P=Fv\\) \\(=800\\cdot15\\) \\(=12\\,000\\,\\mathrm{W}\\) \\(=12{,}0\\,\\mathrm{kW}\\).\n(b) En la cuesta \\(\\sin\\alpha=\\dfrac{5}{100}\\) \\(=0{,}05\\) y hay que vencer también \\(mg\\sin\\alpha=1000\\cdot9{,}81\\cdot0{,}05\\) \\(=490{,}5\\,\\mathrm{N}\\). \\(F=1290{,}5\\,\\mathrm{N}\\) y \\(P=1290{,}5\\cdot15\\) \\(=19{,}4\\,\\mathrm{kW}\\).\n(c) \\(v=\\dfrac{P}{F}\\) \\(=\\dfrac{12\\,000}{1290{,}5}\\) \\(=9{,}30\\,\\mathrm{m/s}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_k_011",
       "number": 25,
-      "version": 1,
-      "title": "Gráfica P(t) escalonada",
+      "version": 2,
+      "title": "Dos marchas de un motor eléctrico",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
@@ -672,37 +940,85 @@
       "family": "k",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 13,
+      "estimated_minutes": 16,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "w",
+          "label": "Trabajo total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3200,
+          "unit": "J",
+          "tolerance": 32.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "pm",
+          "label": "Potencia media",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 320,
+          "unit": "W",
+          "tolerance": 3.2,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v4",
+          "label": "Velocidad en t = 4 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.3245553203,
+          "unit": "m/s",
+          "tolerance": 0.0632,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v10",
+          "label": "Velocidad en t = 10 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8,
+          "unit": "m/s",
+          "tolerance": 0.08,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "f",
+          "label": "La fuerza del motor en el segundo tramo",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Energía transferida por áreas; resultado en J"
+              "id": "cte",
+              "label": "Es constante, como la potencia"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "dism",
+              "label": "Disminuye, porque la velocidad aumenta"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "aum",
+              "label": "Aumenta, porque la velocidad aumenta"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "dism",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_k_011.svg",
-          "alt": "P-t con áreas."
+          "alt": "Gráfica potencia–tiempo: 500 W de 0 a 4 s y 200 W de 4 a 10 s."
         }
       ],
       "tags": [
@@ -715,69 +1031,116 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía cinética y potencia: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Obtener trabajo y velocidad a partir de una gráfica P–t.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía cinética y potencia"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "La PAU usa gráficas F–x; aquí la gráfica es de potencia y hay que ver que la fuerza no es constante.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia k"
+        "Promediar 500 W y 200 W sin tener en cuenta los tiempos",
+        "Tratar el área P–t como una fuerza"
       ],
-      "parts_count": 1,
-      "statement_source": "Gráfica \\(P(t)\\) escalonada.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Energía transferida por áreas; resultado en J.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un motor eléctrico empuja una vagoneta de \\(100\\,\\mathrm{kg}\\) que parte del reposo en una vía horizontal sin rozamiento. La gráfica muestra la potencia que recibe la vagoneta: \\(500\\,\\mathrm{W}\\) durante los primeros \\(4\\,\\mathrm{s}\\) y \\(200\\,\\mathrm{W}\\) durante los \\(6\\,\\mathrm{s}\\) siguientes.\n\n(a) Calcula el trabajo que recibe la vagoneta en los \\(10\\,\\mathrm{s}\\) y la potencia media.\n(b) Calcula su velocidad en \\(t=4\\,\\mathrm{s}\\) y en \\(t=10\\,\\mathrm{s}\\).\n(c) En el segundo tramo la potencia es constante. ¿Qué le pasa a la fuerza del motor?",
+      "solution_source": "(a) El trabajo es el área bajo la gráfica \\(P-t\\): \\(W=500\\cdot4+200\\cdot6\\) \\(=3200\\,\\mathrm{J}\\). \\(P_{\\mathrm{med}}=\\dfrac{3200}{10}\\) \\(=320\\,\\mathrm{W}\\). No es la media de 500 y 200, porque los tramos no duran lo mismo.\n(b) En \\(t=4\\,\\mathrm{s}\\), \\(2000=\\tfrac12\\cdot100\\,v^2\\) y \\(v=6{,}32\\,\\mathrm{m/s}\\). En \\(t=10\\,\\mathrm{s}\\), \\(3200=\\tfrac12\\cdot100\\,v^2\\) y \\(v=8\\,\\mathrm{m/s}\\).\n(c) \\(F=P/v\\): con la potencia fija y la velocidad en aumento, la fuerza disminuye. El movimiento no es un MRUA.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_k_012",
       "number": 26,
-      "version": 1,
-      "title": "Elegir gráfica K(v) y P(v) para fuerza constante",
+      "version": 2,
+      "title": "Acelerar a potencia constante",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía cinética y potencia",
       "family": "k",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
+      "difficulty": 5,
+      "estimated_minutes": 20,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "v",
+          "label": "Velocidad en t = 5 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20,
+          "unit": "m/s",
+          "tolerance": 0.2,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "f",
+          "label": "Fuerza del motor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2000,
+          "unit": "N",
+          "tolerance": 20.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "m/s²",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "d",
+          "label": "Distancia recorrida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 66.6666666667,
+          "unit": "m",
+          "tolerance": 0.667,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "comp",
+          "label": "La distancia a potencia constante es",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Opciones correctas: cuadrática y lineal"
+              "id": "menor",
+              "label": "Menor que la del MRUA"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "igual",
+              "label": "Igual que la del MRUA"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "mayor",
+              "label": "Mayor que la del MRUA"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "mayor",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_k_012.svg",
-          "alt": "Cuatro pares de curvas."
+          "alt": "Gráfica velocidad–tiempo de 0 a 5 s: una curva que crece rápido al principio y una recta discontinua, las dos hasta 20 m/s."
         }
       ],
       "tags": [
@@ -790,24 +1153,23 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía cinética y potencia: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Estudiar un movimiento a potencia constante con energía e integrales.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía cinética y potencia"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "La lección solo usa P = Fv en un instante; aquí hay que construir v(t) e integrarla.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia k"
+        "Usar las ecuaciones del MRUA",
+        "Dividir la potencia entre la velocidad media"
       ],
-      "parts_count": 1,
-      "statement_source": "Elegir gráfica \\(K(v)\\) y \\(P(v)\\) para fuerza constante.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Opciones correctas: cuadrática y lineal.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Un coche eléctrico de \\(1000\\,\\mathrm{kg}\\) parte del reposo y su motor entrega siempre una potencia de \\(40\\,\\mathrm{kW}\\). No hay rozamientos. El movimiento no es un MRUA, porque la fuerza va cambiando.\n\n(a) Escribe la energía cinética en función del tiempo y calcula la velocidad en \\(t=5\\,\\mathrm{s}\\).\n(b) Calcula la fuerza del motor y la aceleración en ese instante.\n(c) Integra \\(v(t)\\) para hallar la distancia recorrida en los \\(5\\,\\mathrm{s}\\).\n(d) Compárala con la de un MRUA que llegase a la misma velocidad en el mismo tiempo.",
+      "solution_source": "(a) \\(K=Pt\\), así que \\(\\tfrac12mv^2=Pt\\) y \\(v(t)=\\sqrt{\\dfrac{2Pt}{m}}\\) \\(=\\sqrt{80\\,t}\\). En \\(t=5\\,\\mathrm{s}\\), \\(v=\\sqrt{400}\\) \\(=20\\,\\mathrm{m/s}\\).\n(b) \\(F=\\dfrac{P}{v}\\) \\(=\\dfrac{40\\,000}{20}\\) \\(=2000\\,\\mathrm{N}\\) y \\(a=\\dfrac{F}{m}\\) \\(=2\\,\\mathrm{m/s^2}\\).\n(c) \\(d=\\displaystyle\\int_0^5\\sqrt{80}\\,t^{1/2}\\,dt\\) \\(=\\sqrt{80}\\cdot\\tfrac23\\cdot5^{3/2}\\) \\(=66{,}7\\,\\mathrm{m}\\).\n(d) El MRUA recorrería \\(\\tfrac12\\cdot20\\cdot5=50\\,\\mathrm{m}\\). A potencia constante recorre más, porque acelera mucho al principio y pasa más tiempo a velocidad alta.",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]

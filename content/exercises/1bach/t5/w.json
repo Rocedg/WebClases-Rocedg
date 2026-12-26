@@ -3,36 +3,60 @@
     {
       "id": "t5_w_001",
       "number": 1,
-      "version": 1,
-      "title": "Fuerza 20 N paralela durante 5 m",
+      "version": 2,
+      "title": "Arrastrar una caja por el suelo",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Trabajo y fuerzas variables",
       "family": "w",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 6,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "trabajo",
-          "label": "Trabajo",
+          "id": "w_f",
+          "label": "Trabajo de tu fuerza",
           "type": "numeric",
           "required": true,
-          "expected_value": 100.0,
+          "expected_value": 100,
           "unit": "J",
-          "tolerance": 0.5,
+          "tolerance": 1.0,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "w_r",
+          "label": "Trabajo del rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -40,
+          "unit": "J",
+          "tolerance": 0.4,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "w_t",
+          "label": "Trabajo total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 60,
+          "unit": "J",
+          "tolerance": 0.6,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_w_001.svg",
-          "alt": "Fuerza y desplazamiento."
+          "alt": "Caja sobre el suelo con una flecha de 20 N hacia la derecha y otra de rozamiento de 8 N hacia la izquierda; avanza 5 m."
         }
       ],
       "tags": [
@@ -45,59 +69,82 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Calcular el trabajo de fuerzas paralelas al desplazamiento con su signo y sumarlos.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Trabajo y fuerzas variables"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Cada apartado indica qué fuerza usar y qué signo sale.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
+        "Escribir positivo el trabajo del rozamiento",
+        "Restar las fuerzas y olvidar la distancia"
       ],
-      "parts_count": 1,
-      "statement_source": "Fuerza \\(20 N\\) paralela durante \\(5 m\\).\n\n(a) Calcula: Trabajo.",
-      "solution_source": "\\(W=100 J\\); selección signo positivo.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Empujas una caja por un suelo horizontal con una fuerza de \\(20\\,\\mathrm{N}\\) en el sentido del movimiento. El suelo la frena con un rozamiento de \\(8\\,\\mathrm{N}\\) y la caja avanza \\(5\\,\\mathrm{m}\\).\n\nCuando la fuerza y el desplazamiento están en la misma recta, el trabajo es fuerza por distancia: positivo si van en el mismo sentido y negativo si van en sentidos opuestos.\n\n(a) Calcula el trabajo de tu fuerza. Va a favor del movimiento, así que es positivo.\n(b) Calcula el trabajo del rozamiento. Va en contra, así que es negativo.\n(c) Suma los dos para obtener el trabajo total. El peso y la normal no aportan nada porque son perpendiculares al movimiento.",
+      "solution_source": "(a) \\(W_F=20\\cdot5\\) \\(=100\\,\\mathrm{J}\\).\n(b) \\(W_r=-8\\cdot5\\) \\(=-40\\,\\mathrm{J}\\). El signo indica que el rozamiento quita energía a la caja.\n(c) \\(W_{\\mathrm{total}}=100-40\\) \\(=60\\,\\mathrm{J}\\). La caja gana energía cinética.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_w_002",
       "number": 2,
-      "version": 1,
-      "title": "Fuerza 30 N a 60°, desplazamiento 4 m",
+      "version": 2,
+      "title": "Tirar de una maleta con ruedas",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Trabajo y fuerzas variables",
       "family": "w",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 6,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "trabajo",
-          "label": "Trabajo",
+          "id": "fx",
+          "label": "Componente horizontal \\(F_x\\)",
           "type": "numeric",
           "required": true,
-          "expected_value": 60.0,
-          "unit": "J",
-          "tolerance": 0.3,
+          "expected_value": 15,
+          "unit": "N",
+          "tolerance": 0.15,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "w",
+          "label": "Trabajo de la fuerza",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 60,
+          "unit": "J",
+          "tolerance": 0.6,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "wy",
+          "label": "Trabajo de la componente vertical",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "J",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_w_002.svg",
-          "alt": "Triángulo y proyección útil."
+          "alt": "Maleta con ruedas de la que se tira con 30 N a 60° sobre la horizontal; avanza 4 m."
         }
       ],
       "tags": [
@@ -110,59 +157,92 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Obtener el trabajo de una fuerza inclinada a partir de su componente útil.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Trabajo y fuerzas variables"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "El enunciado separa los pasos y da la fórmula de la componente.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
+        "Usar toda la fuerza sin proyectarla",
+        "Usar el seno en lugar del coseno"
       ],
-      "parts_count": 1,
-      "statement_source": "Fuerza \\(30 N\\) a \\(60°\\), desplazamiento \\(4 m\\).\n\n(a) Calcula: Trabajo.",
-      "solution_source": "\\(W=60 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Tiras de una maleta con ruedas con una fuerza de \\(30\\,\\mathrm{N}\\) que forma \\(60^\\circ\\) con el suelo. La maleta avanza \\(4\\,\\mathrm{m}\\) en horizontal.\n\nSolo hace trabajo la parte de la fuerza que va en la dirección del movimiento.\n\n(a) Calcula esa parte, la componente horizontal: \\(F_x=F\\cos60^\\circ\\).\n(b) Multiplica \\(F_x\\) por el desplazamiento para obtener el trabajo.\n(c) La componente vertical forma \\(90^\\circ\\) con el desplazamiento. ¿Qué trabajo hace?",
+      "solution_source": "(a) \\(F_x=30\\cos60^\\circ\\) \\(=15{,}0\\,\\mathrm{N}\\).\n(b) \\(W=F_x\\,d\\) \\(=15{,}0\\cdot4\\) \\(=60{,}0\\,\\mathrm{J}\\). Es lo mismo que \\(W=F\\,d\\cos60^\\circ\\).\n(c) Es perpendicular al desplazamiento y \\(\\cos90^\\circ=0\\), así que su trabajo es \\(0\\,\\mathrm{J}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_w_003",
       "number": 3,
-      "version": 1,
-      "title": "Rozamiento 12 N opuesto durante 7 m",
+      "version": 2,
+      "title": "El trineo que se frena",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Trabajo y fuerzas variables",
       "family": "w",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 6,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "trabajo",
-          "label": "Trabajo",
+          "id": "w",
+          "label": "Trabajo del rozamiento",
           "type": "numeric",
           "required": true,
-          "expected_value": -84.0,
+          "expected_value": -84,
           "unit": "J",
-          "tolerance": 0.42,
+          "tolerance": 0.84,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "k0",
+          "label": "Energía cinética inicial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 84,
+          "unit": "J",
+          "tolerance": 0.84,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "destino",
+          "label": "Destino de la energía",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "int",
+              "label": "En la energía interna del trineo y la nieve, que se calientan un poco"
+            },
+            {
+              "id": "pot",
+              "label": "En la energía potencial del trineo"
+            },
+            {
+              "id": "nada",
+              "label": "En ningún sitio: se ha destruido"
+            }
+          ],
+          "correct_option_id": "int",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_w_003.svg",
-          "alt": "Flechas opuestas y barra de transferencia."
+          "alt": "Trineo que desliza hacia la derecha 7 m con una flecha de rozamiento de 12 N hacia la izquierda."
         }
       ],
       "tags": [
@@ -175,59 +255,102 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Relacionar el trabajo negativo del rozamiento con la energía cinética perdida.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Trabajo y fuerzas variables"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "El enunciado da el signo y explica la relación entre los dos primeros apartados.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
+        "Olvidar el signo del trabajo del rozamiento",
+        "Pensar que la energía desaparece"
       ],
-      "parts_count": 1,
-      "statement_source": "Rozamiento \\(12 N\\) opuesto durante \\(7 m\\).\n\n(a) Calcula: Trabajo.",
-      "solution_source": "\\(W=-84 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un trineo ya en marcha desliza \\(7\\,\\mathrm{m}\\) sobre nieve horizontal hasta pararse. La única fuerza que lo frena es un rozamiento constante de \\(12\\,\\mathrm{N}\\).\n\n(a) Calcula el trabajo del rozamiento. Recuerda que se opone al movimiento, así que lleva signo menos.\n(b) El trineo se ha parado: ha perdido toda su energía cinética. ¿Cuánta tenía al empezar a deslizar? Es la misma cantidad que le ha quitado el rozamiento, en positivo.\n(c) La energía no desaparece. ¿Dónde está al final?",
+      "solution_source": "(a) \\(W_r=-F_r\\,d\\) \\(=-12\\cdot7\\) \\(=-84\\,\\mathrm{J}\\).\n(b) \\(W_{\\mathrm{total}}=\\Delta K\\) \\(=0-K_i\\) \\(=-84\\,\\mathrm{J}\\), luego \\(K_i=84\\,\\mathrm{J}\\).\n(c) Pasa a energía interna: las superficies se calientan un poco. La altura no cambia, así que la energía potencial tampoco.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_w_004",
       "number": 4,
-      "version": 1,
-      "title": "Peso en desplazamiento horizontal",
+      "version": 2,
+      "title": "La bandeja del camarero",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Trabajo y fuerzas variables",
       "family": "w",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 6,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "w_p",
-          "label": "W P",
+          "id": "w_h",
+          "label": "Trabajo al caminar en horizontal",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.0,
+          "expected_value": 0,
           "unit": "J",
           "tolerance": 0.01,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "sube_f",
+          "label": "Trabajo del camarero al subir",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "neg",
+              "label": "Negativo"
+            },
+            {
+              "id": "cero",
+              "label": "Cero"
+            },
+            {
+              "id": "pos",
+              "label": "Positivo"
+            }
+          ],
+          "correct_option_id": "pos",
+          "part": "b"
+        },
+        {
+          "id": "sube_p",
+          "label": "Trabajo del peso al subir",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "neg",
+              "label": "Negativo"
+            },
+            {
+              "id": "cero",
+              "label": "Cero"
+            },
+            {
+              "id": "pos",
+              "label": "Positivo"
+            }
+          ],
+          "correct_option_id": "neg",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_w_004.svg",
-          "alt": "Ángulo 90°."
+          "alt": "Dos viñetas: la bandeja avanza en horizontal y la bandeja sube una escalera; en ambas la fuerza va hacia arriba y el peso hacia abajo."
         }
       ],
       "tags": [
@@ -240,31 +363,130 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Decidir el signo del trabajo según el ángulo entre fuerza y desplazamiento.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Trabajo y fuerzas variables"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Solo hay que comparar direcciones, y el enunciado da la regla.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
+        "Pensar que toda fuerza que cansa hace trabajo",
+        "Confundir el signo del trabajo con el sentido de la fuerza"
       ],
-      "parts_count": 1,
-      "statement_source": "Peso en desplazamiento horizontal.\n\n(a) Calcula: W P.",
-      "solution_source": "\\(W_P=0 J\\); selección por perpendicularidad.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un camarero sostiene una bandeja con una fuerza vertical hacia arriba. Primero camina \\(6\\,\\mathrm{m}\\) en horizontal a velocidad constante y después sube una escalera, también a velocidad constante.\n\nFíjate en el ángulo entre cada fuerza y el desplazamiento: si es de \\(90^\\circ\\) no hay trabajo, si es menor el trabajo es positivo y si es mayor es negativo.\n\n(a) ¿Qué trabajo hace la fuerza del camarero mientras camina en horizontal?\n(b) Al subir la escalera, ¿qué signo tiene el trabajo de la fuerza del camarero? La fuerza va hacia arriba y la bandeja también sube.\n(c) Al subir, ¿qué signo tiene el trabajo del peso? El peso va hacia abajo.",
+      "solution_source": "(a) La fuerza es vertical y el desplazamiento horizontal: forman \\(90^\\circ\\) y el trabajo es \\(0\\,\\mathrm{J}\\), aunque el camarero se canse.\n(b) La fuerza acompaña a la subida: el trabajo es positivo.\n(c) El peso se opone a la subida: el trabajo es negativo. A velocidad constante, los dos trabajos suman cero.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_w_005",
       "number": 5,
-      "version": 1,
-      "title": "Elevar 3 kg verticalmente 2 m a velocidad constante",
+      "version": 2,
+      "title": "Una grúa eleva un bloque",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Trabajo y fuerzas variables",
+      "family": "w",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "p",
+          "label": "Peso del bloque",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 29.43,
+          "unit": "N",
+          "tolerance": 0.294,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "w_p",
+          "label": "Trabajo del peso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -58.86,
+          "unit": "J",
+          "tolerance": 0.589,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "w_c",
+          "label": "Trabajo del cable",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 58.86,
+          "unit": "J",
+          "tolerance": 0.589,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "w_t",
+          "label": "Trabajo total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "J",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_w_005.svg",
+          "alt": "Bloque de 3 kg colgado de un cable en dos posiciones separadas 2 m en vertical, con la fuerza del cable hacia arriba y el peso hacia abajo."
+        }
+      ],
+      "tags": [
+        "t5",
+        "w",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Comparar el trabajo del peso y del cable en una subida a velocidad constante.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Trabajo y fuerzas variables"
+      ],
+      "difficulty_reason": "Los apartados siguen el orden del cálculo y el enunciado da los signos.",
+      "common_mistakes": [
+        "Pensar que sin cambio de rapidez ninguna fuerza trabaja",
+        "Usar la masa en lugar del peso"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una grúa eleva un bloque de \\(3\\,\\mathrm{kg}\\) una altura de \\(2\\,\\mathrm{m}\\) a velocidad constante. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nA velocidad constante la aceleración es cero, así que la fuerza del cable tiene el mismo módulo que el peso.\n\n(a) Calcula el peso del bloque, \\(P=mg\\).\n(b) Calcula el trabajo del peso. El bloque sube y el peso va hacia abajo: es negativo.\n(c) Calcula el trabajo del cable, que va hacia arriba.\n(d) Suma los dos trabajos. ¿Cuánto vale el trabajo total?",
+      "solution_source": "(a) \\(P=3\\cdot9{,}81\\) \\(=29{,}4\\,\\mathrm{N}\\).\n(b) \\(W_P=-29{,}43\\cdot2\\) \\(=-58{,}9\\,\\mathrm{J}\\).\n(c) El cable tira con \\(29{,}4\\,\\mathrm{N}\\) hacia arriba: \\(W_c=+29{,}43\\cdot2\\) \\(=58{,}9\\,\\mathrm{J}\\).\n(d) \\(W_{\\mathrm{total}}=58{,}9-58{,}9\\) \\(=0\\,\\mathrm{J}\\). Coincide con que la rapidez no cambia. La energía que aporta el cable queda como energía potencial.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_w_006",
+      "number": 6,
+      "version": 2,
+      "title": "Trabajo con componentes",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
@@ -272,116 +494,63 @@
       "family": "w",
       "subtype": "multi_step",
       "difficulty": 2,
-      "estimated_minutes": 11,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "w_p",
-          "label": "W P",
+          "id": "w",
+          "label": "Trabajo",
           "type": "numeric",
           "required": true,
-          "expected_value": -58.9,
+          "expected_value": 14,
           "unit": "J",
-          "tolerance": 0.2945,
+          "tolerance": 0.14,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
         },
         {
-          "id": "w_ap",
-          "label": "W ap",
+          "id": "f",
+          "label": "Módulo de la fuerza",
           "type": "numeric",
           "required": true,
-          "expected_value": 58.9,
-          "unit": "J",
-          "tolerance": 0.2945,
+          "expected_value": 5,
+          "unit": "N",
+          "tolerance": 0.05,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
         },
         {
-          "id": "neto",
-          "label": "Neto",
+          "id": "d",
+          "label": "Módulo del desplazamiento",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.0,
-          "unit": "J",
-          "tolerance": 0.01,
+          "expected_value": 5.3851648071,
+          "unit": "m",
+          "tolerance": 0.0539,
           "significant_figures": 3,
-          "part": "c",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
         {
-          "path": "static/exercises/1bach/t5/assets/t5_w_005.svg",
-          "alt": "Estados inicial/final."
-        }
-      ],
-      "tags": [
-        "t5",
-        "w",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Trabajo y fuerzas variables"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
-      ],
-      "parts_count": 3,
-      "statement_source": "Elevar \\(3 kg\\) verticalmente \\(2 m\\) a velocidad constante. Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: W P.\n(b) Calcula: W ap.\n(c) Calcula: Neto.",
-      "solution_source": "\\(W_P=-58,9 J\\); \\(W_ap=+58,9 J\\); neto \\(0\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_w_006",
-      "number": 6,
-      "version": 1,
-      "title": "Fuerza constante vectorial (4",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Trabajo y fuerzas variables",
-      "family": "w",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "producto_escalar",
-          "label": "Producto escalar",
+          "id": "ang",
+          "label": "Ángulo",
           "type": "numeric",
           "required": true,
-          "expected_value": 14.0,
-          "unit": "J",
-          "tolerance": 0.07,
+          "expected_value": 58.6713071322,
+          "unit": "°",
+          "tolerance": 0.587,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_w_006.svg",
-          "alt": "Vectores en plano."
+          "alt": "Cuadrícula con el vector fuerza (4; 3) y el vector desplazamiento (5; −2) desde el mismo origen."
         }
       ],
       "tags": [
@@ -394,59 +563,82 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Usar el producto escalar en componentes y deducir el ángulo.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Trabajo y fuerzas variables"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Combina el producto escalar con los módulos para hallar el ángulo.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
+        "Sumar los productos sin tener en cuenta el signo",
+        "Tratar el trabajo como un vector"
       ],
-      "parts_count": 1,
-      "statement_source": "Fuerza constante vectorial \\((4;3) N\\), desplazamiento \\((5;-2) m\\).\n\n(a) Calcula: Producto escalar.",
-      "solution_source": "Producto escalar \\(14 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Sobre una caja que se mueve en un plano actúa la fuerza constante \\(\\vec F=(4;\\,3)\\,\\mathrm{N}\\), y la caja se desplaza \\(\\Delta\\vec r=(5;\\,-2)\\,\\mathrm{m}\\). Las dos flechas están dibujadas en la cuadrícula.\n\n(a) Calcula el trabajo de la fuerza con el producto escalar.\n(b) Calcula el módulo de la fuerza y el del desplazamiento.\n(c) Calcula el ángulo que forman la fuerza y el desplazamiento.",
+      "solution_source": "(a) \\(W=\\vec F\\cdot\\Delta\\vec r\\) \\(=4\\cdot5+3\\cdot(-2)\\) \\(=14\\,\\mathrm{J}\\).\n(b) \\(F=\\sqrt{4^2+3^2}\\) \\(=5\\,\\mathrm{N}\\) y \\(|\\Delta\\vec r|=\\sqrt{5^2+2^2}\\) \\(=5{,}39\\,\\mathrm{m}\\).\n(c) \\(W=F\\,|\\Delta\\vec r|\\cos\\theta\\), así que \\(\\cos\\theta=\\dfrac{14}{5\\cdot5{,}385}\\) \\(=0{,}520\\) y \\(\\theta=58{,}7^\\circ\\). Es menor de \\(90^\\circ\\), como pide un trabajo positivo.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_w_007",
       "number": 7,
-      "version": 1,
-      "title": "Gráfica rectangular , 0–3 m",
+      "version": 2,
+      "title": "Una fuerza que se apaga",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Trabajo y fuerzas variables",
       "family": "w",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 2,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "area_trabajo",
-          "label": "Área/trabajo",
+          "id": "w1",
+          "label": "Trabajo de 0 a 3 m",
           "type": "numeric",
           "required": true,
-          "expected_value": 30.0,
+          "expected_value": 30,
           "unit": "J",
-          "tolerance": 0.15,
+          "tolerance": 0.3,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "w2",
+          "label": "Trabajo de 3 a 5 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10,
+          "unit": "J",
+          "tolerance": 0.1,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez en x = 5 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "m/s",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_w_007.svg",
-          "alt": "F-x sombreada."
+          "alt": "Gráfica fuerza–posición: 10 N constantes de 0 a 3 m y bajada en línea recta hasta 0 en 5 m."
         }
       ],
       "tags": [
@@ -459,71 +651,82 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Leer el trabajo como área y pasarlo a rapidez.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Trabajo y fuerzas variables"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Área de dos figuras y teorema de la energía cinética, como en una cuestión de PAU.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
+        "Usar 10 N también en el segundo tramo",
+        "Olvidar que la fuerza disminuye pero sigue acelerando"
       ],
-      "parts_count": 1,
-      "statement_source": "Gráfica rectangular \\(F=10 N\\), \\(0–3 m\\).\n\n(a) Calcula: Área/trabajo.",
-      "solution_source": "Área/trabajo \\(30 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un carrito de \\(5\\,\\mathrm{kg}\\) está en reposo en \\(x=0\\) sobre un carril horizontal sin rozamiento. La gráfica muestra la fuerza neta que recibe en la dirección del carril: vale \\(10\\,\\mathrm{N}\\) hasta \\(x=3\\,\\mathrm{m}\\) y después baja en línea recta hasta anularse en \\(x=5\\,\\mathrm{m}\\).\n\n(a) Calcula el trabajo de la fuerza entre \\(0\\) y \\(3\\,\\mathrm{m}\\).\n(b) Calcula el trabajo entre \\(3\\) y \\(5\\,\\mathrm{m}\\).\n(c) Calcula la rapidez del carrito en \\(x=5\\,\\mathrm{m}\\).",
+      "solution_source": "El trabajo es el área bajo la gráfica \\(F-x\\).\n\n(a) Rectángulo: \\(W_1=10\\cdot3\\) \\(=30\\,\\mathrm{J}\\).\n(b) Triángulo: \\(W_2=\\tfrac12\\cdot2\\cdot10\\) \\(=10\\,\\mathrm{J}\\).\n(c) \\(W_{\\mathrm{total}}=\\Delta K\\): \\(40=\\tfrac12\\cdot5\\,v^2\\), luego \\(v=\\sqrt{16}\\) \\(=4\\,\\mathrm{m/s}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_w_008",
       "number": 8,
-      "version": 1,
-      "title": "Fuerza crece linealmente 0→12 N en 4 m",
+      "version": 2,
+      "title": "Fuerza que crece con la posición",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Trabajo y fuerzas variables",
       "family": "w",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 12,
+      "difficulty": 2,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "trabajo",
+          "id": "w",
           "label": "Trabajo",
           "type": "numeric",
           "required": true,
-          "expected_value": 24.0,
+          "expected_value": 24,
           "unit": "J",
-          "tolerance": 0.12,
+          "tolerance": 0.24,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
         },
         {
-          "id": "fuerza_media",
-          "label": "Fuerza media",
+          "id": "fm",
+          "label": "Fuerza constante equivalente",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.0,
+          "expected_value": 6,
           "unit": "N",
-          "tolerance": 0.03,
+          "tolerance": 0.06,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez en x = 4 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "m/s",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_w_008.svg",
-          "alt": "Triángulo bajo F-x."
+          "alt": "Gráfica fuerza–posición: recta desde el origen hasta 12 N en x = 4 m, con el triángulo sombreado."
         }
       ],
       "tags": [
@@ -536,83 +739,94 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Calcular el trabajo de una fuerza lineal y su valor medio.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Trabajo y fuerzas variables"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Un área y el teorema de la energía cinética.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
+        "Multiplicar la fuerza máxima por la distancia",
+        "Usar cinemática de aceleración constante"
       ],
-      "parts_count": 2,
-      "statement_source": "Fuerza crece linealmente \\(0\\to 12 N\\) en \\(4 m\\).\n\n(a) Calcula: Trabajo.\n(b) Calcula: Fuerza media.",
-      "solution_source": "Trabajo \\(24 J\\); fuerza media \\(6 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un bloque de \\(3\\,\\mathrm{kg}\\) parte del reposo en \\(x=0\\) sobre una mesa sin rozamiento. La fuerza neta que lo empuja crece en línea recta desde \\(0\\) hasta \\(12\\,\\mathrm{N}\\) en \\(x=4\\,\\mathrm{m}\\), como muestra la gráfica.\n\n(a) Calcula el trabajo de la fuerza en esos \\(4\\,\\mathrm{m}\\).\n(b) ¿Qué fuerza constante haría el mismo trabajo en la misma distancia?\n(c) Calcula la rapidez del bloque en \\(x=4\\,\\mathrm{m}\\).",
+      "solution_source": "(a) Área del triángulo: \\(W=\\tfrac12\\cdot4\\cdot12\\) \\(=24\\,\\mathrm{J}\\).\n(b) \\(F_m\\cdot4=24\\), luego \\(F_m=6\\,\\mathrm{N}\\). Coincide con el valor medio de la fuerza porque la gráfica es una recta.\n(c) \\(24=\\tfrac12\\cdot3\\,v^2\\), luego \\(v=4\\,\\mathrm{m/s}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_w_009",
       "number": 9,
-      "version": 1,
-      "title": "F-x cruza eje",
+      "version": 2,
+      "title": "Primero empuja y después frena",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Trabajo y fuerzas variables",
       "family": "w",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 13,
+      "difficulty": 2,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "trabajo_1",
-          "label": "Trabajo 1",
+          "id": "w1",
+          "label": "Trabajo de 0 a 2 m",
           "type": "numeric",
           "required": true,
-          "expected_value": 16.0,
+          "expected_value": 16,
           "unit": "J",
-          "tolerance": 0.08,
+          "tolerance": 0.16,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
         },
         {
-          "id": "trabajo_2",
-          "label": "Trabajo 2",
+          "id": "w2",
+          "label": "Trabajo de 2 a 5 m",
           "type": "numeric",
           "required": true,
-          "expected_value": -12.0,
+          "expected_value": -12,
           "unit": "J",
-          "tolerance": 0.06,
+          "tolerance": 0.12,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
         },
         {
-          "id": "neto",
-          "label": "Neto",
+          "id": "vmax",
+          "label": "Rapidez máxima",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.0,
-          "unit": "J",
+          "expected_value": 4,
+          "unit": "m/s",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "vf",
+          "label": "Rapidez en x = 5 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "m/s",
           "tolerance": 0.02,
           "significant_figures": 3,
-          "part": "c",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_w_009.svg",
-          "alt": "Áreas con colores de signo."
+          "alt": "Gráfica fuerza–posición: +8 N de 0 a 2 m y −4 N de 2 a 5 m, con las dos áreas de distinto color."
         }
       ],
       "tags": [
@@ -625,134 +839,106 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Interpretar áreas positivas y negativas en una gráfica F–x.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Trabajo y fuerzas variables"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Dos áreas con signo y decidir dónde la rapidez es máxima.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
+        "Sumar las dos áreas en positivo",
+        "Creer que el carrito retrocede en cuanto la fuerza es negativa"
       ],
       "parts_count": 3,
-      "statement_source": "\\(F-x\\) cruza eje: \\(+8 N\\) dos metros y \\(-4 N\\) tres metros.\n\n(a) Calcula: Trabajo 1.\n(b) Calcula: Trabajo 2.\n(c) Calcula: Neto.",
-      "solution_source": "Trabajos \\(16\\), \\(-12\\); neto \\(4 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_w_010",
-      "number": 10,
-      "version": 1,
-      "title": "Función , 0≤x≤2",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Trabajo y fuerzas variables",
-      "family": "w",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "trabajo",
-          "label": "Trabajo",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 8.0,
-          "unit": "J",
-          "tolerance": 0.04,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_w_010.svg",
-          "alt": "Curva y área."
-        }
-      ],
-      "tags": [
-        "t5",
-        "w",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Trabajo y fuerzas variables"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
-      ],
-      "parts_count": 1,
-      "statement_source": "Función \\(F(x)=3x²\\), \\(0≤x≤2\\).\n\n(a) Calcula: Trabajo.",
-      "solution_source": "\\(W=8 J\\); unidad del coeficiente \\(N/m²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "statement_source": "Un carrito de \\(2\\,\\mathrm{kg}\\) parte del reposo en \\(x=0\\). La gráfica muestra la fuerza neta sobre él: \\(+8\\,\\mathrm{N}\\) entre \\(0\\) y \\(2\\,\\mathrm{m}\\) y \\(-4\\,\\mathrm{N}\\) entre \\(2\\) y \\(5\\,\\mathrm{m}\\). No hay más fuerzas en la dirección del movimiento.\n\n(a) Calcula el trabajo en cada uno de los dos tramos.\n(b) Calcula la rapidez máxima del carrito.\n(c) Calcula su rapidez en \\(x=5\\,\\mathrm{m}\\).",
+      "solution_source": "(a) \\(W_1=8\\cdot2\\) \\(=16\\,\\mathrm{J}\\) y \\(W_2=-4\\cdot3\\) \\(=-12\\,\\mathrm{J}\\). El área bajo el eje cuenta como negativa.\n(b) La energía cinética crece mientras la fuerza es positiva, así que el máximo está en \\(x=2\\,\\mathrm{m}\\): \\(16=\\tfrac12\\cdot2\\,v^2\\), \\(v=4\\,\\mathrm{m/s}\\).\n(c) \\(K=16-12\\) \\(=4\\,\\mathrm{J}\\), luego \\(v=2\\,\\mathrm{m/s}\\). Sigue avanzando: el trabajo negativo no ha gastado toda la energía.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_w_011",
-      "number": 11,
-      "version": 1,
-      "title": "Fuerza por tramos triangular-trapezoidal",
+      "number": 10,
+      "version": 2,
+      "title": "Un trapecio de fuerza",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Trabajo y fuerzas variables",
       "family": "w",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 2,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
+          "id": "w1",
+          "label": "Trabajo de 0 a 2 m",
+          "type": "numeric",
           "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Tres áreas y suma numérica"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
+          "expected_value": 6,
+          "unit": "J",
+          "tolerance": 0.06,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "part": "a"
+        },
+        {
+          "id": "w2",
+          "label": "Trabajo de 2 a 5 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 18,
+          "unit": "J",
+          "tolerance": 0.18,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "w3",
+          "label": "Trabajo de 5 a 6 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3,
+          "unit": "J",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "wt",
+          "label": "Trabajo total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 27,
+          "unit": "J",
+          "tolerance": 0.27,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez en x = 6 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3,
+          "unit": "m/s",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_w_011.svg",
-          "alt": "Panel con vértices etiquetados."
+          "alt": "Gráfica fuerza–posición en forma de trapecio: sube de 0 a 6 N en 2 m, constante hasta 5 m y baja a 0 en 6 m."
         }
       ],
       "tags": [
@@ -765,69 +951,128 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Descomponer un área en figuras sencillas.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Trabajo y fuerzas variables"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Tres áreas y el teorema de la energía cinética.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
+        "Tomar 6 N en todo el recorrido",
+        "Olvidar el último tramo"
       ],
-      "parts_count": 1,
-      "statement_source": "Fuerza por tramos triangular-trapezoidal.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Tres áreas y suma numérica.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Una vagoneta de \\(6\\,\\mathrm{kg}\\) parte del reposo en \\(x=0\\) en una vía horizontal sin rozamiento. La fuerza neta sube en línea recta de \\(0\\) a \\(6\\,\\mathrm{N}\\) en los primeros \\(2\\,\\mathrm{m}\\), se mantiene en \\(6\\,\\mathrm{N}\\) hasta \\(x=5\\,\\mathrm{m}\\) y baja en línea recta a \\(0\\) en \\(x=6\\,\\mathrm{m}\\).\n\n(a) Calcula el trabajo en cada uno de los tres tramos.\n(b) Calcula el trabajo total.\n(c) Calcula la rapidez de la vagoneta en \\(x=6\\,\\mathrm{m}\\).",
+      "solution_source": "(a) Triángulo: \\(\\tfrac12\\cdot2\\cdot6=6\\,\\mathrm{J}\\). Rectángulo: \\(3\\cdot6=18\\,\\mathrm{J}\\). Triángulo: \\(\\tfrac12\\cdot1\\cdot6=3\\,\\mathrm{J}\\).\n(b) \\(W=6+18+3\\) \\(=27\\,\\mathrm{J}\\).\n(c) \\(27=\\tfrac12\\cdot6\\,v^2\\), luego \\(v=3\\,\\mathrm{m/s}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_w_012",
-      "number": 12,
-      "version": 1,
-      "title": "Comparar dos caminos bajo fuerza uniforme gravitatoria entre mismas alturas",
+      "number": 11,
+      "version": 2,
+      "title": "Dos pistas para bajar lo mismo",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Trabajo y fuerzas variables",
       "family": "w",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
+      "difficulty": 3,
+      "estimated_minutes": 14,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "wp",
+          "label": "Trabajo del peso en A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 98.1,
+          "unit": "J",
+          "tolerance": 0.981,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "comp",
+          "label": "Trabajo del peso en B",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Selección: mismo trabajo; valor -mgΔh"
+              "id": "mayor",
+              "label": "Mayor, porque la pista es más larga"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "menor",
+              "label": "Menor, porque la pista tiene menos pendiente"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "igual",
+              "label": "Igual que en A"
             }
           ],
-          "correct_option_id": "modelo_correcto",
+          "correct_option_id": "igual",
           "part": "a"
+        },
+        {
+          "id": "wa",
+          "label": "Trabajo del rozamiento en A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -30,
+          "unit": "J",
+          "tolerance": 0.3,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "wb",
+          "label": "Trabajo del rozamiento en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -48,
+          "unit": "J",
+          "tolerance": 0.48,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "va",
+          "label": "Rapidez final en A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.2522724143,
+          "unit": "m/s",
+          "tolerance": 0.0825,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "vb",
+          "label": "Rapidez final en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.0781353477,
+          "unit": "m/s",
+          "tolerance": 0.0708,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_w_012.svg",
-          "alt": "Dos trayectorias."
+          "alt": "Dos pistas entre las mismas alturas, con 5 m de desnivel: una recta de 10 m y otra con curvas de 16 m."
         }
       ],
       "tags": [
@@ -840,31 +1085,121 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Distinguir una fuerza conservativa de una que depende del camino.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Trabajo y fuerzas variables"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Varios apartados encadenados que combinan peso, rozamiento y energía cinética.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
+        "Calcular el trabajo del peso con la longitud de la pista",
+        "Usar el mismo trabajo de rozamiento en las dos pistas"
       ],
-      "parts_count": 1,
-      "statement_source": "Comparar dos caminos bajo fuerza uniforme gravitatoria entre mismas alturas. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección: mismo trabajo; valor \\(-mg\\Delta h\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Una caja de \\(2\\,\\mathrm{kg}\\) se suelta desde el reposo y baja un desnivel de \\(5\\,\\mathrm{m}\\) por dos pistas distintas. La pista A es recta y mide \\(10\\,\\mathrm{m}\\); la pista B da curvas y mide \\(16\\,\\mathrm{m}\\). En las dos hay un rozamiento constante de \\(3\\,\\mathrm{N}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el trabajo del peso en la pista A. ¿Cómo es el de la pista B?\n(b) Calcula el trabajo del rozamiento en cada pista.\n(c) Calcula la rapidez con que llega la caja al final de cada pista.",
+      "solution_source": "(a) El peso es conservativo: su trabajo solo depende del desnivel. \\(W_P=mgh\\) \\(=2\\cdot9{,}81\\cdot5\\) \\(=98{,}1\\,\\mathrm{J}\\) en las dos pistas.\n(b) El trabajo del rozamiento sí depende del camino: \\(W_A=-3\\cdot10\\) \\(=-30\\,\\mathrm{J}\\) y \\(W_B=-3\\cdot16\\) \\(=-48\\,\\mathrm{J}\\).\n(c) \\(W_P+W_r=\\tfrac12mv^2\\). En A, \\(98{,}1-30=68{,}1\\,\\mathrm{J}\\) y \\(v_A=8{,}25\\,\\mathrm{m/s}\\). En B, \\(98{,}1-48=50{,}1\\,\\mathrm{J}\\) y \\(v_B=7{,}08\\,\\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_w_010",
+      "number": 12,
+      "version": 2,
+      "title": "Una fuerza que crece con el cuadrado",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Trabajo y fuerzas variables",
+      "family": "w",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 16,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "wx",
+          "label": "Trabajo \\(W(x)\\)",
+          "type": "function",
+          "required": true,
+          "canonical_expression": "x^3",
+          "accepted_forms": [],
+          "variable": "x",
+          "variable_unit": "m",
+          "domain": "x ≥ 0",
+          "unit": "J",
+          "response_kind": "function",
+          "prompt": "Escribe la expresión en función de x usando * para multiplicar y ^ para las potencias; por ejemplo 2*x^2+x.",
+          "part": "a"
+        },
+        {
+          "id": "w2",
+          "label": "Trabajo hasta x = 2 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8,
+          "unit": "J",
+          "tolerance": 0.08,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "x64",
+          "label": "Posición para 64 J",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "m",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_w_010.svg",
+          "alt": "Gráfica de F = 3x² entre 0 y 2 m, con el área bajo la curva sombreada y el punto (2 m; 12 N)."
+        }
+      ],
+      "tags": [
+        "t5",
+        "w",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el trabajo de una fuerza variable con una integral y resolver el problema inverso.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Trabajo y fuerzas variables"
+      ],
+      "difficulty_reason": "La PAU da gráficas de tramos rectos; aquí hay que integrar y después invertir la función.",
+      "common_mistakes": [
+        "Usar el área de un triángulo",
+        "Multiplicar la fuerza final por la distancia"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un motor lineal empuja un carrito a lo largo de un carril con una fuerza \\(F(x)=3x^2\\), en newtons si \\(x\\) está en metros. El movimiento empieza en \\(x=0\\).\n\nLa gráfica es una curva, así que el área no sale con triángulos ni rectángulos: hay que integrar.\n\n(a) Obtén el trabajo \\(W(x)\\) desde el origen hasta una posición \\(x\\) cualquiera.\n(b) Calcula el trabajo en los primeros \\(2\\,\\mathrm{m}\\).\n(c) ¿En qué posición habrá hecho la fuerza un trabajo de \\(64\\,\\mathrm{J}\\)?",
+      "solution_source": "(a) \\(W(x)=\\displaystyle\\int_0^x3s^2\\,ds\\) \\(=x^3\\).\n(b) \\(W(2)=2^3\\) \\(=8\\,\\mathrm{J}\\). Con un triángulo de altura \\(12\\,\\mathrm{N}\\) saldrían \\(12\\,\\mathrm{J}\\): demasiado, porque la curva queda por debajo de la recta.\n(c) \\(x^3=64\\), luego \\(x=4\\,\\mathrm{m}\\). El doble de distancia supone ocho veces más trabajo.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_w_013",
       "number": 13,
-      "version": 1,
-      "title": "Fuerza radial en movimiento circular uniforme",
+      "version": 2,
+      "title": "El disco atado que se va parando",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
@@ -872,27 +1207,63 @@
       "family": "w",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 13,
+      "estimated_minutes": 16,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "trabajo_instantaneo_total",
-          "label": "Trabajo instantáneo/total",
+          "id": "wt",
+          "label": "Trabajo de la tensión en una vuelta",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.0,
+          "expected_value": 0,
           "unit": "J",
           "tolerance": 0.01,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "wr",
+          "label": "Trabajo del rozamiento en una vuelta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -0.6163804786,
+          "unit": "J",
+          "tolerance": 0.00616,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "d",
+          "label": "Distancia hasta pararse",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.5871559633,
+          "unit": "m",
+          "tolerance": 0.0459,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "n",
+          "label": "Número de vueltas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.4601370926,
+          "unit": "",
+          "tolerance": 0.0146,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_w_013.svg",
-          "alt": "Tangente y radio perpendiculares."
+          "alt": "Vista desde arriba de un disco que gira atado a un clavo con una cuerda de 0,5 m; la tensión apunta al centro y el rozamiento es tangente y opuesto a la velocidad."
         }
       ],
       "tags": [
@@ -905,59 +1276,82 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar el trabajo a una trayectoria circular con una fuerza perpendicular y otra tangente.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Trabajo y fuerzas variables"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "En una vuelta el desplazamiento es cero, pero el trabajo del rozamiento no: hay que razonar tramo a tramo.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
+        "Decir que el rozamiento no trabaja porque el desplazamiento de una vuelta es cero",
+        "Contar la tensión como fuerza que frena"
       ],
-      "parts_count": 1,
-      "statement_source": "Fuerza radial en movimiento circular uniforme.\n\n(a) Calcula: Trabajo instantáneo/total.",
-      "solution_source": "Trabajo instantáneo/total \\(0 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un disco de \\(0{,}2\\,\\mathrm{kg}\\) gira sobre una mesa horizontal atado a un clavo con una cuerda de \\(0{,}5\\,\\mathrm{m}\\). Se lanza a \\(3\\,\\mathrm{m/s}\\) y el coeficiente de rozamiento con la mesa es \\(\\mu=0{,}1\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Qué trabajo hace la tensión de la cuerda en una vuelta?\n(b) Calcula el trabajo del rozamiento en una vuelta completa.\n(c) ¿Qué distancia recorre el disco hasta pararse y cuántas vueltas son?",
+      "solution_source": "(a) La tensión apunta siempre al clavo y la velocidad es tangente: son perpendiculares en todo momento y \\(W_T=0\\,\\mathrm{J}\\).\n(b) El rozamiento es siempre contrario a la velocidad, así que cuenta toda la longitud recorrida, no el desplazamiento: \\(F_r=\\mu mg\\) \\(=0{,}1\\cdot0{,}2\\cdot9{,}81\\) \\(=0{,}196\\,\\mathrm{N}\\) y \\(W_r=-F_r\\,2\\pi R\\) \\(=-0{,}1962\\cdot3{,}142\\) \\(=-0{,}616\\,\\mathrm{J}\\).\n(c) \\(K_i=\\tfrac12\\cdot0{,}2\\cdot3^2\\) \\(=0{,}90\\,\\mathrm{J}\\). Se para cuando \\(F_r\\,d=K_i\\): \\(d=\\dfrac{0{,}90}{0{,}1962}\\) \\(=4{,}59\\,\\mathrm{m}\\). Cada vuelta mide \\(3{,}14\\,\\mathrm{m}\\), luego son \\(1{,}46\\) vueltas.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_w_014",
       "number": 14,
-      "version": 1,
-      "title": "Auditar  para ,  y 60° entre ambos",
+      "version": 2,
+      "title": "El mejor ángulo para tirar",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Trabajo y fuerzas variables",
       "family": "w",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
+      "difficulty": 5,
+      "estimated_minutes": 20,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "resultado",
-          "label": "Resultado",
+          "id": "k60",
+          "label": "Energía cinética con 60°",
           "type": "numeric",
           "required": true,
-          "expected_value": 75.0,
+          "expected_value": 25.6811431703,
           "unit": "J",
-          "tolerance": 0.375,
+          "tolerance": 0.257,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "ang",
+          "label": "Ángulo óptimo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 16.699244234,
+          "unit": "°",
+          "tolerance": 0.167,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "kmax",
+          "label": "Energía cinética máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 68.3145976337,
+          "unit": "J",
+          "tolerance": 0.683,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_w_014.svg",
-          "alt": "Resolución ficticia y proyección."
+          "alt": "Caja de 10 kg en un suelo rugoso con una fuerza de 50 N que puede formar distintos ángulos θ con la horizontal; avanza 3 m."
         }
       ],
       "tags": [
@@ -970,24 +1364,23 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Trabajo y fuerzas variables: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Construir una función de la energía y optimizarla con la derivada.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Trabajo y fuerzas variables"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Va más allá de la lección: hay que escribir la energía en función del ángulo y buscar su máximo.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia w"
+        "Tomar N = mg aunque la cuerda tire hacia arriba",
+        "Pensar que lo mejor es siempre tirar en horizontal"
       ],
-      "parts_count": 1,
-      "statement_source": "Auditar \\(W=Fd\\) para \\(F=50 N\\), \\(d=3 m\\) y \\(60°\\) entre ambos.\n\n(a) Calcula: Resultado.",
-      "solution_source": "Seleccionar \\(W=Fd cosθ\\); resultado \\(75 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Una caja de \\(10\\,\\mathrm{kg}\\) está en reposo en un suelo horizontal con coeficiente de rozamiento \\(\\mu=0{,}3\\). Tiras de ella con una cuerda y una fuerza de \\(50\\,\\mathrm{N}\\) que forma un ángulo \\(\\theta\\) por encima de la horizontal, y la caja avanza \\(3\\,\\mathrm{m}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nInclinar la cuerda tiene dos efectos: baja la componente que tira hacia delante, pero también baja la normal y, con ella, el rozamiento.\n\n(a) Calcula la energía cinética final de la caja si \\(\\theta=60^\\circ\\).\n(b) Escribe la energía cinética final en función de \\(\\theta\\) y halla el ángulo con el que es máxima.\n(c) Calcula esa energía cinética máxima.",
+      "solution_source": "La normal es \\(N=mg-F\\sin\\theta\\) y el trabajo total, con \\(d=3\\,\\mathrm{m}\\):\n\\[K(\\theta)=Fd\\cos\\theta-\\mu Nd,\\]\nque se puede agrupar así:\n\\[K=Fd(\\cos\\theta+\\mu\\sin\\theta)-\\mu mgd.\\]\n\n(a) \\(K(60^\\circ)=150(0{,}5+0{,}3\\cdot0{,}866)\\) \\(-\\,88{,}3=25{,}7\\,\\mathrm{J}\\).\n(b) Derivamos respecto de \\(\\theta\\) e igualamos a cero: \\(-\\sin\\theta+\\mu\\cos\\theta=0\\), luego \\(\\tan\\theta=\\mu\\) \\(=0{,}3\\) y \\(\\theta=16{,}7^\\circ\\). No depende de la masa ni de la fuerza.\n(c) \\(K=150(\\cos16{,}7^\\circ+0{,}3\\sin16{,}7^\\circ)\\) \\(-\\,88{,}3=68{,}3\\,\\mathrm{J}\\). En horizontal serían \\(61{,}7\\,\\mathrm{J}\\): compensa inclinar un poco la cuerda. En todo momento \\(N\\gt0\\), así que la caja no se levanta.",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]
