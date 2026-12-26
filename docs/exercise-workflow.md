@@ -62,6 +62,7 @@ python scripts/validate_exercises.py        # formato de todos los bancos
 python scripts/validate_t0_v4_bank.py       # si tocas T0
 python scripts/validate_t0_v4_math.py       # si tocas T0
 python scripts/validate_t1_math.py          # si tocas T1
+python scripts/validate_t5_math.py          # si tocas T5
 python -m pytest
 git diff --check
 ```
@@ -73,10 +74,12 @@ estados, actualiza esos números en el mismo commit:
 - `tests/test_t0_v4_exercise_bank.py`
 - `tests/test_t1_exercise_bank.py`
 - `tests/test_t3_t6_exercise_banks.py`
+- `tests/test_t5_exercise_bank.py`
 
 En T1, `validate_t1_math.py` recalcula cada respuesta a partir del enunciado:
 un ejercicio nuevo de T1 necesita su comprobación en ese script, o el script
 falla.
+En T5, `validate_t5_math.py` funciona igual.
 
 ## 5. Revisar en la web y publicar
 

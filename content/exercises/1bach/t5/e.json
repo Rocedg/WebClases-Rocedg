@@ -3,36 +3,61 @@
     {
       "id": "t5_e_001",
       "number": 37,
-      "version": 1,
-      "title": "Muelle , deformación 0,10 m",
+      "version": 2,
+      "title": "Estirar un muelle",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía elástica",
       "family": "e",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 1,
+      "estimated_minutes": 6,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "u_e",
-          "label": "U e",
+          "id": "x",
+          "label": "Alargamiento en metros",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.0,
+          "expected_value": 0.1,
+          "unit": "m",
+          "tolerance": 0.001,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a",
+          "fixed_unit": true
+        },
+        {
+          "id": "f",
+          "label": "Fuerza",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20,
+          "unit": "N",
+          "tolerance": 0.2,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "u",
+          "label": "Energía elástica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1,
           "unit": "J",
           "tolerance": 0.01,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_e_001.svg",
-          "alt": "Longitud natural/deformada."
+          "alt": "Muelle en su longitud natural y el mismo muelle estirado 10 cm."
         }
       ],
       "tags": [
@@ -45,59 +70,82 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía elástica: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Calcular la fuerza y la energía de un muelle.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía elástica"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "El enunciado da las fórmulas y avisa del cambio de unidades.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia e"
+        "Usar centímetros en la fórmula",
+        "Olvidar el factor ½ o el cuadrado"
       ],
-      "parts_count": 1,
-      "statement_source": "Muelle \\(k=200\\), deformación \\(0,10 m\\).\n\n(a) Calcula: U e.",
-      "solution_source": "\\(U_e=1 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un muelle de constante \\(k=200\\,\\mathrm{N/m}\\) se estira \\(10\\,\\mathrm{cm}\\) desde su longitud natural.\n\nLa energía elástica es \\(U_e=\\tfrac12kx^2\\), donde \\(x\\) es lo que se ha estirado o comprimido, en metros.\n\n(a) Pasa los \\(10\\,\\mathrm{cm}\\) a metros.\n(b) Calcula la fuerza que hace falta para mantenerlo estirado: \\(F=kx\\).\n(c) Calcula la energía elástica almacenada.",
+      "solution_source": "(a) \\(x=10\\,\\mathrm{cm}\\) \\(=0{,}10\\,\\mathrm{m}\\).\n(b) \\(F=200\\cdot0{,}10\\) \\(=20\\,\\mathrm{N}\\).\n(c) \\(U_e=\\tfrac12\\cdot200\\cdot0{,}10^2\\) \\(=1{,}00\\,\\mathrm{J}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_e_002",
       "number": 38,
-      "version": 1,
-      "title": "Duplicar deformación",
+      "version": 2,
+      "title": "El doble de estirado",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía elástica",
       "family": "e",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 1,
+      "estimated_minutes": 7,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "razon_de_energias",
-          "label": "Razón de energías",
+          "id": "u1",
+          "label": "Energía con 5 cm",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.0,
-          "unit": "",
-          "tolerance": 0.02,
+          "expected_value": 0.1875,
+          "unit": "J",
+          "tolerance": 0.00187,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "u2",
+          "label": "Energía con 10 cm",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.75,
+          "unit": "J",
+          "tolerance": 0.0075,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "razon",
+          "label": "Segunda energía entre la primera",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_e_002.svg",
-          "alt": "Parábola U(x)."
+          "alt": "Curva de la energía elástica frente a la deformación, con los puntos de 5 cm y 10 cm marcados."
         }
       ],
       "tags": [
@@ -110,59 +158,82 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía elástica: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Ver que la energía elástica crece con el cuadrado de la deformación.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía elástica"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Dos sustituciones y una comparación con la pista en el enunciado.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia e"
+        "Pensar que el doble de deformación da el doble de energía",
+        "Medir desde la primera posición y no desde la longitud natural"
       ],
-      "parts_count": 1,
-      "statement_source": "Duplicar deformación.\n\n(a) Calcula: Razón de energías.",
-      "solution_source": "Razón de energías \\(4\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un muelle de constante \\(150\\,\\mathrm{N/m}\\) se estira primero \\(5\\,\\mathrm{cm}\\) y después \\(10\\,\\mathrm{cm}\\), siempre medidos desde su longitud natural.\n\n(a) Calcula la energía elástica con \\(x=0{,}05\\,\\mathrm{m}\\).\n(b) Calcula la energía elástica con \\(x=0{,}10\\,\\mathrm{m}\\).\n(c) Divide la segunda entre la primera. Fíjate en que \\(x\\) está al cuadrado.",
+      "solution_source": "(a) \\(U_1=\\tfrac12\\cdot150\\cdot0{,}05^2\\) \\(=0{,}188\\,\\mathrm{J}\\).\n(b) \\(U_2=\\tfrac12\\cdot150\\cdot0{,}10^2\\) \\(=0{,}750\\,\\mathrm{J}\\).\n(c) \\(U_2/U_1=4\\): al doblar la deformación, la energía se multiplica por \\(2^2\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_e_003",
       "number": 39,
-      "version": 1,
-      "title": "Trabajo del muelle de  a 0",
+      "version": 2,
+      "title": "El trabajo que hace el muelle",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía elástica",
       "family": "e",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 1,
+      "estimated_minutes": 7,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "resultado_1",
-          "label": "Resultado 1",
+          "id": "u",
+          "label": "Energía con 0,12 m",
           "type": "numeric",
           "required": true,
           "expected_value": 0.72,
           "unit": "J",
-          "tolerance": 0.01,
+          "tolerance": 0.0072,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "w1",
+          "label": "Trabajo del muelle al encogerse",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.72,
+          "unit": "J",
+          "tolerance": 0.0072,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "w2",
+          "label": "Trabajo del muelle al estirarlo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -0.72,
+          "unit": "J",
+          "tolerance": 0.0072,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_e_003.svg",
-          "alt": "Área triangular F-x."
+          "alt": "Muelle que se mueve entre x = 0 y x = 12 cm, con una flecha del movimiento de vuelta y otra del movimiento de ida; la fuerza del muelle siempre apunta a x = 0."
         }
       ],
       "tags": [
@@ -175,31 +246,314 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía elástica: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Relacionar el trabajo del muelle con la variación de energía elástica.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía elástica"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "El enunciado da la relación y el signo esperado.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia e"
+        "Dar siempre signo positivo al trabajo del muelle",
+        "Usar F = kx multiplicado por la distancia completa"
       ],
-      "parts_count": 1,
-      "statement_source": "Trabajo del muelle de \\(x=0,12\\) a \\(0\\). \\(k=100\\).\n\n(a) Calcula: Resultado 1.",
-      "solution_source": "\\(+0,72 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un muelle de \\(100\\,\\mathrm{N/m}\\) está fijo por un extremo. El otro extremo se mueve entre la longitud natural y un estiramiento de \\(12\\,\\mathrm{cm}\\).\n\nEl trabajo del muelle es la variación de su energía con el signo cambiado: \\(W_m=-(U_{\\mathrm{final}}-U_{\\mathrm{inicial}})\\).\n\n(a) Calcula la energía elástica cuando está estirado \\(0{,}12\\,\\mathrm{m}\\).\n(b) El muelle se encoge desde ahí hasta su longitud natural, donde \\(U=0\\). Calcula su trabajo. El muelle tira a favor del movimiento, así que sale positivo.\n(c) Ahora alguien lo estira de la longitud natural a \\(0{,}12\\,\\mathrm{m}\\). Calcula el trabajo del muelle, que tira en contra.",
+      "solution_source": "(a) \\(U=\\tfrac12\\cdot100\\cdot0{,}12^2\\) \\(=0{,}72\\,\\mathrm{J}\\).\n(b) \\(W_m=-(0-0{,}72)\\) \\(=0{,}72\\,\\mathrm{J}\\).\n(c) \\(W_m=-(0{,}72-0)\\) \\(=-0{,}72\\,\\mathrm{J}\\). En la ida y la vuelta suma cero: la fuerza elástica es conservativa.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_e_004",
       "number": 40,
-      "version": 1,
-      "title": "Trabajo externo cuasiestático al comprimir 0→0,08",
+      "version": 2,
+      "title": "Comprimir un poco más cuesta más",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Energía elástica",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "w1",
+          "label": "Trabajo en los primeros 8 cm",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.8,
+          "unit": "J",
+          "tolerance": 0.008,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "w2",
+          "label": "Trabajo en los 8 cm siguientes",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4,
+          "unit": "J",
+          "tolerance": 0.024,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "razon",
+          "label": "Segundo trabajo entre el primero",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3,
+          "unit": "",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_e_004.svg",
+          "alt": "Gráfica de la fuerza frente a la compresión: recta hasta 40 N en 16 cm, con las áreas de 0 a 8 cm y de 8 a 16 cm en distinto color."
+        }
+      ],
+      "tags": [
+        "t5",
+        "e",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el trabajo sobre un muelle entre dos deformaciones.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Energía elástica"
+      ],
+      "difficulty_reason": "Diferencia de energías elásticas, equivalente a un área de la gráfica F–x.",
+      "common_mistakes": [
+        "Usar ½k(x₂ − x₁)²",
+        "Pensar que los dos tramos cuestan lo mismo"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un muelle de \\(250\\,\\mathrm{N/m}\\) se comprime despacio con la mano. Primero se comprime \\(8\\,\\mathrm{cm}\\) desde su longitud natural y después otros \\(8\\,\\mathrm{cm}\\) más. La gráfica muestra la fuerza que hay que hacer.\n\n(a) Calcula el trabajo de la mano en los primeros \\(8\\,\\mathrm{cm}\\).\n(b) Calcula el trabajo en los \\(8\\,\\mathrm{cm}\\) siguientes.\n(c) ¿Cuántas veces mayor es el segundo que el primero?",
+      "solution_source": "(a) Es el área del triángulo: \\(W_1=\\tfrac12\\cdot250\\cdot0{,}08^2\\) \\(=0{,}80\\,\\mathrm{J}\\).\n(b) Es el área del trapecio: \\(W_2=\\tfrac12\\cdot250\\,(0{,}16^2-0{,}08^2)\\) \\(=2{,}40\\,\\mathrm{J}\\).\n(c) \\(W_2/W_1=3\\). La distancia es la misma, pero la fuerza media es el triple: \\(30\\,\\mathrm{N}\\) frente a \\(10\\,\\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_e_009",
+      "number": 41,
+      "version": 2,
+      "title": "Medir la constante de un muelle",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Energía elástica",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "k",
+          "label": "Constante del muelle",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 80,
+          "unit": "N/m",
+          "tolerance": 0.8,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "encaja",
+          "label": "Las otras dos medidas",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "dos",
+              "label": "Encajan las dos"
+            },
+            {
+              "id": "ninguna",
+              "label": "No encaja ninguna"
+            },
+            {
+              "id": "una",
+              "label": "Solo encaja una"
+            }
+          ],
+          "correct_option_id": "dos",
+          "part": "b"
+        },
+        {
+          "id": "u",
+          "label": "Energía con 20 cm",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.6,
+          "unit": "J",
+          "tolerance": 0.016,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_e_009.svg",
+          "alt": "Gráfica de energía frente a estiramiento con tres puntos medidos: (5 cm; 0,10 J), (10 cm; 0,40 J) y (15 cm; 0,90 J)."
+        }
+      ],
+      "tags": [
+        "t5",
+        "e",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener k de datos experimentales y comprobar el modelo.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Energía elástica"
+      ],
+      "difficulty_reason": "Despejar una constante, contrastarla y predecir.",
+      "common_mistakes": [
+        "Usar centímetros al despejar k",
+        "Dividir U entre x como si fuera una recta"
+      ],
+      "parts_count": 3,
+      "statement_source": "En el laboratorio se mide la energía que almacena un muelle para varios estiramientos:\n\n\\(x=5\\,\\mathrm{cm}\\), \\(U=0{,}10\\,\\mathrm{J}\\); \\(x=10\\,\\mathrm{cm}\\), \\(U=0{,}40\\,\\mathrm{J}\\); \\(x=15\\,\\mathrm{cm}\\), \\(U=0{,}90\\,\\mathrm{J}\\).\n\n(a) Calcula la constante del muelle con la última medida.\n(b) ¿Encajan las otras dos medidas con \\(U=\\tfrac12kx^2\\) y esa constante?\n(c) Predice la energía con un estiramiento de \\(20\\,\\mathrm{cm}\\).",
+      "solution_source": "(a) \\(k=\\dfrac{2U}{x^2}\\) \\(=\\dfrac{2\\cdot0{,}90}{0{,}15^2}\\) \\(=80\\,\\mathrm{N/m}\\).\n(b) \\(\\tfrac12\\cdot80\\cdot0{,}05^2=0{,}10\\,\\mathrm{J}\\) y \\(\\tfrac12\\cdot80\\cdot0{,}10^2=0{,}40\\,\\mathrm{J}\\): encajan las dos.\n(c) \\(U=\\tfrac12\\cdot80\\cdot0{,}20^2\\) \\(=1{,}60\\,\\mathrm{J}\\), siempre que el muelle siga comportándose igual.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_e_010",
+      "number": 42,
+      "version": 2,
+      "title": "El error en el cuaderno",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Energía elástica",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "que",
+          "label": "El estudiante ha calculado",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "pot",
+              "label": "La potencia del muelle, en vatios"
+            },
+            {
+              "id": "f",
+              "label": "La fuerza del muelle, 12 N"
+            },
+            {
+              "id": "u",
+              "label": "La energía, pero con un error de redondeo"
+            }
+          ],
+          "correct_option_id": "f",
+          "part": "a"
+        },
+        {
+          "id": "u",
+          "label": "Energía elástica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.6,
+          "unit": "J",
+          "tolerance": 0.006,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez de la bola",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "m/s",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_e_010.svg",
+          "alt": "Cuaderno con el cálculo U = kx = 12 J marcado con un signo de interrogación, junto a un muelle comprimido 10 cm con una bola de 0,3 kg."
+        }
+      ],
+      "tags": [
+        "t5",
+        "e",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Detectar un error con las unidades y corregirlo.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Energía elástica"
+      ],
+      "difficulty_reason": "Análisis de unidades y una conversión de energía elástica en cinética.",
+      "common_mistakes": [
+        "Confundir la fuerza con la energía del muelle",
+        "No revisar las unidades del resultado"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un muelle de \\(120\\,\\mathrm{N/m}\\) comprimido \\(10\\,\\mathrm{cm}\\) empuja una bola de \\(0{,}3\\,\\mathrm{kg}\\) sobre una mesa sin rozamiento. Un estudiante escribe en su cuaderno: \\(U=kx=120\\cdot0{,}10=12\\,\\mathrm{J}\\).\n\n(a) ¿Qué ha calculado en realidad?\n(b) Calcula la energía elástica correcta.\n(c) Calcula la rapidez de la bola cuando el muelle recupera su longitud natural.",
+      "solution_source": "(a) \\(kx\\) es la fuerza del muelle: \\((\\mathrm{N/m})\\cdot\\mathrm{m}=\\mathrm{N}\\). Son \\(12\\,\\mathrm{N}\\), no julios.\n(b) \\(U=\\tfrac12kx^2\\) \\(=\\tfrac12\\cdot120\\cdot0{,}10^2\\) \\(=0{,}60\\,\\mathrm{J}\\).\n(c) \\(0{,}60=\\tfrac12\\cdot0{,}3\\,v^2\\), luego \\(v=2\\,\\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_e_005",
+      "number": 43,
+      "version": 2,
+      "title": "Del muelle a la rampa",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
@@ -207,92 +561,51 @@
       "family": "e",
       "subtype": "multi_step",
       "difficulty": 3,
-      "estimated_minutes": 11,
+      "estimated_minutes": 14,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "resultado_1",
-          "label": "Resultado 1",
+          "id": "v1",
+          "label": "Rapidez con 5 cm de compresión",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.8,
-          "unit": "J",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_e_004.svg",
-          "alt": "Fuerza aplicada creciente."
-        }
-      ],
-      "tags": [
-        "t5",
-        "e",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Energía elástica: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Energía elástica"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia e"
-      ],
-      "parts_count": 1,
-      "statement_source": "Trabajo externo cuasiestático al comprimir \\(0\\to 0,08\\), \\(k=250\\).\n\n(a) Calcula: Resultado 1.",
-      "solution_source": "\\(0,8 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_e_005",
-      "number": 41,
-      "version": 1,
-      "title": "Muelle lanza bloque 0,5 kg, , , sin rozamiento",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Energía elástica",
-      "family": "e",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "rapidez",
-          "label": "Rapidez",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 2.0,
+          "expected_value": 1.7320508076,
           "unit": "m/s",
-          "tolerance": 0.01,
+          "tolerance": 0.0173,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v2",
+          "label": "Rapidez al separarse",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "m/s",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "h",
+          "label": "Altura máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2038735984,
+          "unit": "m",
+          "tolerance": 0.00204,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_e_005.svg",
-          "alt": "Estado comprimido/salida."
+          "alt": "Muelle comprimido 10 cm con un bloque de 0,5 kg, tramo horizontal y rampa con la altura h por determinar."
         }
       ],
       "tags": [
@@ -305,31 +618,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía elástica: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Seguir la energía de un muelle por varias etapas.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía elástica"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Tres transformaciones encadenadas, como en los problemas de PAU con muelle y rampa.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia e"
+        "Creer que a mitad de compresión la rapidez es la mitad",
+        "Usar la energía del muelle otra vez después de separarse"
       ],
-      "parts_count": 1,
-      "statement_source": "Muelle lanza bloque \\(0,5 kg\\), \\(k=200\\), \\(x=0,10\\), sin rozamiento.\n\n(a) Calcula: Rapidez.",
-      "solution_source": "\\(v=2 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un muelle horizontal de \\(200\\,\\mathrm{N/m}\\) está comprimido \\(10\\,\\mathrm{cm}\\) con un bloque de \\(0{,}5\\,\\mathrm{kg}\\) apoyado en su extremo. Al soltarlo, el bloque se separa del muelle, sigue por una mesa y sube por una rampa. No hay rozamiento. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la rapidez del bloque cuando al muelle le quedan \\(5\\,\\mathrm{cm}\\) de compresión.\n(b) Calcula la rapidez del bloque al separarse del muelle, en su longitud natural.\n(c) Calcula la altura máxima que alcanza en la rampa.",
+      "solution_source": "La energía inicial es \\(U_i=\\tfrac12\\cdot200\\cdot0{,}10^2\\) \\(=1{,}00\\,\\mathrm{J}\\).\n\n(a) Quedan \\(\\tfrac12\\cdot200\\cdot0{,}05^2=0{,}25\\,\\mathrm{J}\\) en el muelle, luego \\(K=0{,}75\\,\\mathrm{J}\\) y \\(v=\\sqrt{\\dfrac{2\\cdot0{,}75}{0{,}5}}\\) \\(=1{,}73\\,\\mathrm{m/s}\\).\n(b) Toda la energía es cinética: \\(v=\\sqrt{\\dfrac{2\\cdot1{,}00}{0{,}5}}\\) \\(=2{,}00\\,\\mathrm{m/s}\\).\n(c) \\(mgh=1{,}00\\,\\mathrm{J}\\), luego \\(h=\\dfrac{1{,}00}{0{,}5\\cdot9{,}81}\\) \\(=0{,}204\\,\\mathrm{m}\\). No depende de la inclinación de la rampa.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_e_006",
-      "number": 42,
-      "version": 1,
-      "title": "Muelle vertical",
+      "number": 44,
+      "version": 2,
+      "title": "Soltar un peso de un muelle vertical",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
@@ -337,37 +649,73 @@
       "family": "e",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 13,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "xeq",
+          "label": "Estiramiento en el equilibrio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.905,
+          "unit": "cm",
+          "tolerance": 0.0491,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "xmax",
+          "label": "Estiramiento máximo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.81,
+          "unit": "cm",
+          "tolerance": 0.0981,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "donde",
+          "label": "La rapidez es máxima",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "x_eq=mg/k; energía total con ambas referencias"
+              "id": "sol",
+              "label": "Justo al soltarlo"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "eq",
+              "label": "En la posición de equilibrio"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "bajo",
+              "label": "En el punto más bajo"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "eq",
+          "part": "c"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.6936717523,
+          "unit": "m/s",
+          "tolerance": 0.00694,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_e_006.svg",
-          "alt": "Dos ceros geométricos."
+          "alt": "Muelle vertical en tres momentos: longitud natural, posición de equilibrio y punto más bajo."
         }
       ],
       "tags": [
@@ -380,69 +728,104 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía elástica: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Distinguir la posición de equilibrio del punto de máximo estiramiento.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía elástica"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Combina tres formas de energía y obliga a separar «fuerza cero» de «rapidez cero».",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia e"
+        "Pensar que se para en la posición de equilibrio",
+        "Calcular el estiramiento máximo con kx = mg"
       ],
-      "parts_count": 1,
-      "statement_source": "Muelle vertical: comparar referencia natural y equilibrio.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "\\(x_eq=mg/k\\); energía total con ambas referencias.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "De un muelle vertical de \\(100\\,\\mathrm{N/m}\\), en su longitud natural, se cuelga un bloque de \\(0{,}5\\,\\mathrm{kg}\\) y se suelta desde el reposo. No hay rozamiento. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Cuánto se ha estirado el muelle cuando el peso y la fuerza elástica se equilibran?\n(b) ¿Cuánto se estira como máximo?\n(c) ¿En qué momento es máxima la rapidez y cuánto vale?",
+      "solution_source": "(a) \\(kx=mg\\), luego \\(x_{\\mathrm{eq}}=\\dfrac{0{,}5\\cdot9{,}81}{100}\\) \\(=0{,}0491\\,\\mathrm{m}\\) \\(=4{,}91\\,\\mathrm{cm}\\).\n(b) En el punto más bajo la rapidez es cero: \\(mgx=\\tfrac12kx^2\\), luego \\(x=\\dfrac{2mg}{k}\\) \\(=9{,}81\\,\\mathrm{cm}\\), el doble que en el equilibrio.\n(c) Acelera mientras el peso supera a la fuerza elástica, así que la rapidez es máxima en el equilibrio: \\(\\tfrac12mv^2=mgx_{\\mathrm{eq}}-\\tfrac12kx_{\\mathrm{eq}}^2\\) \\(=0{,}120\\,\\mathrm{J}\\) y \\(v=0{,}694\\,\\mathrm{m/s}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_e_007",
-      "number": 43,
-      "version": 1,
-      "title": "Dos muelles en paralelo almacenan energía",
+      "number": 45,
+      "version": 2,
+      "title": "Dos muelles a la vez",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía elástica",
       "family": "e",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
+      "difficulty": 5,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "f",
+          "label": "Fuerza total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 30,
+          "unit": "N",
+          "tolerance": 0.3,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "u",
+          "label": "Energía total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5,
+          "unit": "J",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "k",
+          "label": "Constante equivalente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 300,
+          "unit": "N/m",
+          "tolerance": 3.0,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "parte",
+          "label": "El muelle de 200 N/m guarda",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "U=½(k_1+k_2)x²"
+              "id": "mitad",
+              "label": "La mitad"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "un",
+              "label": "Un tercio"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "dos",
+              "label": "Dos tercios"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "dos",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_e_007.svg",
-          "alt": "Montaje paralelo y barras."
+          "alt": "Dos muelles, de 100 N/m y 200 N/m, uno encima del otro entre una pared y una barra que se desplaza 10 cm."
         }
       ],
       "tags": [
@@ -455,107 +838,116 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía elástica: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Extender el modelo del muelle a dos muelles en paralelo.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía elástica"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Fuera de la lección: hay que deducir el muelle equivalente a partir de la fuerza y la energía.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia e"
+        "Hacer la media de las constantes",
+        "Repartir la fuerza a partes iguales"
       ],
-      "parts_count": 1,
-      "statement_source": "Dos muelles en paralelo almacenan energía.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "\\(U=½(k_1+k_2)x²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Dos muelles de \\(100\\,\\mathrm{N/m}\\) y \\(200\\,\\mathrm{N/m}\\) tienen la misma longitud natural y se montan uno al lado del otro entre una pared y una barra. Al mover la barra, los dos se estiran lo mismo: \\(10\\,\\mathrm{cm}\\).\n\n(a) Calcula la fuerza total que hay que hacer sobre la barra.\n(b) Calcula la energía almacenada en el conjunto.\n(c) Un único muelle que hiciera lo mismo, ¿qué constante tendría?\n(d) ¿Qué parte de la energía guarda el muelle de \\(200\\,\\mathrm{N/m}\\)?",
+      "solution_source": "(a) \\(F=k_1x+k_2x\\) \\(=10+20\\) \\(=30\\,\\mathrm{N}\\).\n(b) \\(U=\\tfrac12\\cdot100\\cdot0{,}10^2+\\tfrac12\\cdot200\\cdot0{,}10^2\\) \\(=0{,}50+1{,}00\\) \\(=1{,}50\\,\\mathrm{J}\\).\n(c) \\(k=\\dfrac{F}{x}\\) \\(=\\dfrac{30}{0{,}10}\\) \\(=300\\,\\mathrm{N/m}\\), la suma de las dos. La energía coincide: \\(\\tfrac12\\cdot300\\cdot0{,}10^2=1{,}50\\,\\mathrm{J}\\).\n(d) \\(1{,}00\\) de \\(1{,}50\\,\\mathrm{J}\\): dos tercios. Con el mismo estiramiento, guarda más el muelle más duro.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_e_008",
-      "number": 44,
-      "version": 1,
-      "title": "Muelles en serie ,  sometidos a",
+      "number": 46,
+      "version": 2,
+      "title": "Un muelle detrás de otro",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Energía elástica",
       "family": "e",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 17,
+      "difficulty": 5,
+      "estimated_minutes": 20,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "deformaciones",
-          "label": "Deformaciones 1",
+          "id": "x1",
+          "label": "Estiramiento del de 100 N/m",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.1,
-          "unit": "",
-          "tolerance": 0.01,
+          "expected_value": 10,
+          "unit": "cm",
+          "tolerance": 0.1,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
         },
         {
-          "id": "deformaciones_2",
-          "label": "Deformaciones 2",
+          "id": "x2",
+          "label": "Estiramiento del de 200 N/m",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.05,
-          "unit": "m",
-          "tolerance": 0.01,
+          "expected_value": 5,
+          "unit": "cm",
+          "tolerance": 0.05,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
         },
         {
-          "id": "energia_3",
-          "label": "Energía 3",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 0.5,
-          "unit": "",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "c",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "energia_4",
-          "label": "Energía 4",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 0.25,
-          "unit": "J",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "d",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "total",
-          "label": "Total",
+          "id": "u",
+          "label": "Energía total",
           "type": "numeric",
           "required": true,
           "expected_value": 0.75,
           "unit": "J",
-          "tolerance": 0.01,
+          "tolerance": 0.0075,
           "significant_figures": 3,
-          "part": "e",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "k",
+          "label": "Constante equivalente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 66.6666666667,
+          "unit": "N/m",
+          "tolerance": 0.667,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "mas",
+          "label": "Guarda más energía",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "duro",
+              "label": "El de 200 N/m, el más duro"
+            },
+            {
+              "id": "blando",
+              "label": "El de 100 N/m, el más blando"
+            },
+            {
+              "id": "igual",
+              "label": "Los dos la misma"
+            }
+          ],
+          "correct_option_id": "blando",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_e_008.svg",
-          "alt": "Deformaciones separadas."
+          "alt": "Dos muelles, de 100 N/m y 200 N/m, enganchados uno a continuación del otro a una pared; se tira del extremo con 10 N."
         }
       ],
       "tags": [
@@ -568,154 +960,23 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Energía elástica: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Deducir el comportamiento de dos muelles en serie.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Energía elástica"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Fuera de la lección: hay que ver qué magnitud es común y construir la constante equivalente.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia e"
+        "Sumar las constantes, como en paralelo",
+        "Suponer que los dos se estiran lo mismo"
       ],
-      "parts_count": 5,
-      "statement_source": "Muelles en serie \\(k_1=100\\), \\(k_2=200 N/m\\) sometidos a \\(F=10 N\\).\n\n(a) Calcula: Deformaciones 1.\n(b) Calcula: Deformaciones 2.\n(c) Calcula: Energía 3.\n(d) Calcula: Energía 4.\n(e) Calcula: Total.",
-      "solution_source": "Deformaciones \\(0,10\\), \\(0,05 m\\); energías \\(0,50\\), \\(0,25 J\\); total \\(0,75 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_e_009",
-      "number": 45,
-      "version": 1,
-      "title": "La curva da  cuando",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Energía elástica",
-      "family": "e",
-      "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 15,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "k",
-          "label": "k",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 80.0,
-          "unit": "N/m",
-          "tolerance": 0.4,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_e_009.svg",
-          "alt": "Datos U-x."
-        }
-      ],
-      "tags": [
-        "t5",
-        "e",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Energía elástica: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Energía elástica"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia e"
-      ],
-      "parts_count": 1,
-      "statement_source": "La curva da \\(U=0,90 J\\) cuando \\(x=0,15 m\\).\n\n(a) Calcula: k.",
-      "solution_source": "\\(k=2U/x²=80 N/m\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_e_010",
-      "number": 46,
-      "version": 1,
-      "title": "Auditar  para",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Energía elástica",
-      "family": "e",
-      "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 15,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "resultado",
-          "label": "Resultado",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 0.6,
-          "unit": "J",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_e_010.svg",
-          "alt": "Tarjetas de fórmulas dimensionales."
-        }
-      ],
-      "tags": [
-        "t5",
-        "e",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Energía elástica: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Energía elástica"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia e"
-      ],
-      "parts_count": 1,
-      "statement_source": "Auditar \\(U=kx\\) para \\(k=120 N/m\\), \\(x=0,10 m\\).\n\n(a) Calcula: Resultado.",
-      "solution_source": "Seleccionar \\(U=½kx²\\); unidad \\(J\\); resultado \\(0,60 J\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Dos muelles, de \\(100\\,\\mathrm{N/m}\\) y \\(200\\,\\mathrm{N/m}\\), se enganchan uno a continuación del otro y se tira del extremo con \\(10\\,\\mathrm{N}\\). Los muelles no tienen masa, así que la fuerza es la misma en los dos.\n\n(a) Calcula cuánto se estira cada muelle.\n(b) Calcula la energía total almacenada.\n(c) ¿Qué constante tendría un único muelle equivalente?\n(d) ¿Qué muelle guarda más energía?",
+      "solution_source": "(a) \\(x_1=\\dfrac{10}{100}\\) \\(=0{,}10\\,\\mathrm{m}\\) \\(=10\\,\\mathrm{cm}\\) y \\(x_2=\\dfrac{10}{200}\\) \\(=0{,}05\\,\\mathrm{m}\\) \\(=5\\,\\mathrm{cm}\\).\n(b) \\(U=\\tfrac12\\cdot100\\cdot0{,}10^2+\\tfrac12\\cdot200\\cdot0{,}05^2\\) \\(=0{,}50+0{,}25\\) \\(=0{,}75\\,\\mathrm{J}\\).\n(c) En total se estira \\(0{,}15\\,\\mathrm{m}\\): \\(k=\\dfrac{10}{0{,}15}\\) \\(=66{,}7\\,\\mathrm{N/m}\\). Es menor que las dos: en serie, el conjunto es más blando.\n(d) El de \\(100\\,\\mathrm{N/m}\\). Con la misma fuerza, \\(U=\\dfrac{F^2}{2k}\\), y guarda más el más blando. En paralelo pasa lo contrario.",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]
