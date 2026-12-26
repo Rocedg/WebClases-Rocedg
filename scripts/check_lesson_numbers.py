@@ -263,6 +263,23 @@ for name,value,shown,tol in [
     ('string shorter length',string_v/(2*523),.278,.0005), ('string shortening cm',33-100*string_v/(2*523),5.2,.05),
 ]: check('T8',name,value,shown,tol)
 
+sound=340
+alarm=.02/(4*math.pi*25)
+level=lambda i: 10*math.log10(i/1e-12)
+for name,value,shown,tol in [
+    ('air wavelength',sound/440,.773,.0005), ('water wavelength',1480/440,3.36,.005), ('echo',sound*1.5/2,255,1e-10),
+    ('double distance dB',20*math.log10(2),6.0,.05), ('two sources dB',10*math.log10(2),3.0,.05),
+    ('alarm intensity',alarm,6.37e-5,.005e-5), ('alarm level',level(alarm),78,.05),
+    ('alarm distance',sqrt(.02/(4*math.pi*1e-6)),39.9,.05), ('three alarms',level(3*alarm),82.8,.05),
+    ('level ratio',10**.3,1.995,.0005), ('sound meter distance',10/(10**.3-1),10,.05),
+    ('open tube',sound/(2*.5),340,1e-10), ('closed tube',sound/(4*.5),170,1e-10),
+    ('closed tube third',3*sound/2,510,1e-10), ('closed tube fifth',5*sound/2,850,1e-10),
+    ('resonance speed',2*(.491-.159)*512,340,.5),
+    ('speaker silence 1',sound/200/4,.425,1e-10), ('speaker silence 2',3*sound/200/4,1.28,.0051), ('speaker silence 3',5*sound/200/4,2.13,.0051),
+    ('siren approaching',700*340/315,756,.5), ('siren receding',700*340/365,652,.5),
+    ('train speed',sound*(480-420)/(480+420),22.7,.05), ('train speed km/h',sound/15*3.6,81.6,.05),
+]: check('T9',name,value,shown,tol)
+
 OUTPUT.write_text(json.dumps(checks,indent=2),encoding='utf8')
 failed=[c for c in checks if not c['passed']]
 print(f'{len(checks)} numerical checks; {len(failed)} failures')
