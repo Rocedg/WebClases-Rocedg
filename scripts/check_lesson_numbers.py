@@ -242,6 +242,27 @@ for name,value,shown,tol in [
     ('low orbit speed',sqrt(GMT/low),7.67e3,.005e3), ('high orbit speed',sqrt(GMT/high),7.45e3,.005e3),
 ]: check('T7',name,value,shown,tol)
 
+slope = (4.04-1.61)/(1.00-.400)
+chair_k = 4*math.pi**2*12/.9**2
+string_v = 2*.33*440
+for name,value,shown,tol in [
+    ('omega',2*math.pi/.8,7.85,.005), ('start position',.04*sin(30),.02,1e-10),
+    ('max speed',.04*2.5*math.pi,.314,.0005), ('max acceleration',.04*(2.5*math.pi)**2,2.47,.005),
+    ('chair spring',chair_k,585,.5), ('astronaut mass',chair_k*2.2**2/(4*math.pi**2)-12,59.7,.05),
+    *[(f'pendulum T2 {t}',t*t,shown,.005) for t,shown in [(1.27,1.61),(1.55,2.40),(1.79,3.20),(2.01,4.04)]],
+    ('pendulum slope',slope,4.05,.005), ('pendulum g',4*math.pi**2/slope,9.75,.005),
+    ('pendulum g error',1-9.75/G,.006,.0005),
+    ('oscillator energy',.5*50*.1**2,.25,1e-10), ('oscillator max speed',sqrt(2*.25/.5),1,1e-10),
+    ('oscillator omega check',.1*sqrt(50/.5),1,1e-10), ('oscillator Ep',.5*50*.06**2,.09,1e-10),
+    ('oscillator speed at 6 cm',sqrt(2*.16/.5),.8,1e-10), ('equal energies',10/sqrt(2),7.07,.005),
+    ('wave length',4/5,.8,1e-10), ('wave number over pi',2/.8,2.5,1e-10),
+    ('vibration speed',.02*10*math.pi,.628,.0005), ('phase gap over pi',2.5*.2,.5,1e-10),
+    ('read wave length',2/(1/2),4,1e-10), ('read wave speed',4*2,8,1e-10),
+    ('water path ratio',(47.5-40)/(50/10),1.5,1e-10), ('water path ratio 20 Hz',7.5/(50/20),3,1e-10),
+    ('string speed',string_v,290,.5), ('string third harmonic',3*440,1320,0),
+    ('string shorter length',string_v/(2*523),.278,.0005), ('string shortening cm',33-100*string_v/(2*523),5.2,.05),
+]: check('T8',name,value,shown,tol)
+
 OUTPUT.write_text(json.dumps(checks,indent=2),encoding='utf8')
 failed=[c for c in checks if not c['passed']]
 print(f'{len(checks)} numerical checks; {len(failed)} failures')
