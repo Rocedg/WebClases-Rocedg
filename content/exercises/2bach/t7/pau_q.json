@@ -1,0 +1,578 @@
+{
+  "exercises": [
+    {
+      "id": "t7_pau_q_001",
+      "number": 33,
+      "version": 1,
+      "title": "Aterrizaje del Perseverance: potencial",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "g",
+          "label": "Campo gravitatorio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.72,
+          "unit": "N/kg",
+          "tolerance": 0.0372,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Esquema correcto",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Esquema a"
+            },
+            {
+              "id": "b",
+              "label": "Esquema b"
+            },
+            {
+              "id": "c",
+              "label": "Esquema c"
+            },
+            {
+              "id": "d",
+              "label": "Esquema d"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Potencial mayor",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Todas las líneas tienen el mismo potencial."
+            },
+            {
+              "id": "b",
+              "label": "El de la línea más alta."
+            },
+            {
+              "id": "c",
+              "label": "El de la línea más cercana a la superficie."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "w",
+          "label": "Trabajo de la grúa (con su signo)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -76260.0,
+          "unit": "J",
+          "tolerance": 763.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t7/assets/t7_pau_q_001.svg",
+          "alt": "Cuatro esquemas de 20 m de altura sobre la superficie: a) flechas horizontales; b) flechas verticales hacia abajo; c) líneas horizontales sin flecha; d) líneas verticales sin flecha."
+        }
+      ],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "potencial",
+        "trabajo"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2022, sèrie 2, problema P6",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar campo uniforme, diferencia de potencial y equipotenciales.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "dibujar las equipotenciales con flechas",
+        "dar positivo el trabajo de la grúa"
+      ],
+      "parts_count": 2,
+      "statement_source": "En julio de 2020 la NASA puso en marcha una misión espacial que, entre otras tareas, tenía que hacer llegar el vehículo de exploración Perseverance a la superficie de Marte. El 18 de febrero de 2021 tuvo lugar el aterrizaje del vehículo. En la última etapa de este proceso complejo de aterrizaje, una grúa hace bajar de una manera controlada el vehículo desde una altura de \\(20,0\\ \\mathrm{m}\\) sobre la superficie de Marte. Durante todo este recorrido, la intensidad del campo gravitatorio se puede considerar uniforme.\nDato: la masa del vehículo es \\(1025\\ \\mathrm{kg}\\).\n\n(a) El valor absoluto de la diferencia de potencial gravitatorio entre la superficie del planeta y un punto elevado \\(20,0\\ \\mathrm{m}\\) sobre la superficie es \\(74,4\\ \\mathrm{J/kg}\\). A partir de la diferencia de potencial, determina el módulo de la intensidad del campo gravitatorio en la superficie de Marte. ¿Cuál de los esquemas de la figura (a, b, c o d) representa las líneas equipotenciales en la superficie de Marte? Sitúa la línea de menor potencial y la de mayor potencial.\n\n(b) Si durante esta última etapa el vehículo hace un descenso de \\(20,0\\ \\mathrm{m}\\) a una velocidad constante, ¿qué trabajo ha hecho la grúa? Puedes despreciar el trabajo hecho por las fuerzas de rozamiento.",
+      "solution_source": "(a) Buscamos \\(g=f(\\Delta V,d)\\). En un campo uniforme, \\(|\\Delta V|=g\\,d\\) \\(\\Leftrightarrow  g=\\dfrac{|\\Delta V|}d\\) \\(=\\dfrac{74,4}{20,0}\\) \\(=3,72\\ \\mathrm{N/kg}\\).\nLas líneas de campo son verticales y hacia abajo. Las equipotenciales son siempre perpendiculares a ellas: líneas horizontales, y sin flecha, porque el potencial es un escalar. Es el esquema c.\nEl campo apunta hacia donde el potencial disminuye. Entonces:\n• Potencial menor: la línea de la superficie.\n• Potencial mayor: la línea más alta.\n\n(b) Sobre el vehículo actúan el peso y la fuerza de la grúa. Como \\(v\\) es constante, \\(\\Delta E_c=0\\) y el trabajo total es cero: \\(W_{\\text{grúa}}+W_{\\text{peso}}=0\\) \\(\\Leftrightarrow  W_{\\text{grúa}}=-W_{\\text{peso}}\\).\nLa fuerza gravitatoria es conservativa: \\(W_{\\text{peso}}=-\\Delta E_p\\) \\(=-m\\,\\Delta V\\). Al bajar, \\(\\Delta V=\\)\\(-74,4\\ \\mathrm{J/kg}\\).\nQueda: \\(W_{\\text{grúa}}=m\\,\\Delta V\\) \\(=1025\\cdot(-74,4)\\) \\(=-76\\,300\\ \\mathrm{J}\\).\n⚠ Es negativo: la grúa tira hacia arriba y el vehículo se mueve hacia abajo.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_q_002",
+      "number": 34,
+      "version": 1,
+      "title": "Radio de la órbita de Júpiter",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "r",
+          "label": "Radio de la órbita de Júpiter",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 771400000.0,
+          "unit": "km",
+          "tolerance": 7710000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "kepler"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2008, sèrie 5, qüestió Q1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; La tabla del original se da en el texto. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la tercera ley de Kepler.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "usar el exponente 3/2 en lugar de 2/3"
+      ],
+      "parts_count": 1,
+      "statement_source": "El radio de la órbita de la Tierra es \\(148\\cdot10^{6}\\ \\mathrm{km}\\) y su periodo de revolución, \\(1,0\\) años. El periodo de revolución de Júpiter es de \\(11,9\\) años.\n\n(a) A partir de estos datos, calcula el radio de la órbita del planeta Júpiter.",
+      "solution_source": "(a) Buscamos \\(r_J=f(r_T,T_T,T_J)\\).\nLos dos planetas giran alrededor del Sol. 3.ª ley de Kepler: \\(\\dfrac{T_J^2}{r_J^3}=\\dfrac{T_T^2}{r_T^3}\\).\nSolo queda aislar: \\(r_J^3=r_T^3\\left(\\dfrac{T_J}{T_T}\\right)^2\\) \\(\\Leftrightarrow  r_J=r_T\\sqrt[3]{\\left(\\dfrac{T_J}{T_T}\\right)^2}\\).\nCon números: \\(r_J=148\\cdot10^6\\sqrt[3]{11,9^2}\\) \\(=7,71\\cdot10^{8}\\ \\mathrm{km}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_q_003",
+      "number": 35,
+      "version": 1,
+      "title": "Energía mecánica de la Luna",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía mecánica de la Luna",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -3.822e+28,
+          "unit": "J",
+          "tolerance": 3.82e+26,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "energia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2008, sèrie 4, qüestió Q2",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la energía mecánica de un cuerpo en órbita circular.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "dar solo la energía potencial",
+        "olvidar el signo negativo"
+      ],
+      "parts_count": 1,
+      "statement_source": "Datos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), masa de la Tierra \\(M_T=\\)\\(5,98\\cdot10^{24}\\ \\mathrm{kg}\\), masa de la Luna \\(M_L=\\)\\(7,36\\cdot10^{22}\\ \\mathrm{kg}\\), distancia de la Tierra a la Luna \\(D_{T-L}=\\)\\(3,84\\cdot10^{8}\\ \\mathrm{m}\\).\n\n(a) Calcula el valor de la energía mecánica de la Luna. Considera únicamente el sistema formado por la Tierra y la Luna.",
+      "solution_source": "(a) Suponemos que la órbita de la Luna es circular.\n1) Ley de gravitación universal y 2.ª ley de Newton: \\(G\\dfrac{M_TM_L}{D^2}=M_L\\dfrac{v^2}D\\) \\(\\Leftrightarrow  v^2=\\dfrac{GM_T}D\\).\n2) Tenemos \\(E_m=E_c+E_p\\) \\(=\\tfrac12M_Lv^2-\\dfrac{GM_TM_L}D\\).\nCon esto: \\(E_m=\\dfrac12\\dfrac{GM_TM_L}D-\\dfrac{GM_TM_L}D\\) \\(=-\\dfrac{GM_TM_L}{2D}\\) \\(=-3,82\\cdot10^{28}\\ \\mathrm{J}\\).\nEs negativa: la Luna está ligada a la Tierra.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_q_004",
+      "number": 36,
+      "version": 1,
+      "title": "Lanzamiento hasta una altura igual al radio terrestre",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7913.0,
+          "unit": "m/s",
+          "tolerance": 79.1,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "energia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2009, sèrie 3, qüestió Q1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la conservación de la energía con la energía potencial gravitatoria general.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "usar mgh con g constante",
+        "tomar como distancia final el radio de la Tierra"
+      ],
+      "parts_count": 1,
+      "statement_source": "Datos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), \\(M_T=\\)\\(5,98\\cdot10^{24}\\ \\mathrm{kg}\\), \\(R_T=\\)\\(6,37\\cdot10^{6}\\ \\mathrm{m}\\).\n\n(a) Calcula la velocidad mínima a la que hay que lanzar verticalmente hacia arriba un satélite desde la superficie terrestre para que alcance una altura igual que el radio de la Tierra.",
+      "solution_source": "(a) Solo actúa la gravedad, que es conservativa: se conserva la energía mecánica.\n• En la superficie: \\(E_{m,\\text{ini}}=\\tfrac12mv^2-\\dfrac{GM_Tm}{R_T}\\).\n• Arriba, con la velocidad mínima, llega parado (\\(v_{\\text{fin}}=0\\)). ⚠ La distancia al centro es \\(r=R_T+h=2R_T\\): \\(E_{m,\\text{fin}}=-\\dfrac{GM_Tm}{2R_T}\\).\nIgualamos: \\(\\tfrac12mv^2-\\dfrac{GM_Tm}{R_T}=-\\dfrac{GM_Tm}{2R_T}\\) \\(\\Leftrightarrow \\tfrac12v^2=\\dfrac{GM_T}{2R_T}\\) \\(\\Leftrightarrow  v=\\sqrt{\\dfrac{GM_T}{R_T}}\\).\nCon números: \\(v=7910\\ \\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_q_005",
+      "number": 37,
+      "version": 1,
+      "title": "Si la Tierra estuviera a la mitad de distancia del Sol",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "La fuerza sería",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el doble."
+            },
+            {
+              "id": "b",
+              "label": "la mitad."
+            },
+            {
+              "id": "c",
+              "label": "cuatro veces mayor."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "t",
+          "label": "La duración del año",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "disminuiría."
+            },
+            {
+              "id": "b",
+              "label": "sería la misma."
+            },
+            {
+              "id": "c",
+              "label": "aumentaría."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "kepler",
+        "fuerza"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2009, sèrie 3, qüestió Q4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la dependencia de la fuerza y del periodo con la distancia.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que la fuerza se duplica"
+      ],
+      "parts_count": 2,
+      "statement_source": "Supongamos que la distancia entre la Tierra y el Sol se redujera a la mitad.\n\n(a) La fuerza de atracción entre el Sol y la Tierra sería:\n\n(b) La duración del año terrestre:",
+      "solution_source": "(a) Ley de gravitación universal: \\(F_g=G\\dfrac{Mm}{r^2}\\). Con \\(r'=\\dfrac r2\\): \\(F_g'=G\\dfrac{Mm}{(r/2)^2}\\) \\(=4\\,G\\dfrac{Mm}{r^2}\\) \\(=4F_g\\). La fuerza es cuatro veces mayor.\n\n(b) 3.ª ley de Kepler: \\(\\dfrac{T'^2}{r'^3}=\\dfrac{T^2}{r^3}\\) \\(\\Leftrightarrow  T'=T\\sqrt{\\left(\\dfrac{r'}r\\right)^3}\\) \\(=T\\sqrt{\\dfrac18}\\) \\(=0,35\\,T\\). La duración del año disminuiría.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_q_006",
+      "number": 38,
+      "version": 1,
+      "title": "Energía de escape y campo exterior: test",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía de escape",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(mg_0/R_T\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(mg_0R_T\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(mg_0R_T^2\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "d",
+          "label": "Distancia",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(4R_T\\) de la superficie terrestre."
+            },
+            {
+              "id": "b",
+              "label": "\\(16R_T\\) del centro de la Tierra."
+            },
+            {
+              "id": "c",
+              "label": "Ninguna de las respuestas anteriores es correcta."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "escape",
+        "campo"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2008, sèrie 2, qüestió Q3 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Expresar la energía de escape y el campo exterior en función de la gravedad en la superficie.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "confundir la distancia al centro con la distancia a la superficie"
+      ],
+      "parts_count": 2,
+      "statement_source": "En las expresiones, \\(g_0\\) representa la aceleración de la gravedad en la superficie terrestre, y \\(R_T\\) representa el radio de la Tierra.\n\n(a) ¿Cuál de las expresiones siguientes da la energía con que hay que lanzar un cuerpo desde la superficie terrestre para que escape del campo gravitatorio?\n\n(b) Si la intensidad gravitatoria en un punto exterior a la Tierra vale \\(g_0/16\\), se puede asegurar que este punto se encuentra a una distancia de:",
+      "solution_source": "(a) Para escapar, la energía mecánica final tiene que ser cero (\\(r\\to\\infty\\), \\(v\\approx0\\)). Conservación de la energía: \\(E-\\dfrac{GM_Tm}{R_T}=0\\) \\(\\Leftrightarrow  E=\\dfrac{GM_Tm}{R_T}\\).\nAdemás, \\(g_0=\\dfrac{GM_T}{R_T^2}\\) \\(\\Leftrightarrow  GM_T=g_0R_T^2\\). Queda: \\(E=\\dfrac{g_0R_T^2m}{R_T}\\) \\(=mg_0R_T\\).\n\n(b) Tenemos \\(g=\\dfrac{GM_T}{r^2}\\) \\(=g_0\\dfrac{R_T^2}{r^2}\\). Entonces \\(\\dfrac{g_0}{16}=g_0\\dfrac{R_T^2}{r^2}\\) \\(\\Leftrightarrow  r^2=16R_T^2\\) \\(\\Leftrightarrow  r=4R_T\\).\n⚠ \\(r\\) es la distancia al centro. La distancia a la superficie es \\(r-R_T=3R_T\\). Por eso ninguna de las dos primeras respuestas es correcta.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_q_007",
+      "number": 39,
+      "version": 1,
+      "title": "Satélite a 1000 km de altura: test",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía mecánica en la órbita",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(2,70\\cdot10^{10}\\ \\mathrm{J}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(0\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(-2,70\\cdot10^{10}\\ \\mathrm{J}\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "n",
+          "label": "Energía mecánica en la nueva situación",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(2,70\\cdot10^{10}\\ \\mathrm{J}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(0\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(5,40\\cdot10^{10}\\ \\mathrm{J}\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "energia",
+        "escape"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2007, sèrie 1, qüestió Q4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Reconocer la energía mecánica de un satélite ligado y la de uno que escapa.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "dar positiva la energía de un satélite en órbita"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un satélite artificial de \\(1000\\ \\mathrm{kg}\\) de masa está situado en una órbita estable alrededor de la Tierra, a \\(1000\\ \\mathrm{km}\\) de altura de la superficie de la Tierra.\nDatos: \\(R_T=\\)\\(6,38\\cdot10^{6}\\ \\mathrm{m}\\), \\(M_T=\\)\\(5,98\\cdot10^{24}\\ \\mathrm{kg}\\), \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\).\n\n(a) Su energía mecánica vale:\n\n(b) Desde esta órbita, los motores del satélite le transmiten la energía mínima necesaria para que pueda escapar de la atracción de la Tierra. En esta nueva situación, la energía mecánica del satélite vale:",
+      "solution_source": "(a) Queremos \\(E_m=f(G,r,M_T,m)\\). Tenemos \\(E_m=E_c+E_p\\) \\(=\\tfrac12mv^2-G\\dfrac{M_Tm}r\\).\nEn la órbita circular \\(v^2=\\dfrac{GM_T}r\\) (de igualar \\(F_g=ma_N\\), con \\(a_N=v^2/r\\)). Queda: \\(E_m=\\dfrac12\\dfrac{GM_Tm}r-\\dfrac{GM_Tm}r\\) \\(=-\\dfrac{GM_Tm}{2r}\\).\n⚠ El radio de la órbita se mide desde el centro: \\(r=R_T+h\\). Con \\(r=6,38\\cdot10^6+1,00\\cdot10^6\\) \\(=\\)\\(7,38\\cdot10^{6}\\ \\mathrm{m}\\): \\(E_m=-2,70\\cdot10^{10}\\ \\mathrm{J}\\).\n\n(b) Con la energía mínima para escapar, el satélite llega al infinito (\\(E_p=0\\)) parado (\\(E_c=0\\)). Entonces \\(E_m=0\\).\nObservación: los motores le han dado justo \\(2,70\\cdot10^{10}\\ \\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}

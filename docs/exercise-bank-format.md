@@ -23,10 +23,12 @@ content/exercises/
 │   ├── t0/ … t6/
 │   │   ├── _topic.json          # manifiesto del tema
 │   │   └── <bloque>.json        # ejercicios de un bloque, en orden
+├── 2bach/
+│   ├── t7/ … t16/               # mismo formato que 1.º
 ├── 2bach/electromagnetismo/induccion/exercises.json   # piloto antiguo, fuera del catálogo
 ├── index.json                   # generado; no se edita a mano
 └── quizzes.json
-static/exercises/1bach/tN/assets/   # SVG de los enunciados (públicos)
+static/exercises/<curso>/tN/assets/   # SVG de los enunciados (públicos)
 ```
 
 Los nombres de bloque cambian según el tema. En T0 son descriptivos
@@ -97,7 +99,7 @@ Ejemplo recortado (`t1_u_001`):
 | `id` | sí | `tN_<familia>_<NNN>`, único en todo el catálogo. No se reutiliza nunca. |
 | `version` | sí | Entero ≥ 1. Los intentos se guardan con `id` + `version`. |
 | `number` | no | Número visible en el catálogo. Si falta, se usa el sufijo del `id`. T1 lo usa para numerar de 1 a 60 en orden de bloque. |
-| `title`, `course`, `topic`, `block`, `concept` | sí | `course` debe ser `1bach` para salir en la web. |
+| `title`, `course`, `topic`, `block`, `concept` | sí | `course` es `1bach` o `2bach`. Los de `2bach` salen en la web si tienen `response_mode` (el piloto antiguo no lo tiene). |
 | `family`, `subtype` | sí | Agrupación y tipo de ejercicio para filtros (`services/exercise_taxonomy.py`). |
 | `difficulty` | sí | Entero de 1 a 5. Dentro de cada bloque de T1 va de menor a mayor (lo comprueba un test). |
 | `estimated_minutes` | recomendado | Entero. |
@@ -175,7 +177,8 @@ de cada tema, después de los bloques propios:
   original pide dibujar o razonar, y letras (a), (b)... en las preguntas de
   test. `origin.adaptation_note` los declara.
 - `origin.reference` cita la convocatoria, la sèrie y el ejercicio del examen.
-- La numeración sigue a la de los bloques propios del tema.
+- La numeración sigue a la de los bloques propios del tema. En T7-T16 empieza en
+  11: los números 1-10 son de los ejercicios propios.
 - Pueden no tener figura (`assets` vacío) si el enunciado no la necesita.
 - Fuente interna: `pau/fuentes/PAU-Fisica-Catalunya/indice.md` (los PDF no
   se suben a Git).

@@ -1,0 +1,2706 @@
+{
+  "exercises": [
+    {
+      "id": "t7_pau_p_001",
+      "number": 11,
+      "version": 1,
+      "title": "Nanosatélite de la Generalitat: periodo y energía",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ex",
+          "label": "Expresión del periodo",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(T=\\sqrt{\\dfrac{r^3}{GM_T}}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(T=2\\pi\\sqrt{\\dfrac{r^3}{GM_T}}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(T=2\\pi\\sqrt{\\dfrac{r^2}{GM_T}}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(T=2\\pi\\sqrt{\\dfrac{GM_T}{r^3}}\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "t",
+          "label": "Periodo orbital",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5665.0,
+          "unit": "s",
+          "tolerance": 56.7,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "du",
+          "label": "Incremento de energía potencial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 50590000.0,
+          "unit": "J",
+          "tolerance": 506000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "em",
+          "label": "Energía mecánica en la órbita",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -322200000.0,
+          "unit": "J",
+          "tolerance": 3220000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "c",
+          "label": "¿Es una órbita cerrada?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "No, porque la energía cinética es positiva."
+            },
+            {
+              "id": "b",
+              "label": "Sí, porque la energía potencial ha aumentado."
+            },
+            {
+              "id": "c",
+              "label": "No, porque la energía mecánica es negativa."
+            },
+            {
+              "id": "d",
+              "label": "Sí, porque la energía mecánica es negativa."
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "orbitas",
+        "energia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2026, sèrie 1, exercici 1 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir el periodo orbital y calcular las energías de un satélite.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar la altura en lugar del radio orbital",
+        "usar mgh para el incremento de energía potencial"
+      ],
+      "parts_count": 2,
+      "statement_source": "A finales del año 2025, la Generalitat de Catalunya lanzó al espacio un nanosatélite que describe una órbita circular alrededor de la Tierra a una altura aproximada de \\(500\\ \\mathrm{km}\\) sobre la superficie terrestre.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), masa de la Tierra \\(M_T=\\)\\(5,98\\cdot10^{24}\\ \\mathrm{kg}\\), radio de la Tierra \\(R_T=\\)\\(6370\\ \\mathrm{km}\\).\n\n(a) A partir de la ley de la gravitación universal, deduce la expresión del periodo orbital en función del radio orbital y de la masa de la Tierra, y calcula el periodo orbital del nanosatélite.\n\n(b) Sabiendo que la masa del nanosatélite es de \\(11,1\\ \\mathrm{kg}\\), calcula el incremento de energía potencial gravitatoria del satélite al pasar de la superficie terrestre a la órbita. Calcula también la energía mecánica del satélite en la órbita. ¿Se trata de una órbita cerrada? Justifica la respuesta.",
+      "solution_source": "(a) Buscamos una expresión \\(T=f(r,M_T)\\).\n1) Ley de gravitación universal: \\(F_g=G\\dfrac{M_Tm}{r^2}\\).\n2) 2.ª ley de Newton, con la gravedad como única fuerza: \\(F_g=m\\,a_N\\).\n3) La órbita es circular (MCU): \\(a_N=\\omega^2r\\) \\(=\\left(\\dfrac{2\\pi}T\\right)^2r\\).\nCon esto: \\(G\\dfrac{M_Tm}{r^2}=m\\left(\\dfrac{2\\pi}T\\right)^2r\\) \\(\\Leftrightarrow  T^2=\\dfrac{4\\pi^2r^3}{GM_T}\\) \\(\\Leftrightarrow  T=2\\pi\\sqrt{\\dfrac{r^3}{GM_T}}\\).\n⚠ El radio de la órbita se mide desde el centro: \\(r=R_T+h\\). Tenemos \\(r=6370+500=6870\\) km \\(=6,87\\cdot10^{6}\\ \\mathrm{m}\\).\nDirectamente, \\(T=5670\\ \\mathrm{s}\\).\n\n(b) Tenemos \\(E_p=-G\\dfrac{M_Tm}r\\). Entonces \\(\\Delta E_p=E_{p,\\text{órbita}}-E_{p,\\text{superficie}}\\) \\(=GM_Tm\\left(\\dfrac1{R_T}-\\dfrac1r\\right)\\) \\(=5,06\\cdot10^{7}\\ \\mathrm{J}\\).\n⚠ Esto solo tiene en cuenta el cambio de posición, no la velocidad que hay que darle para que entre en órbita.\nQueremos \\(E_m=f(G,r,M_T,m)\\). Tenemos \\(E_m=E_c+E_p\\) \\(=\\tfrac12mv^2-G\\dfrac{M_Tm}r\\).\nEn la órbita circular \\(v^2=\\dfrac{GM_T}r\\) (sale de igualar \\(F_g=ma_N\\), con \\(a_N=v^2/r\\)). Queda: \\(E_m=\\dfrac12\\dfrac{GM_Tm}r-\\dfrac{GM_Tm}r\\) \\(=-\\dfrac{GM_Tm}{2r}\\).\nCon números: \\(E_m=-3,22\\cdot10^{8}\\ \\mathrm{J}\\).\nSí, es una órbita cerrada: \\(E_m\\lt0\\), es decir, el satélite no tiene energía para llegar al infinito y sigue ligado a la Tierra.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_002",
+      "number": 12,
+      "version": 1,
+      "title": "Cometa Halley: periodo y velocidad en el perihelio",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Semieje mayor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2691000000000.0,
+          "unit": "m",
+          "tolerance": 26900000000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Periodo orbital",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2407000000.0,
+          "unit": "s",
+          "tolerance": 36100000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "h",
+          "label": "¿Pudo observarlo más de una vez?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Sí: lo vio en 1682 y otra vez antes de morir."
+            },
+            {
+              "id": "b",
+              "label": "No: tras 1682, el cometa no volvió hasta después de su muerte."
+            },
+            {
+              "id": "c",
+              "label": "Sí: pasa cerca de la Tierra cada año."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "m",
+          "label": "Punto de velocidad máxima",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "El perihelio, por la conservación del momento angular."
+            },
+            {
+              "id": "b",
+              "label": "La velocidad es la misma en toda la órbita."
+            },
+            {
+              "id": "c",
+              "label": "El afelio, por la conservación del momento angular."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "vp",
+          "label": "Velocidad en el perihelio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 55010.0,
+          "unit": "m/s",
+          "tolerance": 550.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t7/assets/t7_pau_p_002.svg",
+          "alt": "Elipse con el Sol en un foco, cerca del extremo derecho. El extremo derecho, P, es el perihelio y el izquierdo, A, el afelio."
+        }
+      ],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "kepler",
+        "momento_angular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2026, sèrie 1, exercici 1 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; El examen pide dibujar la órbita y aquí se da el dibujo. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la tercera ley de Kepler y la conservación del momento angular a una órbita elíptica.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar el eje mayor en lugar del semieje",
+        "aplicar la fórmula de la órbita circular en el perihelio"
+      ],
+      "parts_count": 2,
+      "statement_source": "Edmond Halley (1656-1742) estudió los registros históricos de observaciones de cometas de los siglos XVI y XVII, y concluyó que varias de estas observaciones correspondían al mismo objeto. Se trataba de un cometa periódico grande y brillante que orbitaba alrededor del Sol y que había sido observado por última vez en el año 1682. Actualmente este cometa es conocido como el cometa Halley. La figura es un esquema, sin escala, de su órbita elíptica.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), masa del Sol \\(M_S=\\)\\(1,99\\cdot10^{30}\\ \\mathrm{kg}\\), distancia del perihelio al centro del Sol \\(r_P=\\)\\(0,575\\ \\mathrm{ua}\\), velocidad en el afelio \\(v_A=\\)\\(896\\ \\mathrm{m\\,s^{-1}}\\), distancia del afelio al centro del Sol \\(r_A=\\)\\(35,3\\ \\mathrm{ua}\\), \\(1\\ \\mathrm{ua}\\) = \\(1,50\\cdot10^{11}\\ \\mathrm{m}\\).\n\n(a) Calcula el semieje mayor de la elipse y el periodo orbital del cometa. Razona si Edmond Halley pudo observar el cometa que lleva su nombre más de una vez.\n\n(b) Razona en qué punto de la órbita el cometa alcanza la velocidad máxima. A partir de los datos que se facilitan, calcula la velocidad del cometa Halley cuando pasa por el perihelio de la órbita, indicando claramente los principios físicos que has empleado.",
+      "solution_source": "(a) El eje mayor de la elipse va del perihelio al afelio: \\(2a=r_P+r_A\\) \\(\\Leftrightarrow  a=\\dfrac{r_P+r_A}2\\) \\(=17,9\\ \\mathrm{ua}\\) \\(=2,69\\cdot10^{12}\\ \\mathrm{m}\\).\nPara el periodo usamos la 3.ª ley de Kepler, que en una elipse se escribe con el semieje mayor: \\(\\dfrac{T^2}{a^3}=\\dfrac{4\\pi^2}{GM_S}\\) \\(\\Leftrightarrow  T=2\\pi\\sqrt{\\dfrac{a^3}{GM_S}}\\) \\(=2,41\\cdot10^{9}\\ \\mathrm{s}\\), unos 76 años.\nHalley tenía 25 años en 1682. El cometa volvió hacia 1758, cuando él ya había muerto: solo pudo verlo una vez.\n\n(b) La fuerza gravitatoria es central (apunta siempre al Sol), así que no hace momento y el momento angular \\(L=mrv\\sin\\alpha\\) se conserva.\nEn el perihelio y en el afelio la velocidad es perpendicular al radio (\\(\\sin\\alpha=1\\)). Queda: \\(mr_Pv_P=mr_Av_A\\) \\(\\Leftrightarrow  v_P=v_A\\dfrac{r_A}{r_P}\\).\nComo \\(r\\) es mínimo en el perihelio, allí la velocidad es máxima.\nCon números: \\(v_P=896\\cdot\\dfrac{35,3}{0,575}\\) \\(=55\\,000\\ \\mathrm{m/s}\\).\n⚠ Aquí no vale \\(v=\\sqrt{GM/r}\\): esa expresión es solo para órbitas circulares.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_003",
+      "number": 13,
+      "version": 1,
+      "title": "Satélites Starlink",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ex",
+          "label": "Expresión de la velocidad orbital",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v=\\sqrt{\\dfrac{GM}{r^2}}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v=\\sqrt{\\dfrac{GM}{r}}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v=\\sqrt{\\dfrac{2GM}{r}}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(v=\\dfrac{GM}{r^2}\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad orbital",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7592.0,
+          "unit": "m/s",
+          "tolerance": 75.9,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n",
+          "label": "Vueltas completas en un día",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15.0,
+          "unit": "",
+          "tolerance": 0.0,
+          "part": "a",
+          "rounding": "Valor exacto."
+        },
+        {
+          "id": "ee",
+          "label": "Expresión de la energía mecánica",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(E_m=-\\dfrac{GM_Tm}{r}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(E_m=-\\dfrac{GM_Tm}{2r}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(E_m=\\dfrac{GM_Tm}{2r}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(E_m=-\\dfrac{GM_Tm}{2r^2}\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "em",
+          "label": "Energía mecánica en la nueva órbita",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -6561000000.0,
+          "unit": "J",
+          "tolerance": 65600000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "La energía mecánica es negativa porque...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el satélite se mueve en sentido contrario al giro de la Tierra."
+            },
+            {
+              "id": "b",
+              "label": "el satélite está ligado a la Tierra: no tiene energía para llegar al infinito."
+            },
+            {
+              "id": "c",
+              "label": "el satélite pierde energía por el rozamiento."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "orbitas",
+        "energia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2026, sèrie 2, exercici 1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir la velocidad y la energía mecánica de una órbita circular.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "redondear las vueltas hacia arriba",
+        "usar el radio de la órbita antigua en el apartado b"
+      ],
+      "parts_count": 2,
+      "statement_source": "Starlink es una constelación de satélites que ofrece servicios de Internet de banda ancha utilizando órbitas terrestres bajas para hacer más rápida la comunicación. Cada satélite tiene una masa de \\(227\\ \\mathrm{kg}\\) y describe una órbita circular a una altura de \\(550\\ \\mathrm{km}\\) sobre la superficie terrestre.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), masa de la Tierra \\(M_T=\\)\\(5,98\\cdot10^{24}\\ \\mathrm{kg}\\), radio de la Tierra \\(R_T=\\)\\(6370\\ \\mathrm{km}\\).\n\n(a) A partir de la ley de gravitación universal, deduce la expresión de la velocidad orbital en función del radio orbital y de la masa de la Tierra. A continuación, calcula la velocidad orbital de los satélites a la altura de \\(550\\ \\mathrm{km}\\) y determina cuántas vueltas completas a la Tierra describe cada satélite en un día.\n\n(b) Para evitar posibles colisiones con otros objetos, cada satélite dispone de un sistema de maniobra que, al detectar un riesgo, reduce la altura de la órbita. En una de estas maniobras, un satélite baja gradualmente hasta una altura de \\(530\\ \\mathrm{km}\\). Deduce la expresión de la energía mecánica en función del radio orbital, la masa de la Tierra y la masa del satélite. A continuación, calcula la energía mecánica del satélite en esta nueva órbita y justifica por qué la energía mecánica orbital tiene que ser negativa.",
+      "solution_source": "(a) Buscamos una expresión \\(v_{\\text{orb}}=f(r,M_T)\\).\n1) Ley de gravitación universal: \\(F_g=G\\dfrac{M_Tm}{r^2}\\).\n2) 2.ª ley de Newton: \\(\\sum F=m\\,a_N\\). La única fuerza que actúa es la gravitatoria, así que \\(F_g=m\\,a_N\\).\n3) La órbita es circular (MCU): \\(a_N=\\dfrac{v^2}r\\).\nCon esto: \\(G\\dfrac{M_Tm}{r^2}=m\\dfrac{v^2}r\\) \\(\\Leftrightarrow  v^2=\\dfrac{GM_T}r\\) \\(\\Leftrightarrow  v_{\\text{orb}}=\\sqrt{\\dfrac{GM_T}r}\\).\n⚠ El radio de la órbita se mide desde el centro: \\(r=R_T+h\\). Tenemos \\(r=6370+550=6920\\) km \\(=6,92\\cdot10^{6}\\ \\mathrm{m}\\), y \\(v_{\\text{orb}}=7590\\ \\mathrm{m/s}\\).\nPara contar las vueltas necesitamos el periodo. En el MCU, \\(v=\\dfrac{2\\pi r}T\\) \\(\\Leftrightarrow  T=\\dfrac{2\\pi r}v\\) \\(=5730\\ \\mathrm{s}\\).\nEn un día hay \\(24\\cdot3600=86\\,400\\) s. Entonces \\(n=\\dfrac{86\\,400}T=15,1\\), es decir, 15 vueltas completas.\n\n(b) Queremos \\(E_m=f(G,r,M_T,m)\\). Tenemos \\(E_m=E_c+E_p\\) \\(=\\tfrac12mv^2-G\\dfrac{M_Tm}r\\).\nEn la órbita circular \\(v^2=\\dfrac{GM_T}r\\) (apartado a). Queda: \\(E_m=\\dfrac12\\dfrac{GM_Tm}r-\\dfrac{GM_Tm}r\\) \\(=-\\dfrac{GM_Tm}{2r}\\).\nEn la nueva órbita, \\(r=6370+530=6900\\) km \\(=6,90\\cdot10^{6}\\ \\mathrm{m}\\), y \\(E_m=-6,56\\cdot10^{9}\\ \\mathrm{J}\\).\nTiene que ser negativa porque la órbita es cerrada. Con \\(E_p=0\\) en el infinito, \\(E_m\\ge0\\) quiere decir que el satélite puede escapar; con \\(E_m\\lt0\\) está ligado a la Tierra.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_004",
+      "number": 14,
+      "version": 1,
+      "title": "Basura espacial y final de la Estación Espacial",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ex",
+          "label": "Expresión de la velocidad orbital",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v=\\sqrt{\\dfrac{2GM}{r}}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v=\\dfrac{GM}{r^2}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v=\\sqrt{\\dfrac{GM}{r^2}}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(v=\\sqrt{\\dfrac{GM}{r}}\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad de la caja",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7676.0,
+          "unit": "m/s",
+          "tolerance": 76.8,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n",
+          "label": "Vueltas al día",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15.59,
+          "unit": "",
+          "tolerance": 0.156,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "em",
+          "label": "Energía mecánica de la EEI",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -12900000000000.0,
+          "unit": "J",
+          "tolerance": 129000000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "Signo de la energía mecánica",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Negativo, porque la estación está ligada a la Tierra."
+            },
+            {
+              "id": "b",
+              "label": "Negativo, porque la estación está bajando."
+            },
+            {
+              "id": "c",
+              "label": "Positivo, porque la estación tiene energía cinética."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "ec",
+          "label": "Energía cinética al impactar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 14030000000000.0,
+          "unit": "J",
+          "tolerance": 140000000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "orbitas",
+        "energia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2025, sèrie 1, exercici 1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar órbita y energía mecánica y aplicar su conservación en una caída desde la órbita.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "suponer que la estación parte del reposo en la caída",
+        "usar mgh a 280 km de altura"
+      ],
+      "parts_count": 2,
+      "statement_source": "La basura espacial dejada por satélites antiguos y sus cohetes lanzadores se está convirtiendo en un peligro para otros satélites. En noviembre de 2023, durante unas tareas de reparación, dos astronautas se dejaron una caja de herramientas en el exterior de la Estación Espacial Internacional (EEI).\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), masa de la Tierra \\(M_T=\\)\\(5,98\\cdot10^{24}\\ \\mathrm{kg}\\), radio de la Tierra \\(R_T=\\)\\(6,37\\cdot10^{6}\\ \\mathrm{m}\\), masa de la EEI \\(M_{EEI}=\\)\\(430\\cdot10^{3}\\ \\mathrm{kg}\\).\n\n(a) A partir de la ley de gravitación universal, deduce la expresión de la velocidad orbital en función del radio orbital. Calcula la velocidad de la caja de herramientas en órbita a \\(400\\ \\mathrm{km}\\) sobre la superficie terrestre y el número de vueltas que dará la caja cada día alrededor de la Tierra.\n\n(b) El fin de la EEI está planificado para el año 2031. De una manera gradual y controlada se bajará su órbita hasta los \\(280\\ \\mathrm{km}\\) de altura sobre la superficie terrestre. Calcula la energía mecánica de la EEI en esta órbita y justifica su signo. La última tripulación abandonará la estación y, posteriormente, la estación caerá desde esta altura en medio del océano Pacífico. Calcula con qué energía cinética impactará la estación contra el agua, sin tener en cuenta los efectos de la atmósfera terrestre.",
+      "solution_source": "(a) Buscamos una expresión \\(v_{\\text{orb}}=f(r,M_T)\\).\n1) Ley de gravitación universal: \\(F_g=G\\dfrac{M_Tm}{r^2}\\).\n2) 2.ª ley de Newton: \\(\\sum F=m\\,a_N\\). La única fuerza que actúa es la gravitatoria, así que \\(F_g=m\\,a_N\\).\n3) La órbita es circular (MCU): \\(a_N=\\dfrac{v^2}r\\).\nCon esto: \\(G\\dfrac{M_Tm}{r^2}=m\\dfrac{v^2}r\\) \\(\\Leftrightarrow  v^2=\\dfrac{GM_T}r\\) \\(\\Leftrightarrow  v_{\\text{orb}}=\\sqrt{\\dfrac{GM_T}r}\\).\n⚠ El radio de la órbita se mide desde el centro: \\(r=R_T+h\\). Tenemos \\(r=6,37\\cdot10^6+0,40\\cdot10^6\\) \\(=6,77\\cdot10^{6}\\ \\mathrm{m}\\), y \\(v_{\\text{orb}}=7680\\ \\mathrm{m/s}\\).\nAdemás, en el MCU: \\(v=\\dfrac{2\\pi r}T\\) \\(\\Leftrightarrow  T=\\dfrac{2\\pi r}v\\) \\(=5540\\ \\mathrm{s}\\).\nEn un día: \\(n=\\dfrac{86\\,400}T=15,6\\) vueltas.\n\n(b) Queremos \\(E_m=f(G,r,M_T,M_{\\text{EEI}})\\). Tenemos \\(E_m=E_c+E_p\\) \\(=\\tfrac12M_{\\text{EEI}}v^2-G\\dfrac{M_TM_{\\text{EEI}}}r\\).\nEn la órbita circular \\(v^2=\\dfrac{GM_T}r\\) (apartado a). Queda: \\(E_m=\\dfrac12\\dfrac{GM_TM_{\\text{EEI}}}r-\\dfrac{GM_TM_{\\text{EEI}}}r\\) \\(=-\\dfrac{GM_TM_{\\text{EEI}}}{2r}\\).\nCon \\(r=6,37\\cdot10^6+0,28\\cdot10^6\\) \\(=6,65\\cdot10^{6}\\ \\mathrm{m}\\): \\(E_m=-1,29\\cdot10^{13}\\ \\mathrm{J}\\).\nEs negativa porque la órbita es cerrada: la estación está ligada a la Tierra.\nPara la caída, sin atmósfera, solo actúa la gravedad, que es conservativa: \\(E_{m,\\text{órbita}}=E_{m,\\text{impacto}}\\).\nTenemos \\(E_m=E_c-\\dfrac{GM_TM_{\\text{EEI}}}{R_T}\\) \\(\\Leftrightarrow  E_c=E_m+\\dfrac{GM_TM_{\\text{EEI}}}{R_T}\\) \\(=1,40\\cdot10^{13}\\ \\mathrm{J}\\).\n⚠ En el impacto \\(r=R_T\\), y la estación no parte del reposo: su energía cinética en la órbita ya está dentro de \\(E_m\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_005",
+      "number": 15,
+      "version": 1,
+      "title": "BepiColombo sobrevuela Mercurio",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "r1",
+          "label": "Distancia al centro en el punto 1",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3130000.0,
+          "unit": "m",
+          "tolerance": 31300.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r2",
+          "label": "Distancia al centro en el punto 2",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4382000.0,
+          "unit": "m",
+          "tolerance": 43800.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "h",
+          "label": "Altura en la otra aproximación",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 164.5,
+          "unit": "km",
+          "tolerance": 6.58,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "vp",
+          "label": "Velocidad en P",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12230.0,
+          "unit": "m/s",
+          "tolerance": 122.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "an",
+          "label": "Aceleración normal",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Varía y es máxima en A."
+            },
+            {
+              "id": "b",
+              "label": "Es la misma en toda la órbita."
+            },
+            {
+              "id": "c",
+              "label": "Varía y es máxima en P."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "campo",
+        "momento_angular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2025, sèrie 3, exercici 1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; La tabla del original se da en el texto. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener distancias a partir de la energía potencial y del campo, y aplicar la conservación del momento angular.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar sumar el radio del planeta a las alturas",
+        "perder precisión al restar r y el radio de Mercurio"
+      ],
+      "parts_count": 2,
+      "statement_source": "La nave BepiColombo, de \\(2700\\ \\mathrm{kg}\\) de masa, sobrevuela Mercurio para estudiar el planeta.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), masa de Mercurio \\(M_M=\\)\\(3,285\\cdot10^{23}\\ \\mathrm{kg}\\), radio de Mercurio \\(R_M=\\)\\(2,44\\cdot10^{3}\\ \\mathrm{km}\\).\n\n(a) La energía potencial de la nave es de \\(-1,89\\cdot10^{10}\\ \\mathrm{J}\\) en el punto 1 y de \\(-1,35\\cdot10^{10}\\ \\mathrm{J}\\) en el punto 2. Calcula la distancia respecto al centro de Mercurio de los dos puntos. En el punto más cercano de otra aproximación a Mercurio, la intensidad del campo gravitatorio es de \\(3,23\\ \\mathrm{m\\,s^{-2}}\\). Calcula a cuántos kilómetros de la superficie de Mercurio ha llegado la BepiColombo.\n\n(b) Una parte de la nave BepiColombo, llamada Mio, está previsto que se separe del conjunto y orbite alrededor de Mercurio siguiendo una órbita elíptica, en que el punto más cercano a Mercurio (punto P) se encuentra a \\(590\\ \\mathrm{km}\\) de la superficie del planeta y el punto más lejano a Mercurio (punto A) se encuentra a una distancia de \\(11\\,600\\ \\mathrm{km}\\) sobre la superficie del planeta. La velocidad orbital de Mio será de \\(2,64\\cdot10^{3}\\ \\mathrm{m\\,s^{-1}}\\) en el punto A. Utilizando el principio de conservación del momento angular, calcula cuál será el módulo de la velocidad de Mio en el punto P. Justifica si la aceleración normal variará a lo largo de la órbita. En caso afirmativo, indica en qué punto tendrá el valor máximo.",
+      "solution_source": "(a) Buscamos \\(r=f(E_p)\\). Tenemos \\(E_p=-G\\dfrac{M_Mm}r\\) \\(\\Leftrightarrow  r=-\\dfrac{GM_Mm}{E_p}\\).\n• Punto 1: \\(r_1=3,13\\cdot10^{6}\\ \\mathrm{m}\\).\n• Punto 2: \\(r_2=4,38\\cdot10^{6}\\ \\mathrm{m}\\).\nEn la otra aproximación conocemos el campo: \\(g=\\dfrac{F_g}m\\) \\(=\\dfrac{GM_M}{r^2}\\) \\(\\Leftrightarrow  r=\\sqrt{\\dfrac{GM_M}g}\\) \\(=2,605\\cdot10^{6}\\ \\mathrm{m}\\).\n⚠ \\(r\\) es la distancia al centro. Para la altura restamos el radio: \\(h=r-R_M=165\\ \\mathrm{km}\\).\n\n(b) Primero, las distancias al centro de Mercurio:\n• Punto P: \\(r_P=2440+590=3030\\) km \\(=3,03\\cdot10^{6}\\ \\mathrm{m}\\).\n• Punto A: \\(r_A=2440+11\\,600=14\\,040\\) km \\(=1,404\\cdot10^{7}\\ \\mathrm{m}\\).\nLa fuerza gravitatoria es central y no hace momento: el momento angular se conserva. En A y en P la velocidad es perpendicular al radio, y queda \\(mr_Pv_P=mr_Av_A\\) \\(\\Leftrightarrow  v_P=v_A\\dfrac{r_A}{r_P}\\) \\(=12\\,200\\ \\mathrm{m/s}\\).\nPara la aceleración, en A y en P la fuerza es perpendicular a la velocidad: \\(F_g=ma_N\\) \\(\\Leftrightarrow  a_N=\\dfrac{GM_M}{r^2}\\). Depende de \\(r\\), así que varía a lo largo de la órbita, y es máxima donde \\(r\\) es mínimo: en P.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_006",
+      "number": 16,
+      "version": 1,
+      "title": "El satélite MPO alrededor de Mercurio",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ex",
+          "label": "Expresión de la velocidad orbital",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v=\\sqrt{\\dfrac{GM}{r^2}}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v=\\sqrt{\\dfrac{2GM}{r}}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v=\\dfrac{GM}{r^2}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(v=\\sqrt{\\dfrac{GM}{r}}\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad orbital",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2554.0,
+          "unit": "m/s",
+          "tolerance": 25.5,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n",
+          "label": "Vueltas en un año terrestre",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3817.0,
+          "unit": "",
+          "tolerance": 38.2,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ee",
+          "label": "Energía mecánica en órbita circular",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(E_m=-\\dfrac{GM_Mm}{2r}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(E_m=-\\dfrac{GM_Mm}{r}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(E_m=\\dfrac{GM_Mm}{2r}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(E_m=0\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "m",
+          "label": "Masa máxima del MPO",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1380.0,
+          "unit": "kg",
+          "tolerance": 13.8,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "orbitas",
+        "escape"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2024, sèrie 1, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir la velocidad orbital y calcular la energía necesaria para escapar desde una órbita.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "igualar la energía disponible a la energía potencial, sin contar la cinética que ya tiene"
+      ],
+      "parts_count": 2,
+      "statement_source": "BepiColombo es una misión espacial que tiene por objetivo la exploración de Mercurio. La misión fue lanzada en el año 2018, y llegará en 2025. Una vez allí, pondrá en órbita dos satélites alrededor del planeta. Uno de los satélites es el Mercury Planetary Orbiter (MPO), construido por la Agencia Espacial Europea, que orbitará alrededor de Mercurio con un radio orbital medio de \\(3360\\ \\mathrm{km}\\).\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), masa de Mercurio \\(M_M=\\)\\(3,285\\cdot10^{23}\\ \\mathrm{kg}\\), año terrestre = \\(365,25\\) días.\n\n(a) Considera un satélite que hace una órbita circular alrededor de Mercurio. Deduce la expresión de la velocidad orbital del satélite en función del radio orbital y la masa de Mercurio (indica claramente en qué principios o leyes físicas te basas para hacer tu deducción). Con esta expresión, calcula la velocidad orbital del satélite MPO mientras orbita alrededor de Mercurio. Calcula cuántas vueltas habrá dado al planeta al cabo de un año terrestre.\n\n(b) A partir de la expresión general de la energía mecánica, obtén su ecuación para el caso particular de un satélite en órbita circular (la ecuación final solo debe estar expresada en función de \\(G\\), el radio orbital y las masas del satélite y del planeta). Una vez que el satélite MPO esté orbitando alrededor de Mercurio, todavía tendrá combustible para poder hacer maniobras. Considera que el combustible disponible puede proporcionar una energía de \\(4,5\\cdot10^{9}\\ \\mathrm{J}\\). Determina el valor máximo que podría tener la masa del MPO para que con la energía disponible pudiera escapar del campo gravitatorio de Mercurio.",
+      "solution_source": "(a) Buscamos una expresión \\(v_{\\text{orb}}=f(r,M_M)\\).\n1) Ley de gravitación universal: \\(F_g=G\\dfrac{M_Mm}{r^2}\\).\n2) 2.ª ley de Newton: \\(\\sum F=m\\,a_N\\). La única fuerza que actúa es la gravitatoria, así que \\(F_g=m\\,a_N\\).\n3) La órbita es circular (MCU): \\(a_N=\\dfrac{v^2}r\\).\nCon esto: \\(G\\dfrac{M_Mm}{r^2}=m\\dfrac{v^2}r\\) \\(\\Leftrightarrow  v^2=\\dfrac{GM_M}r\\) \\(\\Leftrightarrow  v_{\\text{orb}}=\\sqrt{\\dfrac{GM_M}r}\\).\nCon \\(r=3,36\\cdot10^{6}\\ \\mathrm{m}\\): \\(v_{\\text{orb}}=2550\\ \\mathrm{m/s}\\).\nAdemás, en el MCU: \\(T=\\dfrac{2\\pi r}v=8270\\ \\mathrm{s}\\).\nUn año son \\(365,25\\cdot86\\,400=\\)\\(3,156\\cdot10^{7}\\ \\mathrm{s}\\). Entonces \\(n=\\dfrac{t}{T}=3820\\) vueltas.\n\n(b) Queremos \\(E_m=f(G,r,M_M,m)\\). Tenemos \\(E_m=E_c+E_p\\) \\(=\\tfrac12mv^2-G\\dfrac{M_Mm}r\\).\nEn la órbita circular \\(v^2=\\dfrac{GM_M}r\\) (apartado a). Queda: \\(E_m=\\dfrac12\\dfrac{GM_Mm}r-\\dfrac{GM_Mm}r\\) \\(=-\\dfrac{GM_Mm}{2r}\\).\nPara escapar tiene que llegar al infinito, y la condición es \\(E_{m,\\text{fin}}\\ge0\\). Con la energía justa, \\(E_{m,\\text{fin}}=0\\).\nLa energía que dan los motores es \\(\\Delta E=E_{m,\\text{fin}}-E_{m,\\text{ini}}\\) \\(=0-\\left(-\\dfrac{GM_Mm}{2r}\\right)\\) \\(=\\dfrac{GM_Mm}{2r}\\).\nSolo queda aislar la masa: \\(m=\\dfrac{2r\\,\\Delta E}{GM_M}\\) \\(=1380\\ \\mathrm{kg}\\).\n⚠ Con más masa haría falta más energía, por eso este valor es el máximo.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_007",
+      "number": 17,
+      "version": 1,
+      "title": "Planetas en resonancia",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "r6",
+          "label": "Distancia del sexto planeta a la estrella",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 42120000000.0,
+          "unit": "m",
+          "tolerance": 421000000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "Vector aceleración normal",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Apunta de la estrella hacia fuera."
+            },
+            {
+              "id": "b",
+              "label": "Es tangente a la órbita, en el sentido del movimiento."
+            },
+            {
+              "id": "c",
+              "label": "Apunta del planeta hacia la estrella."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "an",
+          "label": "Módulo de la aceleración normal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.07444,
+          "unit": "m/s²",
+          "tolerance": 0.000744,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r5",
+          "label": "Radio de la órbita del quinto planeta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 34770000000.0,
+          "unit": "m",
+          "tolerance": 348000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "em",
+          "label": "Energía mecánica del quinto planeta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -2.839e+34,
+          "unit": "J",
+          "tolerance": 2.84e+32,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "kepler",
+        "energia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2024, sèrie 3, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; En lugar de dibujar el vector aceleración se pregunta su sentido. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la tercera ley de Kepler a dos planetas en resonancia.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "invertir la relación de periodos 4:3",
+        "no pasar los días a segundos"
+      ],
+      "parts_count": 2,
+      "statement_source": "Los sistemas planetarios tienden a formarse en resonancia. Esto quiere decir que, cuando un planeta completa \\(n\\) órbitas, el planeta vecino completa \\(m\\), donde \\(n\\) y \\(m\\) son números enteros. En noviembre de 2023 la revista Nature publicaba el descubrimiento de seis planetas que orbitaban en resonancia alrededor de la estrella HD110067.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), masa de la Tierra \\(M_T=\\)\\(5,98\\cdot10^{24}\\ \\mathrm{kg}\\), masa del Sol \\(M_S=\\)\\(1,98\\cdot10^{30}\\ \\mathrm{kg}\\).\n\n(a) Supongamos que esta estrella tiene la masa del Sol y que los planetas tienen órbitas circulares. El sexto planeta, el más exterior, tiene un periodo de \\(54,7\\) días. Calcula la distancia entre el planeta y la estrella. Indica hacia dónde apunta el vector aceleración normal y calcula su módulo.\n\n(b) El quinto planeta completa 4 órbitas en el mismo tiempo que el sexto planeta completa 3 (relación 4:3). Calcula el radio de la órbita del quinto planeta y su energía mecánica suponiendo que su masa es \\(2,5\\) veces la terrestre.",
+      "solution_source": "(a) Buscamos una expresión \\(r=f(T,M_S)\\).\n1) Ley de gravitación universal: \\(F_g=G\\dfrac{M_Sm}{r^2}\\).\n2) 2.ª ley de Newton, con la gravedad como única fuerza: \\(F_g=m\\,a_N\\).\n3) La órbita es circular (MCU): \\(a_N=\\omega^2r\\) \\(=\\left(\\dfrac{2\\pi}T\\right)^2r\\).\nCon esto: \\(G\\dfrac{M_Sm}{r^2}=m\\left(\\dfrac{2\\pi}T\\right)^2r\\) \\(\\Leftrightarrow  r^3=\\dfrac{GM_ST^2}{4\\pi^2}\\) \\(\\Leftrightarrow  r=\\sqrt[3]{\\dfrac{GM_ST^2}{4\\pi^2}}\\).\n⚠ El periodo tiene que ir en segundos: \\(T_6=54,7\\cdot86\\,400\\) \\(=4,73\\cdot10^{6}\\ \\mathrm{s}\\).\nDirectamente, \\(r_6=4,21\\cdot10^{10}\\ \\mathrm{m}\\).\nLa aceleración normal tiene la dirección y el sentido de la fuerza gravitatoria: apunta del planeta hacia la estrella. Su módulo es \\(a_N=\\left(\\dfrac{2\\pi}{T_6}\\right)^2r_6\\) \\(=0,0744\\ \\mathrm{m/s^{2}}\\).\n\n(b) En el mismo tiempo, el quinto da 4 vueltas y el sexto, 3: \\(4T_5=3T_6\\) \\(\\Leftrightarrow \\dfrac{T_5}{T_6}=\\dfrac34\\).\nDe la expresión anterior, \\(\\dfrac{T^2}{r^3}=\\dfrac{4\\pi^2}{GM_S}\\) es igual para los dos planetas (3.ª ley de Kepler): \\(\\dfrac{T_5^2}{r_5^3}=\\dfrac{T_6^2}{r_6^3}\\) \\(\\Leftrightarrow  r_5=r_6\\sqrt[3]{\\left(\\dfrac{T_5}{T_6}\\right)^2}\\) \\(=r_6\\sqrt[3]{\\dfrac9{16}}\\) \\(=3,48\\cdot10^{10}\\ \\mathrm{m}\\).\nPara la energía, \\(m_5=2,5M_T=1,50\\cdot10^{25}\\ \\mathrm{kg}\\). Queremos \\(E_m=f(G,r,M_S,m_5)\\). Tenemos \\(E_m=E_c+E_p\\) \\(=\\tfrac12m_5v^2-G\\dfrac{M_Sm_5}r\\).\nEn la órbita circular \\(v^2=\\dfrac{GM_S}r\\) (de igualar \\(F_g=ma_N\\), con \\(a_N=v^2/r\\)). Queda: \\(E_m=\\dfrac12\\dfrac{GM_Sm_5}r-\\dfrac{GM_Sm_5}r\\) \\(=-\\dfrac{GM_Sm_5}{2r}\\).\nCon \\(r=r_5\\): \\(E_m=-2,84\\cdot10^{34}\\ \\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_008",
+      "number": 18,
+      "version": 1,
+      "title": "Fobos y Deimos, satélites de Marte",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "m",
+          "label": "Masa de Marte",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.428e+23,
+          "unit": "kg",
+          "tolerance": 6.43e+21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "Campo gravitatorio en la superficie",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.731,
+          "unit": "N/kg",
+          "tolerance": 0.0373,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Periodo de Deimos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 109000.0,
+          "unit": "s",
+          "tolerance": 1090.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "em",
+          "label": "Energía mecánica de Deimos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -1.827e+21,
+          "unit": "J",
+          "tolerance": 1.83e+19,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "kepler",
+        "energia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2023, sèrie 1, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la masa de un planeta a partir de un satélite y aplicar la tercera ley de Kepler.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar el diámetro de los satélites, que no hace falta",
+        "usar el radio orbital en lugar del radio de Marte para g"
+      ],
+      "parts_count": 2,
+      "statement_source": "Los dos satélites de Marte, Fobos y Deimos, llevan el nombre de los hijos gemelos de Afrodita y Ares. En la mitología romana, Ares, dios de la guerra, se identifica con Marte. Los dos satélites tienen forma irregular, pero los podemos aproximar a una esfera de diámetro \\(22,2\\ \\mathrm{km}\\) para Fobos y de \\(12,6\\ \\mathrm{km}\\) para Deimos. Por tanto, comparados con la Luna, que tiene un diámetro de \\(3475\\ \\mathrm{km}\\), son pequeños. El radio orbital medio (distancia entre los centros de los dos objetos) de Fobos alrededor de Marte es de \\(9377\\ \\mathrm{km}\\) y su periodo de revolución es de 7 horas, 39 minutos y 14 segundos. Sabiendo que el radio orbital medio de Deimos es de \\(23\\,460\\ \\mathrm{km}\\), determina a partir de estos datos:\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), \\(M_{Fobos}=\\)\\(1,10\\cdot10^{16}\\ \\mathrm{kg}\\), \\(M_{Deimos}=\\)\\(2,00\\cdot10^{15}\\ \\mathrm{kg}\\), \\(R_{Marte}=\\)\\(3390\\ \\mathrm{km}\\). Considera que los dos satélites describen una trayectoria circular alrededor de Marte.\n\n(a) La masa de Marte y la intensidad del campo gravitatorio que Marte crea en su superficie.\n\n(b) El periodo de revolución de Deimos alrededor de Marte y su energía mecánica.",
+      "solution_source": "(a) Tenemos el periodo y el radio orbital de Fobos, y con ellos sacamos la masa de Marte. Buscamos una expresión \\(M=f(r,T)\\).\n1) Ley de gravitación universal: \\(F_g=G\\dfrac{Mm}{r^2}\\).\n2) 2.ª ley de Newton, con la gravedad como única fuerza: \\(F_g=m\\,a_N\\).\n3) La órbita es circular (MCU): \\(a_N=\\omega^2r\\) \\(=\\left(\\dfrac{2\\pi}T\\right)^2r\\).\nCon esto: \\(G\\dfrac{Mm}{r^2}=m\\left(\\dfrac{2\\pi}T\\right)^2r\\) \\(\\Leftrightarrow  M=\\dfrac{4\\pi^2r^3}{GT^2}\\).\n⚠ El periodo, en segundos: \\(T_F=7\\cdot3600+39\\cdot60+14\\) \\(=27\\,554\\ \\mathrm{s}\\).\nQueda: \\(M=6,43\\cdot10^{23}\\ \\mathrm{kg}\\).\nEn la superficie, \\(g=\\dfrac{F_g}m\\) \\(=\\dfrac{GM}{R_{Marte}^2}\\) \\(=3,73\\ \\mathrm{N/kg}\\).\n⚠ Para \\(g\\) se usa el radio de Marte, no el radio de la órbita.\n\n(b) De la expresión del apartado a, \\(\\dfrac{T^2}{r^3}=\\dfrac{4\\pi^2}{GM}\\) es igual para los dos satélites (3.ª ley de Kepler).\nEntonces \\(\\dfrac{T_D^2}{r_D^3}=\\dfrac{T_F^2}{r_F^3}\\) \\(\\Leftrightarrow  T_D=T_F\\sqrt{\\left(\\dfrac{r_D}{r_F}\\right)^3}\\) \\(=1,09\\cdot10^{5}\\ \\mathrm{s}\\), unas 30,3 horas.\nQueremos \\(E_m=f(G,r,M,m)\\). Tenemos \\(E_m=E_c+E_p\\) \\(=\\tfrac12mv^2-G\\dfrac{Mm}r\\).\nEn la órbita circular \\(v^2=\\dfrac{GM}r\\) (de igualar \\(F_g=ma_N\\), con \\(a_N=v^2/r\\)). Queda: \\(E_m=\\dfrac12\\dfrac{GMm}r-\\dfrac{GMm}r\\) \\(=-\\dfrac{GMm}{2r}\\).\nCon \\(m=M_{Deimos}\\) y \\(r=r_D\\): \\(E_m=-1,83\\cdot10^{21}\\ \\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_009",
+      "number": 19,
+      "version": 1,
+      "title": "El agujero negro del centro de la Vía Láctea",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad de S2",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4243000.0,
+          "unit": "m/s",
+          "tolerance": 127000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "m",
+          "label": "Masa de Sagitario A*",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.096e+36,
+          "unit": "kg",
+          "tolerance": 4.05e+35,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n",
+          "label": "Masas solares",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4068000.0,
+          "unit": "",
+          "tolerance": 203000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r",
+          "label": "Distancia a partir de la cual la velocidad de escape es menor que c",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12000000000.0,
+          "unit": "m",
+          "tolerance": 600000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t7/assets/t7_pau_p_009.svg",
+          "alt": "Gráfica del campo gravitatorio g, de 0 a 1,6 m/s², en función de la distancia, de 2 a 7 en unidades de 10¹³ m. La curva baja de forma inversa al cuadrado y pasa por 0,6 m/s² a 3×10¹³ m."
+        }
+      ],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "campo",
+        "escape",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2023, sèrie 5, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Leer el campo gravitatorio en una gráfica y deducir la masa y la velocidad de escape.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "leer mal la escala de la gráfica",
+        "usar la velocidad orbital en lugar de la de escape"
+      ],
+      "parts_count": 2,
+      "statement_source": "El Premio Nobel de Física del año 2020 se concedió a tres científicos: Andrea Ghez, Reinhard Genzel y Roger Penrose (Ghez es la cuarta mujer de la historia que consigue un Nobel de Física). En concreto, Ghez y Genzel fueron galardonados por sus deducciones sobre Sagitario A* (el agujero negro supermasivo del centro de la Vía Láctea) a partir de la observación de las órbitas de estrellas próximas. La gráfica adjunta muestra la intensidad del campo gravitatorio provocado por Sagitario A* en función de la distancia.\nPuedes despreciar los efectos relativistas y puedes suponer que la ley de la gravitación universal es válida.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), \\(M_{Sol}=\\)\\(1,99\\cdot10^{30}\\ \\mathrm{kg}\\), \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\).\n\n(a) Alrededor de Sagitario A* orbita una estrella llamada S2. ¿Cuál es el módulo de la velocidad de esta estrella cuando se encuentra a una distancia de \\(3,00\\cdot10^{13}\\ \\mathrm{m}\\)?\n\n(b) Calcula la masa de Sagitario A*. ¿A cuántas masas del Sol equivale? Como Sagitario A* es un agujero negro, hasta una cierta distancia de él la velocidad de escape de Sagitario A* es superior a la velocidad de la luz. Calcula a partir de qué distancia esta velocidad de escape es menor que la velocidad de la luz. Hay que deducir la velocidad a partir de consideraciones energéticas.",
+      "solution_source": "(a) En la gráfica, a \\(3,00\\cdot10^{13}\\ \\mathrm{m}\\) el campo vale \\(g=\\)\\(0,60\\ \\mathrm{m/s^{2}}\\).\nSuponemos que la estrella describe un MCU. 2.ª ley de Newton: \\(F_g=ma_N\\) \\(\\Leftrightarrow  mg=m\\dfrac{v^2}r\\) \\(\\Leftrightarrow  v=\\sqrt{gr}\\) \\(=4,24\\cdot10^{6}\\ \\mathrm{m/s}\\).\n\n(b) Buscamos \\(M=f(g,r)\\). Tenemos \\(g=\\dfrac{F_g}m\\) \\(=\\dfrac{GM}{r^2}\\) \\(\\Leftrightarrow  M=\\dfrac{gr^2}G\\) \\(=8,10\\cdot10^{36}\\ \\mathrm{kg}\\).\nEn masas solares: \\(\\dfrac M{M_{Sol}}=4,07\\cdot10^{6}\\).\nPara encontrar la velocidad de escape planteamos la conservación de la energía. La gravitatoria es una fuerza conservativa: se conserva la energía mecánica.\n• Al salir: \\(E_{m,\\text{ini}}=\\tfrac12mv_{\\text{esc}}^2-\\dfrac{GMm}{r}\\).\n• Al final, muy lejos (\\(r\\to\\infty\\)) y con la velocidad mínima (\\(v\\approx0\\)): \\(E_{m,\\text{fin}}=0\\).\nEntonces \\(\\tfrac12mv_{\\text{esc}}^2-\\dfrac{GMm}{r}=0\\) \\(\\Leftrightarrow  v_{\\text{esc}}=\\sqrt{\\dfrac{2GM}{r}}\\).\nQueremos la distancia en que \\(v_{\\text{esc}}=c\\): \\(c^2=\\dfrac{2GM}r\\) \\(\\Leftrightarrow  r=\\dfrac{2GM}{c^2}\\) \\(=1,20\\cdot10^{10}\\ \\mathrm{m}\\).\nA distancias mayores, \\(v_{\\text{esc}}\\) disminuye: a partir de aquí es menor que \\(c\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_010",
+      "number": 20,
+      "version": 1,
+      "title": "Misión DART: desviar un asteroide",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ex",
+          "label": "Campo en la superficie",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(g=\\dfrac{GM}{R^2}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(g=\\dfrac{GM}{R}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(g=\\dfrac{GMm}{R^2}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(g=-\\dfrac{GM}{R}\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "g",
+          "label": "Campo en la superficie de Didymos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0002341,
+          "unit": "N/kg",
+          "tolerance": 2.34e-06,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Fuerza entre los asteroides",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1258000.0,
+          "unit": "N",
+          "tolerance": 12600.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ev",
+          "label": "Velocidad orbital",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v=\\dfrac{GM}{r^2}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v=\\sqrt{\\dfrac{GM}{r^2}}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v=\\sqrt{\\dfrac{2GM}{r}}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(v=\\sqrt{\\dfrac{GM}{r}}\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "Dimorphos irá más rápido...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "en la nueva órbita, porque el radio es menor."
+            },
+            {
+              "id": "b",
+              "label": "igual en las dos, porque la masa de Didymos no cambia."
+            },
+            {
+              "id": "c",
+              "label": "en la órbita original, porque el radio es mayor."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t7/assets/t7_pau_p_010.svg",
+          "alt": "Didymos en el centro. Dimorphos recorre una órbita original, en línea continua, y una nueva órbita algo menor, en línea discontinua. La sonda DART se dirige hacia Dimorphos desde abajo a la derecha."
+        }
+      ],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "campo",
+        "orbitas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2023, sèrie 2, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el campo en la superficie de un cuerpo a partir de su densidad y relacionar velocidad y radio orbital.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar el diámetro como radio",
+        "pensar que en una órbita menor se va más despacio"
+      ],
+      "parts_count": 2,
+      "statement_source": "En el mes de noviembre de 2021, la NASA lanzó la misión DART (Double Asteroid Redirection Test). Esta misión tiene por objetivo cambiar la órbita de Dimorphos, un pequeño asteroide que orbita alrededor de Didymos, que es un asteroide más grande. La figura es un esquema de la misión, sin escala.\nConsidera que las órbitas son circulares y que los dos asteroides son esféricos.\nDato: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\).\n\n(a) A partir de la ley de la gravitación universal, encuentra la expresión de la intensidad del campo gravitatorio que crea un objeto astronómico esférico de masa \\(M\\) y radio \\(R\\) en su superficie. El diámetro de Didymos es de \\(781\\ \\mathrm{m}\\) y su densidad es de \\(2146\\ \\mathrm{kg/m^{3}}\\). Calcula el valor de la intensidad del campo gravitatorio que crea Didymos en su superficie. Si Dimorphos tiene una masa de \\(4,42\\cdot10^{10}\\ \\mathrm{kg}\\) y el radio orbital medio (distancia entre los centros de los dos objetos) es de \\(1,12\\ \\mathrm{km}\\), calcula el módulo de la fuerza gravitatoria media entre Didymos y Dimorphos.\n\n(b) El objetivo de la misión DART es golpear Dimorphos, de tal manera que orbite en una nueva órbita de radio menor, como se indica en la figura. Deduce, a partir de principios fundamentales, la expresión de la velocidad orbital de un satélite en función del radio de la órbita. Argumenta si Dimorphos orbitará a más velocidad en la nueva órbita o en la órbita original.",
+      "solution_source": "(a) Buscamos una expresión \\(g=f(M,R)\\). Ponemos una masa \\(m\\) en la superficie. Por la ley de gravitación universal, \\(F_g=G\\dfrac{Mm}{R^2}\\). Entonces \\(g=\\dfrac{F_g}m\\) \\(=\\dfrac{GM}{R^2}\\).\nNos falta la masa de Didymos. ⚠ Nos dan el diámetro: \\(R=\\dfrac{781}2=\\)\\(390,5\\ \\mathrm{m}\\).\nDe la densidad: \\(\\rho=\\dfrac MV\\) \\(\\Leftrightarrow  M=\\rho\\cdot\\tfrac43\\pi R^3\\) \\(=5,35\\cdot10^{11}\\ \\mathrm{kg}\\).\nCon esto: \\(g=2,34\\cdot10^{-4}\\ \\mathrm{N/kg}\\).\nLa fuerza entre los dos asteroides es \\(F_g=G\\dfrac{Mm}{r^2}\\) \\(=1,26\\cdot10^{6}\\ \\mathrm{N}\\), con \\(r=\\)\\(1120\\ \\mathrm{m}\\) (entre centros).\n\n(b) Buscamos una expresión \\(v_{\\text{orb}}=f(r,M)\\).\n1) Ley de gravitación universal: \\(F_g=G\\dfrac{Mm}{r^2}\\).\n2) 2.ª ley de Newton: \\(\\sum F=m\\,a_N\\). La única fuerza que actúa es la gravitatoria, así que \\(F_g=m\\,a_N\\).\n3) La órbita es circular (MCU): \\(a_N=\\dfrac{v^2}r\\).\nCon esto: \\(G\\dfrac{Mm}{r^2}=m\\dfrac{v^2}r\\) \\(\\Leftrightarrow  v^2=\\dfrac{GM}r\\) \\(\\Leftrightarrow  v_{\\text{orb}}=\\sqrt{\\dfrac{GM}r}\\).\n\\(G\\) y \\(M\\) no cambian. Si \\(r\\) disminuye, \\(v_{\\text{orb}}\\) aumenta: Dimorphos irá más rápido en la nueva órbita.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_011",
+      "number": 21,
+      "version": 1,
+      "title": "La Luna y la energía de escape",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ex",
+          "label": "Expresión del campo",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(g=\\dfrac{4\\pi^2R}{T^2}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(g=\\dfrac{4\\pi^2R^3}{T^2}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(g=\\dfrac{4\\pi^2R}{T}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(g=\\dfrac{2\\pi R}{T}\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "g",
+          "label": "Campo en la órbita de la Luna",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.002725,
+          "unit": "N/kg",
+          "tolerance": 2.72e-05,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Energía cinética mínima de escape",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(E_c=\\sqrt{\\dfrac{2GM}{R}}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(E_c=\\dfrac{GMm}{R}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(E_c=\\dfrac{GMm}{2R}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(E_c=\\dfrac{GMm}{R^2}\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "k",
+          "label": "Energía en la Tierra / energía en la Luna",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 22.15,
+          "unit": "",
+          "tolerance": 0.222,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "campo",
+        "escape"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2022, sèrie 2, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir el campo gravitatorio de una órbita y la energía de escape.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar el dato de g en la superficie de la Tierra",
+        "invertir la relación de radios"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un satélite describe una trayectoria circular de radio \\(R\\) alrededor de una masa central. El tiempo que tarda en dar una vuelta entera es \\(T\\).\nDatos: \\(M_{Tierra}=\\)\\(81,3\\)\\(\\,M_{Luna}\\), \\(R_{Tierra}=\\)\\(3,67\\)\\(\\,R_{Luna}\\).\n\n(a) Deduce la expresión para calcular la intensidad del campo gravitatorio, \\(g\\), creado por la masa central en los puntos de la órbita del satélite en función de los parámetros \\(R\\) y \\(T\\). Considera que la Luna describe una órbita circular alrededor de la Tierra con una distancia entre centros de \\(384\\cdot10^{6}\\ \\mathrm{m}\\) y con un periodo de \\(27,3\\) días. Haciendo uso solo de estos dos datos y de la expresión encontrada, calcula la intensidad del campo gravitatorio en los puntos de la órbita de la Luna.\n\n(b) Deduce la expresión de la energía cinética mínima necesaria para que un cohete de masa \\(m\\) pueda escapar de un objeto astronómico de masa \\(M\\) y radio \\(R\\). ¿Cuántas veces mayor es la energía cinética mínima para que el cohete pueda escapar de la Tierra respecto de la energía mínima que necesita para escapar de la Luna? (Solo puedes usar los datos dados.)",
+      "solution_source": "(a) Buscamos una expresión \\(g=f(R,T)\\).\n1) 2.ª ley de Newton: la única fuerza es la gravitatoria, \\(F_g=mg=ma_N\\). Entonces \\(g=a_N\\).\n2) La órbita es circular (MCU): \\(a_N=\\omega^2R\\), con \\(\\omega=\\dfrac{2\\pi}T\\).\nCon esto: \\(g=\\left(\\dfrac{2\\pi}T\\right)^2R\\) \\(=\\dfrac{4\\pi^2R}{T^2}\\).\nPara la Luna, \\(T=27,3\\cdot86\\,400=2,36\\cdot10^{6}\\ \\mathrm{s}\\), y \\(g=2,72\\cdot10^{-3}\\ \\mathrm{N/kg}\\).\n\n(b) Queremos la energía cinética mínima \\(E_c=f(G,M,m,R)\\). La gravitatoria es una fuerza conservativa: se conserva la energía mecánica.\n• Al salir: \\(E_{m,\\text{ini}}=E_c-\\dfrac{GMm}R\\).\n• Al final, muy lejos (\\(r\\to\\infty\\)) y con la velocidad mínima (\\(v\\approx0\\)): \\(E_{m,\\text{fin}}=0\\).\nEntonces \\(E_c-\\dfrac{GMm}R=0\\) \\(\\Leftrightarrow  E_c=\\dfrac{GMm}R\\).\nAl dividir las dos energías se van \\(G\\) y \\(m\\): \\(\\dfrac{E_{c,T}}{E_{c,L}}=\\dfrac{M_T}{M_L}\\cdot\\dfrac{R_L}{R_T}\\) \\(=\\dfrac{81,3}{3,67}\\) \\(=22,2\\).\nHace falta \\(22,2\\) veces más energía para escapar de la Tierra.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_012",
+      "number": 22,
+      "version": 1,
+      "title": "Órbita del cometa Halley",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Semieje mayor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2683000000000.0,
+          "unit": "m",
+          "tolerance": 26800000000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Posición del Sol",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "En un extremo del eje menor."
+            },
+            {
+              "id": "b",
+              "label": "En el centro de la elipse, a igual distancia del perihelio y del afelio."
+            },
+            {
+              "id": "c",
+              "label": "En un foco de la elipse, en el eje mayor, más cerca del perihelio que del afelio."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "ga",
+          "label": "Campo en el afelio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.765e-06,
+          "unit": "N/kg",
+          "tolerance": 9.53e-08,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "gp",
+          "label": "Campo en el perihelio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.01718,
+          "unit": "N/kg",
+          "tolerance": 0.000172,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "kepler",
+        "campo"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2022, sèrie 5, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; En lugar de dibujar la órbita se pregunta la posición del Sol. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener el semieje mayor con la tercera ley de Kepler y el campo en los extremos de la órbita.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "confundir el eje mayor con el semieje",
+        "olvidar que las distancias del perihelio y del afelio suman 2a"
+      ],
+      "parts_count": 2,
+      "statement_source": "Edmond Halley, contemporáneo de Isaac Newton, descubrió que tres cometas descritos en 1531, 1607 y 1682 eran, en realidad, un mismo cometa, el cometa Halley. Este cometa describe una órbita elíptica con un periodo de 76 años, aproximadamente.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), \\(M_{Sol}=\\)\\(1,99\\cdot10^{30}\\ \\mathrm{kg}\\), \\(1\\ \\mathrm{ua}\\) = \\(1,50\\cdot10^{11}\\ \\mathrm{m}\\).\n\n(a) Determina la longitud del semieje mayor de la órbita del cometa Halley. Indica la posición del Sol, del afelio (punto más alejado) y del perihelio (punto más cercano) en la órbita.\n\n(b) El perihelio se encuentra a \\(0,586\\ \\mathrm{ua}\\) del centro del Sol. Determina la intensidad de campo gravitatorio en el afelio y en el perihelio.",
+      "solution_source": "(a) Buscamos \\(a=f(T,M_S)\\). Por la 3.ª ley de Kepler, con el semieje mayor de la elipse: \\(\\dfrac{T^2}{a^3}=\\dfrac{4\\pi^2}{GM_S}\\) \\(\\Leftrightarrow  a=\\sqrt[3]{\\dfrac{GM_ST^2}{4\\pi^2}}\\).\n⚠ El periodo, en segundos: \\(T=76\\cdot365\\cdot86\\,400\\) \\(=2,40\\cdot10^{9}\\ \\mathrm{s}\\).\nQueda: \\(a=2,68\\cdot10^{12}\\ \\mathrm{m}\\).\n1.ª ley de Kepler: el Sol está en uno de los focos de la elipse. El perihelio y el afelio son los extremos del eje mayor; el perihelio es el que queda más cerca del Sol.\n\n(b) Buscamos primero las dos distancias al Sol:\n• Perihelio: \\(r_P=0,586\\) ua \\(=8,79\\cdot10^{10}\\ \\mathrm{m}\\).\n• Afelio: el eje mayor es \\(2a=r_P+r_A\\) \\(\\Leftrightarrow  r_A=2a-r_P\\) \\(=5,28\\cdot10^{12}\\ \\mathrm{m}\\).\nTenemos \\(g=\\dfrac{F_g}m\\) \\(=\\dfrac{GM_S}{r^2}\\). Directamente:\n• \\(g_A=\\dfrac{GM_S}{r_A^2}\\) \\(=4,76\\cdot10^{-6}\\ \\mathrm{N/kg}\\).\n• \\(g_P=\\dfrac{GM_S}{r_P^2}\\) \\(=0,0172\\ \\mathrm{N/kg}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_013",
+      "number": 23,
+      "version": 1,
+      "title": "Poner en órbita un nanosatélite",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ex",
+          "label": "Velocidad orbital",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v=\\sqrt{\\dfrac{GM}{r}}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v=\\sqrt{\\dfrac{2GM}{r}}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v=\\dfrac{GM}{r^2}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(v=\\sqrt{\\dfrac{GM}{r^2}}\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad orbital",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7620.0,
+          "unit": "m/s",
+          "tolerance": 76.2,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Periodo orbital",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5665.0,
+          "unit": "s",
+          "tolerance": 56.7,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "el",
+          "label": "Velocidad de lanzamiento",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v_0=\\sqrt{2GM_T\\left(\\dfrac{1}{R_T}-\\dfrac{1}{2r}\\right)}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v_0=\\sqrt{2GM_T\\left(\\dfrac{1}{R_T}+\\dfrac{1}{2r}\\right)}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v_0=\\sqrt{2GM_T\\left(\\dfrac{1}{R_T}-\\dfrac{1}{r}\\right)}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(v_0=\\sqrt{\\dfrac{2GM_T}{R_T}}\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "vl",
+          "label": "Velocidad de lanzamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8196.0,
+          "unit": "m/s",
+          "tolerance": 82.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "orbitas",
+        "energia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2022, sèrie 3, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir la velocidad de lanzamiento necesaria para una órbita circular.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar la energía cinética que tiene el satélite en la órbita"
+      ],
+      "parts_count": 2,
+      "statement_source": "En marzo de 2021 se lanzó el primer nanosatélite de la Generalitat de Catalunya al espacio. Los nanosatélites tienen como función mejorar las comunicaciones, controlar los caudales de los cursos de agua y prevenir incendios. También contribuyen a la investigación y realización de misiones espaciales más ágiles y económicas. Estos nanosatélites suelen orbitar a unos \\(500\\ \\mathrm{km}\\) de altura (distancia respecto a la superficie de la Tierra).\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), \\(M_{Tierra}=\\)\\(5,98\\cdot10^{24}\\ \\mathrm{kg}\\), \\(R_{Tierra}=\\)\\(6,37\\cdot10^{3}\\ \\mathrm{km}\\).\n\n(a) Suponiendo que la órbita de uno de estos nanosatélites es circular, a partir de la ley de la gravitación universal deduce la expresión de la velocidad orbital en función del radio orbital. Calcula también la velocidad y el periodo orbitales de estos nanosatélites.\n\n(b) Partiendo de la ley de la conservación de la energía mecánica (desprecia la fuerza de rozamiento), deduce la expresión de la velocidad de lanzamiento necesaria para poner en órbita un satélite en función del radio orbital. Calcula la velocidad de lanzamiento necesaria para poner en órbita el nanosatélite a \\(500\\ \\mathrm{km}\\) de altura.",
+      "solution_source": "(a) Buscamos una expresión \\(v_{\\text{orb}}=f(r,M_T)\\).\n1) Ley de gravitación universal: \\(F_g=G\\dfrac{M_Tm}{r^2}\\).\n2) 2.ª ley de Newton: \\(\\sum F=m\\,a_N\\). La única fuerza que actúa es la gravitatoria, así que \\(F_g=m\\,a_N\\).\n3) La órbita es circular (MCU): \\(a_N=\\dfrac{v^2}r\\).\nCon esto: \\(G\\dfrac{M_Tm}{r^2}=m\\dfrac{v^2}r\\) \\(\\Leftrightarrow  v^2=\\dfrac{GM_T}r\\) \\(\\Leftrightarrow  v_{\\text{orb}}=\\sqrt{\\dfrac{GM_T}r}\\).\n⚠ El radio de la órbita se mide desde el centro: \\(r=R_T+h\\). Tenemos \\(r=6370+500=6870\\) km \\(=6,87\\cdot10^{6}\\ \\mathrm{m}\\), y \\(v_{\\text{orb}}=7620\\ \\mathrm{m/s}\\).\nAdemás, en el MCU: \\(v=\\dfrac{2\\pi r}T\\) \\(\\Leftrightarrow  T=\\dfrac{2\\pi r}v\\) \\(=5670\\ \\mathrm{s}\\).\n\n(b) Buscamos una expresión \\(v_0=f(r)\\). Sin rozamiento solo actúa la gravedad, que es conservativa: se conserva la energía mecánica.\n• En la superficie: \\(E_{m,\\text{ini}}=\\tfrac12mv_0^2-\\dfrac{GM_Tm}{R_T}\\).\n• En la órbita: \\(E_{m,\\text{fin}}=\\tfrac12mv_{\\text{orb}}^2-\\dfrac{GM_Tm}r\\). Con \\(v_{\\text{orb}}^2=\\dfrac{GM_T}r\\) (apartado a), queda \\(E_{m,\\text{fin}}=-\\dfrac{GM_Tm}{2r}\\).\nIgualamos: \\(\\tfrac12mv_0^2-\\dfrac{GM_Tm}{R_T}=-\\dfrac{GM_Tm}{2r}\\) \\(\\Leftrightarrow  v_0^2=2GM_T\\left(\\dfrac1{R_T}-\\dfrac1{2r}\\right)\\) \\(\\Leftrightarrow  v_0=\\sqrt{2GM_T\\left(\\dfrac1{R_T}-\\dfrac1{2r}\\right)}\\).\nCon números: \\(v_0=8200\\ \\mathrm{m/s}\\).\n⚠ No basta con subirlo hasta \\(r\\): además hay que darle la velocidad \\(v_{\\text{orb}}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_014",
+      "number": 24,
+      "version": 1,
+      "title": "La tercera ley de Kepler y la masa del Sol",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "k",
+          "label": "Tercera ley de Kepler",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(\\dfrac{T^2}{r^3}=\\dfrac{4\\pi^2}{GM}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(\\dfrac{T}{r}=\\dfrac{2\\pi}{GM}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(\\dfrac{T^2}{r^3}=\\dfrac{GM}{4\\pi^2}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(\\dfrac{T^3}{r^2}=\\dfrac{4\\pi^2}{GM}\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "m",
+          "label": "Masa del Sol",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.99e+30,
+          "unit": "kg",
+          "tolerance": 2.98e+28,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "kepler"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2021, sèrie 2, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir la tercera ley de Kepler y usarla para calcular la masa del Sol.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "no pasar los años a segundos",
+        "olvidar el factor 10⁹ de la tabla"
+      ],
+      "parts_count": 2,
+      "statement_source": "Gracias a los valiosos datos sobre las posiciones de los astros que Tycho Brahe recogió a lo largo de su vida, Johannes Kepler pudo formular sus famosas tres leyes.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\). Radio de la órbita (en \\(1\\cdot10^{9}\\ \\mathrm{m}\\)) y periodo (en años) de cuatro planetas:\n\\[\\begin{array}{lcc}\\text{Planeta}&\\text{Radio}&\\text{Periodo}\\\\\\text{Mercurio}&57,90&0,2408\\\\\\text{Venus}&108,2&0,6152\\\\\\text{Tierra}&149,6&1,000\\\\\\text{Marte}&228,0&1,881\\end{array}\\]\n\n(a) Deduce la tercera ley de Kepler a partir de la segunda ley de Newton y de la ley de gravitación universal, suponiendo que los planetas describen movimientos circulares uniformes.\n\n(b) A partir de los datos de la tabla, determina la masa del Sol.",
+      "solution_source": "(a) Buscamos una expresión del cociente \\(\\dfrac{T^2}{r^3}\\).\n1) Ley de gravitación universal: \\(F_g=G\\dfrac{Mm}{r^2}\\).\n2) 2.ª ley de Newton, con la gravedad como única fuerza: \\(F_g=m\\,a_N\\).\n3) La órbita es circular (MCU): \\(a_N=\\omega^2r\\) \\(=\\left(\\dfrac{2\\pi}T\\right)^2r\\).\nCon esto: \\(G\\dfrac{Mm}{r^2}=m\\left(\\dfrac{2\\pi}T\\right)^2r\\) \\(\\Leftrightarrow  \\dfrac{T^2}{r^3}=\\dfrac{4\\pi^2}{GM}\\).\n\\(M\\) es la masa del Sol, la misma para todos: el cociente \\(\\dfrac{T^2}{r^3}\\) es igual para todos los planetas. Es la 3.ª ley de Kepler.\n\n(b) De la expresión anterior aislamos la masa: \\(M=\\dfrac{4\\pi^2r^3}{GT^2}\\).\n⚠ Hay que pasar los datos al SI. Para la Tierra: \\(r=\\)\\(1,496\\cdot10^{11}\\ \\mathrm{m}\\) y \\(T=1\\) año \\(=\\)\\(3,156\\cdot10^{7}\\ \\mathrm{s}\\).\nQueda: \\(M=1,99\\cdot10^{30}\\ \\mathrm{kg}\\).\nCon los otros tres planetas sale prácticamente lo mismo, como tiene que ser según la 3.ª ley de Kepler.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_015",
+      "number": 25,
+      "version": 1,
+      "title": "Apolo 11: el campo de la Luna",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Líneas de campo y equipotenciales",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Líneas radiales hacia fuera y esferas concéntricas."
+            },
+            {
+              "id": "b",
+              "label": "Circunferencias alrededor de la Luna y rectas radiales."
+            },
+            {
+              "id": "c",
+              "label": "Líneas radiales hacia la Luna y esferas concéntricas."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Al alejarse, el potencial...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "aumenta."
+            },
+            {
+              "id": "b",
+              "label": "no cambia."
+            },
+            {
+              "id": "c",
+              "label": "disminuye."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "h",
+          "label": "Distancia a la superficie",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 197.5,
+          "unit": "km",
+          "tolerance": 5.92,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Energía mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 128800000000.0,
+          "unit": "J",
+          "tolerance": 1290000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "campo",
+        "potencial",
+        "escape"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2021, sèrie 5, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; En lugar de dibujar las líneas se pregunta cómo son. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Describir el campo y el potencial de un cuerpo esférico y calcular la energía de escape.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que el potencial disminuye al alejarse porque es negativo",
+        "dar la distancia al centro en lugar de la distancia a la superficie"
+      ],
+      "parts_count": 2,
+      "statement_source": "El 20 de julio de 1969, la misión norteamericana Apolo 11 consiguió que el ser humano pisara por primera vez la Luna.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), \\(m_{Luna}=\\)\\(7,35\\cdot10^{22}\\ \\mathrm{kg}\\), \\(m_{nave}=\\)\\(45,7\\cdot10^{3}\\ \\mathrm{kg}\\), \\(r_{Luna}=\\)\\(1,74\\cdot10^{3}\\ \\mathrm{km}\\).\n\n(a) Describe las líneas de campo gravitatorio y las superficies equipotenciales alrededor de la Luna. Indica si el potencial gravitatorio aumenta o disminuye cuando nos alejamos de la superficie de la Luna. ¿A qué distancia de la superficie de la Luna empezó la maniobra de alunizaje si en este punto \\(g=\\)\\(1,306\\ \\mathrm{m/s^{2}}\\)?\n\n(b) ¿Qué energía mínima tienen que aportar los motores a la nave para poder escapar de la gravedad de la Luna, partiendo de su superficie?",
+      "solution_source": "(a) El campo apunta siempre hacia el centro de la Luna: las líneas de campo son radiales y hacia dentro. Las superficies equipotenciales son perpendiculares a las líneas de campo: esferas concéntricas con la Luna.\nTenemos \\(V=\\dfrac{E_p}m=-\\dfrac{GM}r\\). Si \\(r\\) aumenta, \\(V\\) se acerca a cero desde valores negativos: el potencial aumenta al alejarnos.\nPara la distancia: \\(g=\\dfrac{F_g}m\\) \\(=\\dfrac{GM}{r^2}\\) \\(\\Leftrightarrow  r=\\sqrt{\\dfrac{GM}g}\\) \\(=1,937\\cdot10^{6}\\ \\mathrm{m}\\).\n⚠ \\(r=R_{Luna}+h\\). Entonces \\(h=r-R_{Luna}=197\\ \\mathrm{km}\\).\n\n(b) Buscamos la energía que hay que dar: \\(\\Delta E=E_{m,\\text{fin}}-E_{m,\\text{ini}}\\).\n• Inicial: suponemos que la nave parte del reposo en la superficie (\\(v_{\\text{ini}}=0\\)): \\(E_{m,\\text{ini}}=-\\dfrac{GMm}R\\).\n• Final: para escapar llega al infinito, y con la energía mínima llega parada: \\(E_{m,\\text{fin}}=0\\).\nQueda: \\(\\Delta E=0-\\left(-\\dfrac{GMm}R\\right)\\) \\(=\\dfrac{GMm}R\\) \\(=1,29\\cdot10^{11}\\ \\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_016",
+      "number": 26,
+      "version": 1,
+      "title": "Exoplaneta detectado por tránsito",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.5,
+          "unit": "días",
+          "tolerance": 0.255,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r",
+          "label": "Radio de la órbita",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12230000000.0,
+          "unit": "m",
+          "tolerance": 245000000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 104600.0,
+          "unit": "m/s",
+          "tolerance": 2090.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "a",
+          "label": "Aceleración centrípeta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.895,
+          "unit": "m/s²",
+          "tolerance": 0.0447,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t7/assets/t7_pau_p_016.svg",
+          "alt": "Luminosidad relativa de la estrella durante 19 días. Es 1,000 salvo en tres caídas breves hasta 0,993, en los días 1, 9,5 y 18."
+        }
+      ],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "kepler",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2021, sèrie 1, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Leer el periodo de un planeta en una gráfica de tránsito y aplicar la tercera ley de Kepler.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "contar tres periodos en lugar de dos entre el primer y el tercer mínimo"
+      ],
+      "parts_count": 2,
+      "statement_source": "Uno de los métodos empleados para detectar exoplanetas (planetas extrasolares) es la observación del tránsito planetario, un fenómeno astronómico que se produce cuando un planeta pasa por delante de la estrella alrededor de la cual orbita y que se percibe desde la Tierra por la disminución de la luz de la estrella.\nEl gráfico muestra la variación de luminosidad provocada por el tránsito de un planeta que describe una órbita circular alrededor de una estrella. Esta estrella tiene una masa prácticamente idéntica a la masa del Sol. Considera que la constante de Kepler de este sistema es igual a la del Sistema Solar.\nDato: radio orbital medio de la Tierra = \\(1,00\\ \\mathrm{ua}\\) = \\(1,50\\cdot10^{11}\\ \\mathrm{m}\\).\n\n(a) Calcula el periodo y el radio de la órbita.\n\n(b) Determina el módulo de la velocidad y la aceleración centrípeta del planeta.",
+      "solution_source": "(a) Cada caída de la luz es un paso del planeta por delante de la estrella. Hay caídas los días 1, 9,5 y 18. Entre la primera y la tercera pasan dos periodos: \\(2T=18-1\\) \\(\\Leftrightarrow  T=\\)\\(8,5\\) días \\(=7,34\\cdot10^{5}\\ \\mathrm{s}\\).\nPara el radio usamos la 3.ª ley de Kepler. Nos dicen que la constante es la del Sistema Solar, así que comparamos con la Tierra (\\(T_T=365\\) días): \\(\\dfrac{T^2}{r^3}=\\dfrac{T_T^2}{r_T^3}\\) \\(\\Leftrightarrow  r=r_T\\sqrt[3]{\\left(\\dfrac T{T_T}\\right)^2}\\).\nCon números: \\(r=1,50\\cdot10^{11}\\sqrt[3]{\\left(\\dfrac{8,5}{365}\\right)^2}\\) \\(=1,22\\cdot10^{10}\\ \\mathrm{m}\\).\nLos dos periodos van en días: en el cociente las unidades se van.\n\n(b) La órbita es circular (MCU): \\(v=\\omega r\\) \\(=\\dfrac{2\\pi r}T\\) \\(=1,05\\cdot10^{5}\\ \\mathrm{m/s}\\).\n⚠ Aquí el periodo sí tiene que ir en segundos.\nAdemás: \\(a_N=\\dfrac{v^2}r\\) \\(=0,895\\ \\mathrm{m/s^{2}}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_017",
+      "number": 27,
+      "version": 1,
+      "title": "El telescopio James Webb en el punto L2",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "fs",
+          "label": "Fuerza del Sol",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 35.82,
+          "unit": "N",
+          "tolerance": 0.358,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ft",
+          "label": "Fuerza de la Tierra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.092,
+          "unit": "N",
+          "tolerance": 0.0109,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Fuerza total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 36.91,
+          "unit": "N",
+          "tolerance": 0.369,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 31550000.0,
+          "unit": "s",
+          "tolerance": 316000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "Periodo en días",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 365.2,
+          "unit": "días",
+          "tolerance": 3.65,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "k",
+          "label": "Constante de Kepler T²/r³ del sistema Tierra-Sol",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.974e-19,
+          "unit": "s²/m³",
+          "tolerance": 2.97e-21,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "c",
+          "label": "Constante para el telescopio",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Es menor, porque la Tierra también lo atrae y gira más rápido."
+            },
+            {
+              "id": "b",
+              "label": "Es la misma, porque también gira alrededor del Sol."
+            },
+            {
+              "id": "c",
+              "label": "Es mayor, porque está más lejos del Sol."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t7/assets/t7_pau_p_017.svg",
+          "alt": "El Sol, la Tierra y el telescopio alineados. El telescopio está a 151,1 millones de kilómetros del Sol y a 1,50 millones de kilómetros de la Tierra, al otro lado. Sin escala."
+        }
+      ],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "fuerza",
+        "kepler"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2024 (tribunal especial), sèrie 5, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; Se añade una figura de apoyo; el examen no lleva esta figura. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Sumar fuerzas gravitatorias y ver cuándo deja de cumplirse la tercera ley de Kepler.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "restar las dos fuerzas",
+        "suponer que la constante de Kepler vale siempre"
+      ],
+      "parts_count": 2,
+      "statement_source": "El telescopio espacial James Webb es un observatorio espacial que estudia el Universo a partir de luz infrarroja. Fue lanzado el 25 de diciembre de 2021 y gira con una órbita circular alrededor del Sol en el punto de Lagrange 2 (L2) del sistema Sol-Tierra. Este punto está alineado con el Sol y la Tierra y se encuentra a una distancia de \\(1,50\\cdot10^{6}\\ \\mathrm{km}\\) de la Tierra y a una distancia de \\(151,1\\cdot10^{6}\\ \\mathrm{km}\\) del Sol (las dos distancias están calculadas respecto a los centros geométricos de los objetos).\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), \\(M_{Sol}=\\)\\(1,99\\cdot10^{30}\\ \\mathrm{kg}\\), \\(M_{Tierra}=\\)\\(5,98\\cdot10^{24}\\ \\mathrm{kg}\\), masa del telescopio James Webb \\(M_{JW}=\\)\\(6161\\ \\mathrm{kg}\\), \\(R_{Tierra}=\\)\\(6371\\ \\mathrm{km}\\).\n\n(a) Calcula la fuerza gravitatoria ejercida por el Sol, la ejercida por la Tierra y la total que actuarán sobre el telescopio James Webb. Suponiendo que la fuerza gravitatoria total que actúa sobre el telescopio es constante y que el telescopio describe una órbita circular alrededor del Sol, calcula el periodo orbital del telescopio. Expresa los resultados en segundos y en días terrestres.\n\n(b) Calcula la constante de Kepler aplicada al sistema Tierra-Sol si suponemos que la Tierra describe una órbita circular alrededor del Sol. ¿Tiene el mismo valor la constante de Kepler para el telescopio si tenemos en cuenta la presencia de la Tierra?",
+      "solution_source": "(a) Ley de gravitación universal, para cada uno:\n• Sol: \\(F_S=G\\dfrac{M_SM_{JW}}{r_S^2}\\) \\(=35,8\\ \\mathrm{N}\\).\n• Tierra: \\(F_T=G\\dfrac{M_TM_{JW}}{r_T^2}\\) \\(=1,09\\ \\mathrm{N}\\).\nEl Sol y la Tierra están al mismo lado del telescopio, así que las dos fuerzas tienen el mismo sentido y se suman: \\(F=F_S+F_T=36,9\\ \\mathrm{N}\\).\nPara el periodo:\n1) 2.ª ley de Newton: \\(F=M_{JW}\\,a_N\\).\n2) La órbita es circular (MCU): \\(a_N=\\left(\\dfrac{2\\pi}T\\right)^2r_S\\).\nCon esto: \\(F=M_{JW}\\dfrac{4\\pi^2}{T^2}r_S\\) \\(\\Leftrightarrow  T=2\\pi\\sqrt{\\dfrac{M_{JW}r_S}F}\\) \\(=3,16\\cdot10^{7}\\ \\mathrm{s}\\) \\(=365\\) días.\n⚠ No vale \\(T=2\\pi\\sqrt{r^3/(GM_S)}\\), porque la fuerza no es solo la del Sol.\n\n(b) Para la Tierra la única fuerza es la del Sol: \\(G\\dfrac{M_SM_T}{r^2}=M_T\\dfrac{4\\pi^2}{T^2}r\\) \\(\\Leftrightarrow \\dfrac{T^2}{r^3}=\\dfrac{4\\pi^2}{GM_S}\\) \\(=2,97\\cdot10^{-19}\\ \\mathrm{s^{2}/m^{3}}\\).\nPara el telescopio, con el periodo del apartado a: \\(\\dfrac{T^2}{r_S^3}=2,89\\cdot10^{-19}\\ \\mathrm{s^{2}/m^{3}}\\).\nNo es la misma: es menor. La Tierra también atrae al telescopio, la fuerza es mayor y gira más rápido de lo que le tocaría a esa distancia del Sol.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_018",
+      "number": 28,
+      "version": 1,
+      "title": "La Tierra alrededor del Sol",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad orbital",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 29790.0,
+          "unit": "m/s",
+          "tolerance": 298.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ve",
+          "label": "Velocidad para alejarse indefinidamente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 42120.0,
+          "unit": "m/s",
+          "tolerance": 421.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "k",
+          "label": "Velocidad en el perihelio / velocidad en el afelio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.035,
+          "unit": "",
+          "tolerance": 0.00517,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "Justificación con la segunda ley de Kepler",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "El radio barre áreas mayores cerca del Sol en el mismo tiempo."
+            },
+            {
+              "id": "b",
+              "label": "El cuadrado del periodo es proporcional al cubo del semieje mayor."
+            },
+            {
+              "id": "c",
+              "label": "El radio barre áreas iguales en tiempos iguales: cerca del Sol, el arco recorrido tiene que ser más largo."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "orbitas",
+        "escape",
+        "kepler"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2025 (tribunal especial), sèrie 4, exercici 1 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir las velocidades orbital y de escape y comparar la velocidad en los extremos de la órbita.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "calcular la velocidad de escape desde la superficie de la Tierra",
+        "invertir el cociente de distancias"
+      ],
+      "parts_count": 2,
+      "statement_source": "Datos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), masa del Sol \\(M_S=\\)\\(1,99\\cdot10^{30}\\ \\mathrm{kg}\\), distancia media Sol-Tierra \\(R_{ST}=\\)\\(1,496\\cdot10^{8}\\ \\mathrm{km}\\), distancia Sol-perihelio \\(R_P=\\)\\(1,475\\cdot10^{8}\\ \\mathrm{km}\\), distancia Sol-afelio \\(R_A=\\)\\(1,526\\cdot10^{8}\\ \\mathrm{km}\\).\n\n(a) Considerando la órbita de la Tierra alrededor del Sol como una circunferencia de radio \\(R_{ST}\\), deduce la expresión de la velocidad orbital de la Tierra alrededor del Sol y calcula esta velocidad. Deduce la expresión de la velocidad que debería tener la Tierra para alejarse indefinidamente del Sol y calcula esta velocidad.\n\n(b) Ahora considera que la órbita de la Tierra alrededor del Sol es elíptica. Aplicando la conservación del momento angular, determina cuántas veces mayor es la velocidad de la Tierra en el perihelio que en el afelio. A partir de la segunda ley de Kepler, justifica que la velocidad en el perihelio es mayor que en el afelio.",
+      "solution_source": "(a) Buscamos una expresión \\(v_{\\text{orb}}=f(r,M_S)\\).\n1) Ley de gravitación universal: \\(F_g=G\\dfrac{M_Sm}{r^2}\\).\n2) 2.ª ley de Newton: \\(\\sum F=m\\,a_N\\). La única fuerza que actúa es la gravitatoria, así que \\(F_g=m\\,a_N\\).\n3) La órbita es circular (MCU): \\(a_N=\\dfrac{v^2}r\\).\nCon esto: \\(G\\dfrac{M_Sm}{r^2}=m\\dfrac{v^2}r\\) \\(\\Leftrightarrow  v^2=\\dfrac{GM_S}r\\) \\(\\Leftrightarrow  v_{\\text{orb}}=\\sqrt{\\dfrac{GM_S}r}\\).\nCon \\(r=R_{ST}=\\)\\(1,496\\cdot10^{11}\\ \\mathrm{m}\\): \\(v_{\\text{orb}}=29\\,800\\ \\mathrm{m/s}\\).\nAlejarse indefinidamente quiere decir escapar del Sol. La gravitatoria es una fuerza conservativa: se conserva la energía mecánica.\n• Al salir: \\(E_{m,\\text{ini}}=\\tfrac12mv_{\\text{esc}}^2-\\dfrac{GM_Sm}{R_{ST}}\\).\n• Al final, muy lejos (\\(r\\to\\infty\\)) y con la velocidad mínima (\\(v\\approx0\\)): \\(E_{m,\\text{fin}}=0\\).\nEntonces \\(\\tfrac12mv_{\\text{esc}}^2-\\dfrac{GM_Sm}{R_{ST}}=0\\) \\(\\Leftrightarrow  v_{\\text{esc}}=\\sqrt{\\dfrac{2GM_S}{R_{ST}}}\\).\nCon números: \\(v_{\\text{esc}}=42\\,100\\ \\mathrm{m/s}\\).\nObservación: \\(v_{\\text{esc}}=\\sqrt2\\,v_{\\text{orb}}\\).\n\n(b) La fuerza gravitatoria es central (apunta siempre al Sol), así que no hace momento y el momento angular \\(L=mrv\\sin\\alpha\\) se conserva.\nEn el perihelio y en el afelio la velocidad es perpendicular al radio. Queda: \\(mR_Pv_P=mR_Av_A\\) \\(\\Leftrightarrow \\dfrac{v_P}{v_A}=\\dfrac{R_A}{R_P}\\) \\(=\\dfrac{1,526}{1,475}\\) \\(=1,035\\).\n2.ª ley de Kepler: el radio Sol-Tierra barre áreas iguales en tiempos iguales. En el perihelio el radio es menor. Para barrer la misma área en el mismo tiempo, la Tierra tiene que recorrer un arco más largo: va más rápido.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_019",
+      "number": 29,
+      "version": 1,
+      "title": "El planeta Tau Ceti e",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ex",
+          "label": "Expresión del periodo",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(T=2\\pi\\sqrt{\\dfrac{r^3}{GM}}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(T=2\\pi\\sqrt{\\dfrac{r}{GM}}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(T=2\\pi\\sqrt{\\dfrac{GM}{r^3}}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(T=\\dfrac{4\\pi^2r^3}{GM}\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "t",
+          "label": "Duración del año",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 162.8,
+          "unit": "días",
+          "tolerance": 1.63,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "eg",
+          "label": "Expresión del campo",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(g=\\dfrac{GM}{R^2}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(g=\\dfrac{GM}{R}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(g=\\dfrac{GM}{2R}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(g=\\sqrt{\\dfrac{GM}{R}}\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "g",
+          "label": "Gravedad en la superficie",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 11.4,
+          "unit": "m/s²",
+          "tolerance": 0.114,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "orbitas",
+        "campo"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2025 (tribunal especial), sèrie 4, exercici 1 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir el periodo orbital y el campo en la superficie de un planeta.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar la masa del planeta para el periodo o la de la estrella para g"
+      ],
+      "parts_count": 2,
+      "statement_source": "Alrededor de la estrella Tau Ceti orbitan dos planetas que se encontrarían en zona habitable y que, por tanto, podrían contener agua líquida. Uno de estos planetas se conoce como Tau Ceti e.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\), masa de la estrella Tau Ceti \\(M_T=\\)\\(1,56\\cdot10^{30}\\ \\mathrm{kg}\\), radio de la órbita del planeta Tau Ceti e = \\(8,05\\cdot10^{10}\\ \\mathrm{m}\\), masa del planeta Tau Ceti e \\(M_{Te}=\\)\\(2,26\\cdot10^{25}\\ \\mathrm{kg}\\), radio del planeta Tau Ceti e \\(R_{Te}=\\)\\(1,15\\cdot10^{7}\\ \\mathrm{m}\\).\n\n(a) Considerando una órbita circular y a partir de la ley de la gravitación universal de Newton, deduce la expresión del periodo orbital de un planeta alrededor de una estrella en función de la masa de la estrella y del radio orbital. ¿Cuántos días dura un año del planeta Tau Ceti e?\n\n(b) A partir de la ley de la gravitación universal de Newton, deduce la expresión de la intensidad del campo gravitatorio en la superficie de un planeta en función de la masa del planeta y de su radio. ¿Cuál es la aceleración de la gravedad en la superficie de Tau Ceti e?",
+      "solution_source": "(a) Buscamos una expresión \\(T=f(r,M)\\).\n1) Ley de gravitación universal: \\(F_g=G\\dfrac{Mm}{r^2}\\).\n2) 2.ª ley de Newton, con la gravedad como única fuerza: \\(F_g=m\\,a_N\\).\n3) La órbita es circular (MCU): \\(a_N=\\omega^2r\\) \\(=\\left(\\dfrac{2\\pi}T\\right)^2r\\).\nCon esto: \\(G\\dfrac{Mm}{r^2}=m\\left(\\dfrac{2\\pi}T\\right)^2r\\) \\(\\Leftrightarrow  T^2=\\dfrac{4\\pi^2r^3}{GM}\\) \\(\\Leftrightarrow  T=2\\pi\\sqrt{\\dfrac{r^3}{GM}}\\).\nCon \\(r=\\)\\(8,05\\cdot10^{10}\\ \\mathrm{m}\\) y la masa de la estrella: \\(T=1,41\\cdot10^{7}\\ \\mathrm{s}\\).\nEn días: \\(\\dfrac T{86\\,400}=163\\) días dura un año de Tau Ceti e.\n\n(b) Buscamos una expresión \\(g=f(M_{Te},R_{Te})\\). Ponemos una masa \\(m\\) en la superficie. Por la ley de gravitación universal, \\(F_g=G\\dfrac{M_{Te}m}{R_{Te}^2}\\). Entonces \\(g=\\dfrac{F_g}m\\) \\(=\\dfrac{GM_{Te}}{R_{Te}^2}\\) \\(=11,4\\ \\mathrm{m/s^{2}}\\).\n⚠ Cada apartado usa una masa distinta: para el periodo, la de la estrella, que es la que atrae al planeta; para \\(g\\), la del planeta.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_020",
+      "number": 30,
+      "version": 1,
+      "title": "Energía potencial en la superficie de un planeta",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "g",
+          "label": "Gravedad en la superficie",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "m/s²",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "m",
+          "label": "Masa del planeta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.496e+23,
+          "unit": "kg",
+          "tolerance": 1.5e+22,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ex",
+          "label": "Velocidad de escape",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v=\\dfrac{2GM}{R}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v=\\sqrt{\\dfrac{GM}{R}}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v=\\sqrt{\\dfrac{2GM}{R^2}}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(v=\\sqrt{\\dfrac{2GM}{R}}\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Valor de la velocidad de escape",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4472.0,
+          "unit": "m/s",
+          "tolerance": 89.4,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t7/assets/t7_pau_p_020.svg",
+          "alt": "Recta que pasa por el origen. La energía potencial vale 40 J a 10 m, 80 J a 20 m y 120 J a 30 m."
+        }
+      ],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "potencial",
+        "escape",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2017, sèrie 2, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener la gravedad de la pendiente de una gráfica y calcular la velocidad de escape.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar la pendiente como g sin dividir por la masa"
+      ],
+      "parts_count": 2,
+      "statement_source": "La gráfica muestra la variación de la energía potencial en función de la altura de un cuerpo de \\(2,00\\ \\mathrm{kg}\\) de masa en la superficie de un planeta con un radio de \\(5000\\ \\mathrm{km}\\).\nDato: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\).\n\n(a) Calcula la aceleración de la gravedad en la superficie del planeta y la masa de este.\n\n(b) Deduce la expresión de la velocidad de escape a partir del principio de conservación de la energía y calcúlala.",
+      "solution_source": "(a) Cerca de la superficie el campo es casi uniforme y \\(E_p=mgh\\). En la gráfica es una recta de pendiente \\(mg\\).\nTomamos el punto de 30 m y 120 J: \\(mg=\\dfrac{120}{30}=\\)\\(4,0\\ \\mathrm{J/m}\\). Entonces \\(g=\\dfrac{4,0}{2,00}=\\)\\(2,0\\ \\mathrm{m/s^{2}}\\).\nPara la masa: \\(g=\\dfrac{F_g}m\\) \\(=\\dfrac{GM}{R^2}\\) \\(\\Leftrightarrow  M=\\dfrac{gR^2}G\\) \\(=7,50\\cdot10^{23}\\ \\mathrm{kg}\\), con \\(R=\\)\\(5,00\\cdot10^{6}\\ \\mathrm{m}\\).\n\n(b) Buscamos \\(v_{\\text{esc}}=f(M,R)\\). La gravitatoria es una fuerza conservativa: se conserva la energía mecánica.\n• Al salir: \\(E_{m,\\text{ini}}=\\tfrac12mv_{\\text{esc}}^2-\\dfrac{GMm}{R}\\).\n• Al final, muy lejos (\\(r\\to\\infty\\)) y con la velocidad mínima (\\(v\\approx0\\)): \\(E_{m,\\text{fin}}=0\\).\nEntonces \\(\\tfrac12mv_{\\text{esc}}^2-\\dfrac{GMm}{R}=0\\) \\(\\Leftrightarrow  v_{\\text{esc}}=\\sqrt{\\dfrac{2GM}{R}}\\).\nCon números: \\(v_{\\text{esc}}=4470\\ \\mathrm{m/s}\\).\n⚠ Aquí no vale \\(E_p=mgh\\): el cuerpo se aleja mucho y \\(g\\) ya no es constante.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_021",
+      "number": 31,
+      "version": 1,
+      "title": "La nave Hera pasa cerca de Marte",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "g",
+          "label": "Intensidad del campo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.6083,
+          "unit": "m/s²",
+          "tolerance": 0.00608,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Fuerza sobre Hera",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 687.4,
+          "unit": "N",
+          "tolerance": 6.87,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "La fuerza sobre Hera va...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia el centro de Marte."
+            },
+            {
+              "id": "b",
+              "label": "en la dirección de la velocidad."
+            },
+            {
+              "id": "c",
+              "label": "en sentido contrario a Marte."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "a",
+          "label": "Semieje mayor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 294500000.0,
+          "unit": "km",
+          "tolerance": 2940000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r",
+          "label": "Distancia del afelio al Sol",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 440000000.0,
+          "unit": "km",
+          "tolerance": 4400000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "q",
+          "label": "Velocidad en el perihelio / velocidad en el afelio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.953,
+          "unit": "",
+          "tolerance": 0.0591,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "campo",
+        "kepler",
+        "momento_angular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2026 (tribunal especial), sèrie 5, exercici 1 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el campo de Marte y aplicar las leyes de Kepler a una órbita elíptica.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar sumar el radio de Marte",
+        "tomar el semieje mayor como la distancia del afelio"
+      ],
+      "parts_count": 2,
+      "statement_source": "La nave espacial Hera (\\(m_H=\\)\\(1130\\ \\mathrm{kg}\\)) tiene que llegar a un sistema de asteroides para recoger información. Para conseguirlo, en 2025 pasó cerca de Marte y aprovechó su gravedad para acelerar.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\); masa de Marte, \\(M_M=\\)\\(6,42\\cdot10^{23}\\ \\mathrm{kg}\\); radio de Marte, \\(R_M=\\)\\(3,39\\cdot10^{3}\\ \\mathrm{km}\\); semieje mayor Sol-Tierra, \\(a_{ST}=\\)\\(1,50\\cdot10^{8}\\ \\mathrm{km}\\). Tercera ley de Kepler: \\(\\dfrac{T^2}{a^3}=\\) constante, donde \\(a\\) es el semieje mayor de la órbita.\n\n(a) En un punto de la trayectoria, Hera pasó a una distancia de \\(5000\\ \\mathrm{km}\\) de la superficie de Marte. Calcula en este punto la intensidad del campo gravitatorio generado por Marte y la fuerza gravitatoria ejercida por Marte sobre Hera. Haz un esquema que represente Marte y Hera, y dibuja la fuerza que Marte ejerce sobre Hera.\n\n(b) Hera describe una trayectoria elíptica alrededor del Sol con un periodo de 2 años y 274 días. Sabiendo que el periodo de la órbita de la Tierra alrededor del Sol es de 365 días, calcula el semieje mayor de la órbita elíptica de Hera. Sabiendo que el perihelio de la órbita de Hera se encuentra a \\(1,49\\cdot10^{8}\\ \\mathrm{km}\\), ¿a qué distancia del Sol se encuentra el afelio? Calcula el cociente entre la velocidad de Hera en el perihelio y en el afelio.",
+      "solution_source": "(a) ⚠ \\(r=R_M+h\\) \\(=3,39\\cdot10^6+5,00\\cdot10^6\\) \\(=\\)\\(8,39\\cdot10^{6}\\ \\mathrm{m}\\).\nTenemos \\(g=\\dfrac{F_g}m\\) \\(=\\dfrac{GM_M}{r^2}\\) \\(=0,608\\ \\mathrm{m/s^{2}}\\).\nEntonces \\(F_g=m_Hg=687\\ \\mathrm{N}\\). La fuerza es de atracción: se dibuja sobre Hera y apunta hacia el centro de Marte.\n\n(b) Hera y la Tierra giran alrededor del Sol. 3.ª ley de Kepler: \\(\\dfrac{T_H^2}{a_H^3}=\\dfrac{T_T^2}{a_{ST}^3}\\) \\(\\Leftrightarrow  a_H=a_{ST}\\sqrt[3]{\\left(\\dfrac{T_H}{T_T}\\right)^2}\\).\nEl periodo de Hera es \\(T_H=2\\cdot365+274=1004\\) días. Queda: \\(a_H=1,50\\cdot10^8\\sqrt[3]{\\left(\\dfrac{1004}{365}\\right)^2}\\) \\(=2,94\\cdot10^{8}\\ \\mathrm{km}\\).\nEl eje mayor va del perihelio al afelio: \\(2a_H=r_p+r_a\\) \\(\\Leftrightarrow  r_a=2a_H-r_p\\) \\(=4,40\\cdot10^{8}\\ \\mathrm{km}\\).\nLa fuerza gravitatoria es central (apunta siempre al Sol), así que no hace momento y el momento angular \\(L=mrv\\sin\\alpha\\) se conserva. En el perihelio y en el afelio la velocidad es perpendicular al radio: \\(m_Hr_pv_p=m_Hr_av_a\\) \\(\\Leftrightarrow \\dfrac{v_p}{v_a}=\\dfrac{r_a}{r_p}\\) \\(=2,95\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t7_pau_p_022",
+      "number": 32,
+      "version": 1,
+      "title": "Dos sondas alrededor de Marte",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "h",
+          "label": "Altura de la sonda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 17030000.0,
+          "unit": "m",
+          "tolerance": 170000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "Intensidad del campo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1027,
+          "unit": "m/s²",
+          "tolerance": 0.00103,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "a",
+          "label": "Semieje mayor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3678000.0,
+          "unit": "m",
+          "tolerance": 36800.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6771.0,
+          "unit": "s",
+          "tolerance": 67.7,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad en el periastro",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3443.0,
+          "unit": "m/s",
+          "tolerance": 34.4,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Momento angular",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 14900000000000.0,
+          "unit": "kg·m²/s",
+          "tolerance": 149000000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "orbita",
+        "kepler",
+        "energia",
+        "momento_angular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2026 (tribunal especial), sèrie 5, exercici 1 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Estudiar una órbita estacionaria y una elíptica alrededor de Marte.",
+      "prerequisites": [
+        "T7: Gravitación"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar la altura como radio de la órbita",
+        "usar la expresión de la velocidad circular en una órbita elíptica"
+      ],
+      "parts_count": 2,
+      "statement_source": "La sonda Mars Global Surveyor de la NASA se lanzó en 1996 y acabó la misión en 2006. Esta misión permitió elaborar un primer mapa de la superficie de Marte. Su órbita alrededor de Marte era estacionaria, es decir, era una órbita circular con un periodo igual a la duración de un día marciano.\nDatos: \\(G=\\)\\(6,67\\cdot10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}\\); masa de Marte, \\(M_M=\\)\\(6,42\\cdot10^{23}\\ \\mathrm{kg}\\); radio de Marte, \\(R_M=\\)\\(3,39\\cdot10^{3}\\ \\mathrm{km}\\); día marciano, 24 h 37 min.\n\n(a) Determina la altura a que se encontraba la sonda por encima de la superficie de Marte. ¿Cuál es la intensidad del campo gravitatorio creado por Marte a esta altura?\n\n(b) Una segunda sonda, la Mars Reconnaissance Orbiter, está ampliando el estudio de la superficie de Marte desde 2006. Esta sonda sigue una órbita elíptica alrededor del planeta a una altura sobre la superficie de Marte de \\(255\\ \\mathrm{km}\\) en el periastro y de \\(320\\ \\mathrm{km}\\) en el apoastro. Determina el semieje mayor de la órbita y el periodo de la sonda. Teniendo en cuenta que la energía mecánica de una órbita elíptica es \\(E_m=-\\dfrac{GM_Mm}{2a}\\) y que la masa de la sonda es de \\(1187\\ \\mathrm{kg}\\), encuentra la velocidad en el periastro y el módulo de su momento angular.",
+      "solution_source": "(a) Buscamos una expresión \\(r=f(T,M_M)\\).\n1) Ley de gravitación universal: \\(F_g=G\\dfrac{M_Mm}{r^2}\\).\n2) 2.ª ley de Newton, con la gravedad como única fuerza: \\(F_g=m\\,a_N\\).\n3) La órbita es circular (MCU): \\(a_N=\\omega^2r\\) \\(=\\left(\\dfrac{2\\pi}T\\right)^2r\\).\nCon esto: \\(G\\dfrac{M_Mm}{r^2}=m\\left(\\dfrac{2\\pi}T\\right)^2r\\) \\(\\Leftrightarrow  r^3=\\dfrac{GM_MT^2}{4\\pi^2}\\) \\(\\Leftrightarrow  r=\\sqrt[3]{\\dfrac{GM_MT^2}{4\\pi^2}}\\).\n⚠ El periodo, en segundos: \\(T=24\\cdot3600+37\\cdot60=\\)\\(88\\,620\\ \\mathrm{s}\\). Queda: \\(r=2,04\\cdot10^{7}\\ \\mathrm{m}\\).\nComo \\(r=R_M+h\\), tenemos \\(h=r-R_M=1,70\\cdot10^{7}\\ \\mathrm{m}\\).\nA esta altura, \\(g=\\dfrac{F_g}m\\) \\(=\\dfrac{GM_M}{r^2}\\) \\(=0,103\\ \\mathrm{m/s^{2}}\\).\n\n(b) Primero, las distancias al centro de Marte:\n• Periastro: \\(r_p=3390+255=3645\\) km \\(=3,645\\cdot10^{6}\\ \\mathrm{m}\\).\n• Apoastro: \\(r_a=3390+320=3710\\) km \\(=3,710\\cdot10^{6}\\ \\mathrm{m}\\).\nEntonces \\(a=\\dfrac{r_p+r_a}2\\) \\(=3,678\\cdot10^{6}\\ \\mathrm{m}\\).\n3.ª ley de Kepler, con el semieje mayor: \\(T=2\\pi\\sqrt{\\dfrac{a^3}{GM_M}}\\) \\(=6770\\ \\mathrm{s}\\).\nPara la velocidad usamos la energía mecánica, que se conserva y vale \\(-\\dfrac{GM_Mm}{2a}\\) en toda la órbita. En el periastro: \\(\\tfrac12mv_p^2-\\dfrac{GM_Mm}{r_p}=-\\dfrac{GM_Mm}{2a}\\) \\(\\Leftrightarrow  v_p=\\sqrt{GM_M\\left(\\dfrac2{r_p}-\\dfrac1a\\right)}\\) \\(=3440\\ \\mathrm{m/s}\\).\nAdemás, en el periastro la velocidad es perpendicular al radio: \\(L=mr_pv_p=1,49\\cdot10^{13}\\ \\mathrm{kg\\,m^{2}/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}

@@ -21,7 +21,7 @@ def test_teacher_lists_exercises_by_topic_with_numbers():
     html = page.get_data(as_text=True)
     assert "/teacher/exercises/t2_v_001" in html
     assert "T2 · Movimiento en el plano" in html
-    assert client.get("/teacher/exercises?topic=t9").status_code == 404
+    assert client.get("/teacher/exercises?topic=t99").status_code == 404
     assert "Soluciones de los ejercicios" in client.get("/teacher").get_data(as_text=True)
 
 
