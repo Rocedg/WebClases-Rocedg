@@ -1,0 +1,334 @@
+{
+  "exercises": [
+    {
+      "id": "t12_o_001",
+      "number": 5,
+      "version": 1,
+      "title": "Del campo eléctrico al magnético",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Los campos de la onda",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "B",
+          "label": "Amplitud del campo magnético",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2e-08,
+          "unit": "T",
+          "tolerance": 2e-10,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "El campo magnético vibra según…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(x\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(z\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "b2",
+          "label": "Campo magnético en ese instante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1e-08,
+          "unit": "T",
+          "tolerance": 1e-10,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t12/assets/t12_o_001.svg",
+          "alt": "Ejes x, y, z. La onda viaja según x y el campo eléctrico vibra según y. El eje z está sin asignar."
+        }
+      ],
+      "tags": [
+        "t12",
+        "o",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar los campos de una onda electromagnética.",
+      "prerequisites": [
+        "Lección T12"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "Multiplicar por c en lugar de dividir",
+        "Creer que un campo es máximo cuando el otro es cero"
+      ],
+      "parts_count": 3,
+      "statement_source": "La onda de un teléfono móvil tiene un campo eléctrico de amplitud \\(E_0=6{,}00\\,\\mathrm{V/m}\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\nEn una onda electromagnética, en el vacío o en el aire, \\(E_0=cB_0\\).\n\n(a) Despeja \\(B_0\\) y calcúlalo.\n(b) Los dos campos y la dirección en que viaja la onda son perpendiculares entre sí. Si la onda viaja según \\(x\\) y el campo eléctrico vibra según \\(y\\), indica en qué eje vibra el magnético.\n(c) Los dos campos llegan al máximo a la vez. Calcula \\(B\\) en un instante en que \\(E=3{,}00\\,\\mathrm{V/m}\\).",
+      "solution_source": "(a) \\(B_0=\\dfrac{E_0}c=\\dfrac{6{,}00}{3{,}00\\times10^{8}}=2{,}00\\times10^{-8}\\,\\mathrm{T}\\).\n(b) Tiene que ser perpendicular a \\(x\\) y a \\(y\\): el eje \\(z\\).\n(c) La relación vale en cada instante: \\(B=\\dfrac{3{,}00}{3{,}00\\times10^{8}}=1{,}00\\times10^{-8}\\,\\mathrm{T}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t12_o_002",
+      "number": 6,
+      "version": 1,
+      "title": "Leer la ecuación de una onda",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Los campos de la onda",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 477460.0,
+          "unit": "Hz",
+          "tolerance": 4770.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 628.32,
+          "unit": "m",
+          "tolerance": 6.28,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 300000000.0,
+          "unit": "m/s",
+          "tolerance": 3000000.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Viaja…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "según \\(-x\\), y es una microonda"
+            },
+            {
+              "id": "b",
+              "label": "según \\(+x\\), y es una onda de radio"
+            },
+            {
+              "id": "c",
+              "label": "según \\(+x\\), y es infrarroja"
+            },
+            {
+              "id": "d",
+              "label": "según \\(-x\\), y es una onda de radio"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t12",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Extraer las magnitudes de la ecuación de una onda electromagnética.",
+      "prerequisites": [
+        "Lección T12"
+      ],
+      "difficulty_reason": "Cuestión PAU: lectura directa de la ecuación.",
+      "common_mistakes": [
+        "Tomar la pulsación como frecuencia",
+        "Interpretar al revés el signo de la fase"
+      ],
+      "parts_count": 4,
+      "statement_source": "El campo eléctrico de una onda electromagnética es \\(E(x,t)=45{,}0\\,\\mathrm{sen}(3{,}00\\times10^{6}\\,t-0{,}0100\\,x)\\), en unidades del SI.\n\n(a) Calcula la frecuencia.\n(b) Calcula la longitud de onda.\n(c) Comprueba con la ecuación la velocidad de la onda. Escribe el valor.\n(d) Indica en qué sentido viaja y de qué tipo es.",
+      "solution_source": "(a) \\(\\omega=3{,}00\\times10^{6}\\,\\mathrm{rad/s}\\) y \\(f=\\dfrac\\omega{2\\pi}=4{,}77\\times10^{5}\\,\\mathrm{Hz}\\).\n(b) \\(k=0{,}0100\\,\\mathrm{m^{-1}}\\) y \\(\\lambda=\\dfrac{2\\pi}k=628\\,\\mathrm{m}\\).\n(c) \\(v=\\dfrac\\omega k=\\dfrac{3{,}00\\times10^{6}}{0{,}0100}=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\). Está en el vacío o en el aire.\n(d) Los signos de \\(\\omega t\\) y \\(kx\\) son opuestos: viaja según \\(+x\\). Con cientos de metros de longitud de onda, es una onda de radio.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t12_o_003",
+      "number": 7,
+      "version": 1,
+      "title": "Una luz que baja por el eje z",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Los campos de la onda",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "q",
+          "label": "Número de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 11810000.0,
+          "unit": "rad/m",
+          "tolerance": 118000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "w",
+          "label": "Pulsación",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3543100000000000.0,
+          "unit": "rad/s",
+          "tolerance": 35400000000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "B",
+          "label": "Amplitud del campo magnético",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3e-06,
+          "unit": "T",
+          "tolerance": 3e-08,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "La ecuación es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(\\vec E=E_0\\,\\mathrm{sen}(\\omega t-kz)\\,\\vec\\imath\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(\\vec E=E_0\\,\\mathrm{sen}(\\omega t+kz)\\,\\vec k\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(\\vec E=E_0\\,\\mathrm{sen}(\\omega t+kz)\\,\\vec\\imath\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(\\vec E=E_0\\,\\mathrm{sen}(\\omega t+kx)\\,\\vec\\imath\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        },
+        {
+          "id": "e",
+          "label": "\\(\\vec B\\) apunta hacia…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(+y\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(-y\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(-z\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "e"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t12",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Escribir la onda completa con sus direcciones.",
+      "prerequisites": [
+        "Lección T12"
+      ],
+      "difficulty_reason": "Problema PAU: ecuación, amplitudes y producto vectorial.",
+      "common_mistakes": [
+        "Usar el eje de vibración dentro de la fase",
+        "Equivocar el orden del producto vectorial"
+      ],
+      "parts_count": 5,
+      "statement_source": "Un láser verde de \\(532\\,\\mathrm{nm}\\) viaja en el vacío en el sentido negativo del eje \\(z\\). Su campo eléctrico vibra según el eje \\(x\\), con una amplitud de \\(900\\,\\mathrm{V/m}\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\n(a) Calcula el número de onda \\(k\\).\n(b) Calcula la pulsación \\(\\omega\\).\n(c) Calcula la amplitud del campo magnético.\n(d) Elige la ecuación del campo eléctrico.\n(e) La onda avanza en el sentido de \\(\\vec E\\times\\vec B\\). Indica hacia dónde apunta \\(\\vec B\\) cuando \\(\\vec E\\) apunta hacia \\(+x\\).",
+      "solution_source": "(a) \\(k=\\dfrac{2\\pi}\\lambda=\\dfrac{2\\pi}{532\\times10^{-9}}=1{,}18\\times10^{7}\\,\\mathrm{rad/m}\\).\n(b) \\(\\omega=ck=3{,}54\\times10^{15}\\,\\mathrm{rad/s}\\).\n(c) \\(B_0=\\dfrac{900}{3{,}00\\times10^{8}}=3{,}00\\times10^{-6}\\,\\mathrm{T}\\).\n(d) Viaja según \\(-z\\): la fase es \\(\\omega t+kz\\). Vibra según \\(x\\): el vector unitario es \\(\\vec\\imath\\).\n(e) Hace falta \\(\\vec\\imath\\times\\vec B\\) hacia \\(-\\vec k\\). Como \\(\\vec\\imath\\times\\vec\\jmath=\\vec k\\), \\(\\vec B\\) apunta hacia \\(-y\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

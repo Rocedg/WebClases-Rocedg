@@ -1,0 +1,290 @@
+{
+  "exercises": [
+    {
+      "id": "t12_i_001",
+      "number": 8,
+      "version": 1,
+      "title": "Vivir cerca de una antena",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Energía e intensidad",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "I",
+          "label": "Intensidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0076394,
+          "unit": "W/m²",
+          "tolerance": 7.64e-05,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "E0",
+          "label": "Amplitud del campo eléctrico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.3989,
+          "unit": "V/m",
+          "tolerance": 0.024,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "q",
+          "label": "Cociente de intensidades",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 523.6,
+          "unit": "",
+          "tolerance": 5.24,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Distancia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.0925,
+          "unit": "m",
+          "tolerance": 0.0109,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t12",
+        "i",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar potencia, intensidad y amplitud del campo.",
+      "prerequisites": [
+        "Lección T12"
+      ],
+      "difficulty_reason": "Problema PAU: intensidad, campo y distancia.",
+      "common_mistakes": [
+        "Usar la superficie de un círculo en lugar de la de una esfera",
+        "Olvidar la raíz al calcular el campo"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una antena de telefonía emite \\(60{,}0\\,\\mathrm{W}\\). Supón que emite por igual en todas las direcciones. Una vivienda está a \\(25{,}0\\,\\mathrm{m}\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\), \\(\\varepsilon_0=8{,}85\\times10^{-12}\\,\\mathrm{C^2/(N\\,m^2)}\\).\n\n(a) Calcula la intensidad en la vivienda.\n(b) Calcula la amplitud del campo eléctrico con \\(I=\\tfrac12c\\varepsilon_0E_0^2\\).\n(c) Un móvil pegado a la oreja produce \\(4{,}00\\,\\mathrm{W/m^2}\\). Calcula cuántas veces es mayor que la intensidad de la antena.\n(d) Calcula a qué distancia de la antena la intensidad sería la del móvil.",
+      "solution_source": "(a) \\(I=\\dfrac P{4\\pi r^2}=\\dfrac{60{,}0}{4\\pi\\cdot25{,}0^2}=7{,}64\\times10^{-3}\\,\\mathrm{W/m^2}\\).\n(b) \\(E_0=\\sqrt{\\dfrac{2I}{c\\varepsilon_0}}=2{,}40\\,\\mathrm{V/m}\\).\n(c) \\(\\dfrac{4{,}00}{7{,}64\\times10^{-3}}=524\\) veces.\n(d) \\(r=\\sqrt{\\dfrac{P}{4\\pi I}}=\\sqrt{\\dfrac{60{,}0}{4\\pi\\cdot4{,}00}}=1{,}09\\,\\mathrm{m}\\). Una antena real no emite igual en todas las direcciones, así que esto es solo una estimación.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t12_i_002",
+      "number": 9,
+      "version": 1,
+      "title": "La voz de una sonda lejana",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Energía e intensidad",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "I",
+          "label": "Intensidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.6579e-22,
+          "unit": "W/m²",
+          "tolerance": 1.66e-24,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "P",
+          "label": "Potencia recogida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.3802e-19,
+          "unit": "W",
+          "tolerance": 6.38e-21,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Tiempo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 49600000000.0,
+          "unit": "años",
+          "tolerance": 496000000.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Distancia máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 60622000000000.0,
+          "unit": "m",
+          "tolerance": 606000000000.0,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t12",
+        "i",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Seguir la potencia de una señal desde el emisor hasta el receptor.",
+      "prerequisites": [
+        "Lección T12"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: añade antena directiva, superficie de captación y problema inverso.",
+      "common_mistakes": [
+        "Usar el diámetro como radio",
+        "Suponer que la potencia es inversa a la distancia y no a su cuadrado"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una sonda está a \\(2{,}40\\times10^{13}\\,\\mathrm{m}\\) de la Tierra y emite \\(20{,}0\\,\\mathrm{W}\\). Su antena concentra la señal y en la Tierra la intensidad es 60 000 veces mayor que si emitiera por igual en todas las direcciones. La recibe una antena de \\(70{,}0\\,\\mathrm{m}\\) de diámetro.\n\n(a) Calcula la intensidad que llega a la Tierra.\n(b) Calcula la potencia que recoge la antena.\n(c) Calcula cuántos años tardaría en recoger \\(1{,}00\\,\\mathrm{J}\\). Usa \\(1\\,\\text{año}=3{,}16\\times10^{7}\\,\\mathrm{s}\\).\n(d) Un receptor distingue la señal si recoge al menos \\(1{,}00\\times10^{-19}\\,\\mathrm{W}\\). Calcula a qué distancia máxima se podrá oír la sonda.",
+      "solution_source": "(a) \\(I=60\\,000\\cdot\\dfrac{20{,}0}{4\\pi(2{,}40\\times10^{13})^2}=1{,}66\\times10^{-22}\\,\\mathrm{W/m^2}\\).\n(b) \\(P=I\\pi R^2=1{,}66\\times10^{-22}\\cdot\\pi\\cdot35{,}0^2=6{,}38\\times10^{-19}\\,\\mathrm{W}\\).\n(c) \\(t=\\dfrac{1{,}00}{6{,}38\\times10^{-19}}=1{,}57\\times10^{18}\\,\\mathrm{s}=4{,}96\\times10^{10}\\,\\text{años}\\).\n(d) La potencia recogida va con \\(1/r^2\\): \\(r=2{,}40\\times10^{13}\\sqrt{\\dfrac{6{,}38\\times10^{-19}}{1{,}00\\times10^{-19}}}=6{,}06\\times10^{13}\\,\\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t12_i_003",
+      "number": 10,
+      "version": 1,
+      "title": "Navegar con la luz del Sol",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Energía e intensidad",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "p",
+          "label": "Presión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.0667e-06,
+          "unit": "Pa",
+          "tolerance": 9.07e-08,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.00036267,
+          "unit": "m/s²",
+          "tolerance": 3.63e-06,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "Masa por metro cuadrado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0015289,
+          "unit": "kg/m²",
+          "tolerance": 1.53e-05,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Al doble de distancia…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "gana la luz"
+            },
+            {
+              "id": "b",
+              "label": "siguen compensadas"
+            },
+            {
+              "id": "c",
+              "label": "gana la gravedad"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t12",
+        "i",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar un modelo nuevo, la presión de la luz, y compararlo con la gravedad.",
+      "prerequisites": [
+        "Lección T12"
+      ],
+      "difficulty_reason": "Muy difícil, más allá de la lección: introduce una magnitud que no está en la lección y la combina con la gravitación.",
+      "common_mistakes": [
+        "Olvidar que la gravedad también cambia con la distancia",
+        "Confundir intensidad con presión"
+      ],
+      "parts_count": 4,
+      "statement_source": "La luz transporta cantidad de movimiento. Sobre un espejo perpendicular a los rayos hace una presión \\(p=\\dfrac{2I}c\\). Una vela solar es un espejo enorme y muy ligero.\n\nCerca de la Tierra, \\(I=1360\\,\\mathrm{W/m^2}\\) y la gravedad del Sol es \\(g_S=5{,}93\\times10^{-3}\\,\\mathrm{m/s^2}\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\n(a) Calcula la presión de la luz sobre la vela.\n(b) La vela mide \\(200\\,\\mathrm{m^2}\\) y la nave tiene en total \\(5{,}00\\,\\mathrm{kg}\\). Calcula la aceleración que le da la luz.\n(c) Calcula la masa máxima por metro cuadrado para que la luz compense la gravedad del Sol.\n(d) La nave del apartado (c) se aleja hasta el doble de distancia del Sol. Indica qué ocurre.",
+      "solution_source": "(a) \\(p=\\dfrac{2\\cdot1360}{3{,}00\\times10^{8}}=9{,}07\\times10^{-6}\\,\\mathrm{Pa}\\).\n(b) \\(F=pS=1{,}81\\times10^{-3}\\,\\mathrm{N}\\) y \\(a=\\dfrac Fm=3{,}63\\times10^{-4}\\,\\mathrm{m/s^2}\\). Es pequeña, pero no gasta combustible.\n(c) Por metro cuadrado, \\(p=\\sigma g_S\\): \\(\\sigma=\\dfrac{9{,}07\\times10^{-6}}{5{,}93\\times10^{-3}}=1{,}53\\times10^{-3}\\,\\mathrm{kg/m^2}\\), como una lámina más fina que el papel de fumar.\n(d) La intensidad de la luz y la gravedad disminuyen las dos con \\(1/r^2\\). Siguen compensadas a cualquier distancia.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}
