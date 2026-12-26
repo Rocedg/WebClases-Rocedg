@@ -1,0 +1,2692 @@
+{
+  "exercises": [
+    {
+      "id": "t8_pau_p_001",
+      "number": 1,
+      "version": 1,
+      "title": "Vibrador de un teléfono móvil",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ec",
+          "label": "Ecuación del movimiento (y en m, t en s)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y(t)=2,00\\cdot10^{-3}\\sin(300\\pi t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y(t)=4,00\\cdot10^{-3}\\sin(300\\pi t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y(t)=2,00\\cdot10^{-3}\\sin(150\\,t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y(t)=2,00\\cdot10^{-3}\\cos(300\\pi t)\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 21.33,
+          "unit": "m",
+          "tolerance": 0.213,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "eo",
+          "label": "Ecuación de la onda (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y(x,t)=2,00\\cdot10^{-3}\\sin(300\\pi t-21,3x)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y(x,t)=2,00\\cdot10^{-3}\\sin(300\\pi t-0,295x)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y(x,t)=2,00\\cdot10^{-3}\\cos(300\\pi t-0,295x)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y(x,t)=2,00\\cdot10^{-3}\\sin(300\\pi t+0,295x)\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "Nivel de intensidad sonora",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 69.47,
+          "unit": "dB",
+          "tolerance": 0.695,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "mas",
+        "ondas",
+        "sonido"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2026, sèrie 1, exercici 3",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Escribir la ecuación de un MAS y de la onda que genera, y calcular un nivel sonoro.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar la frecuencia en lugar de la frecuencia angular",
+        "poner el signo de una onda que va hacia x negativo"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un teléfono móvil contiene un motor vibrador que genera un movimiento armónico simple (a lo largo del eje \\(y\\)) en el chasis del dispositivo cuando se reciben llamadas o notificaciones. Supongamos que este movimiento tiene una amplitud de \\(2,00\\ \\mathrm{mm}\\) y una frecuencia de \\(150\\ \\mathrm{Hz}\\).\nDato: \\(I_0=\\)\\(1\\cdot10^{-12}\\ \\mathrm{W\\,m^{-2}}\\). Asume que el frente de onda es esférico.\n\n(a) Escribe la ecuación de movimiento del teléfono si consideramos que inicialmente se encuentra en la posición de equilibrio \\(y=\\)\\(0\\ \\mathrm{m}\\). Cuando se coloca el teléfono encima de una superficie metálica rígida, las vibraciones se transmiten al material y generan ondas mecánicas transversales que se propagan a \\(3200\\ \\mathrm{m\\,s^{-1}}\\). Calcula la longitud de onda de la onda mecánica que se propaga por la superficie y escribe la ecuación de la onda correspondiente, suponiendo que la propagación se produce en el sentido positivo del eje \\(x\\), que inicialmente se encuentra en la posición de equilibrio \\(y=\\)\\(0\\ \\mathrm{m}\\), y que la amplitud de la onda es de \\(2,00\\ \\mathrm{mm}\\).\n\n(b) Suponiendo que el teléfono emite una potencia acústica de \\(1,00\\ \\mathrm{mW}\\) durante la vibración y que el sonido se propaga por el aire de manera isotrópica (uniformemente en todas direcciones), calcula el nivel de intensidad sonora que percibirá una persona situada a \\(3,00\\ \\mathrm{m}\\) del teléfono.",
+      "solution_source": "(a) \\(\\omega=2\\pi f=300\\pi=942\\ \\mathrm{rad/s}\\). En \\(t=0\\) está en el equilibrio, así que \\(y(t)=2,00\\cdot10^{-3}\\sin(300\\pi t)\\), en metros. (Con el sentido inicial contrario habría un signo menos.)\n\\(\\lambda=\\dfrac vf=\\dfrac{3200}{150}=21,3\\ \\mathrm{m}\\) y \\(k=\\dfrac{2\\pi}\\lambda=0,295\\ \\mathrm{rad/m}\\). Hacia \\(x\\) positivo los dos términos llevan signos contrarios: \\(y(x,t)=2,00\\cdot10^{-3}\\sin(300\\pi t-0,295x)\\).\n\n(b) \\(I=\\dfrac P{4\\pi r^2}=8,84\\cdot10^{-6}\\ \\mathrm{W/m^{2}}\\) y \\(\\beta=10\\log\\dfrac I{I_0}=69,5\\ \\mathrm{dB}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_002",
+      "number": 2,
+      "version": 1,
+      "title": "Un péndulo para medir g",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "j",
+          "label": "Los puntos están alineados porque...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(T^2\\) es proporcional a \\(L\\)."
+            },
+            {
+              "id": "b",
+              "label": "\\(T^2\\) es inversamente proporcional a \\(L\\)."
+            },
+            {
+              "id": "c",
+              "label": "\\(T\\) es proporcional a \\(L\\)."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "p",
+          "label": "Pendiente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.997,
+          "unit": "s²/m",
+          "tolerance": 0.16,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "Campo gravitatorio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.877,
+          "unit": "N/kg",
+          "tolerance": 0.395,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ep",
+          "label": "Energía potencial máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.971,
+          "unit": "J",
+          "tolerance": 0.0197,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Energía cinética máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.971,
+          "unit": "J",
+          "tolerance": 0.0197,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "em",
+          "label": "Energía mecánica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.971,
+          "unit": "J",
+          "tolerance": 0.0197,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.621,
+          "unit": "m/s",
+          "tolerance": 0.0162,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "pendulo",
+        "grafica",
+        "energia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2025, sèrie 3, exercici 3 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s². Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Linealizar datos experimentales para obtener g y aplicar la conservación de la energía a un péndulo.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "representar T en lugar de T²",
+        "usar L·cos 30° como altura"
+      ],
+      "parts_count": 2,
+      "statement_source": "En el taller del instituto diseñamos un péndulo con un soporte y un peso que cuelga de un hilo de longitud \\(L\\) y de masa despreciable. Cuando tomamos medidas del periodo \\(T\\) de este péndulo en función de la longitud del hilo, obtenemos los datos siguientes:\n\\[\\begin{array}{lccccc}L\\ (\\mathrm m)&0,20&0,30&0,50&0,80&1,20\\\\T\\ (\\mathrm s)&0,90&1,08&1,43&1,75&2,20\\end{array}\\]\nDato: el péndulo describe un movimiento armónico simple de periodo \\(T=2\\pi\\sqrt{\\dfrac Lg}\\).\n\n(a) Calcula los valores del periodo al cuadrado, representa \\(T^2(L)\\) y justifica por qué los puntos están alineados. Calcula la pendiente de este gráfico. A partir del resultado, calcula también la intensidad del campo gravitatorio.\n\n(b) Dejamos caer el péndulo de \\(1,50\\ \\mathrm{kg}\\) de masa desde un ángulo de \\(30^\\circ\\) respecto a la vertical y consideramos despreciable el rozamiento con el aire. Teniendo en cuenta que la longitud del péndulo es de \\(1,00\\ \\mathrm{m}\\), calcula las energías potencial y cinética máximas y la energía mecánica del péndulo, así como la velocidad máxima que alcanzará. Elige como referencia de energía potencial cero la posición de equilibrio y usa \\(g=\\)\\(9,81\\ \\mathrm{m/s^{2}}\\).",
+      "solution_source": "(a) \\(T^2\\): 0,810; 1,17; 2,04; 3,06; 4,84 (en \\(\\mathrm{s^2}\\)). Al elevar al cuadrado, \\(T^2=\\dfrac{4\\pi^2}gL\\): es una recta que pasa por el origen.\nLa pendiente es \\(4,00\\ \\mathrm{s^{2}/m}\\) y \\(g=\\dfrac{4\\pi^2}{\\text{pendiente}}=9,88\\ \\mathrm{N/kg}\\).\n\n(b) La altura inicial es \\(h=L(1-\\cos30^\\circ)=0,134\\ \\mathrm{m}\\). \\(E_{p,máx}=mgh=1,97\\ \\mathrm{J}\\).\nSin rozamiento, toda pasa a energía cinética en el punto más bajo: \\(E_{c,máx}=E_m=1,97\\ \\mathrm{J}\\), y \\(v_{máx}=\\sqrt{2gh}=1,62\\ \\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_003",
+      "number": 3,
+      "version": 1,
+      "title": "Un muelle y un disco con la misma sombra",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ec",
+          "label": "Posición vertical (SI, hacia arriba positivo)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y=0,19\\cos(6,41\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y=-0,19\\cos(6,41\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y=0,19\\sin(6,41\\,t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y=-0,19\\sin(6,41\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "k",
+          "label": "Constante elástica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20.54,
+          "unit": "N/m",
+          "tolerance": 0.205,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "em",
+          "label": "Energía mecánica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.3708,
+          "unit": "J",
+          "tolerance": 0.00371,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v=1,22\\cos(6,41\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v=0,19\\sin(6,41\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v=-1,22\\sin(6,41\\,t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(v=1,22\\sin(6,41\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "b"
+        },
+        {
+          "id": "e",
+          "label": "Energía cinética (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(E_c=0,371\\sin(6,41\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(E_c=0,371\\cos^2(6,41\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(E_c=0,371\\sin^2(6,41\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "g",
+          "label": "Gráfica de las energías frente a y",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La mecánica es una recta horizontal; la potencial y la cinética son parábolas."
+            },
+            {
+              "id": "b",
+              "label": "La mecánica es una parábola; la potencial y la cinética son rectas."
+            },
+            {
+              "id": "c",
+              "label": "Las tres son rectas horizontales."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "mas",
+        "energia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2024, sèrie 1, problema P2",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; Las gráficas que pide dibujar el examen se preguntan con opciones. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar un movimiento circular con un MAS y estudiar su energía.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar el signo de la posición inicial",
+        "confundir la velocidad angular del disco con la velocidad de la masa"
+      ],
+      "parts_count": 2,
+      "statement_source": "En el laboratorio diseñamos un experimento con dos masas que hacen movimientos independientes. La primera masa es de \\(0,5\\ \\mathrm{kg}\\) y cuelga de un muelle vertical. La segunda masa está sujeta a un disco vertical que gira a una velocidad angular de \\(6,41\\ \\mathrm{rad/s}\\) y el centro de esta masa está a una distancia de \\(19\\ \\mathrm{cm}\\) del centro del disco. Ambas masas se iluminan lateralmente y se observa que sus sombras siguen exactamente el mismo movimiento armónico simple. Para conseguirlo, soltamos desde abajo la masa del muelle justo en \\(t=\\)\\(0\\ \\mathrm{s}\\), momento en que la masa del disco también pasa por el punto más bajo de la rotación.\n\n(a) Escribe la ecuación de la posición vertical de las sombras respecto al tiempo. Encuentra la constante elástica del muelle y la energía mecánica del movimiento armónico simple.\n\n(b) Calcula la ecuación de la velocidad y la energía cinética respecto al tiempo de la masa que cuelga del muelle. Piensa cómo son la energía mecánica, la energía potencial y la energía cinética en función de la posición vertical.",
+      "solution_source": "(a) La amplitud es el radio, \\(0,19\\ \\mathrm{m}\\), y \\(\\omega=\\)\\(6,41\\ \\mathrm{rad/s}\\). En \\(t=0\\) está en el punto más bajo, \\(y=-A\\): \\(y=-0,19\\cos(6,41\\,t)\\).\n\\(k=m\\omega^2=20,5\\ \\mathrm{N/m}\\) y \\(E_m=\\tfrac12kA^2=0,371\\ \\mathrm{J}\\).\n\n(b) \\(v=\\dfrac{dy}{dt}=0,19\\cdot6,41\\sin(6,41\\,t)=1,22\\sin(6,41\\,t)\\). \\(E_c=\\tfrac12mv^2=0,371\\sin^2(6,41\\,t)\\).\nCon el cero en el equilibrio, \\(E_p=\\tfrac12ky^2\\) es una parábola con mínimo en \\(y=0\\); \\(E_c=E_m-E_p\\) es la parábola invertida, y \\(E_m\\) es constante.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_004",
+      "number": 4,
+      "version": 1,
+      "title": "Masa colgada de un muelle",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5,
+          "unit": "s",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "k",
+          "label": "Constante del muelle",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.755,
+          "unit": "N/m",
+          "tolerance": 0.0175,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación del movimiento (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y=-0,15\\cos(4,19\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y=-0,075\\cos(4,19\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y=0,075\\sin(4,19\\,t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y=-0,075\\cos(1,5\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "f",
+          "label": "Fuerza recuperadora máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1316,
+          "unit": "N",
+          "tolerance": 0.00132,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "em",
+          "label": "Energía mecánica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.004935,
+          "unit": "J",
+          "tolerance": 4.93e-05,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Energía cinética",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(E_c=\\tfrac12k(A-y)^2\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(E_c=\\tfrac12k(A^2-y^2)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(E_c=\\tfrac12ky^2\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad a 3 cm del equilibrio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2879,
+          "unit": "m/s",
+          "tolerance": 0.00288,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "mas",
+        "energia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2024, sèrie 3, problema P7",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; En lugar de dibujar la fuerza elástica se pide el máximo de la fuerza recuperadora. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener los parámetros de un MAS vertical y calcular su energía.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar 15 cm como amplitud",
+        "no pasar los gramos a kilogramos"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una masa de \\(100\\ \\mathrm{g}\\) se hace oscilar colgada de un muelle. Se observa que hace 40 oscilaciones en un minuto y que la diferencia entre la posición más alta y la más baja es de \\(15\\ \\mathrm{cm}\\).\n\n(a) Determina el periodo, la constante del muelle y la ecuación del movimiento si empezamos a contar el movimiento cuando pasa por la posición más baja. Calcula también el valor máximo de la fuerza recuperadora.\n\n(b) Calcula la energía mecánica del oscilador armónico y encuentra la expresión de la energía cinética en función de la posición de la masa. Calcula el módulo de la velocidad cuando la masa está \\(3\\ \\mathrm{cm}\\) por encima de la posición de equilibrio.",
+      "solution_source": "(a) \\(T=\\dfrac{60}{40}=\\)\\(1,50\\ \\mathrm{s}\\), \\(\\omega=\\dfrac{2\\pi}T=4,19\\ \\mathrm{rad/s}\\) y \\(k=m\\omega^2=1,75\\ \\mathrm{N/m}\\).\nLa amplitud es la mitad del recorrido, \\(7,5\\ \\mathrm{cm}\\). Empieza en el punto más bajo: \\(y=-0,075\\cos(4,19\\,t)\\).\nLa fuerza recuperadora es \\(F=-ky=0,132\\cos(4,19\\,t)\\), y su máximo, \\(kA=0,132\\ \\mathrm{N}\\).\n\n(b) \\(E_m=\\tfrac12kA^2=4,93\\cdot10^{-3}\\ \\mathrm{J}\\). \\(E_c=E_m-\\tfrac12ky^2=\\tfrac12k(A^2-y^2)\\).\n\\(v=\\omega\\sqrt{A^2-y^2}=0,288\\ \\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_005",
+      "number": 5,
+      "version": 1,
+      "title": "Microscopio de fuerzas atómicas",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Amplitud",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1e-07,
+          "unit": "m",
+          "tolerance": 2e-09,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.142e-06,
+          "unit": "s",
+          "tolerance": 3.14e-08,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Frecuencia angular",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2000000.0,
+          "unit": "rad/s",
+          "tolerance": 20000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación del movimiento (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y=10^{-7}\\cos(\\pi\\cdot10^{-6}\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y=10^{-7}\\cos(2\\cdot10^6\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y=100\\cos(2\\,t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y=10^{-7}\\sin(2\\cdot10^6\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "am",
+          "label": "Aceleración máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 400000.0,
+          "unit": "m/s²",
+          "tolerance": 8000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "m",
+          "label": "Masa de la punta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2e-12,
+          "unit": "kg",
+          "tolerance": 4e-14,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "La punta...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "ha ganado masa."
+            },
+            {
+              "id": "b",
+              "label": "ha perdido masa."
+            },
+            {
+              "id": "c",
+              "label": "no ha cambiado de masa."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t8/assets/t8_pau_p_005.svg",
+          "alt": "Posición y, en nm, en función del tiempo, en µs. Coseno de amplitud 100 nm con un máximo en t = 0 y el siguiente en t = π µs; los mínimos están en π/2 y 3π/2."
+        }
+      ],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "mas",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2024 (tribunal especial), sèrie 5, problema P6",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Leer un MAS en una gráfica y relacionar periodo, masa y constante elástica.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "no pasar los nanómetros y microsegundos a unidades SI"
+      ],
+      "parts_count": 2,
+      "statement_source": "El microscopio de fuerzas atómicas (AFM, del inglés atomic force microscope) es un instrumento que permite crear imágenes de la topografía de una superficie con una resolución del orden del nanómetro. Funciona mediante una punta afilada que se sitúa en el extremo de una palanca flexible y que oscila verticalmente sobre la superficie, mientras se desplaza lateralmente por ella. El gráfico muestra la oscilación vertical de la punta de un AFM.\n\n(a) Determina la amplitud, el periodo y la frecuencia angular de la oscilación de esta punta y da los valores en unidades básicas del sistema internacional (SI). Escribe también la ecuación del movimiento de la punta. Para acabar, deduce la expresión de la aceleración máxima de la punta y calcula su valor a partir de los datos dados.\n\n(b) Podemos considerar el movimiento de la punta sobre la palanca como el de una masa que se mueve bajo la acción de un muelle. Si la constante elástica del muelle es \\(8,00\\ \\mathrm{N/m}\\), calcula el valor de la masa de la punta. Al cabo de un tiempo de usar esta punta se observa que el periodo ha aumentado un \\(22\\ \\%\\) y la constante elástica no ha cambiado. ¿Qué ha pasado, ha perdido o ha ganado masa? Justifica la respuesta.",
+      "solution_source": "(a) De la gráfica, \\(A=\\)\\(100\\ \\mathrm{nm}\\) = \\(1\\cdot10^{-7}\\ \\mathrm{m}\\) y \\(T=\\pi\\ \\mathrm{\\mu s}=3,14\\cdot10^{-6}\\ \\mathrm{s}\\). \\(\\omega=\\dfrac{2\\pi}T=\\)\\(2,00\\cdot10^{6}\\ \\mathrm{rad/s}\\).\nEn \\(t=0\\) está en el máximo: \\(y=10^{-7}\\cos(2\\cdot10^6\\,t)\\). Al derivar dos veces, \\(a=-A\\omega^2\\cos(\\omega t)\\), y \\(a_{máx}=A\\omega^2=\\)\\(4,00\\cdot10^{5}\\ \\mathrm{m/s^{2}}\\).\n\n(b) \\(\\omega=\\sqrt{\\dfrac km}\\Rightarrow m=\\dfrac k{\\omega^2}=\\)\\(2,00\\cdot10^{-12}\\ \\mathrm{kg}\\).\n\\(T=2\\pi\\sqrt{\\dfrac mk}\\): si \\(T\\) aumenta y \\(k\\) es la misma, la masa ha aumentado, en un factor \\(1,22^2=1,49\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_006",
+      "number": 6,
+      "version": 1,
+      "title": "Olas y boyas en la playa",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.5,
+          "unit": "Hz",
+          "tolerance": 0.005,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.0,
+          "unit": "m",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad de propagación",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "m/s",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Movimiento de la boya (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y=0,20\\cos(\\pi t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y=0,40\\cos(\\pi t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y=0,20\\sin(\\pi t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y=0,20\\cos(0,5\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "vm",
+          "label": "Velocidad máxima de la boya",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.6283,
+          "unit": "m/s",
+          "tolerance": 0.00628,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "am",
+          "label": "Aceleración máxima de la boya",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.974,
+          "unit": "m/s²",
+          "tolerance": 0.0197,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "Gráfica de la velocidad en un periodo",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Empieza en cero, es máxima en t = 0,5 s y mínima en t = 1,5 s."
+            },
+            {
+              "id": "b",
+              "label": "Empieza en cero, es mínima en t = 0,5 s y máxima en t = 1,5 s."
+            },
+            {
+              "id": "c",
+              "label": "Empieza en su máximo y es cero en t = 0,5 s."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "ondas",
+        "mas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2023, sèrie 1, problema P3",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; La gráfica de la velocidad se pregunta con opciones. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Distinguir la velocidad de propagación de una onda de la velocidad de vibración.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar 40 cm como amplitud",
+        "confundir la velocidad de la ola con la de la boya"
+      ],
+      "parts_count": 2,
+      "statement_source": "Desde la playa, observamos que la distancia entre las crestas de dos olas consecutivas es de \\(4\\ \\mathrm{m}\\). Por otra parte, observando una de las boyas que limita la zona de baño, contamos que oscila 30 veces en un minuto y que su desplazamiento vertical total, desde la posición más baja hasta el punto más alto, es de \\(40\\ \\mathrm{cm}\\).\nPara determinar la fase inicial considera que al principio la boya se encuentra en la posición más alta.\n\n(a) Determina la frecuencia, la longitud de onda y la velocidad de propagación de las olas. Escribe la ecuación que describe el movimiento de la boya en función del tiempo.\n\n(b) Deduce la expresión de la velocidad y la aceleración de la boya y calcula los valores máximos de la velocidad y la aceleración. Piensa cómo evoluciona la velocidad respecto al tiempo durante un periodo.",
+      "solution_source": "(a) \\(f=\\dfrac{30}{60}=\\)\\(0,500\\ \\mathrm{Hz}\\), \\(\\lambda=\\)\\(4,00\\ \\mathrm{m}\\) y \\(v=\\lambda f=\\)\\(2,00\\ \\mathrm{m/s}\\).\nLa amplitud es la mitad de \\(40\\ \\mathrm{cm}\\) y \\(\\omega=2\\pi f=\\pi\\ \\mathrm{rad/s}\\). Empieza arriba: \\(y=0,20\\cos(\\pi t)\\).\n\n(b) \\(v=-0,20\\pi\\sin(\\pi t)\\) y \\(a=-0,20\\pi^2\\cos(\\pi t)\\). Los máximos son \\(v_{máx}=0,628\\ \\mathrm{m/s}\\) y \\(a_{máx}=1,97\\ \\mathrm{m/s^{2}}\\).\nLa velocidad es un seno cambiado de signo: vale cero en \\(t=0\\), es mínima en \\(0,5\\ \\mathrm{s}\\), cero en \\(1\\ \\mathrm{s}\\) y máxima en \\(1,5\\ \\mathrm{s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_007",
+      "number": 7,
+      "version": 1,
+      "title": "MAS a partir de su gráfica",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Amplitud",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4,
+          "unit": "m",
+          "tolerance": 0.12,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.0,
+          "unit": "s",
+          "tolerance": 0.12,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "k",
+          "label": "Constante elástica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.935,
+          "unit": "N/m",
+          "tolerance": 0.247,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación del movimiento (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(x=2,4\\cos\\left(\\dfrac{\\pi}{2}t\\right)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(x=2,4\\sin(4t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(x=2,4\\sin\\left(\\dfrac{\\pi}{2}t\\right)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(x=4,8\\sin\\left(\\dfrac{\\pi}{2}t\\right)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v=1,2\\pi\\cos\\left(\\dfrac{\\pi}{2}t\\right)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v=-1,2\\pi\\sin\\left(\\dfrac{\\pi}{2}t\\right)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v=2,4\\cos\\left(\\dfrac{\\pi}{2}t\\right)\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "n",
+          "label": "La aceleración es nula cuando...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "No se anula nunca."
+            },
+            {
+              "id": "b",
+              "label": "x es máxima o mínima (t = 1, 3, 5 y 7 s)."
+            },
+            {
+              "id": "c",
+              "label": "x = 0 (t = 0, 2, 4, 6 y 8 s)."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "p",
+          "label": "La aceleración es positiva cuando...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "x aumenta."
+            },
+            {
+              "id": "b",
+              "label": "x es positiva."
+            },
+            {
+              "id": "c",
+              "label": "x es negativa."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t8/assets/t8_pau_p_007.svg",
+          "alt": "Seno de amplitud 2,4 m que empieza en cero y sube. Corta el eje en t = 0, 2, 4, 6 y 8 s."
+        }
+      ],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "mas",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2023, sèrie 5, problema P3",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener la ecuación de un MAS de su gráfica y razonar el signo de la aceleración.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "leer medio periodo como periodo",
+        "dar a la aceleración el mismo signo que a la posición"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una masa de \\(2\\ \\mathrm{kg}\\) está unida a un muelle y oscila con un movimiento armónico simple. La gráfica muestra la evolución de la posición de la masa en función del tiempo.\n\n(a) A partir de la gráfica, determina la amplitud, el periodo del movimiento y la constante elástica del muelle. Escribe la ecuación del movimiento \\(x(t)\\). Indica claramente cómo determinas cada uno de los parámetros.\n\n(b) ¿Cuál es la expresión de la velocidad en función del tiempo? Indica los puntos en que la aceleración es nula y las regiones en que la aceleración es positiva o negativa. Justifica las respuestas.",
+      "solution_source": "(a) El máximo es \\(A=\\)\\(2,4\\ \\mathrm{m}\\) y la oscilación se repite cada \\(T=\\)\\(4,0\\ \\mathrm{s}\\). \\(\\omega=\\dfrac{2\\pi}T=\\dfrac\\pi2\\ \\mathrm{rad/s}\\) y \\(k=m\\omega^2=4,93\\ \\mathrm{N/m}\\).\nEn \\(t=0\\), \\(x=0\\) y crece: \\(x=2,4\\sin\\left(\\tfrac\\pi2t\\right)\\).\n\n(b) \\(v=\\dfrac{dx}{dt}=2,4\\cdot\\tfrac\\pi2\\cos\\left(\\tfrac\\pi2t\\right)=1,2\\pi\\cos\\left(\\tfrac\\pi2t\\right)\\).\n\\(a=-\\omega^2x\\): es cero cuando \\(x=0\\), positiva cuando \\(x\\) es negativa (de \\(2\\ \\mathrm{s}\\) a \\(4\\ \\mathrm{s}\\) y de \\(6\\ \\mathrm{s}\\) a \\(8\\ \\mathrm{s}\\)) y negativa cuando \\(x\\) es positiva.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_008",
+      "number": 8,
+      "version": 1,
+      "title": "Medir una masa con un muelle",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "m",
+          "label": "Cálculo de la masa",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "No se puede: el periodo no depende de la masa."
+            },
+            {
+              "id": "b",
+              "label": "Midiendo el periodo: \\(m=\\dfrac{4\\pi^2k}{T^2}\\)"
+            },
+            {
+              "id": "c",
+              "label": "Midiendo la amplitud: \\(m=kA\\)"
+            },
+            {
+              "id": "d",
+              "label": "Midiendo el periodo: \\(m=\\dfrac{kT^2}{4\\pi^2}\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "a"
+        },
+        {
+          "id": "l",
+          "label": "En la Luna...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no oscilaría."
+            },
+            {
+              "id": "b",
+              "label": "el resultado sería menor, porque el peso es menor."
+            },
+            {
+              "id": "c",
+              "label": "el resultado sería el mismo, porque el periodo no depende de g."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación del movimiento (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y=0,06\\sin(20\\pi t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y=-0,06\\cos(10\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y=-0,06\\cos(20\\pi t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y=0,06\\cos(20\\pi t)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.77,
+          "unit": "m/s",
+          "tolerance": 0.0377,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "a",
+          "label": "Aceleración máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 236.9,
+          "unit": "m/s²",
+          "tolerance": 2.37,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "mas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2023, sèrie 2, problema P5",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Explicar cómo medir una masa con un muelle y fijar la fase inicial de un MAS.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que el periodo de un muelle depende de g",
+        "empezar en y = +A"
+      ],
+      "parts_count": 2,
+      "statement_source": "Colgamos un objeto de un muelle y lo dejamos oscilar.\n\n(a) Justifica si se podría determinar la masa de un objeto colgándolo de un muelle de constante elástica conocida (\\(100\\ \\mathrm{N/m}\\)) y dejándolo oscilar unas cuantas veces y, en caso afirmativo, explica cómo la calcularías. ¿Obtendríamos el mismo resultado si lo hiciéramos en la Luna? Desprecia el efecto de la fuerza de rozamiento.\n\n(b) Deduce la ecuación de movimiento del objeto a partir de la ecuación del movimiento armónico simple (MAS) teniendo en cuenta que la amplitud del movimiento es de \\(6,00\\ \\mathrm{cm}\\), que la frecuencia de oscilación es de \\(10,0\\ \\mathrm{Hz}\\) y que el movimiento se inicia cuando la aceleración es máxima y positiva. Calcula la velocidad y la aceleración máximas del MAS a partir de la ecuación de movimiento.",
+      "solution_source": "(a) \\(T=2\\pi\\sqrt{\\dfrac mk}\\). Se mide el tiempo de varias oscilaciones, se obtiene \\(T\\) y se despeja \\(m=\\dfrac{kT^2}{4\\pi^2}\\). En la Luna saldría lo mismo: el periodo no depende de \\(g\\). Solo cambiaría la posición de equilibrio.\n\n(b) \\(\\omega=2\\pi f=20\\pi\\ \\mathrm{rad/s}\\). Como \\(a=-\\omega^2y\\), la aceleración es máxima y positiva cuando \\(y=-A\\): \\(y=-0,06\\cos(20\\pi t)\\).\n\\(v=0,06\\cdot20\\pi\\sin(20\\pi t)\\), con máximo \\(3,77\\ \\mathrm{m/s}\\). \\(a=0,06(20\\pi)^2\\cos(20\\pi t)\\), con máximo \\(237\\ \\mathrm{m/s^{2}}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_009",
+      "number": 9,
+      "version": 1,
+      "title": "El movimiento de una anguila",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad de propagación",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1,
+          "unit": "m/s",
+          "tolerance": 0.001,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Frecuencia angular",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.142,
+          "unit": "rad/s",
+          "tolerance": 0.0314,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "k",
+          "label": "Número de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 31.42,
+          "unit": "rad/m",
+          "tolerance": 0.314,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación de la onda (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y=0,05\\cos(\\pi t-10\\pi x)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y=0,05\\sin(\\pi t-10\\pi x)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y=0,05\\sin(10\\pi x-\\pi t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y=0,05\\sin(\\pi t+10\\pi x)\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "vm",
+          "label": "Velocidad máxima de vibración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1571,
+          "unit": "m/s",
+          "tolerance": 0.00157,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "am",
+          "label": "Aceleración máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.4935,
+          "unit": "m/s²",
+          "tolerance": 0.00493,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "vc",
+          "label": "Velocidad de la cola a los 10 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1271,
+          "unit": "m/s",
+          "tolerance": 0.00254,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ac",
+          "label": "Aceleración de la cola a los 10 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -0.2901,
+          "unit": "m/s²",
+          "tolerance": 0.0058,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t8/assets/t8_pau_p_009.svg",
+          "alt": "Una anguila con la cabeza en el origen de los ejes x e y. El cuerpo tiene forma de onda y se extiende hacia x positivo, casi tres longitudes de onda."
+        }
+      ],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "ondas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2022, sèrie 2, problema P3",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Escribir la ecuación de una onda y calcular la velocidad y la aceleración de un punto.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "confundir la velocidad de propagación con la de vibración",
+        "usar la calculadora en grados"
+      ],
+      "parts_count": 2,
+      "statement_source": "El movimiento de una anguila se puede aproximar al de una onda armónica transversal que se propaga desde la cabeza hasta la cola. Para estudiar su movimiento tenemos que simplificar: no consideramos la aportación al movimiento del resto de músculos del cuerpo, y suponemos, simplemente, que la onda se genera en la cabeza de la anguila, que vibra con una frecuencia de \\(0,50\\ \\mathrm{Hz}\\) y con una amplitud de \\(5,00\\ \\mathrm{cm}\\). La distancia entre dos puntos consecutivos del cuerpo de la anguila que están en el mismo estado de vibración es de \\(20,0\\ \\mathrm{cm}\\).\n\n(a) Calcula la velocidad a la cual se propaga la onda por el cuerpo de la anguila, la frecuencia angular y el número de onda. Si en el instante inicial la cabeza tiene una elongación cero y la velocidad de oscilación transversal es positiva, determina la expresión de la ecuación de onda. Para la ecuación de onda utiliza el sistema de coordenadas de la figura, donde la cabeza de la anguila se encuentra siempre en el origen de las abscisas.\n\n(b) A partir de la ecuación de onda, deduce y calcula los módulos de la velocidad y de la aceleración máximas de la oscilación transversal. Si la longitud total de la anguila es de \\(58,0\\ \\mathrm{cm}\\), calcula también la velocidad y la aceleración transversales en la cola \\(10\\ \\mathrm{s}\\) más tarde de haber iniciado el movimiento.",
+      "solution_source": "(a) \\(\\lambda=\\)\\(0,200\\ \\mathrm{m}\\) y \\(v=\\lambda f=\\)\\(0,100\\ \\mathrm{m/s}\\). \\(\\omega=2\\pi f=\\pi=3,14\\ \\mathrm{rad/s}\\) y \\(k=\\dfrac{2\\pi}\\lambda=10\\pi=31,4\\ \\mathrm{rad/m}\\).\nLa onda va hacia \\(x\\) positivo, y en \\(x=0\\), \\(t=0\\) la elongación es cero con velocidad positiva: \\(y=0,05\\sin(\\pi t-10\\pi x)\\).\n\n(b) \\(v_y=0,05\\pi\\cos(\\pi t-10\\pi x)\\) y \\(a_y=-0,05\\pi^2\\sin(\\pi t-10\\pi x)\\). Los máximos son \\(0,157\\ \\mathrm{m/s}\\) y \\(0,493\\ \\mathrm{m/s^{2}}\\).\nEn \\(x=\\)\\(0,580\\ \\mathrm{m}\\) y \\(t=\\)\\(10\\ \\mathrm{s}\\) la fase es \\(10\\pi-5,8\\pi=4,2\\pi\\): \\(v_y=0,127\\ \\mathrm{m/s}\\) y \\(a_y=-0,290\\ \\mathrm{m/s^{2}}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_010",
+      "number": 10,
+      "version": 1,
+      "title": "Características de un muelle",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "k",
+          "label": "Constante elástica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 118.4,
+          "unit": "N/m",
+          "tolerance": 4.74,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia con 5,00 kg",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.7746,
+          "unit": "Hz",
+          "tolerance": 0.0232,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n",
+          "label": "Se miden 20 oscilaciones...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "para reducir el error en la medida del periodo."
+            },
+            {
+              "id": "b",
+              "label": "porque el periodo cambia de una oscilación a otra."
+            },
+            {
+              "id": "c",
+              "label": "para que la amplitud sea mayor."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación del movimiento (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(x=0,15\\cos(4,87\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(x=0,15\\sin(4,87\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(x=0,15\\cos(0,774\\,t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(x=0,30\\cos(4,87\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad máxima",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "En x = ±15 cm"
+            },
+            {
+              "id": "b",
+              "label": "En x = 0"
+            },
+            {
+              "id": "c",
+              "label": "En x = 7,5 cm"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración máxima",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "En x = ±15 cm"
+            },
+            {
+              "id": "b",
+              "label": "En x = 0"
+            },
+            {
+              "id": "c",
+              "label": "Solo en x = +15 cm"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t8/assets/t8_pau_p_010.svg",
+          "alt": "A la izquierda, gráfica de T² en función de la masa: recta que pasa por el origen y por el punto 1,2 kg y 0,40 s². A la derecha, una masa m unida a un muelle horizontal, en x = 0, y su posición inicial x0, 15 cm a la derecha."
+        }
+      ],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "mas",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2022, sèrie 5, problema P3",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; Se da un punto de la recta para poder leerla. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener la constante elástica de una gráfica T²-m y escribir la ecuación del movimiento.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar la pendiente como k",
+        "confundir frecuencia y frecuencia angular"
+      ],
+      "parts_count": 2,
+      "statement_source": "Para estudiar las características de un muelle, hemos tenido que medir la dependencia de su periodo de oscilación en función de la masa que tiene unida. El rozamiento entre la masa y el suelo es despreciable. En el gráfico representamos el periodo medido al cuadrado en función de la masa. La línea corresponde a la recta ajustada a los puntos experimentales, que pasa por el punto (\\(1,2\\ \\mathrm{kg}\\); \\(0,40\\ \\mathrm{s^{2}}\\)).\n\n(a) Determina el valor de la constante elástica del muelle y de la frecuencia de oscilación debida a una masa de \\(5,00\\ \\mathrm{kg}\\). Para medir el periodo, hemos medido el tiempo que tarda en hacer 20 oscilaciones completas. ¿Por qué razón crees que se miden 20 oscilaciones completas en lugar de una para determinar el periodo?\n\n(b) Si, para esta masa de \\(5,00\\ \\mathrm{kg}\\), iniciamos la oscilación desde un punto situado a \\(x_0=\\)\\(15,0\\ \\mathrm{cm}\\) de la posición de equilibrio (\\(x=0\\)) con una velocidad inicial nula (como se indica en el dibujo), ¿cuál será la ecuación del movimiento? ¿Para qué coordenada o coordenadas \\(x\\) tendremos el módulo de la velocidad máxima y para qué coordenada o coordenadas tendremos el módulo de la aceleración máxima? Justifica la respuesta.",
+      "solution_source": "(a) \\(T^2=\\dfrac{4\\pi^2}km\\): la pendiente es \\(\\dfrac{0,40}{1,2}\\), y \\(k=4\\pi^2\\cdot\\dfrac{1,2}{0,40}=118\\ \\mathrm{N/m}\\).\nCon \\(5,00\\ \\mathrm{kg}\\), \\(\\omega=\\sqrt{\\dfrac km}=4,87\\ \\mathrm{rad/s}\\) y \\(f=\\dfrac\\omega{2\\pi}=0,775\\ \\mathrm{Hz}\\).\nAl medir 20 oscilaciones, el error del cronómetro se reparte entre 20.\n\n(b) Parte del reposo en \\(x=A=\\)\\(0,15\\ \\mathrm{m}\\): \\(x=0,15\\cos(4,87\\,t)\\).\nEl módulo de la velocidad es máximo en \\(x=0\\), donde toda la energía es cinética. El de la aceleración, \\(|a|=\\omega^2|x|\\), es máximo en los dos extremos, \\(x=\\pm\\)\\(15\\ \\mathrm{cm}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_011",
+      "number": 11,
+      "version": 1,
+      "title": "Bloque unido a un muelle horizontal",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Amplitud",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.15,
+          "unit": "m",
+          "tolerance": 0.0015,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.513,
+          "unit": "s",
+          "tolerance": 0.00513,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación del movimiento (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(x=0,45\\cos(12,2\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(x=0,15\\cos(12,2\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(x=0,15\\sin(12,2\\,t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(x=0,15\\cos(0,513\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "em",
+          "label": "Energía mecánica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.375,
+          "unit": "J",
+          "tolerance": 0.0338,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "tc",
+          "label": "Primer instante con energía cinética máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1283,
+          "unit": "s",
+          "tolerance": 0.00128,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "Gráficas de energía",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Las tres oscilan entre cero y su máximo."
+            },
+            {
+              "id": "b",
+              "label": "La mecánica es constante; la cinética empieza en su máximo y la potencial, en cero."
+            },
+            {
+              "id": "c",
+              "label": "La mecánica es constante; la cinética empieza en cero y la potencial, en su máximo."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t8/assets/t8_pau_p_011.svg",
+          "alt": "Un muelle de constante 300 N/m unido a la pared y a un bloque de 2 kg. El muelle mide 30 cm en la posición de equilibrio, x = 0, y 45 cm en la posición inicial, dibujada en línea discontinua."
+        }
+      ],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "mas",
+        "energia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2021, sèrie 2, problema P3",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; En lugar de dibujar las energías se piden valores y se pregunta la forma de las gráficas. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Escribir la ecuación de un MAS y describir la evolución de sus energías.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar la longitud total del muelle como amplitud"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un bloque de masa \\(2\\ \\mathrm{kg}\\), que inicialmente se encuentra en reposo, está atado al extremo de un muelle de constante elástica \\(300\\ \\mathrm{N/m}\\) y de longitud natural \\(30\\ \\mathrm{cm}\\). Por el otro extremo, el muelle está unido a una pared. Desplazamos el bloque hacia la derecha hasta que el muelle alcanza una longitud total de \\(45\\ \\mathrm{cm}\\) y lo soltamos, de manera que el bloque se pone a oscilar alrededor de la posición de equilibrio. El rozamiento entre el suelo y el bloque es despreciable.\n\n(a) Determina la amplitud y el periodo de la oscilación. Escribe la ecuación del movimiento.\n\n(b) Piensa cómo evolucionan la energía mecánica, la energía cinética y la energía potencial en función del tiempo durante un periodo. Calcula el valor de la energía mecánica e indica en qué instante la energía cinética es máxima por primera vez.",
+      "solution_source": "(a) \\(A=45-30=\\)\\(15\\ \\mathrm{cm}\\). \\(\\omega=\\sqrt{\\dfrac km}=12,2\\ \\mathrm{rad/s}\\) y \\(T=\\dfrac{2\\pi}\\omega=0,513\\ \\mathrm{s}\\). Parte del reposo en \\(x=A\\): \\(x=0,15\\cos(12,2\\,t)\\).\n\n(b) \\(E_m=\\tfrac12kA^2=3,38\\ \\mathrm{J}\\), constante. \\(E_p=\\tfrac12kx^2=E_m\\cos^2(\\omega t)\\) empieza en su máximo, y \\(E_c=E_m\\sin^2(\\omega t)\\) empieza en cero.\n\\(E_c\\) es máxima al pasar por el equilibrio, por primera vez en \\(t=\\dfrac T4=0,128\\ \\mathrm{s}\\). Cada energía hace dos oscilaciones completas en un periodo.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_012",
+      "number": 12,
+      "version": 1,
+      "title": "Puenting con cuerda elástica",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2,
+          "unit": "Hz",
+          "tolerance": 0.002,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.0,
+          "unit": "s",
+          "tolerance": 0.05,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Frecuencia angular",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.257,
+          "unit": "rad/s",
+          "tolerance": 0.0126,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación del movimiento (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y=8\\cos(1,26\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y=4\\sin(1,26\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y=4\\cos(0,2\\,t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y=4\\cos(1,26\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "a"
+        },
+        {
+          "id": "k",
+          "label": "Constante elástica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 94.75,
+          "unit": "N/m",
+          "tolerance": 0.947,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de la cuerda en el equilibrio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 36.21,
+          "unit": "m",
+          "tolerance": 0.362,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "mas",
+        "hooke"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2021, sèrie 5, problema P6",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar el MAS y la ley de Hooke a una cuerda elástica vertical.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "dar solo el alargamiento y no la longitud total",
+        "tomar 4 m como la distancia entre los dos extremos"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una saltadora de \\(60\\ \\mathrm{kg}\\) hace puenting vertical con una cuerda elástica de \\(30\\ \\mathrm{m}\\) de longitud. A partir de este momento, la persona efectúa 6 oscilaciones en \\(30\\ \\mathrm{s}\\). La distancia del punto de equilibrio al punto más alto del movimiento oscilatorio son \\(4\\ \\mathrm{m}\\).\nNo tengas en cuenta las fuerzas de rozamiento, supón que la cuerda elástica se comporta como un muelle que cumple la ley de Hooke y usa \\(g=\\)\\(9,81\\ \\mathrm{m/s^{2}}\\).\n\n(a) Calcula la frecuencia, el periodo y la frecuencia angular. Escribe la ecuación del movimiento (desplazamiento respecto al equilibrio en función del tiempo) si el instante inicial corresponde al punto más alto del movimiento.\n\n(b) ¿Cuánto vale la constante elástica de la cuerda? Cuando la saltadora queda parada en el punto de equilibrio, ¿cuál es la longitud de la cuerda?",
+      "solution_source": "(a) \\(f=\\dfrac6{30}=\\)\\(0,200\\ \\mathrm{Hz}\\), \\(T=\\)\\(5,00\\ \\mathrm{s}\\) y \\(\\omega=2\\pi f=1,26\\ \\mathrm{rad/s}\\). Empieza en el punto más alto, a \\(4\\ \\mathrm{m}\\) del equilibrio: \\(y=4\\cos(1,26\\,t)\\).\n\n(b) \\(k=m\\omega^2=94,7\\ \\mathrm{N/m}\\). En el equilibrio, \\(k\\,\\Delta l=mg\\Rightarrow\\Delta l=6,21\\ \\mathrm{m}\\), y la cuerda mide \\(30+6,21=36,2\\ \\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_013",
+      "number": 13,
+      "version": 1,
+      "title": "Energía potencial frente a x²",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.03927,
+          "unit": "s",
+          "tolerance": 0.000785,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Energía cinética máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 288.0,
+          "unit": "J",
+          "tolerance": 5.76,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.178,
+          "unit": "m",
+          "tolerance": 0.0236,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación de la onda (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y=60\\sin(160\\,t-30\\,x)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y=0,60\\sin(160\\,t-5,33\\,x)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y=0,60\\sin(5,33\\,t-160\\,x)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y=0,60\\sin(25,5\\,t-1,18\\,x)\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t8/assets/t8_pau_p_013.svg",
+          "alt": "Recta que pasa por el origen y por los puntos 0,05 m² y 40 J, 0,10 y 80, 0,15 y 120, 0,20 y 160, y 0,25 m² y 200 J."
+        }
+      ],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "mas",
+        "ondas",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2019, sèrie 5, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; En la ecuación de la onda se supone fase inicial cero. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener la constante elástica de la pendiente de una gráfica y escribir la ecuación de una onda.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar la pendiente como k y no como k/2"
+      ],
+      "parts_count": 2,
+      "statement_source": "La gráfica muestra la energía potencial elástica de un oscilador armónico en función del cuadrado de su elongación. El oscilador tiene una masa de \\(62,5\\ \\mathrm{g}\\).\n\n(a) Calcula el periodo de oscilación. Si el oscilador describe un movimiento vibratorio armónico con una amplitud de \\(60\\ \\mathrm{cm}\\), calcula su energía cinética máxima.\n\n(b) La oscilación genera una onda en una cuerda que se propaga a una velocidad de \\(30\\ \\mathrm{m\\,s^{-1}}\\). Escribe la ecuación de la onda que se propaga por la cuerda.",
+      "solution_source": "(a) \\(E_p=\\tfrac12kx^2\\): la pendiente es \\(\\dfrac k2=\\dfrac{200}{0,25}=\\)\\(800\\ \\mathrm{N/m}\\), y \\(k=\\)\\(1600\\ \\mathrm{N/m}\\). \\(T=2\\pi\\sqrt{\\dfrac mk}=0,0393\\ \\mathrm{s}\\).\nLa energía cinética máxima es igual a la mecánica: \\(\\tfrac12kA^2=\\tfrac12\\cdot1600\\cdot0,60^2=\\)\\(288\\ \\mathrm{J}\\).\n\n(b) \\(\\omega=\\dfrac{2\\pi}T=\\)\\(160\\ \\mathrm{rad/s}\\), \\(\\lambda=vT=1,18\\ \\mathrm{m}\\) y \\(k=\\dfrac\\omega v=5,33\\ \\mathrm{rad/m}\\). Si avanza hacia \\(x\\) positivo con fase inicial cero, \\(y=0,60\\sin(160\\,t-5,33\\,x)\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_014",
+      "number": 14,
+      "version": 1,
+      "title": "MAS que genera una onda sonora",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Amplitud",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.02,
+          "unit": "m",
+          "tolerance": 0.0006,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 125.0,
+          "unit": "Hz",
+          "tolerance": 3.75,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación del movimiento (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(x=0,02\\sin(250\\pi t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(x=0,02\\cos(125\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(x=0,02\\cos(250\\pi t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(x=0,04\\cos(250\\pi t)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "m",
+          "label": "Con la mitad de frecuencia, en 0,08 s se ven...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "5 oscilaciones, con periodo 0,016 s."
+            },
+            {
+              "id": "b",
+              "label": "20 oscilaciones, con periodo 0,004 s."
+            },
+            {
+              "id": "c",
+              "label": "10 oscilaciones, con la mitad de altura."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "r",
+          "label": "Se refleja en una superficie",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La frecuencia no cambia y la longitud de onda baja."
+            },
+            {
+              "id": "b",
+              "label": "No cambian ni la frecuencia ni la longitud de onda."
+            },
+            {
+              "id": "c",
+              "label": "La frecuencia baja y la longitud de onda sube."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "w",
+          "label": "Pasa del aire al agua",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La frecuencia no cambia y la longitud de onda aumenta."
+            },
+            {
+              "id": "b",
+              "label": "La frecuencia aumenta y la longitud de onda no cambia."
+            },
+            {
+              "id": "c",
+              "label": "La frecuencia no cambia y la longitud de onda disminuye."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "d",
+          "label": "El foco se acerca a nosotros",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La frecuencia disminuye y la longitud de onda aumenta."
+            },
+            {
+              "id": "b",
+              "label": "La frecuencia aumenta y la longitud de onda disminuye."
+            },
+            {
+              "id": "c",
+              "label": "No cambia nada, porque el foco emite lo mismo."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t8/assets/t8_pau_p_014.svg",
+          "alt": "Coseno de amplitud 0,02 m que empieza en su máximo y hace 10 oscilaciones completas en 0,08 s."
+        }
+      ],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "mas",
+        "ondas",
+        "doppler",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2018, sèrie 3, problema P2",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; La gráfica que pide dibujar el examen se pregunta con opciones. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Leer un MAS y distinguir qué cambia la frecuencia y qué cambia la longitud de onda.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que la frecuencia cambia al cambiar de medio"
+      ],
+      "parts_count": 2,
+      "statement_source": "La figura muestra la gráfica posición-tiempo de un objeto que describe un movimiento armónico simple (MAS).\n\n(a) Determina la amplitud y la frecuencia y escribe la ecuación del movimiento \\(x(t)\\), incluyendo todas las unidades. Indica cómo cambia la gráfica si el MAS tiene la misma amplitud pero la mitad de frecuencia.\n\n(b) Las vibraciones del objeto generan una onda sonora en el medio que lo rodea. ¿Qué efectos sobre la frecuencia y la longitud de onda de esta onda sonora tendrán los cambios siguientes? La onda se refleja en una superficie; la onda pasa del aire al agua (donde la velocidad del sonido es mayor); el foco sonoro se pone en movimiento en dirección a nosotros.",
+      "solution_source": "(a) \\(A=\\)\\(0,02\\ \\mathrm{m}\\). Hay 10 oscilaciones en \\(0,08\\ \\mathrm{s}\\): \\(T=\\)\\(8,00\\cdot10^{-3}\\ \\mathrm{s}\\) y \\(f=\\)\\(125\\ \\mathrm{Hz}\\). \\(\\omega=2\\pi f=250\\pi\\ \\mathrm{rad/s}\\), y en \\(t=0\\) está en el máximo: \\(x=0,02\\cos(250\\pi t)\\), con \\(x\\) en metros y \\(t\\) en segundos.\nCon la mitad de frecuencia, el periodo es el doble, \\(0,016\\ \\mathrm{s}\\), y en el mismo tiempo caben 5 oscilaciones.\n\n(b) La reflexión no cambia el medio ni el foco: no cambia nada.\nAl pasar al agua la frecuencia la sigue fijando el foco, y como \\(\\lambda=v/f\\), la longitud de onda aumenta.\nSi el foco se acerca hay efecto Doppler: los frentes de onda se juntan, la longitud de onda disminuye y la frecuencia que percibimos aumenta.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_015",
+      "number": 15,
+      "version": 1,
+      "title": "Onda en una cuerda a partir de la vibración del foco",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.00125,
+          "unit": "s",
+          "tolerance": 2.5e-05,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "a",
+          "label": "Amplitud",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.015,
+          "unit": "m",
+          "tolerance": 0.0003,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 800.0,
+          "unit": "Hz",
+          "tolerance": 16.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad de propagación",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 160.0,
+          "unit": "m/s",
+          "tolerance": 3.2,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación de la onda (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y=0,015\\cos(1600\\pi t-10\\pi x)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y=0,015\\cos(10\\pi t-1600\\pi x)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y=0,015\\sin(1600\\pi t-10\\pi x)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y=0,015\\cos(800\\,t-0,2\\,x)\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "vm",
+          "label": "Velocidad máxima de vibración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 75.4,
+          "unit": "m/s",
+          "tolerance": 1.51,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t8/assets/t8_pau_p_015.svg",
+          "alt": "Coseno de amplitud 1,5 cm con máximos en t = 0, 1,25, 2,5 y 3,75 ms."
+        }
+      ],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "ondas",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2017, sèrie 1, problema P3 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; En el apartado b se pide además el valor numérico. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Pasar de la vibración del foco a la ecuación de la onda.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "no ver que el tiempo está en milisegundos",
+        "confundir la velocidad de propagación con la de vibración"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un sistema vibrador situado en el punto \\(x=0\\) oscila tal como se indica en el gráfico elongación-tiempo y transmite el movimiento a una cuerda, de manera que se genera una onda transversal con una longitud de onda de \\(20,0\\ \\mathrm{cm}\\).\n\n(a) Determina el periodo, la amplitud y la frecuencia de la vibración y la velocidad de propagación de la onda por la cuerda. Escribe la ecuación de la onda plana.\n\n(b) Demuestra, a partir de la ecuación de onda, que la velocidad máxima a la cual se mueven los puntos de la cuerda en sus oscilaciones se puede calcular con la expresión \\(v_{máx}=A\\omega\\) (donde \\(A\\) es la amplitud y \\(\\omega\\) es la pulsación), y calcula su valor.",
+      "solution_source": "(a) De la gráfica, \\(T=\\)\\(1,25\\ \\mathrm{ms}\\) (los máximos están en \\(0\\ \\mathrm{ms}\\), \\(1,25\\ \\mathrm{ms}\\), \\(2,50\\ \\mathrm{ms}\\)...) y \\(A=\\)\\(1,5\\ \\mathrm{cm}\\). \\(f=\\dfrac1T=\\)\\(800\\ \\mathrm{Hz}\\) y \\(v=\\lambda f=0,200\\cdot800=\\)\\(160\\ \\mathrm{m/s}\\).\n\\(\\omega=2\\pi f=1600\\pi\\ \\mathrm{rad/s}\\) y \\(k=\\dfrac{2\\pi}\\lambda=10\\pi\\ \\mathrm{rad/m}\\). En \\(x=0\\), \\(t=0\\) la elongación es máxima: \\(y=0,015\\cos(1600\\pi t-10\\pi x)\\).\n\n(b) \\(v_y=\\dfrac{\\partial y}{\\partial t}=-A\\omega\\sin(\\omega t-kx)\\). El seno vale como máximo 1, así que \\(v_{máx}=A\\omega=75,4\\ \\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_016",
+      "number": 16,
+      "version": 1,
+      "title": "Onda armónica en una cuerda",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.4,
+          "unit": "m",
+          "tolerance": 0.004,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "k",
+          "label": "Número de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15.71,
+          "unit": "rad/m",
+          "tolerance": 0.157,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15.0,
+          "unit": "Hz",
+          "tolerance": 0.15,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.06667,
+          "unit": "s",
+          "tolerance": 0.000667,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Frecuencia angular",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 94.25,
+          "unit": "rad/s",
+          "tolerance": 0.942,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación de la onda (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y=0,020\\sin(30\\pi t-5\\pi x)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y=0,020\\cos(30\\pi t+5\\pi x)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y=0,020\\cos(30\\pi t-5\\pi x)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y=0,020\\cos(5\\pi t-30\\pi x)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad de vibración en x = 10 m (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v=-1,88\\cos(30\\pi t-50\\pi)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v=6,00\\sin(30\\pi t-50\\pi)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v=-1,88\\sin(30\\pi t-50\\pi)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "vm",
+          "label": "Velocidad máxima de este punto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.885,
+          "unit": "m/s",
+          "tolerance": 0.0188,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "ondas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2010, sèrie 1, problema P2",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular los parámetros de una onda y escribir su ecuación.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "dar 6 m/s como velocidad de vibración"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una onda armónica transversal se propaga por una cuerda a una velocidad de \\(6,00\\ \\mathrm{m/s}\\). La amplitud de la onda es \\(20\\ \\mathrm{mm}\\) y la distancia mínima entre dos puntos que están en fase es \\(0,40\\ \\mathrm{m}\\). Considera la dirección de la cuerda como el eje \\(x\\) y que la onda se propaga en el sentido positivo de este eje.\n\n(a) Calcula la longitud de onda, el número de onda, la frecuencia, el periodo y la frecuencia angular (pulsación).\n\n(b) Escribe la ecuación de la onda sabiendo que, en el instante inicial, la elongación de un punto situado en el origen de coordenadas es máxima. Calcula la expresión de la velocidad con que vibra un punto de la cuerda situado a una distancia de \\(10\\ \\mathrm{m}\\) respecto del origen de la vibración. ¿Cuál es la velocidad máxima de este punto?",
+      "solution_source": "(a) \\(\\lambda=\\)\\(0,400\\ \\mathrm{m}\\), \\(k=\\dfrac{2\\pi}\\lambda=5\\pi=15,7\\ \\mathrm{rad/m}\\), \\(f=\\dfrac v\\lambda=\\)\\(15,0\\ \\mathrm{Hz}\\), \\(T=\\dfrac1f=0,0667\\ \\mathrm{s}\\) y \\(\\omega=2\\pi f=30\\pi=94,2\\ \\mathrm{rad/s}\\).\n\n(b) En \\(x=0\\), \\(t=0\\) la elongación es máxima: \\(y=0,020\\cos(30\\pi t-5\\pi x)\\).\nAl derivar en \\(x=\\)\\(10\\ \\mathrm{m}\\): \\(v=-0,020\\cdot30\\pi\\sin(30\\pi t-50\\pi)=-1,88\\sin(30\\pi t-50\\pi)\\). El máximo es \\(A\\omega=1,88\\ \\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_017",
+      "number": 17,
+      "version": 1,
+      "title": "Onda transversal con emisor de 25 Hz",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad de la onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.0,
+          "unit": "m/s",
+          "tolerance": 0.06,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Frecuencia angular",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 157.1,
+          "unit": "rad/s",
+          "tolerance": 1.57,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "k",
+          "label": "Número de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 26.18,
+          "unit": "rad/m",
+          "tolerance": 0.262,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación de la onda (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y=0,03\\cos(157\\,t-26,2\\,x)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y=0,03\\sin(25\\,t-0,24\\,x)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y=0,03\\sin(157\\,t-26,2\\,x)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(y=0,03\\sin(157\\,t+26,2\\,x)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "vo",
+          "label": "Módulo de la velocidad de oscilación",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.712,
+          "unit": "m/s",
+          "tolerance": 0.0471,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0,
+          "unit": "m/s²",
+          "tolerance": 0.5,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "ondas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2012, sèrie 3, problema P4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; Se pide el módulo de la velocidad, porque el sentido inicial no se da. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la velocidad y la aceleración de un punto de una onda en un instante.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar valores redondeados de ω y k, que dan una fase equivocada"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una onda transversal avanza por una cuerda. El emisor que la produce vibra con una frecuencia de \\(25,0\\ \\mathrm{Hz}\\). Considera que la onda avanza en el sentido positivo del eje \\(x\\). El centro emisor está situado en el origen de coordenadas, y la elongación en el instante inicial es nula. Sabemos que la distancia entre dos puntos consecutivos que están en el mismo estado de vibración es \\(24,0\\ \\mathrm{cm}\\) y que la amplitud de la onda es \\(3,00\\ \\mathrm{cm}\\). Calcula:\n\n(a) La velocidad de la onda, la frecuencia angular (pulsación), el número de onda y la ecuación de la onda.\n\n(b) El módulo de la velocidad de oscilación y la aceleración de un punto situado en \\(x=\\)\\(6,00\\ \\mathrm{m}\\) en el instante \\(t=\\)\\(3,00\\ \\mathrm{s}\\).",
+      "solution_source": "(a) \\(v=\\lambda f=\\)\\(6,00\\ \\mathrm{m/s}\\), \\(\\omega=2\\pi f=50\\pi=157\\ \\mathrm{rad/s}\\) y \\(k=\\dfrac{2\\pi}\\lambda=26,2\\ \\mathrm{rad/m}\\). Con elongación inicial nula en el origen, \\(y=0,03\\sin(157\\,t-26,2\\,x)\\).\n\n(b) La fase es \\(50\\pi\\cdot3-\\dfrac{2\\pi}{0,24}\\cdot6=150\\pi-50\\pi=100\\pi\\), un número entero de vueltas. \\(v=A\\omega\\cos(100\\pi)=4,71\\ \\mathrm{m/s}\\) y \\(a=-A\\omega^2\\sin(100\\pi)=0\\).\nEl punto pasa por el equilibrio con la velocidad máxima. (Si el emisor empieza hacia abajo, la velocidad cambia de signo, pero no de módulo.)",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t8_pau_p_018",
+      "number": 18,
+      "version": 1,
+      "title": "El pistón de un motor",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ec",
+          "label": "Ecuación del movimiento (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(x=0,10\\sin(200\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(x=0,10\\cos(200\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(x=0,10\\cos(31,8\\,t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(x=0,20\\cos(200\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20.0,
+          "unit": "m/s",
+          "tolerance": 0.2,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Fuerza máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 800.1,
+          "unit": "N",
+          "tolerance": 8.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "mas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2016, sèrie 5, problema P1",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar el MAS a un pistón y calcular la fuerza máxima.",
+      "prerequisites": [
+        "T8: Movimiento armónico y ondas"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "tomar el recorrido como amplitud",
+        "no pasar las rpm a rad/s"
+      ],
+      "parts_count": 2,
+      "statement_source": "El pistón de un cilindro del motor de explosión de un vehículo desarrolla un movimiento vibratorio armónico simple. En un régimen de funcionamiento determinado, tiene un recorrido de \\(20,0\\ \\mathrm{cm}\\) (de extremo a extremo) y el motor hace \\(1,91\\cdot10^{3}\\) rpm (revoluciones por minuto). En el instante \\(t=\\)\\(0,00\\ \\mathrm{s}\\), el pistón está situado a \\(10,0\\ \\mathrm{cm}\\) de su posición de equilibrio. Determina:\n\n(a) La ecuación de movimiento y la velocidad máxima del pistón.\n\n(b) El valor de la fuerza máxima que actúa sobre el pistón, si tiene una masa de \\(200\\ \\mathrm{g}\\).",
+      "solution_source": "(a) \\(A=\\)\\(0,100\\ \\mathrm{m}\\) y \\(\\omega=1910\\cdot\\dfrac{2\\pi}{60}=200\\ \\mathrm{rad/s}\\). En \\(t=0\\) está en un extremo: \\(x=0,10\\cos(200\\,t)\\). \\(v_{máx}=A\\omega=20,0\\ \\mathrm{m/s}\\).\n\n(b) \\(F_{máx}=m\\,a_{máx}=mA\\omega^2=800\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
