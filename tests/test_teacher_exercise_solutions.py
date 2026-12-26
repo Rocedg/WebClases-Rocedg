@@ -1,4 +1,5 @@
 from app import app as flask_app, load_exercise_catalogue
+from models import ExerciseAttempt
 from services.exercise_presentation import expected_answer_text
 
 
@@ -33,6 +34,19 @@ def test_teacher_sees_expected_answers_and_solution_without_an_attempt():
     assert "(2; -4,905) m/s" in html
     assert "/teacher/exercises/t2_h_008" in html  # next exercise
     assert client.get("/teacher/exercises/no_existe").status_code == 404
+
+
+def test_teacher_pages_with_formulas_load_mathjax():
+    client = login("Edgar", " ")
+    student = login("Guest", "studentpass")
+    student.post("/exercise/t1_r_004/start")
+    with flask_app.app_context():
+        attempt_id = ExerciseAttempt.query.one().id
+    for url in ("/teacher/exercises/t2_h_007", f"/teacher/student/Guest/attempt/{attempt_id}"):
+        page = client.get(url)
+        assert page.status_code == 200, url
+        html = page.get_data(as_text=True)
+        assert "js/exercise-math.js" in html and "mathjax@3" in html, url
 
 
 def test_every_catalogue_solution_page_renders():
