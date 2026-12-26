@@ -314,6 +314,17 @@ for name,value,shown,tol in [
     ('line loss 1 kV',100**2*2/1e5,.2,1e-10), ('line loss 20 kV',5**2*2/1e5,.0005,1e-10),
 ]: check('T11',name,value,shown,tol)
 
+C0,EPS0 = 3e8,8.85e-12
+sun_e = sqrt(2*1000/(C0*EPS0))
+for name,value,shown,tol in [
+    ('light speed',1/sqrt(4e-7*math.pi*EPS0),3e8,.005e8), ('red frequency',C0/6e-7,5e14,1e3),
+    ('wave number',2*math.pi/6e-7,1.05e7,.005e7), ('omega',2*math.pi*5e14,3.14e15,.005e15), ('B amplitude',120/C0,4e-7,1e-15),
+    ('radio wave speed',1e8*3,3e8,1e-3), ('radio B',6/C0,2e-8,1e-16), ('FM wavelength',C0/98.1e6,3.06,.005),
+    ('wifi wavelength',C0/2.45e9,.122,.0005), ('green frequency',C0/550e-9,5.45e14,.005e14), ('radar',C0*2e-4/2,3e4,1e-6),
+    ('moon',3.84e8/C0,1.28,1e-10), ('sun E',sun_e,868,.5), ('sun B',sun_e/C0,2.89e-6,.005e-6), ('earth ratio',5e-5/(sun_e/C0),17,.5),
+    ('antenna 100 m',20/(4*math.pi*1e4),1.59e-4,.005e-4), ('antenna 200 m',20/(4*math.pi*4e4),3.98e-5,.005e-5),
+]: check('T12',name,value,shown,tol)
+
 OUTPUT.write_text(json.dumps(checks,indent=2),encoding='utf8')
 failed=[c for c in checks if not c['passed']]
 print(f'{len(checks)} numerical checks; {len(failed)} failures')

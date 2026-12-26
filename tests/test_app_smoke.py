@@ -127,3 +127,4 @@ def test_topics_page_lists_t0_lesson_after_login():
     assert b"/lesson/T9-sonido" in response.data
     assert b"/lesson/T10-campo-electrico-y-magnetico" in response.data
     assert b"/lesson/T11-induccion" in response.data
+    assert b"/lesson/T12-ondas-electromagneticas" in response.data
