@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{webclases-lesson}
 \renewcommand{\LessonCourse}{2.\textordmasculine}
-\lessonSetup{T7}{v0.1}{T7 - Gravitacion}
+\lessonSetup{T7}{v0.2}{T7 - Gravitacion}
 \begin{document}
 \shorthandoff{<>}
 \color{Ink}
@@ -17,6 +17,7 @@ l\'ineas. Esas deducciones se piden en la PAU: las cajas
 \indexentry{sec:b3}{3. La energ\'ia: aqu\'i s\'i se integra}
 \indexentry{sec:b4}{4. \'Orbitas y leyes de Kepler}
 \indexentry{sec:b5}{5. Energ\'ia de una \'orbita y escape}
+\indexentry{sec:b6}{6. Los tipos de ejercicio}
 \end{lessonindex}
 \precisionnote
 \textcolor{Muted}{Datos de toda la lecci\'on: $G=6{,}67\times10^{-11}\units{N\,m^2/kg^2}$,
@@ -492,6 +493,113 @@ contradicci\'on: $\Delta E_p=+3{,}28\times10^{9}\J$ y $\Delta E_c=-1{,}64\times1
 el doble de lo que baja la cin\'etica.
 \end{examplebox}
 
+\Needspace{16\baselineskip}
+\block{6}{Los tipos de ejercicio}{sec:b6}
+Este tema es muy acotado: hay una masa central $M$, un cuerpo a distancia $r$ y casi siempre la misma pregunta con otros
+nombres. Hemos clasificado 29 ejercicios de la PAU de Catalunya y todos entran en estos cuatro tipos. Muchos mezclan dos.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}p{3.5cm}Yp{4.7cm}p{1.7cm}@{}}
+\toprule
+Tipo & C\'omo se reconoce & Herramienta & Aparece en\\
+\midrule
+1. \'Orbita circular & Sat\'elite, planeta, periodo, vueltas al d\'ia & $F=ma$ con $a=v^2/r$ & 18 de 29\\
+2. Campo en un punto & Gravedad en la superficie o a una altura & $g=GM/r^2$ & 15 de 29\\
+3. Energ\'ia & Lanzar, escapar, caer, cambiar de \'orbita & $E_m$ inicial y final & 16 de 29\\
+4. \'Orbita el\'iptica & Cometa, perihelio, afelio, semieje & $\vec L$ constante y Kepler con $a$ & 6 de 29\\
+\bottomrule
+\end{tabularx}
+\par\medskip
+\begin{warnbox}
+\textbf{Qu\'e vale siempre y qu\'e no.} Siempre: $E_m=\tfrac12mv^2-GMm/r$.
+\textbf{Solo en una \'orbita circular}: $v=\sqrt{GM/r}$ y $E_m=-GMm/(2r)$.
+No confundas la velocidad orbital con la de escape: en el mismo punto, la segunda es $\sqrt2$ veces mayor.
+\end{warnbox}
+
+\heading{Tipo 1. \'Orbita circular: todo pasa por $r$}
+Conocida $M$, un solo dato fija la \'orbita entera. Primero halla $r$ y despu\'es lo que te pidan.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}p{3.6cm}Y@{\hspace{1em}}p{3.6cm}Y@{}}
+\toprule
+Te dan & Hallas $r$ & Te piden & Con $r$\\
+\midrule
+Altura $h$ & $r=R+h$ & Velocidad & $v=\sqrt{GM/r}$\\[.45em]
+Periodo $T$ & $r=\sqrt[3]{GMT^2/(4\pi^2)}$ & Periodo & $T=2\pi r/v$\\[.45em]
+Velocidad $v$ & $r=GM/v^2$ & Vueltas en un tiempo $t$ & $t/T$\\[.45em]
+Energ\'ia $E_m$ & $r=GMm/(2|E_m|)$ & Aceleraci\'on & $a=v^2/r=GM/r^2$\\
+\bottomrule
+\end{tabularx}
+\par\medskip
+\textbf{Dos variantes.} Si piden la masa central, despeja $M=4\pi^2r^3/(GT^2)$. Si hay dos cuerpos alrededor del mismo $M$, no
+necesitas $M$: divide las dos leyes de Kepler y queda $(T_1/T_2)^2=(r_1/r_2)^3$.
+
+\heading{Tipo 2. El campo en un punto}
+Sustituye en $g=GM/r^2$ con $r$ desde el centro. Lo que cambia es el dato escondido:
+\begin{itemize}
+\item \textbf{Te dan $g$ y piden la altura:} $r=\sqrt{GM/g}$ y $h=r-R$.
+\item \textbf{Comparan dos puntos:} $g/g_0=(R/r)^2$. Si $g=g_0/16$, entonces $r=4R$ y la altura es $3R$.
+\item \textbf{Te dan la densidad:} $M=\rho\cdot\tfrac43\pi R^3$.
+\item \textbf{Hay dos masas:} suma los campos como vectores (bloque 2).
+\end{itemize}
+
+\Needspace{22\baselineskip}
+\heading{Tipo 3. Energ\'ia: elige el antes y el despu\'es}
+Todos los casos son saltos entre los mismos niveles. La energ\'ia que falta la ponen los motores o la velocidad de lanzamiento.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[axis] (0,-.4)--(0,5.7) node[left] {$E_m$};
+\draw[Muted,thick,dashed] (0,5)--(10.6,5) node[right,text=Ink] {infinito, parado: $0$};
+\draw[BrandBlue,very thick] (0,3.8)--(10.6,3.8) node[right,text=Ink] {\'orbita alta: $-\dfrac{GMm}{2r_2}$};
+\draw[BrandBlue,very thick] (0,2.6)--(10.6,2.6) node[right,text=Ink] {\'orbita baja: $-\dfrac{GMm}{2r_1}$};
+\draw[AmberLine!80!black,very thick] (0,.2)--(10.6,.2) node[right,text=Ink] {suelo, parado: $-\dfrac{GMm}{R}$};
+\draw[vectorgreen] (1.2,.2)--(1.2,5); \node[fill=white,align=center] at (1.2,1.4) {escapar\\del suelo};
+\draw[vectorgreen] (3.4,.2)--(3.4,2.6); \node[fill=white,align=center] at (3.4,1.4) {poner\\en \'orbita};
+\draw[vectorgreen] (5.5,2.6)--(5.5,3.8); \node[fill=white] at (5.5,3.2) {subir de \'orbita};
+\draw[vectorgreen] (8.1,2.6)--(8.1,5); \node[fill=white,align=center] at (8.1,4.35) {escapar\\de la \'orbita};
+\draw[vectorred] (8.1,2.6)--(8.1,.2); \node[fill=white,align=center] at (8.1,1.4) {caer:\\$E_c$ al llegar};
+\end{tikzpicture}
+\end{center}
+\begin{tabularx}{\linewidth}{@{}p{5.3cm}YY@{}}
+\toprule
+Situaci\'on & Antes & Despu\'es\\
+\midrule
+Lanzar hasta una altura $h$ & $\tfrac12mv^2-\dfrac{GMm}{R}$ & $-\dfrac{GMm}{R+h}$ (arriba, $v=0$)\\[.7em]
+Escapar desde el suelo & $\tfrac12mv^2-\dfrac{GMm}{R}$ & $0$\\[.7em]
+Poner en \'orbita desde el suelo & $-\dfrac{GMm}{R}+E_{aportada}$ & $-\dfrac{GMm}{2r}$\\[.7em]
+Cambiar de \'orbita & $-\dfrac{GMm}{2r_1}+E_{aportada}$ & $-\dfrac{GMm}{2r_2}$\\[.7em]
+Escapar desde la \'orbita & $-\dfrac{GMm}{2r}+E_{aportada}$ & $0$\\[.7em]
+Caer desde la \'orbita, sin aire & $-\dfrac{GMm}{2r}$ & $E_c-\dfrac{GMm}{R}$\\
+\bottomrule
+\end{tabularx}
+\par\medskip
+Un sat\'elite en el suelo no llega solo a su \'orbita: hay que \textbf{aportar} energ\'ia. Si te piden la velocidad de lanzamiento,
+esa energ\'ia es $\tfrac12mv^2$. No contamos la rotaci\'on del planeta ni el aire.
+
+\heading{Tipo 4. \'Orbita el\'iptica: tres ecuaciones}
+\begin{enumerate}
+\item \textbf{Geometr\'ia:} $r_p+r_a=2a$.
+\item \textbf{Kepler:} $T^2=\dfrac{4\pi^2}{GM}\,a^3$. Con el periodo sale $a$, y al rev\'es.
+\item \textbf{Velocidades:} $r_pv_p=r_av_a$. Si no te dan ninguna, a\~nade $\tfrac12mv^2-\dfrac{GMm}{r}=-\dfrac{GMm}{2a}$.
+\end{enumerate}
+
+\begin{examplebox}{un sat\'elite, todas las preguntas}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Un sat\'elite de $200\kg$ est\'a en una \'orbita circular a $500\units{km}$ de altura. Halla el campo en la
+\'orbita, su energ\'ia mec\'anica, la energ\'ia para ponerlo ah\'i, la que necesita para escapar y con qu\'e energ\'ia cin\'etica llegar\'ia al suelo si
+cayera sin aire.
+\solutionblock
+\step{Primero, $r$} $r=R_T+h=6{,}87\times10^{6}\units{m}$. Con \'el, $v=7{,}61\times10^{3}\mps$ (bloque 4).
+\step{Tipo 2} $g=GM_T/r^2=8{,}44\mpss$.
+\step{Tipo 3} Bastan dos niveles:
+\[
+E_{suelo}=-\frac{GM_Tm}{R_T}=-1{,}250\times10^{10}\J,\qquad E_{orbita}=-\frac{GM_Tm}{2r}=-5{,}80\times10^{9}\J .
+\]
+\step{Ponerlo en \'orbita} $E_{orbita}-E_{suelo}=6{,}71\times10^{9}\J$. Lanzado de golpe:
+$v=\sqrt{2\cdot6{,}71\times10^{9}/200}=8{,}19\times10^{3}\mps$.
+\step{Escapar desde ah\'i} $0-E_{orbita}=5{,}80\times10^{9}\J$.
+\step{Caer} $E_c=E_{orbita}-E_{suelo}=6{,}71\times10^{9}\J$: la misma que cost\'o subirlo.
+\step{Interpretaci\'on} Cinco preguntas y solo dos n\'umeros. Antes de calcular, dibuja los niveles.
+\end{examplebox}
+
 \heading{Lo que debes saber deducir}
 \begin{tabularx}{\linewidth}{@{}p{4.4cm}YY@{}}
 \toprule
@@ -510,6 +618,7 @@ Escape $v_e=\sqrt{2GM/R}$ & $E_m$ constante & $E_m=0$\\
 \heading{Fuentes y procedencia}
 Redacci\'on, demostraciones, ejemplos y dibujos propios. Se han consultado la selecci\'on de
 contenidos de FisQuiWeb y los ex\'amenes de la PAU de Catalunya de 2025 y 2026.
+La clasificaci\'on del bloque 6 usa 29 ejercicios de la PAU de Catalunya de 2007 a 2026.
 \source{https://fisquiweb.es/Apuntes/apun2BFis.htm}{FisQuiWeb / IES La Magdalena: apuntes de F\'isica de 2.\textordmasculine\ (CC BY-NC-SA).}
 \source{https://openstax.org/books/university-physics-volume-1/pages/13-introduction}{OpenStax, University Physics 1, cap\'itulo 13: Gravitation.}
 \end{document}

@@ -232,6 +232,9 @@ for name,value,shown,tol in [
     ('ellipse apogee speed',va,3.08e3,.005e3), ('ellipse perigee speed',3*va,9.24e3,.005e3),
     ('ellipse period',2*math.pi*sqrt(((perigee+apogee)/2)**3/GMT),1.65e4,.005e4),
     ('ellipse energy check',(3*va)**2/2-GMT/perigee,-GMT/(perigee+apogee),1),
+    ('block 6 orbit field',GMT/6.87e6**2,8.44,.005), ('block 6 ground energy',-GMT*200/RT,-1.250e10,.0005e10),
+    ('block 6 orbit energy',-GMT*200/(2*6.87e6),-5.80e9,.005e9), ('block 6 launch energy',GMT*200*(1/RT-1/(2*6.87e6)),6.71e9,.005e9),
+    ('block 6 launch speed',sqrt(2*GMT*(1/RT-1/(2*6.87e6))),8.19e3,.005e3), ('block 6 field ratio',(1/4)**2,1/16,1e-12),
     ('circular at perigee',sqrt(GMT/perigee),7.54e3,.005e3),
     ('sun mass',4*math.pi**2*1.5e11**3/(GN*year**2),2.01e30,.005e30), ('mars year',1.52**1.5,1.87,.005),
     ('earth escape',sqrt(2*GMT/RT),1.12e4,.005e4), ('moon escape',sqrt(2*GML/RL),2.37e3,.005e3),
@@ -311,6 +314,8 @@ for name,value,shown,tol in [
     ('crossing energy',.5**2*.2*2*.1/2,5e-3,1e-10), ('alternator omega',100*math.pi,314,.5),
     ('alternator emf',100*.25*.02*100*math.pi,157,.5), ('alternator double',100*.25*.02*200*math.pi,314,.5),
     ('mains peak',230*sqrt(2),325,.5), ('charger turns',920*12/230,48,1e-10), ('charger I1',36/230,.157,.0005),
+    ('block 6 total flux',50*.2*.01,.1,1e-12), ('block 6 changing B',.1/.04,2.5,1e-10), ('block 6 changing S',50*.2*.1*.5,.5,1e-10),
+    ('block 6 turning coil',.1*2*math.pi*10,6.28,.005), ('block 6 exit time',.1/.5,.2,1e-10),
     ('line loss 1 kV',100**2*2/1e5,.2,1e-10), ('line loss 20 kV',5**2*2/1e5,.0005,1e-10),
 ]: check('T11',name,value,shown,tol)
 

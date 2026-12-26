@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{webclases-lesson}
 \renewcommand{\LessonCourse}{2.\textordmasculine}
-\lessonSetup{T11}{v0.1}{T11 - Induccion electromagnetica}
+\lessonSetup{T11}{v0.2}{T11 - Induccion electromagnetica}
 \begin{document}
 \shorthandoff{<>}
 \color{Ink}
@@ -14,6 +14,7 @@ mientras \textbf{algo cambia}. Ese \guillemotleft{}algo\guillemotright{} es el f
 \indexentry{sec:b3}{3. Una barra que se mueve}
 \indexentry{sec:b4}{4. El alternador}
 \indexentry{sec:b5}{5. El transformador}
+\indexentry{sec:b6}{6. Los tipos de ejercicio}
 \end{lessonindex}
 \precisionnote
 
@@ -244,6 +245,71 @@ $N_2=920\cdot\dfrac{12}{230}=48$ espiras. $I_2=36/12=3{,}00\units{A}$, e $I_1=36
 \step{Interpretaci\'on} Con $20$ veces m\'as tensi\'on hay $400$ veces menos p\'erdidas. Por eso se sube la tensi\'on para transportar y se baja al llegar.
 \end{examplebox}
 
+\Needspace{16\baselineskip}
+\block{6}{Los tipos de ejercicio}{sec:b6}
+En $N\Phi=NBS\cos\theta$ solo pueden cambiar \textbf{tres cosas}: $B$, $S$ o $\theta$. Cada una da un tipo de ejercicio. El cuarto
+es el transformador. Los 28 ejercicios de la PAU de Catalunya que hemos clasificado entran aqu\'i, y algunos en m\'as de uno.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}p{3cm}Yp{4.2cm}p{1.7cm}@{}}
+\toprule
+Qu\'e cambia & C\'omo se reconoce & Fem & Aparece en\\
+\midrule
+1. El campo $B$ & Im\'an que se acerca, hilo con corriente variable, gr\'afica o f\'ormula de $B(t)$ o $\Phi(t)$ & $|\varepsilon|=NS\left|\dfrac{dB}{dt}\right|$ & 13 de 28\\[.9em]
+2. La superficie $S$ & Barra sobre ra\'iles, espira que entra o sale & $|\varepsilon|=B\ell v$ (una espira) & 10 de 28\\[.5em]
+3. El \'angulo $\theta$ & Bobina que gira, alternador & $\varepsilon=NBS\omega\,\mathrm{sen}(\omega t)$ & 6 de 28\\[.5em]
+4. Transformador & Dos bobinas, $N_1$ y $N_2$ & $V_1/V_2=N_1/N_2$ & 5 de 28\\
+\bottomrule
+\end{tabularx}
+\par\medskip
+\begin{keybox}
+\textbf{El mismo guion para los tres primeros.}
+1) \textquestiondown Qu\'e cambia? Si no cambia nada, no hay corriente y has terminado.
+2) Escribe $\Phi(t)$. 3) Deriva: $\varepsilon=-N\,d\Phi/dt$. 4) Sentido, con los tres pasos de Lenz.
+5) Si lo piden: $I=|\varepsilon|/R$, fuerza $F=I\ell B$ y potencia $P=I^2R$.
+\end{keybox}
+
+\heading{Leer una gr\'afica: la fem es la pendiente}
+\noindent
+\begin{minipage}{.53\linewidth}\centering
+\begin{tikzpicture}[font=\small]
+\draw[axis] (0,0)--(7.2,0) node[right] {$t$}; \draw[axis] (0,-.15)--(0,1.75) node[left] {$\Phi$};
+\draw[BrandBlue,very thick] (0,0)--(.6,0)--(2,1.3)--(4.6,1.3)--(6,0)--(6.8,0);
+\begin{scope}[yshift=-2.3cm]
+\draw[axis] (0,0)--(7.2,0) node[right] {$t$}; \draw[axis] (0,-1.1)--(0,1.2) node[left] {$\varepsilon$};
+\draw[RedLine,very thick] (0,0)--(.6,0) (.6,-.8)--(2,-.8) (2,0)--(4.6,0) (4.6,.8)--(6,.8) (6,0)--(6.8,0);
+\end{scope}
+\foreach \x in {.6,2,4.6,6} \draw[guide] (\x,1.45)--(\x,-3.35);
+\node[text=Muted] at (1.3,-3.6) {entra}; \node[text=Muted] at (3.3,-3.6) {dentro}; \node[text=Muted] at (5.3,-3.6) {sale};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}
+La figura es una espira que cruza una regi\'on con campo.
+\begin{itemize}
+\item \textbf{Flujo que sube o baja en l\'inea recta:} fem constante. Calcula $\Delta\Phi/\Delta t$ en cada tramo.
+\item \textbf{Flujo horizontal:} fem cero, aunque el flujo sea grande.
+\item \textbf{Cambia el signo de la pendiente:} la corriente se invierte.
+\item \textbf{El doble de r\'apido:} doble fem durante la mitad de tiempo.
+\end{itemize}
+\end{minipage}
+\par\medskip
+\textbf{Preguntas de s\'i o no.} Una espira que se traslada entera \textbf{dentro} de un campo uniforme no tiene corriente: $B$, $S$ y
+$\theta$ siguen igual. Si gira alrededor de un eje paralelo al campo, tampoco. Junto a un hilo, moverla en paralelo al hilo no hace nada;
+acercarla o alejarla, s\'i.
+
+\begin{examplebox}{la misma bobina, los tres cambios}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Una bobina cuadrada de $50$ espiras y $10{,}0\units{cm}$ de lado est\'a perpendicular a un campo de $0{,}200\units{T}$. Halla la
+fem si: a) el campo baja a cero de manera uniforme en $40{,}0\units{ms}$; b) la bobina sale del campo a $0{,}500\mps$; c) gira a $10{,}0\units{Hz}$
+dentro del campo (fem m\'axima).
+\solutionblock
+\step{Flujo de partida} $N\Phi=NBS=50\cdot0{,}2\cdot0{,}01=0{,}100\units{Wb}$.
+\step{a) Cambia $B$} $|\varepsilon|=0{,}1/0{,}04=2{,}50\units{V}$.
+\step{b) Cambia $S$} Solo un lado corta l\'ineas, en cada una de las $N$ espiras: $|\varepsilon|=NB\ell v=50\cdot0{,}2\cdot0{,}1\cdot0{,}5=0{,}500\units{V}$.
+\step{c) Cambia $\theta$} $\varepsilon_{\max}=NBS\,\omega=0{,}1\cdot2\pi\cdot10=6{,}28\units{V}$.
+\step{Interpretaci\'on} En a) y b) el flujo pasa de $0{,}100\units{Wb}$ a cero. La fem es distinta porque b) tarda $0{,}1/0{,}5=0{,}200\units{s}$, cinco veces m\'as.
+Lo que cuenta es la \textbf{rapidez} del cambio.
+\end{examplebox}
+
 \Needspace{12\baselineskip}
 \heading{Lo que debes saber deducir}
 \begin{tabularx}{\linewidth}{@{}p{5.2cm}p{5cm}Y@{}}
@@ -262,6 +328,7 @@ $V_1/V_2=N_1/N_2$ & Faraday en cada bobina & Mismo flujo por espira\\
 \heading{Fuentes y procedencia}
 Redacci\'on, demostraciones, ejemplos y dibujos propios. Se han consultado la selecci\'on de
 contenidos de FisQuiWeb y los ex\'amenes de la PAU de Catalunya de 2025 y 2026.
+La clasificaci\'on del bloque 6 usa 28 ejercicios de la PAU de Catalunya de 2002 a 2026.
 \source{https://fisquiweb.es/Apuntes/apun2BFis.htm}{FisQuiWeb / IES La Magdalena: apuntes de F\'isica de 2.\textordmasculine\ (CC BY-NC-SA).}
 \source{https://openstax.org/books/university-physics-volume-2/pages/13-introduction}{OpenStax, University Physics 2, cap\'itulo 13: Electromagnetic Induction.}
 \end{document}
