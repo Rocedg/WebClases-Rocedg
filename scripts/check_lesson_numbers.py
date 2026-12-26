@@ -360,6 +360,24 @@ for name,value,shown,tol in [
     ('electron uncertainty',HP/(4*math.pi*ME*1e-10),5.79e5,.005e5), ('ball uncertainty',HP/(4*math.pi*.0577*1e-6),9.14e-28,.005e-28),
 ]: check('T14',name,value,shown,tol)
 
+helium = 2*1.007276+2*1.008665-4.001506
+iodine = math.log(2)/(8.02*86400)
+iodine_n = 1e-6/131*6.022e23
+fission = 235.043930-140.914411-91.926156-2*1.008665
+fusion = 2.014102+3.016049-4.002602-1.008665
+grams = 6.022e23/235.04
+for name,value,shown,tol in [
+    ('nuclear density',1.66e-27/(4/3*math.pi*1.2e-15**3),2.3e17,.05e17), ('helium defect',helium,.030376,1e-9),
+    ('helium binding',931.5*helium,28.3,.05), ('helium per nucleon',931.5*helium/4,7.07,.005),
+    ('iodine constant',iodine,1e-6,.005e-6), ('iodine nuclei',iodine_n,4.6e15,.005e15), ('iodine activity',iodine*iodine_n,4.6e9,.005e9),
+    ('iodine 30 d',iodine*iodine_n*2**(-30/8.02),3.44e8,.005e8), ('iodine fraction',2**(-30/8.02),.0748,.00005), ('iodine 1 percent',8.02*math.log2(100),53.3,.05),
+    ('carbon age',-math.log(.6)/math.log(2)*5730,4.22e3,.005e3),
+    ('fission defect',fission,.186033,1e-9), ('fission energy',931.5*fission,173,.5), ('fission energy long',931.5*fission,173.3,.05),
+    ('uranium nuclei',grams,2.56e21,.005e21), ('uranium gram',grams*931.5*fission*1.602e-13,7.11e10,.005e10), ('coal tonnes',7.11e10/3e7/1000,2.37,.005),
+    ('fusion defect',fusion,.018884,1e-9), ('fusion energy',931.5*fusion,17.6,.05), ('fusion per nucleon',931.5*fusion/5,3.52,.005), ('fission per nucleon',931.5*fission/236,.734,.0005),
+    ('annihilation photon',9.11e-31*9e16,8.2e-14,.005e-14), ('annihilation MeV',9.11e-31*9e16/1.602e-13,.512,.0005), ('annihilation wavelength',HC/(9.11e-31*9e16),2.43e-12,.005e-12),
+]: check('T15',name,value,shown,tol)
+
 OUTPUT.write_text(json.dumps(checks,indent=2),encoding='utf8')
 failed=[c for c in checks if not c['passed']]
 print(f'{len(checks)} numerical checks; {len(failed)} failures')

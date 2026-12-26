@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{webclases-lesson}
+\newcommand{\nuc}[3]{{}^{#1}_{#2}\mathrm{#3}}
+\renewcommand{\LessonCourse}{2.\textordmasculine}
+\lessonSetup{T15}{v0.1}{T15 - Fisica nuclear y de particulas}
+\begin{document}
+\shorthandoff{<>}
+\color{Ink}
+\coverHeader{T15 --- F\'isica nuclear y de part\'iculas}{Un n\'ucleo pesa menos que sus piezas. La diferencia es la energ\'ia que lo mantiene unido.}
+T13 dej\'o una idea pendiente: la masa es energ\'ia. En el n\'ucleo esa idea se mide con una balanza. Con ella veremos por qu\'e unos n\'ucleos son
+estables, otros se desintegran, y de d\'onde sale la energ\'ia de una central y la del Sol. Al final abriremos el prot\'on.
+\begin{lessonindex}
+\indexentry{sec:b1}{1. El n\'ucleo}
+\indexentry{sec:b2}{2. Defecto de masa y energ\'ia de enlace}
+\indexentry{sec:b3}{3. Radiactividad}
+\indexentry{sec:b4}{4. Fisi\'on y fusi\'on}
+\indexentry{sec:b5}{5. Part\'iculas elementales}
+\end{lessonindex}
+\precisionnote
+\textcolor{Muted}{Datos de toda la lecci\'on: $1\units{u}=1{,}66\times10^{-27}\kg=931{,}5\units{MeV}/c^2$; prot\'on, $1{,}007276\units{u}$; neutr\'on, $1{,}008665\units{u}$;
+$1\units{MeV}=1{,}602\times10^{-13}\J$; $N_A=6{,}022\times10^{23}\units{mol^{-1}}$. En las restas de masas se conservan todas las cifras.}
+
+\block{1}{El n\'ucleo}{sec:b1}
+Un n\'ucleo se escribe $\nuc AZX$. $Z$ es el n\'umero de protones y fija el elemento. $A$ es el n\'umero total de nucleones: protones m\'as neutrones. Los neutrones son
+$N=A-Z$. Los \textbf{is\'otopos} de un elemento tienen el mismo $Z$ y distinto $A$: $\nuc{12}6C$ y $\nuc{14}6C$.
+\par\smallskip
+Los protones se repelen. Si el n\'ucleo no estalla es porque existe otra fuerza, la \textbf{interacci\'on nuclear fuerte}: atrae a protones y neutrones por igual, es mucho m\'as intensa y solo
+act\'ua entre vecinos, a unos $10^{-15}\units{m}$. En los n\'ucleos grandes cada prot\'on repele a todos los dem\'as, pero solo lo sujetan los
+cercanos. Por eso necesitan neutrones de m\'as, y los muy grandes son inestables.
+
+\begin{demobox}{todos los n\'ucleos tienen la misma densidad}
+\step{Dato experimental} El radio de un n\'ucleo es $R=R_0A^{1/3}$, con $R_0=1{,}2\times10^{-15}\units{m}$.
+\step{Volumen} $V=\tfrac43\pi R^3=\tfrac43\pi R_0^3\,A$: proporcional al n\'umero de nucleones, como si fueran canicas juntas.
+\step{Densidad} La masa es casi $A\cdot1\units{u}$, y $A$ se cancela:
+\[
+\rho=\frac mV=\frac{A\cdot1{,}66\times10^{-27}}{\tfrac43\pi R_0^3A}=2{,}3\times10^{17}\units{kg/m^3}.
+\]
+\step{Qu\'e significa} Un mil\'imetro c\'ubico de materia nuclear tendr\'ia una masa de $230$ mil toneladas. Es la densidad de una estrella de neutrones.
+\end{demobox}
+
+\Needspace{17\baselineskip}
+\block{2}{Defecto de masa y energ\'ia de enlace}{sec:b2}
+\begin{demobox}{la energ\'ia que mantiene unido un n\'ucleo}
+\step{Idea} Para separar un n\'ucleo en sus piezas hay que darle energ\'ia. Por la relaci\'on de Einstein, las piezas separadas tienen entonces \textbf{m\'as masa} que el n\'ucleo.
+\step{Defecto de masa} Es esa diferencia:
+\[
+\boxed{\,\Delta m=Z\,m_p+(A-Z)\,m_n-m_{\text{n\'ucleo}}\,}
+\]
+\step{Energ\'ia de enlace}
+\[
+\boxed{\,E_e=\Delta m\,c^2\,}\qquad\qquad\text{en la pr\'actica:}\quad E_e\,(\mathrm{MeV})=931{,}5\cdot\Delta m\,(\mathrm u)
+\]
+\step{Para comparar n\'ucleos} Se divide entre el n\'umero de nucleones: $E_e/A$. Cuanto \textbf{mayor}, m\'as estable.
+\end{demobox}
+
+\begin{examplebox}{el n\'ucleo de helio}
+\origin{Elaboraci\'on propia, con el tipo de pregunta habitual en la PAU.}
+\step{Planteamiento} La masa del n\'ucleo $\nuc42{He}$ es $4{,}001506\units{u}$. Halla su energ\'ia de enlace y la energ\'ia de enlace por nucle\'on.
+\solutionblock
+\step{Defecto de masa} $\Delta m=2\cdot1{,}007276+2\cdot1{,}008665-4{,}001506=0{,}030376\units{u}$.
+\step{Energ\'ia} $E_e=931{,}5\cdot0{,}030376=28{,}3\units{MeV}$, y $E_e/A=28{,}3/4=7{,}07\units{MeV}$ por nucle\'on.
+\step{Interpretaci\'on} Al formarse un n\'ucleo de helio se liberan $28{,}3\units{MeV}$. En una reacci\'on qu\'imica se liberan unos pocos eV por \'atomo: millones de veces menos.
+\end{examplebox}
+\begin{warnbox}
+Si el enunciado da masas \textbf{at\'omicas}, incluyen los electrones. R\'estalos, o usa la masa del \'atomo de hidr\'ogeno en lugar de la del prot\'on para que se compensen.
+\end{warnbox}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.05cm,y=.42cm]
+\draw[axis] (0,0)--(258,0) node[right] {$A$}; \draw[axis] (0,0)--(0,10.2) node[above right] {$E_e/A$ (MeV)};
+\foreach \x in {50,100,150,200} \draw (\x,.12)--(\x,-.12) node[below] {$\x$};
+\foreach \y in {2,4,6,8} \draw (1.5,\y)--(-1.5,\y) node[left] {$\y$};
+\draw[BrandBlue,very thick] plot[smooth,tension=.45] coordinates {(12,7.68)(16,7.98)(28,8.45)(40,8.55)(56,8.79)(75,8.70)(100,8.50)(141,8.30)(175,8.05)(200,7.90)(238,7.57)};
+\draw[BrandBlue,very thick] (1,0)--(2,1.11)--(4,7.07)--(6,5.33)--(12,7.68);
+\fill[RedLine] (4,7.07) circle[x radius=1.6,y radius=.19] node[left=3pt] {}; \node[text=RedLine] at (17,6.7) {$\nuc42{He}$};
+\fill[RedLine] (56,8.79) circle[x radius=1.6,y radius=.19] node[above] {$\nuc{56}{26}{Fe}$};
+\fill[RedLine] (235,7.59) circle[x radius=1.6,y radius=.19] node[above right=-1pt] {$\nuc{235}{92}{U}$};
+\draw[vectorgreen] (12,3.6)--(46,3.6) node[midway,below] {fusi\'on}; \draw[vectorgreen] (225,5.6)--(130,5.6) node[midway,below] {fisi\'on};
+\end{tikzpicture}
+\end{center}
+La curva sube, llega al m\'aximo cerca del hierro y baja despacio. Acercarse al m\'aximo libera energ\'ia, y hay dos formas: \textbf{unir} n\'ucleos ligeros o
+\textbf{partir} n\'ucleos pesados.
+
+\Needspace{17\baselineskip}
+\block{3}{Radiactividad}{sec:b3}
+Un n\'ucleo inestable se transforma solo y emite radiaci\'on. En toda reacci\'on se conservan $A$ y $Z$: la suma de los super\'indices y la de los sub\'indices.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}p{1.7cm}p{3.9cm}p{4.9cm}Y@{}}
+\toprule
+Tipo & Qu\'e sale & Ejemplo & La detiene\\
+\midrule
+Alfa & N\'ucleo de helio, $\nuc42{He}$ & $\nuc{226}{88}{Ra}\to\nuc{222}{86}{Rn}+\nuc42{He}$ & Una hoja de papel\\
+Beta $-$ & Electr\'on y antineutrino & $\nuc{14}6C\to\nuc{14}7N+\nuc0{-1}e+\bar\nu_e$ & Unos mil\'imetros de aluminio\\
+Beta $+$ & Positr\'on y neutrino & $\nuc{22}{11}{Na}\to\nuc{22}{10}{Ne}+\nuc01e+\nu_e$ & Se aniquila con un electr\'on\\
+Gamma & Fot\'on de alta energ\'ia & $A$ y $Z$ no cambian & Varios cm de plomo\\
+\bottomrule
+\end{tabularx}
+\par\medskip
+En la beta$^-$ un neutr\'on se convierte en prot\'on: $Z$ sube $1$. En la beta$^+$ ocurre al rev\'es.
+
+\begin{demobox}{la ley de desintegraci\'on}
+\step{Idea} No se sabe cu\'ando se desintegrar\'a un n\'ucleo concreto. S\'i se conoce la probabilidad por segundo, $\lambda$, que es constante. Con $N$ n\'ucleos, en
+un tiempo $dt$ se pierden $\lambda N\,dt$:
+\[
+dN=-\lambda N\,dt\quad\Longrightarrow\quad\frac{dN}N=-\lambda\,dt.
+\]
+\step{Integramos} Desde $N_0$ en $t=0$ hasta $N$ en $t$:
+\[
+\int_{N_0}^N\frac{dN}N=-\lambda\int_0^tdt\ \Rightarrow\ \ln\frac N{N_0}=-\lambda t
+\quad\Longrightarrow\quad\boxed{\,N=N_0\,e^{-\lambda t}\,}
+\]
+\step{Periodo de semidesintegraci\'on} Es el tiempo en que queda la mitad. Con $N=N_0/2$:\quad $\ln\tfrac12=-\lambda T_{1/2}$, y
+$\boxed{\,T_{1/2}=\dfrac{\ln2}\lambda\,}$.\par\smallskip
+\step{Actividad} Son las desintegraciones por segundo, en becquerels (Bq):\quad
+$\boxed{\,\mathcal A=\left|\dfrac{dN}{dt}\right|=\lambda N=\mathcal A_0\,e^{-\lambda t}\,}$.
+\end{demobox}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.9cm,y=1.9cm]
+\draw[axis] (0,0)--(4.6,0) node[right] {$t$}; \draw[axis] (0,0)--(0,1.2) node[left] {$N$};
+\draw[BrandBlue,very thick,domain=0:4.4,samples=80] plot(\x,{exp(-.693147*\x)});
+\foreach \x/\y/\l/\t in {1/.5/{$N_0/2$}/{$T_{1/2}$},2/.25/{$N_0/4$}/{$2T_{1/2}$},3/.125/{}/{$3T_{1/2}$}} {\draw[guide] (0,\y)--(\x,\y)--(\x,0) node[below] {\t}; \node[left] at (0,\y) {\l};}
+\node[left] at (0,1) {$N_0$};
+\end{tikzpicture}
+\end{center}
+
+\Needspace{12\baselineskip}
+\begin{examplebox}{yodo en medicina}
+\origin{Elaboraci\'on propia, con el tipo de pregunta habitual en la PAU.}
+\step{Planteamiento} El $\nuc{131}{53}I$ tiene $T_{1/2}=8{,}02$ d\'ias. Se prepara $1{,}00\units{\mu g}$. Halla la actividad inicial, la actividad a los $30{,}0$ d\'ias y el tiempo hasta que
+quede el $1$\,\%.
+\solutionblock
+\step{Constante} $\lambda=\dfrac{\ln2}{8{,}02\cdot86\,400}=1{,}00\times10^{-6}\units{s^{-1}}$.\par\smallskip
+\step{N\'ucleos} $N_0=\dfrac{10^{-6}\units{g}}{131\units{g/mol}}\cdot6{,}022\times10^{23}=4{,}60\times10^{15}$. Entonces $\mathcal A_0=\lambda N_0=4{,}60\times10^9\units{Bq}$.\par\smallskip
+\step{A los 30 d\'ias} $\mathcal A=4{,}60\times10^9\cdot e^{-\ln2\cdot30/8{,}02}=3{,}44\times10^8\units{Bq}$: el $7{,}48$\,\%.
+\step{Hasta el 1 \%} $t=\dfrac{\ln100}\lambda=T_{1/2}\,\dfrac{\ln100}{\ln2}=53{,}3$ d\'ias.\par\smallskip
+\step{Interpretaci\'on} En el cociente $t/T_{1/2}$ puedes usar d\'ias. En $\mathcal A=\lambda N$ la constante debe ir en $\mathrm{s^{-1}}$.
+\end{examplebox}
+
+\begin{exercisebox}{datar con carbono 14}
+Un trozo de madera antigua tiene el $60{,}0$\,\% de la actividad de $\nuc{14}6C$ de una madera viva. $T_{1/2}=5730$ a\~nos. \textquestiondown Qu\'e edad tiene?
+\solutionblock
+$0{,}6=e^{-\lambda t}$, y $t=-\dfrac{\ln0{,}6}{\ln2}\cdot5730=4{,}22\times10^3$ a\~nos. Comprobaci\'on: queda m\'as de la mitad, luego ha pasado menos de un
+periodo.
+\end{exercisebox}
+
+\Needspace{17\baselineskip}
+\block{4}{Fisi\'on y fusi\'on}{sec:b4}
+La energ\'ia de una reacci\'on nuclear sale de comparar masas:
+\begin{formulabox}
+$\displaystyle E=(m_{\text{antes}}-m_{\text{despu\'es}})\,c^2$\qquad Si es positiva, la reacci\'on libera energ\'ia.
+\end{formulabox}
+\textbf{Fisi\'on.} Un neutr\'on entra en un n\'ucleo pesado y lo parte. Salen dos o tres neutrones, que pueden partir otros: es una \textbf{reacci\'on en cadena}. En una central
+se controla absorbiendo los que sobran.\par
+\textbf{Fusi\'on.} Dos n\'ucleos ligeros se unen. Hay que vencer su repulsi\'on el\'ectrica, y para eso hacen falta temperaturas de millones de grados. Es la
+energ\'ia de las estrellas.
+
+\begin{examplebox}{energ\'ia de una fisi\'on}
+\origin{Elaboraci\'on propia, con el tipo de pregunta habitual en la PAU.}
+\step{Planteamiento} Completa $\nuc{235}{92}U+\nuc10n\to\nuc{141}{56}{Ba}+\nuc{92}{Z}{Kr}+x\,\nuc10n$ y halla la energ\'ia que libera cada fisi\'on y $1{,}00\units{g}$ de uranio. Masas at\'omicas (u):
+U, $235{,}043930$; Ba, $140{,}914411$; Kr, $91{,}926156$.
+\solutionblock
+\step{Conservaci\'on} Sub\'indices: $92=56+Z$, y $Z=36$. Super\'indices: $236=141+92+x$, y $x=3$ neutrones.
+\step{Masas} Hay $92$ electrones en cada lado, as\'i que se compensan. Un neutr\'on entra y tres salen: netos, dos.
+\[
+\Delta m=235{,}043930-140{,}914411-91{,}926156-2\cdot1{,}008665=0{,}186033\units{u}.
+\]
+La energ\'ia es $E=931{,}5\cdot0{,}186033=173\units{MeV}$ por fisi\'on.
+\step{Un gramo} $N=\dfrac{1}{235{,}04}\cdot6{,}022\times10^{23}=2{,}56\times10^{21}$ n\'ucleos. $E=2{,}56\times10^{21}\cdot173{,}3\cdot1{,}602\times10^{-13}=7{,}11\times10^{10}\J$.\par\smallskip
+\step{Interpretaci\'on} Equivale a quemar m\'as de dos toneladas de carb\'on, a unos $3\times10^7\units{J/kg}$.
+\end{examplebox}
+
+\begin{exercisebox}{la fusi\'on que se intenta en la Tierra}
+Halla la energ\'ia de $\nuc21H+\nuc31H\to\nuc42{He}+\nuc10n$. Masas at\'omicas (u): $2{,}014102$; $3{,}016049$; $4{,}002602$. Compara con la fisi\'on por unidad de masa.
+\solutionblock
+$\Delta m=5{,}030151-5{,}011267=0{,}018884\units{u}$, y $E=17{,}6\units{MeV}$. Por nucle\'on: $17{,}6/5=3{,}52\units{MeV}$, frente a $173/236=0{,}734\units{MeV}$ en la fisi\'on. Es casi cinco
+veces m\'as.
+\end{exercisebox}
+
+\Needspace{17\baselineskip}
+\block{5}{Part\'iculas elementales}{sec:b5}
+Protones y neutrones no son elementales: est\'an hechos de \textbf{quarks}. El electr\'on, hasta donde se sabe, s\'i lo es. El \textbf{modelo est\'andar} clasifica
+las piezas que no se pueden partir.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}p{6.3cm}Y@{}}
+\toprule
+Familia & Part\'iculas & Rasgo\\
+\midrule
+Quarks & u, c, t (carga $+\tfrac23e$); d, s, b (carga $-\tfrac13e$) & Sienten la fuerza fuerte; siempre agrupados\\[2pt]
+Leptones & e, $\mu$, $\tau$ (carga $-e$); tres neutrinos (carga $0$) & No sienten la fuerza fuerte\\
+Bosones & fot\'on, glu\'on, $W^\pm$, $Z$ & Transmiten las fuerzas\\
+Higgs & bos\'on de Higgs & Relacionado con la masa de las dem\'as\\
+\bottomrule
+\end{tabularx}
+\par\medskip
+Los \textbf{hadrones} son grupos de quarks. Los bariones tienen tres: prot\'on $=$ uud, neutr\'on $=$ udd. Los mesones, un quark y un antiquark.
+\par\medskip
+\Needspace{8\baselineskip}
+\begin{tabularx}{\linewidth}{@{}p{3cm}p{4.3cm}p{4.3cm}Y@{}}
+\toprule
+Interacci\'on & Act\'ua sobre & La transmite & D\'onde se nota\\
+\midrule
+Fuerte & Quarks y hadrones & Gluones & Une el n\'ucleo\\
+Electromagn\'etica & Cargas & Fot\'on & \'Atomos, luz, qu\'imica\\
+D\'ebil & Quarks y leptones & $W^\pm$ y $Z$ & Desintegraci\'on beta\\
+Gravitatoria & Todo lo que tiene energ\'ia & Gravit\'on, no detectado & Planetas y estrellas\\
+\bottomrule
+\end{tabularx}
+
+\heading{Antimateria}
+Cada part\'icula tiene su \textbf{antipart\'icula}, con la misma masa y la carga opuesta. La del electr\'on es el positr\'on. Al encontrarse se aniquilan y toda su masa
+pasa a energ\'ia. Tambi\'en ocurre lo contrario: un fot\'on con energ\'ia suficiente puede crear un par, cerca de un n\'ucleo.
+
+\begin{examplebox}{la desintegraci\'on beta por dentro}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Comprueba con los quarks las cargas del prot\'on y del neutr\'on. \textquestiondown Qu\'e le pasa a un neutr\'on en la desintegraci\'on beta$^-$?
+\solutionblock
+\step{Cargas} Prot\'on: $\tfrac23+\tfrac23-\tfrac13=+1$. Neutr\'on: $\tfrac23-\tfrac13-\tfrac13=0$.
+\step{Beta} Un quark d pasa a u: $\mathrm{udd}\to\mathrm{uud}$, es decir, $n\to p+e^-+\bar\nu_e$. Carga: $0=1-1+0$.
+\step{Por qu\'e un antineutrino} El n\'umero de leptones tambi\'en se conserva. Al principio es $0$. El electr\'on cuenta $+1$ y el antineutrino, $-1$. Pauli lo predijo porque
+adem\'as faltaba energ\'ia en el balance.
+\end{examplebox}
+
+\begin{exercisebox}{un PET en el hospital}
+Un positr\'on y un electr\'on, casi en reposo, se aniquilan y producen dos fotones iguales. Halla la energ\'ia y la longitud de onda de cada uno. \textquestiondown Por qu\'e no puede salir solo uno?
+($m_e=9{,}11\times10^{-31}\kg$, $h=6{,}63\times10^{-34}\units{J\,s}$, $c=3{,}00\times10^8\mps$)
+\solutionblock
+$2m_ec^2=2E$: cada fot\'on lleva $E=m_ec^2=8{,}20\times10^{-14}\J=0{,}512\units{MeV}$, y $\lambda=\dfrac{hc}E=2{,}43\times10^{-12}\units{m}$, un rayo gamma. La cantidad de movimiento inicial es
+nula: hacen falta dos fotones en sentidos opuestos. Al detectar los dos, el aparato localiza el punto de origen.
+\end{exercisebox}
+
+\Needspace{12\baselineskip}
+\heading{Lo que debes saber deducir}
+\begin{tabularx}{\linewidth}{@{}p{4.6cm}p{5.4cm}Y@{}}
+\toprule
+Resultado & Se parte de & Paso clave\\
+\midrule
+Densidad nuclear constante & $R=R_0A^{1/3}$ & $V\propto A$ y $m\propto A$\\
+$E_e=\Delta m\,c^2$ & $E=mc^2$ & Piezas menos n\'ucleo\\
+$N=N_0e^{-\lambda t}$ & $dN=-\lambda N\,dt$ & Separar e integrar\\
+$T_{1/2}=\ln2/\lambda$ & Ley anterior & $N=N_0/2$\\
+$\mathcal A=\lambda N$ & Ley anterior & Derivar $N$\\
+\bottomrule
+\end{tabularx}
+
+\Needspace{9\baselineskip}
+\heading{Fuentes y procedencia}
+Redacci\'on, demostraciones, ejemplos y dibujos propios. Se han consultado la selecci\'on de
+contenidos de FisQuiWeb y los ex\'amenes de la PAU de Catalunya de 2025 y 2026.
+\source{https://fisquiweb.es/Apuntes/apun2BFis.htm}{FisQuiWeb / IES La Magdalena: apuntes de F\'isica de 2.\textordmasculine\ (CC BY-NC-SA).}
+\source{https://openstax.org/books/university-physics-volume-3/pages/10-introduction}{OpenStax, University Physics 3, cap\'itulo 10: Nuclear Physics.}
+\source{https://openstax.org/books/university-physics-volume-3/pages/11-introduction}{OpenStax, University Physics 3, cap\'itulo 11: Particle Physics and Cosmology.}
+\end{document}
