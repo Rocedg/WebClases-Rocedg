@@ -1,0 +1,1941 @@
+{
+  "exercises": [
+    {
+      "id": "t14_pau_p_001",
+      "number": 11,
+      "version": 1,
+      "title": "Célula fotoeléctrica con luz azul, verde y roja",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "w",
+          "label": "Función de trabajo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.523e-19,
+          "unit": "J",
+          "tolerance": 3.52e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad máxima de los electrones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 419300.0,
+          "unit": "m/s",
+          "tolerance": 4190.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "Potencial de frenado con luz verde",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1886,
+          "unit": "V",
+          "tolerance": 0.00377,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r",
+          "label": "Con luz roja...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hace falta un potencial mayor que con luz verde."
+            },
+            {
+              "id": "b",
+              "label": "hace falta un potencial menor que con luz verde."
+            },
+            {
+              "id": "c",
+              "label": "no hay corriente: no hace falta ningún potencial."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2026, sèrie 1, exercici 4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar el balance de energía del efecto fotoeléctrico a varias longitudes de onda.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "calcular un potencial de frenado negativo para la luz roja"
+      ],
+      "parts_count": 2,
+      "statement_source": "En un experimento de efecto fotoeléctrico, hacemos incidir una luz monocromática sobre el cátodo de una célula fotoeléctrica. Cuando se ilumina el cátodo con luz azul de longitud de onda \\(460\\ \\mathrm{nm}\\), se observa una corriente fotoeléctrica. Aplicando una diferencia de potencial de como mínimo \\(0,50\\ \\mathrm{V}\\) entre cátodo y ánodo, la corriente desaparece completamente.\nDatos: \\(|e|=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{C}\\); \\(1\\ \\mathrm{eV}\\) \\(=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{J}\\); \\(m_e=\\)\\(9,11\\cdot10^{-31}\\ \\mathrm{kg}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) Calcula la energía mínima necesaria para arrancar un electrón del cátodo (función de trabajo) y la velocidad máxima con que salen los electrones emitidos cuando no se aplica ninguna diferencia de potencial.\n\n(b) Determina qué diferencia de potencial habría que aplicar para anular la corriente fotoeléctrica si primero el cátodo se ilumina con luz verde de longitud de onda \\(520\\ \\mathrm{nm}\\), y después con luz roja de longitud de onda \\(650\\ \\mathrm{nm}\\). Justifica los resultados obtenidos.",
+      "solution_source": "(a) \\(E_f=\\dfrac{hc}\\lambda=4,32\\cdot10^{-19}\\ \\mathrm{J}\\) y \\(E_c=|e|V_f=8,01\\cdot10^{-20}\\ \\mathrm{J}\\). \\(W=E_f-E_c=3,52\\cdot10^{-19}\\ \\mathrm{J}\\) (\\(2,20\\ \\mathrm{eV}\\)). \\(v=\\sqrt{\\dfrac{2E_c}{m_e}}=4,19\\cdot10^{5}\\ \\mathrm{m/s}\\).\n\n(b) Luz verde: \\(E_f=3,82\\cdot10^{-19}\\ \\mathrm{J}\\), mayor que \\(W\\). \\(V_f=\\dfrac{E_f-W}{|e|}=0,189\\ \\mathrm{V}\\).\nLuz roja: \\(E_f=3,06\\cdot10^{-19}\\ \\mathrm{J}\\), menor que \\(W\\). No se arrancan electrones y no hay corriente que anular.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_002",
+      "number": 12,
+      "version": 1,
+      "title": "¿Qué metales emiten electrones?",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "m",
+          "label": "Hay efecto fotoeléctrico en...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el cesio y el potasio."
+            },
+            {
+              "id": "b",
+              "label": "el sodio, el calcio y el aluminio."
+            },
+            {
+              "id": "c",
+              "label": "todos los metales."
+            },
+            {
+              "id": "d",
+              "label": "el cesio."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "p",
+          "label": "El potencial de frenado cumple...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(|e|V_f=E_{c,máx}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(|e|V_f=hf\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(|e|V_f=W\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "v1",
+          "label": "Potencial de frenado del cesio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.275512,
+          "unit": "V",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v2",
+          "label": "Potencial de frenado del potasio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.115512,
+          "unit": "V",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad máxima con el cesio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 838400.0,
+          "unit": "m/s",
+          "tolerance": 8380.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "mr",
+          "label": "Masa relativista",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.11e-31,
+          "unit": "kg",
+          "tolerance": 9.11e-33,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r",
+          "label": "¿Hay que tenerlo en cuenta?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Sí: la velocidad es casi la de la luz."
+            },
+            {
+              "id": "b",
+              "label": "No: la masa relativista es prácticamente la masa en reposo."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico",
+        "relatividad"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2025 (tribunal especial), exercici 4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Comparar la energía de un fotón con varias funciones de trabajo.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "comparar en unidades distintas (J y eV)"
+      ],
+      "parts_count": 2,
+      "statement_source": "En un experimento de efecto fotoeléctrico, hacemos incidir una luz monocromática sobre diferentes superficies metálicas. Los valores de las funciones de trabajo de los metales utilizados se recogen en la tabla siguiente.\n\\[\\begin{array}{lccccc}\\text{Metal}&\\text{Cs}&\\text{Na}&\\text{K}&\\text{Ca}&\\text{Al}\\\\W\\ (\\mathrm{eV})&2,14&2,75&2,30&2,87&4,28\\end{array}\\]\nDatos: \\(|e|=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{C}\\); \\(1\\ \\mathrm{eV}\\) \\(=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{J}\\); \\(m_e=\\)\\(9,11\\cdot10^{-31}\\ \\mathrm{kg}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\). Masa relativista: \\(m=\\dfrac{m_0}{\\sqrt{1-v^2/c^2}}\\).\n\n(a) La luz utilizada tiene una longitud de onda \\(\\lambda=\\)\\(514\\ \\mathrm{nm}\\). Justifica en qué metales de la tabla anterior se producirá el efecto fotoeléctrico. Explica qué es el potencial de frenado y cómo se relaciona con la energía cinética de los electrones. Calcula el potencial de frenado para cada uno de los metales en que hay efecto fotoeléctrico.\n\n(b) Hacemos el experimento del efecto fotoeléctrico con una superficie de cesio y una luz de longitud de onda \\(\\lambda=\\)\\(300\\ \\mathrm{nm}\\). Calcula cuál será la velocidad máxima de los electrones emitidos. Calcula también cuál sería la masa relativista de estos electrones. A partir de estos resultados, justifica si hay que tener en cuenta el comportamiento relativista en este caso.",
+      "solution_source": "(a) \\(E_f=\\dfrac{hc}\\lambda=3,87\\cdot10^{-19}\\ \\mathrm{J}=2,42\\ \\mathrm{eV}\\). Hay efecto fotoeléctrico si \\(E_f\\) es mayor que \\(W\\): en el cesio y el potasio.\nEl potencial de frenado es el mínimo que hay que aplicar para que ningún electrón llegue al ánodo: \\(|e|V_f=E_{c,máx}=E_f-W\\). Cesio: \\(0,276\\ \\mathrm{V}\\). Potasio: \\(0,116\\ \\mathrm{V}\\).\n\n(b) \\(E_c=\\dfrac{hc}\\lambda-W=3,20\\cdot10^{-19}\\ \\mathrm{J}\\) y \\(v=8,38\\cdot10^{5}\\ \\mathrm{m/s}\\), un \\(0,28\\ \\%\\) de \\(c\\).\n\\(m=\\dfrac{m_0}{\\sqrt{1-v^2/c^2}}\\) es \\(1,000004\\,m_0\\approx\\)\\(9,11\\cdot10^{-31}\\ \\mathrm{kg}\\): el efecto relativista es despreciable.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_003",
+      "number": 13,
+      "version": 1,
+      "title": "Un metal con umbral de 650 nm",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "w",
+          "label": "Trabajo de extracción",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.058e-19,
+          "unit": "J",
+          "tolerance": 3.06e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Potencial de frenado con 300 nm",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.227,
+          "unit": "V",
+          "tolerance": 0.0223,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "x",
+          "label": "Velocidad de los electrones",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v=\\dfrac{2hc}{m_e}\\left(\\dfrac1\\lambda-\\dfrac1{\\lambda_0}\\right)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v=\\sqrt{\\dfrac{2hc}{m_e}\\left(\\dfrac1\\lambda-\\dfrac1{\\lambda_0}\\right)}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v=\\sqrt{\\dfrac{2hc}{m_e}\\left(\\dfrac1{\\lambda_0}-\\dfrac1\\lambda\\right)}\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad con 500 nm",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 448800.0,
+          "unit": "m/s",
+          "tolerance": 4490.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda de De Broglie",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.621e-09,
+          "unit": "m",
+          "tolerance": 1.62e-11,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico",
+        "broglie"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2024, sèrie 1, problema P7",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir la velocidad de los fotoelectrones y su longitud de onda.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar la longitud de onda de la luz como la del electrón"
+      ],
+      "parts_count": 2,
+      "statement_source": "Observamos que en una muestra metálica aparece el efecto fotoeléctrico cuando la iluminamos con luz monocromática de longitudes de onda más pequeñas o iguales a \\(650\\ \\mathrm{nm}\\).\nDatos: \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(|e|=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{C}\\); \\(m_e=\\)\\(9,11\\cdot10^{-31}\\ \\mathrm{kg}\\); \\(h=\\)\\(6,626\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) Calcula el trabajo de extracción del metal. Determina el potencial de frenado si iluminamos el metal con luz de \\(300\\ \\mathrm{nm}\\).\n\n(b) Encuentra la expresión de la velocidad de los electrones en función de la longitud de onda incidente para este metal. Calcula la velocidad de los electrones para una longitud de onda incidente de \\(500\\ \\mathrm{nm}\\) y la longitud de onda de De Broglie asociada a estos electrones.",
+      "solution_source": "(a) \\(W=\\dfrac{hc}{\\lambda_0}=3,06\\cdot10^{-19}\\ \\mathrm{J}\\). Con \\(300\\ \\mathrm{nm}\\), \\(E_f=6,63\\cdot10^{-19}\\ \\mathrm{J}\\) y \\(V_f=\\dfrac{E_f-W}{|e|}=2,23\\ \\mathrm{V}\\).\n\n(b) \\(\\tfrac12m_ev^2=\\dfrac{hc}\\lambda-\\dfrac{hc}{\\lambda_0}\\Rightarrow v=\\sqrt{\\dfrac{2hc}{m_e}\\left(\\dfrac1\\lambda-\\dfrac1{\\lambda_0}\\right)}\\).\nCon \\(500\\ \\mathrm{nm}\\), \\(v=4,49\\cdot10^{5}\\ \\mathrm{m/s}\\) y \\(\\lambda_{DB}=\\dfrac h{m_ev}=1,62\\cdot10^{-9}\\ \\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_004",
+      "number": 14,
+      "version": 1,
+      "title": "Un sensor de radiación ultravioleta",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Longitud de onda umbral necesaria",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.956e-07,
+          "unit": "m",
+          "tolerance": 3.96e-09,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Umbral del wolframio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 237.9,
+          "unit": "nm",
+          "tolerance": 2.38,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "m",
+          "label": "Umbral del magnesio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 339.4,
+          "unit": "nm",
+          "tolerance": 3.39,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "k",
+          "label": "Umbral del potasio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 542.0,
+          "unit": "nm",
+          "tolerance": 5.42,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Material adecuado",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Magnesio"
+            },
+            {
+              "id": "b",
+              "label": "Wolframio"
+            },
+            {
+              "id": "c",
+              "label": "Potasio"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2023, sèrie 2, problema P7",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Elegir un material para una célula fotoeléctrica por su longitud de onda umbral.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "escoger el magnesio porque su umbral supera 300 nm, sin tener en cuenta el eV pedido"
+      ],
+      "parts_count": 2,
+      "statement_source": "Queremos construir un sensor de radiación ultravioleta que sea sensible a radiaciones de longitud de onda de \\(300\\ \\mathrm{nm}\\). Decidimos utilizar el efecto fotoeléctrico como principio del sensor. Así pues, utilizaremos una célula fotoeléctrica que emita electrones. Para el buen funcionamiento de esta célula, hace falta que la energía mínima de los electrones emitidos sea de \\(1\\ \\mathrm{eV}\\).\nDatos: \\(1\\ \\mathrm{eV}\\) \\(=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{J}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) Calcula la longitud de onda umbral del material que deberíamos utilizar para construir la célula.\n\n(b) Calcula la longitud de onda umbral de los tres materiales siguientes, en nanómetros. Funciones de trabajo: wolframio (W), \\(8,36\\cdot10^{-19}\\ \\mathrm{J}\\); magnesio (Mg), \\(5,86\\cdot10^{-19}\\ \\mathrm{J}\\); potasio (K), \\(3,67\\cdot10^{-19}\\ \\mathrm{J}\\). Si podemos escoger uno de los tres para construir la célula, ¿cuál escogerías? Justifica la respuesta.",
+      "solution_source": "(a) \\(E_f=\\dfrac{hc}\\lambda=6,63\\cdot10^{-19}\\ \\mathrm{J}\\). \\(W=E_f-\\)\\(1\\ \\mathrm{eV}\\) \\(=5,03\\cdot10^{-19}\\ \\mathrm{J}\\), y \\(\\lambda_0=\\dfrac{hc}W=3,96\\cdot10^{-7}\\ \\mathrm{m}\\): el umbral tiene que ser de \\(396\\ \\mathrm{nm}\\) o más.\n\n(b) \\(\\lambda_0=\\dfrac{hc}W\\): wolframio, \\(238\\ \\mathrm{nm}\\); magnesio, \\(339\\ \\mathrm{nm}\\); potasio, \\(542\\ \\mathrm{nm}\\).\nSolo el potasio supera los \\(396\\ \\mathrm{nm}\\): sus electrones salen con más de \\(1\\ \\mathrm{eV}\\). Con el wolframio no se emiten electrones, y con el magnesio salen con menos de \\(1\\ \\mathrm{eV}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_005",
+      "number": 15,
+      "version": 1,
+      "title": "El método del potencial inverso",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "p",
+          "label": "El potencial alto se aplica...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "al ánodo."
+            },
+            {
+              "id": "b",
+              "label": "al cátodo."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "r",
+          "label": "Potencial de frenado",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(V_f=\\dfrac{hf+W}{|e|}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(V_f=\\dfrac{hf-W}{|e|}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(V_f=\\dfrac{W-hf}{|e|}\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "h",
+          "label": "Constante de Planck",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.605e-34,
+          "unit": "J·s",
+          "tolerance": 1.32e-35,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia umbral",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 452000000000000.0,
+          "unit": "Hz",
+          "tolerance": 13600000000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Con 350 nm...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no hay emisión: su frecuencia es menor que la umbral."
+            },
+            {
+              "id": "b",
+              "label": "hay emisión: su frecuencia supera la umbral."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t14/assets/t14_pau_p_005.svg",
+          "alt": "Tubo con el cátodo a la izquierda, iluminado por fotones, y el ánodo a la derecha. Los electrones van del cátodo al ánodo. Un amperímetro, un voltímetro y una fuente de tensión cierran el circuito."
+        }
+      ],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2023, sèrie 5, problema P7",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Medir la constante de Planck con el potencial de frenado.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "conectar el ánodo al potencial alto, que aceleraría los electrones"
+      ],
+      "parts_count": 2,
+      "statement_source": "En 1921 Albert Einstein (1879-1955) ganó el Premio Nobel de Física por su trabajo sobre la explicación del efecto fotoeléctrico. Con el método del potencial inverso se puede encontrar la energía cinética máxima de los electrones que son emitidos cuando se ilumina una célula fotoeléctrica con luz monocromática. Este método consiste en aplicar un potencial entre el ánodo y el cátodo para frenar estos electrones e impedir que lleguen al ánodo de la célula fotoeléctrica.\n\\[\\begin{array}{lccc}f\\ (10^{14}\\ \\mathrm{Hz})&5,49&7,41&12,5\\\\V_f\\ (\\mathrm V)&0,40&1,19&3,29\\end{array}\\]\nDatos: \\(|e|=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{C}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\).\n\n(a) De acuerdo con el esquema, ¿a qué placa se aplica el potencial alto, al ánodo o al cátodo? ¿Qué relación hay entre el potencial mínimo que hay que aplicar para detener la corriente (potencial de frenado) y la frecuencia de los fotones? Justifica las respuestas. En un experimento con el método del potencial inverso se obtuvieron los resultados indicados en la tabla. Determina la constante de Planck a partir de estos resultados.\n\n(b) ¿Cuál es la frecuencia umbral? ¿Habrá emisión de electrones si iluminamos la célula con una luz monocromática de una longitud de onda de \\(350\\ \\mathrm{nm}\\)? Justifica la respuesta.",
+      "solution_source": "(a) Hay que frenar a los electrones, que van hacia el ánodo: la fuerza va hacia el cátodo y el campo, hacia el ánodo. El campo apunta hacia los potenciales menores, así que el potencial alto se aplica al cátodo.\n\\(|e|V_f=E_c=hf-W\\Rightarrow V_f=\\dfrac{hf-W}{|e|}\\), una recta de pendiente \\(\\dfrac h{|e|}\\).\nCon el primer y el último punto, \\(h=|e|\\dfrac{3,29-0,40}{(12,5-5,49)\\cdot10^{14}}=6,60\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(b) \\(W=hf-|e|V_f=2,99\\cdot10^{-19}\\ \\mathrm{J}\\) y \\(f_0=\\dfrac Wh=4,52\\cdot10^{14}\\ \\mathrm{Hz}\\).\nLa luz de \\(350\\ \\mathrm{nm}\\) tiene \\(f=\\dfrac c\\lambda=8,57\\cdot10^{14}\\ \\mathrm{Hz}\\), mayor que la umbral: hay emisión.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_006",
+      "number": 16,
+      "version": 1,
+      "title": "El tubo de una máquina de broncear",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía cinética máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.785e-19,
+          "unit": "J",
+          "tolerance": 2.79e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i",
+          "label": "Intensidad de corriente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0003204,
+          "unit": "A",
+          "tolerance": 3.2e-06,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n",
+          "label": "Energía de un fotón del tubo nuevo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.547,
+          "unit": "eV",
+          "tolerance": 0.0355,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "Con el tubo nuevo, el dispositivo...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "apaga el tubo: se emiten más electrones."
+            },
+            {
+              "id": "b",
+              "label": "sigue funcionando: se emiten los mismos electrones, con menos energía."
+            },
+            {
+              "id": "c",
+              "label": "deja de funcionar: no se emiten electrones."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2023, sèrie 1, problema P7",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; Se enuncia como suposición que los dos tubos emiten los mismos fotones, que el original deduce de la potencia. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Distinguir qué depende del número de fotones y qué depende de su energía.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que con menos energía por fotón salen menos electrones"
+      ],
+      "parts_count": 2,
+      "statement_source": "En un centro de estética disponen de una máquina de broncear con radiación ultravioleta. Hay que cambiar uno de los tubos fluorescentes porque se ha estropeado por el uso. El tubo que hay que sustituir indica: “Luz UVA 300 nm 20 W 600 mm”. Como el fabricante de la máquina ha quebrado, se busca un tubo fluorescente compatible. Después de hacer una selección, se escoge una luz que puede servir. En las especificaciones del producto escogido dice: “Luz UVA 350 nm 20 W 600 mm T8 lámpara fluorescente”. Supón que los dos tubos emiten el mismo número de fotones.\nEl aparato dispone de un dispositivo de seguridad basado en el efecto fotoeléctrico que apaga el fluorescente cuando el número de electrones emitidos por unidad de tiempo es superior a \\(2,50\\cdot10^{15}\\ \\mathrm{s^{-1}}\\). Este dispositivo está formado por una placa de sodio (la función de trabajo es \\(2,40\\ \\mathrm{eV}\\)) y, con los tubos originales, el número de electrones que abandona la superficie de sodio por unidad de tiempo es \\(2,00\\cdot10^{15}\\ \\mathrm{s^{-1}}\\).\nDatos: \\(|e|=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{C}\\); \\(1\\ \\mathrm{eV}\\) \\(=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{J}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) Determina la energía cinética máxima de los electrones emitidos y la intensidad de corriente que abandona la superficie de sodio con los tubos originales.\n\n(b) Determina cómo afecta el nuevo tubo al funcionamiento del dispositivo de seguridad.",
+      "solution_source": "(a) \\(E_f=\\dfrac{hc}\\lambda=6,63\\cdot10^{-19}\\ \\mathrm{J}\\) y \\(E_c=E_f-W=2,79\\cdot10^{-19}\\ \\mathrm{J}\\) (\\(1,74\\ \\mathrm{eV}\\)). \\(I=2,00\\cdot10^{15}\\cdot1,602\\cdot10^{-19}=3,20\\cdot10^{-4}\\ \\mathrm{A}\\).\n\n(b) Un fotón de \\(350\\ \\mathrm{nm}\\) tiene \\(3,55\\ \\mathrm{eV}\\), más que los \\(2,40\\ \\mathrm{eV}\\) del sodio: también arranca electrones.\nEl número de electrones depende del número de fotones, que es el mismo: siguen saliendo \\(2,00\\cdot10^{15}\\) por segundo, por debajo del límite. Solo cambia su energía cinética, que es menor. El dispositivo sigue funcionando.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_007",
+      "number": 17,
+      "version": 1,
+      "title": "Punteros láser sobre cesio",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "w",
+          "label": "Trabajo de extracción",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.043e-19,
+          "unit": "J",
+          "tolerance": 3.04e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Hay efecto fotoeléctrico con...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el azul y el verde."
+            },
+            {
+              "id": "b",
+              "label": "el azul."
+            },
+            {
+              "id": "c",
+              "label": "los tres."
+            },
+            {
+              "id": "d",
+              "label": "el infrarrojo."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "Energía cinética con el láser azul",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.7995,
+          "unit": "eV",
+          "tolerance": 0.016,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "Energía cinética con el láser verde",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.4342,
+          "unit": "eV",
+          "tolerance": 0.00868,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r",
+          "label": "La gráfica es...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "una recta creciente desde el origen."
+            },
+            {
+              "id": "b",
+              "label": "una recta decreciente."
+            },
+            {
+              "id": "c",
+              "label": "cero hasta la frecuencia umbral y después una recta creciente."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad con 8,00·10¹⁴ Hz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 704500.0,
+          "unit": "m/s",
+          "tolerance": 7050.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "Longitud de onda de De Broglie",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.033e-09,
+          "unit": "m",
+          "tolerance": 1.03e-11,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico",
+        "broglie"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2022, sèrie 2, problema P8",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; La tabla y la gráfica se preguntan con valores y opciones. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Comparar tres láseres con la frecuencia umbral de un metal.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "dar una energía cinética negativa para el infrarrojo"
+      ],
+      "parts_count": 2,
+      "statement_source": "Considera un experimento de efecto fotoeléctrico en que el cátodo es una lámina de cesio que tiene una frecuencia umbral de \\(4,59\\cdot10^{14}\\ \\mathrm{Hz}\\).\nDatos: \\(|e|=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{C}\\); \\(1\\ \\mathrm{eV}\\) \\(=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{J}\\); \\(m_e=\\)\\(9,11\\cdot10^{-31}\\ \\mathrm{kg}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) Calcula el trabajo de extracción del cátodo. Si iluminamos el cátodo con tres punteros láser, azul (\\(460\\ \\mathrm{nm}\\)), verde (\\(532\\ \\mathrm{nm}\\)) e infrarrojo (\\(1080\\ \\mathrm{nm}\\)), justifica con qué punteros láser se producirá el efecto fotoeléctrico. Calcula la energía cinética máxima de los electrones (en eV) en cada caso y representa esta energía en función de la frecuencia de los fotones incidentes para un intervalo de frecuencias entre \\(3,00\\cdot10^{14}\\ \\mathrm{Hz}\\) y \\(7,00\\cdot10^{14}\\ \\mathrm{Hz}\\).\n\n(b) Iluminamos el cátodo con un láser de frecuencia \\(8,00\\cdot10^{14}\\ \\mathrm{Hz}\\). Calcula la velocidad y la longitud de onda de De Broglie de los electrones arrancados del cátodo con la radiación de este láser.",
+      "solution_source": "(a) \\(W=hf_0=3,04\\cdot10^{-19}\\ \\mathrm{J}\\).\nAzul: \\(f=6,52\\cdot10^{14}\\ \\mathrm{Hz}\\), \\(E_c=hf-W=1,28\\cdot10^{-19}\\ \\mathrm{J}=0,799\\ \\mathrm{eV}\\).\nVerde: \\(f=5,64\\cdot10^{14}\\ \\mathrm{Hz}\\), \\(E_c=6,96\\cdot10^{-20}\\ \\mathrm{J}=0,434\\ \\mathrm{eV}\\).\nInfrarrojo: \\(f=2,78\\cdot10^{14}\\ \\mathrm{Hz}\\), menor que la umbral: no hay efecto fotoeléctrico.\nLa gráfica vale cero hasta \\(4,59\\cdot10^{14}\\ \\mathrm{Hz}\\) y después es una recta de pendiente \\(h\\).\n\n(b) \\(E_c=h(f-f_0)=2,26\\cdot10^{-19}\\ \\mathrm{J}\\), \\(v=\\sqrt{\\dfrac{2E_c}{m_e}}=7,05\\cdot10^{5}\\ \\mathrm{m/s}\\) y \\(\\lambda=\\dfrac h{m_ev}=1,03\\cdot10^{-9}\\ \\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_008",
+      "number": 18,
+      "version": 1,
+      "title": "Potencial de frenado con luz verde y amarilla",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "w",
+          "label": "Función de trabajo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.04e-19,
+          "unit": "J",
+          "tolerance": 3.04e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia umbral",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 458500000000000.0,
+          "unit": "Hz",
+          "tolerance": 4580000000000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Energía de los fotones amarillos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.386e-19,
+          "unit": "J",
+          "tolerance": 3.39e-21,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Potencial de frenado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2158,
+          "unit": "V",
+          "tolerance": 0.00432,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2021, sèrie 1, problema P8",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener la función de trabajo y predecir otro potencial de frenado.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "redondear demasiado antes de restar"
+      ],
+      "parts_count": 2,
+      "statement_source": "En un experimento fotoeléctrico, iluminamos una superficie metálica con una luz verde que tiene una longitud de onda de \\(546,1\\ \\mathrm{nm}\\). Observamos que el potencial de frenado es de \\(0,376\\ \\mathrm{V}\\) (tensión para la cual desaparece la corriente).\nDatos: \\(|e|=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{C}\\); \\(1\\ \\mathrm{eV}\\) \\(=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{J}\\); \\(m_e=\\)\\(9,11\\cdot10^{-31}\\ \\mathrm{kg}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) Determina la función de trabajo (trabajo de extracción) de esta superficie metálica. Calcula el umbral de frecuencia para la extracción de fotoelectrones de este metal.\n\n(b) Si iluminamos la superficie anterior con una luz amarilla de \\(587,5\\ \\mathrm{nm}\\), determina la energía de los fotones incidentes. Calcula el potencial de frenado con esta nueva fuente de luz.",
+      "solution_source": "(a) \\(E_f=\\dfrac{hc}\\lambda=3,64\\cdot10^{-19}\\ \\mathrm{J}\\). \\(W=E_f-|e|V_f=3,04\\cdot10^{-19}\\ \\mathrm{J}\\) y \\(f_0=\\dfrac Wh=4,58\\cdot10^{14}\\ \\mathrm{Hz}\\).\n\n(b) \\(E_f'=3,39\\cdot10^{-19}\\ \\mathrm{J}\\) y \\(V_f'=\\dfrac{E_f'-W}{|e|}=0,216\\ \\mathrm{V}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_009",
+      "number": 19,
+      "version": 1,
+      "title": "Millikan y la constante de Planck",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "c",
+          "label": "Concepción nueva de la luz",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La energía de la luz depende solo de su intensidad."
+            },
+            {
+              "id": "b",
+              "label": "La luz también se comporta como partículas, los fotones, de energía hf."
+            },
+            {
+              "id": "c",
+              "label": "La luz es una onda longitudinal."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "w",
+          "label": "Trabajo de extracción en J",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.911e-19,
+          "unit": "J",
+          "tolerance": 2.91e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "we",
+          "label": "Trabajo de extracción en eV",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.817,
+          "unit": "eV",
+          "tolerance": 0.0182,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "¿Se arrancan electrones?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "No: la longitud de onda es demasiado corta."
+            },
+            {
+              "id": "b",
+              "label": "Sí: la energía del fotón supera el trabajo de extracción."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "e",
+          "label": "Energía cinética",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.825e-19,
+          "unit": "J",
+          "tolerance": 1.83e-21,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda de los electrones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.15e-09,
+          "unit": "m",
+          "tolerance": 1.15e-11,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico",
+        "broglie"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2021, sèrie 5, problema P8",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Explicar el efecto fotoeléctrico y calcular la onda asociada a los electrones.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "aplicar c = λf a los electrones"
+      ],
+      "parts_count": 2,
+      "statement_source": "En 1916 Robert A. Millikan determinó la constante de Planck a partir de unas medidas muy precisas de la energía de los electrones emitidos y de la frecuencia de la luz incidente en unos experimentos sobre el efecto fotoeléctrico. Paradójicamente, a pesar de que Millikan quería refutar la teoría de Albert Einstein, estos experimentos confirmaron plenamente la teoría del efecto fotoeléctrico propuesta por Einstein.\nDatos: \\(m_e=\\)\\(9,11\\cdot10^{-31}\\ \\mathrm{kg}\\); \\(1\\ \\mathrm{eV}\\) \\(=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{J}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) La teoría de Einstein iba en contra de la concepción clásica de que la luz solo es una onda electromagnética. ¿Qué concepción nueva sobre la naturaleza de la luz aportaba la teoría del efecto fotoeléctrico de Einstein? Millikan encontró que para un cierto metal la frecuencia umbral tenía un valor de \\(4,39\\cdot10^{14}\\ \\mathrm{Hz}\\). Calcula el trabajo de extracción (o función de trabajo) de este metal. Da el resultado en julios y electronvoltios.\n\n(b) Si se hace incidir luz de \\(420\\ \\mathrm{nm}\\) de longitud de onda sobre el metal del apartado anterior, ¿se arrancan electrones? Razona la respuesta. Si la respuesta es afirmativa, encuentra la energía cinética y la longitud de onda de los electrones emitidos.",
+      "solution_source": "(a) La luz está formada por cuantos de energía, los fotones, y tiene una naturaleza dual: onda y partícula. \\(W=hf_0=2,91\\cdot10^{-19}\\ \\mathrm{J}=1,82\\ \\mathrm{eV}\\).\n\n(b) \\(E_f=\\dfrac{hc}\\lambda=4,74\\cdot10^{-19}\\ \\mathrm{J}\\), mayor que \\(W\\): se arrancan electrones. \\(E_c=E_f-W=1,83\\cdot10^{-19}\\ \\mathrm{J}\\).\n\\(v=\\sqrt{\\dfrac{2E_c}{m_e}}=6,33\\cdot10^{5}\\ \\mathrm{m/s}\\) y \\(\\lambda=\\dfrac h{m_ev}=1,15\\cdot10^{-9}\\ \\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_010",
+      "number": 20,
+      "version": 1,
+      "title": "Luz roja y luz verde sobre rubidio",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "er",
+          "label": "Energía de un fotón rojo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.652e-19,
+          "unit": "J",
+          "tolerance": 2.65e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ev",
+          "label": "Energía de un fotón verde",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.616e-19,
+          "unit": "J",
+          "tolerance": 3.62e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "mr",
+          "label": "Energía de un mol de fotones rojos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 159700.0,
+          "unit": "J",
+          "tolerance": 1600.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "mv",
+          "label": "Energía de un mol de fotones verdes",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 217800.0,
+          "unit": "J",
+          "tolerance": 2180.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda umbral",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.749e-07,
+          "unit": "m",
+          "tolerance": 5.75e-09,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "Arranca electrones...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "solo la verde."
+            },
+            {
+              "id": "b",
+              "label": "las dos."
+            },
+            {
+              "id": "c",
+              "label": "ninguna."
+            },
+            {
+              "id": "d",
+              "label": "solo la roja."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "k",
+          "label": "Energía cinética del electrón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.564e-20,
+          "unit": "J",
+          "tolerance": 4.69e-22,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "Gráfica de la energía cinética frente a la del fotón",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Cero hasta W y después una recta de pendiente 1"
+            },
+            {
+              "id": "b",
+              "label": "Una recta desde el origen"
+            },
+            {
+              "id": "c",
+              "label": "Una recta horizontal"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2021, sèrie 2, problema P8",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; La gráfica se pregunta con opciones. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la energía de los fotones y decidir si arrancan electrones.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que la luz de mayor longitud de onda tiene más energía"
+      ],
+      "parts_count": 2,
+      "statement_source": "Tenemos dos ondas monocromáticas, una de \\(\\lambda=\\)\\(750\\ \\mathrm{nm}\\), correspondiente al color rojo, y otra de \\(\\lambda=\\)\\(550\\ \\mathrm{nm}\\), correspondiente al color verde.\nDatos: la función de trabajo del rubidio es \\(3,46\\cdot10^{-19}\\ \\mathrm{J}\\); \\(N_A=\\)\\(6,022\\cdot10^{23}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) ¿Cuál de las dos ondas tiene los fotones más energéticos? Calcula la frecuencia y la energía de un fotón y las de un mol de fotones para cada una de las dos radiaciones.\n\n(b) A continuación, queremos reproducir el efecto fotoeléctrico iluminando con luz monocromática una placa de rubidio. Determina la longitud de onda umbral para que se produzca el efecto fotoeléctrico. ¿Las ondas visibles del apartado anterior serán capaces de arrancar un electrón de la superficie del rubidio? Si esto es posible, ¿cuál será la energía cinética adquirida por el electrón?\nPiensa cómo varía la energía cinética máxima de los electrones arrancados en función de la energía de los fotones incidentes.",
+      "solution_source": "(a) Rojo: \\(f=\\dfrac c\\lambda=4,00\\cdot10^{14}\\ \\mathrm{Hz}\\), \\(E=hf=2,65\\cdot10^{-19}\\ \\mathrm{J}\\) y, por mol, \\(1,60\\cdot10^{5}\\ \\mathrm{J}\\).\nVerde: \\(f=5,45\\cdot10^{14}\\ \\mathrm{Hz}\\), \\(E=3,62\\cdot10^{-19}\\ \\mathrm{J}\\) y, por mol, \\(2,18\\cdot10^{5}\\ \\mathrm{J}\\). Los fotones verdes son más energéticos.\n\n(b) \\(\\lambda_0=\\dfrac{hc}W=5,75\\cdot10^{-7}\\ \\mathrm{m}\\). La luz roja no arranca electrones; la verde, sí: \\(E_c=E-W=1,56\\cdot10^{-20}\\ \\mathrm{J}\\).\nSi \\(E\\) es menor que \\(W\\) no hay emisión. A partir de \\(W\\), \\(E_c=E-W\\), una recta de pendiente 1.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_011",
+      "number": 21,
+      "version": 1,
+      "title": "Un haz diez veces más intenso",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía cinética de los electrones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.056e-19,
+          "unit": "J",
+          "tolerance": 2.06e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n",
+          "label": "Número de electrones emitidos",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Será cien veces mayor."
+            },
+            {
+              "id": "b",
+              "label": "Será diez veces mayor."
+            },
+            {
+              "id": "c",
+              "label": "Será el mismo."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "k",
+          "label": "Energía cinética de los electrones",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Será diez veces mayor."
+            },
+            {
+              "id": "b",
+              "label": "Será la misma."
+            },
+            {
+              "id": "c",
+              "label": "Será diez veces menor."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2020, sèrie 4, problema P8",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Distinguir el efecto de la intensidad y el de la frecuencia.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que más intensidad da más energía a cada electrón"
+      ],
+      "parts_count": 2,
+      "statement_source": "Tenemos una fotocélula en la cual el cátodo está hecho de un material alcalino que solo puede emitir electrones por efecto fotoeléctrico si los fotones tienen una energía superior a \\(1,20\\ \\mathrm{eV}\\). Enviamos sobre el cátodo un haz de fotones formado por \\(10^7\\) fotones/s de una longitud de onda de luz verde de \\(500\\ \\mathrm{nm}\\).\nDatos: \\(1\\ \\mathrm{eV}\\) \\(=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{J}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) ¿Qué energía cinética tendrán los electrones arrancados del cátodo por esta luz verde?\n\n(b) Si en lugar de \\(10^7\\) fotones/s sobre el cátodo enviamos un haz 10 veces más intenso (\\(10^8\\) fotones/s), ¿qué cambios se producirán en la emisión de los electrones? Justifica la respuesta.",
+      "solution_source": "(a) \\(E_f=\\dfrac{hc}\\lambda=3,98\\cdot10^{-19}\\ \\mathrm{J}\\) y \\(W=1,20\\cdot1,602\\cdot10^{-19}=1,92\\cdot10^{-19}\\ \\mathrm{J}\\). \\(E_c=E_f-W=2,06\\cdot10^{-19}\\ \\mathrm{J}\\) (\\(1,28\\ \\mathrm{eV}\\)).\n\n(b) Cada fotón puede arrancar un electrón: con diez veces más fotones saldrán diez veces más electrones. La energía de cada fotón es la misma y la energía cinética de los electrones no cambia.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_012",
+      "number": 22,
+      "version": 1,
+      "title": "Radiación ultravioleta y potencial de frenado",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía de los fotones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.63e-19,
+          "unit": "J",
+          "tolerance": 6.63e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Trabajo de extracción",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.964e-19,
+          "unit": "J",
+          "tolerance": 4.96e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad máxima",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v=\\sqrt{\\dfrac2m\\left(\\dfrac{h\\lambda}c-W_e\\right)}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v=\\sqrt{\\dfrac2m\\left(W_e-\\dfrac{hc}\\lambda\\right)}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v=\\dfrac2m\\left(\\dfrac{hc}\\lambda-W_e\\right)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(v=\\sqrt{\\dfrac2m\\left(\\dfrac{hc}\\lambda-W_e\\right)}\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2019, sèrie 1, problema P5 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar el balance de energía del efecto fotoeléctrico.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "sumar la energía cinética en lugar de restarla"
+      ],
+      "parts_count": 2,
+      "statement_source": "Cuando se ilumina una superficie metálica con una radiación ultravioleta \\(\\lambda=\\)\\(300\\ \\mathrm{nm}\\), el metal emite electrones con una energía cinética tan grande que, para frenarlos (anular la corriente), hay que aplicar un potencial de frenado de \\(1,04\\ \\mathrm{V}\\).\nDatos: \\(1\\ \\mathrm{eV}\\) \\(=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{J}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) Calcula la energía de los fotones incidentes y el trabajo de extracción (o función de trabajo) de este metal.\n\n(b) A partir del balance de energía del efecto fotoeléctrico, encuentra la expresión de la velocidad máxima de los fotoelectrones emitidos en función de la masa de los electrones (\\(m\\)), la constante de Planck, la velocidad de la luz, la longitud de onda de la luz incidente y el trabajo de extracción (\\(W_e\\)).",
+      "solution_source": "(a) \\(E_f=\\dfrac{hc}\\lambda=6,63\\cdot10^{-19}\\ \\mathrm{J}\\). \\(E_c=|e|V_f=1,67\\cdot10^{-19}\\ \\mathrm{J}\\) y \\(W_e=E_f-E_c=4,96\\cdot10^{-19}\\ \\mathrm{J}\\) (\\(3,10\\ \\mathrm{eV}\\)).\n\n(b) \\(\\dfrac{hc}\\lambda=W_e+\\tfrac12mv^2\\Rightarrow v=\\sqrt{\\dfrac2m\\left(\\dfrac{hc}\\lambda-W_e\\right)}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_013",
+      "number": 23,
+      "version": 1,
+      "title": "La constante de Planck en una gráfica",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "h",
+          "label": "Constante de Planck",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.62e-34,
+          "unit": "J·s",
+          "tolerance": 3.97e-35,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Energía mínima de extracción",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.14,
+          "unit": "eV",
+          "tolerance": 0.248,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t14/assets/t14_pau_p_013.svg",
+          "alt": "Recta que empieza en 1,0 · 10¹⁵ Hz con energía cero y pasa por 1,5 · 10¹⁵ Hz y 2,07 eV."
+        }
+      ],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2016, sèrie 3, problema P5 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener la constante de Planck y la función de trabajo de una gráfica.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "no pasar los eV a julios en la pendiente"
+      ],
+      "parts_count": 2,
+      "statement_source": "En el laboratorio se mide la energía cinética máxima de los electrones emitidos cuando se hace incidir luz de frecuencias diferentes sobre una superficie metálica. Los resultados obtenidos se muestran en la gráfica.\nDato: \\(1\\ \\mathrm{eV}\\) \\(=\\)\\(1,60\\cdot10^{-19}\\ \\mathrm{J}\\).\n\n(a) Determina el valor de la constante de Planck a partir de la gráfica.\n\n(b) Calcula la energía mínima de extracción de los electrones (en eV).",
+      "solution_source": "(a) \\(E_c=hf-W\\): la constante de Planck es la pendiente. La recta pasa por (\\(1,0\\cdot10^{15}\\ \\mathrm{Hz}\\); \\(0\\ \\mathrm{eV}\\)) y por (\\(1,5\\cdot10^{15}\\ \\mathrm{Hz}\\); \\(2,07\\ \\mathrm{eV}\\)).\n\\(h=\\dfrac{2,07\\cdot1,60\\cdot10^{-19}}{0,5\\cdot10^{15}}=\\)\\(6,62\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(b) En la frecuencia umbral, \\(E_c=0\\): \\(W=hf_0=6,62\\cdot10^{-34}\\cdot1,0\\cdot10^{15}=\\)\\(6,62\\cdot10^{-19}\\ \\mathrm{J}\\) \\(=\\)\\(4,14\\ \\mathrm{eV}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_014",
+      "number": 24,
+      "version": 1,
+      "title": "Microscopio óptico y microscopio electrónico",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía de los fotones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.972e-19,
+          "unit": "J",
+          "tolerance": 4.97e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Cantidad de movimiento de los fotones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.658e-27,
+          "unit": "kg·m/s",
+          "tolerance": 1.66e-29,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda de los electrones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.003e-09,
+          "unit": "m",
+          "tolerance": 2e-11,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r",
+          "label": "Resolución electrónico / resolución óptico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 199.7,
+          "unit": "",
+          "tolerance": 2.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "m",
+          "label": "Tiene más poder de resolución...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el microscopio óptico."
+            },
+            {
+              "id": "b",
+              "label": "el microscopio electrónico."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "broglie",
+        "fotones"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2017, sèrie 5, problema P3 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Comparar la longitud de onda de fotones y electrones.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar E = pc para los electrones"
+      ],
+      "parts_count": 2,
+      "statement_source": "Para hacer observaciones, los microscopios ópticos utilizan fotones y los microscopios electrónicos utilizan electrones. El poder de resolución de un microscopio es la capacidad que tiene para diferenciar como puntos separados dos puntos muy próximos y está determinado (en parte) por la longitud de onda de la radiación empleada, de tal manera que cuanto más pequeña es la longitud de onda de la radiación, más grande es la resolución del microscopio.\nDatos: \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) Calcula la energía de los fotones utilizados en un microscopio óptico de luz visible de \\(400\\ \\mathrm{nm}\\) de longitud de onda. ¿Cuál es la cantidad de movimiento de estos fotones?\n\n(b) Utilizamos un microscopio electrónico en que los electrones que nos permiten hacer la observación son acelerados por una diferencia de potencial, de manera que alcanzan una cantidad de movimiento de \\(3,31\\cdot10^{-25}\\ \\mathrm{kg\\,m\\,s^{-1}}\\). Calcula la relación que hay entre el poder de resolución de este microscopio electrónico y el del microscopio óptico del apartado anterior. ¿Cuál de los dos microscopios tiene más poder de resolución?",
+      "solution_source": "(a) \\(E=\\dfrac{hc}\\lambda=4,97\\cdot10^{-19}\\ \\mathrm{J}\\) y \\(p=\\dfrac h\\lambda=1,66\\cdot10^{-27}\\ \\mathrm{kg\\,m/s}\\).\n\n(b) \\(\\lambda_e=\\dfrac hp=2,00\\cdot10^{-9}\\ \\mathrm{m}\\). La resolución es inversamente proporcional a la longitud de onda: \\(\\dfrac{400\\cdot10^{-9}}{2,00\\cdot10^{-9}}=200\\).\nEl microscopio electrónico tiene un poder de resolución 200 veces mayor.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_015",
+      "number": 25,
+      "version": 1,
+      "title": "Célula fotoeléctrica con luz de 4750 Å",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía de los fotones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.187e-19,
+          "unit": "J",
+          "tolerance": 4.19e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Trabajo de extracción",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.149e-19,
+          "unit": "J",
+          "tolerance": 3.15e-21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "k",
+          "label": "Energía cinética máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.038e-19,
+          "unit": "J",
+          "tolerance": 2.08e-21,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Potencial de frenado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.648,
+          "unit": "V",
+          "tolerance": 0.013,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2015, sèrie 2, problema P5 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el potencial de frenado a partir de la frecuencia umbral.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pasar mal los ångströms a metros"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una célula fotoeléctrica es iluminada con luz azul de \\(4750\\ \\mathrm{Å}\\). La frecuencia umbral de la célula es de \\(4,75\\cdot10^{14}\\ \\mathrm{Hz}\\).\nDatos: \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\); \\(|e|=\\)\\(1,602\\cdot10^{-19}\\ \\mathrm{C}\\); \\(1\\ \\mathrm{Å}\\) \\(=\\)\\(1\\cdot10^{-10}\\ \\mathrm{m}\\).\nCalcula:\n\n(a) La energía de los fotones incidentes y el trabajo de extracción característico del metal de la célula.\n\n(b) La energía cinética máxima de los electrones emitidos y su potencial de frenado.",
+      "solution_source": "(a) \\(E_f=\\dfrac{hc}\\lambda=4,19\\cdot10^{-19}\\ \\mathrm{J}\\) y \\(W=hf_0=3,15\\cdot10^{-19}\\ \\mathrm{J}\\).\n\n(b) \\(E_c=E_f-W=1,04\\cdot10^{-19}\\ \\mathrm{J}\\) y \\(V_f=\\dfrac{E_c}{|e|}=0,648\\ \\mathrm{V}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_016",
+      "number": 26,
+      "version": 1,
+      "title": "Ondas de los fotones y de los electrones",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Frecuencia incidente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.6e+17,
+          "unit": "Hz",
+          "tolerance": 1600000000000000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda de los fotones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.875e-09,
+          "unit": "m",
+          "tolerance": 1.87e-11,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Longitud de onda de los electrones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.028e-11,
+          "unit": "m",
+          "tolerance": 6.03e-13,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico",
+        "broglie"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2010, sèrie 1, problema P3 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la longitud de onda de fotones y electrones.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar λ = c/f para los electrones"
+      ],
+      "parts_count": 2,
+      "statement_source": "Hacemos incidir radiación electromagnética de una frecuencia determinada sobre un metal que tiene una frecuencia umbral de \\(6,00\\cdot10^{16}\\ \\mathrm{Hz}\\). Observamos que la energía cinética máxima de los electrones emitidos es \\(6,62\\cdot10^{-17}\\ \\mathrm{J}\\).\nDatos: \\(h=\\)\\(6,62\\cdot10^{-34}\\ \\mathrm{J\\,s}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m/s}\\); \\(m_e=\\)\\(9,11\\cdot10^{-31}\\ \\mathrm{kg}\\). Calcula:\n\n(a) La frecuencia de la radiación electromagnética incidente.\n\n(b) La longitud de onda de los fotones incidentes y la de los electrones emitidos con la máxima energía cinética.",
+      "solution_source": "(a) \\(hf=hf_0+E_c\\Rightarrow f=f_0+\\dfrac{E_c}h=6,00\\cdot10^{16}+1,00\\cdot10^{17}=\\)\\(1,60\\cdot10^{17}\\ \\mathrm{Hz}\\).\n\n(b) Fotones: \\(\\lambda=\\dfrac cf=1,87\\cdot10^{-9}\\ \\mathrm{m}\\).\nElectrones: \\(v=\\sqrt{\\dfrac{2E_c}{m_e}}=1,21\\cdot10^{7}\\ \\mathrm{m/s}\\) y \\(\\lambda=\\dfrac h{m_ev}=6,03\\cdot10^{-11}\\ \\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t14_pau_p_017",
+      "number": 27,
+      "version": 1,
+      "title": "Fotoelectrones de un metal alcalino",
+      "course": "2bach",
+      "topic": "t14",
+      "concept": "Física cuántica",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía de un fotón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.144,
+          "unit": "eV",
+          "tolerance": 0.0414,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Trabajo de extracción",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.144,
+          "unit": "eV",
+          "tolerance": 0.0214,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t14",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "cuantica",
+        "fotoelectrico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2018, sèrie 1, problema P5 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Usar electronvoltios en el balance del efecto fotoeléctrico.",
+      "prerequisites": [
+        "T14: Física cuántica"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "dejar la energía del fotón en julios al restar"
+      ],
+      "parts_count": 2,
+      "statement_source": "Sobre un metal alcalino incide luz de longitud de onda \\(\\lambda=\\)\\(3,00\\cdot10^{2}\\ \\mathrm{nm}\\). Si los fotoelectrones emitidos tienen una energía cinética máxima de \\(2,00\\ \\mathrm{eV}\\), calcula:\n\n(a) La energía (en eV) de un fotón de la luz incidente.\n\n(b) El trabajo de extracción (en eV) correspondiente a este metal.\nDatos: \\(1\\ \\mathrm{eV}\\) \\(=\\)\\(1,60\\cdot10^{-19}\\ \\mathrm{J}\\); \\(h=\\)\\(6,63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\); \\(c=\\)\\(3,00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\).",
+      "solution_source": "(a) \\(E=\\dfrac{hc}\\lambda=6,63\\cdot10^{-19}\\ \\mathrm{J}=4,14\\ \\mathrm{eV}\\).\n\n(b) \\(W=E-E_c=4,14-2,00=2,14\\ \\mathrm{eV}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
