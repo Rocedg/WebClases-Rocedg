@@ -1,5 +1,10 @@
 # Progress Tracker
 
+## 2026-12-25
+
+- T6 impulse block (`t6_i_001`–`t6_i_012`) rewritten after the T6 audit: full statements, step-by-step solutions, 12 different diagrams, `version: 2`. Difficulty scale (Edgar, 2026-12-25): 1 guided, 2 PAU short question, 3 PAU problem, 4 beyond PAU, 5 beyond the lesson. The other 48 T6 exercises are pending his review of this block.
+- Added `scripts/validate_t6_math.py`; add each block to `REWRITTEN_BLOCKS` when it is rewritten.
+
 ## 2026-10-12
 
 - Added T0 unit-vector practice exercises `t0_v_050` through `t0_v_057` in the ordered split bank.
