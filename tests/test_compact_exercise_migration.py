@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BANKS = tuple(ROOT / "content" / "exercises" / "1bach" / topic for topic in ("t0", "t1", "t2"))
 ALLOWED_TYPES = {"numeric", "unit_expression", "single_choice", "vector", "function", "short_text"}
 RETIRED = {"t0_c_007", "t0_c_018"}
+RETIRED_T2 = {"t2_v_009", "t2_h_004", "t2_p_006", "t2_p_012", "t2_i_002"}
 
 
 def load_migration_module():
@@ -30,7 +31,7 @@ def test_all_published_t0_t1_t2_records_use_compact_safe_structured_content():
         counts[path.name] = sum(e.get("status") != "retired" for e in exercises)
         for exercise in exercises:
             if exercise.get("status") == "retired":
-                assert exercise["id"] in RETIRED
+                assert exercise["id"] in RETIRED | RETIRED_T2
                 assert exercise["retired_reason"]
                 continue
             source = exercise["statement_source"] + exercise["solution_source"]
@@ -45,8 +46,8 @@ def test_all_published_t0_t1_t2_records_use_compact_safe_structured_content():
 
 def test_retired_records_keep_order_ids_and_history_titles_but_are_not_published():
     catalogue_ids = {exercise["id"] for exercise in load_exercise_catalogue()["exercises"]}
-    assert not (RETIRED & catalogue_ids)
-    assert RETIRED.issubset(exercise_titles_by_id())
+    assert not ((RETIRED | RETIRED_T2) & catalogue_ids)
+    assert (RETIRED | RETIRED_T2).issubset(exercise_titles_by_id())
     t0_ids = [e["id"] for e in load_topic_bank(BANKS[0])["exercises"]]
     assert t0_ids.index("t0_c_007") == 113
     assert t0_ids.index("t0_c_018") == 124
