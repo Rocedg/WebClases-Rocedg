@@ -150,17 +150,24 @@
                             {% endfor %}
                         </div>
                         {% elif field.type in ['numeric', 'unit_expression', 'vector', 'function', 'short_text'] %}
+                        {% set value_text, chosen_unit = split_value_and_unit(response.raw_value if response else '', field.unit_options or []) %}
                         <div class="input-group">
                             <input
                                 type="text"
                                 class="form-control"
                                 id="response_{{ field.id }}"
                                 name="response_{{ field.id }}"
-                                value="{{ response.raw_value if response else '' }}"
+                                value="{{ value_text }}"
                                 placeholder="{{ response_placeholder(field) }}"
-                                aria-describedby="exercise-format-notes{% if field.unit %} unit_{{ field.id }}{% endif %}"
+                                aria-describedby="exercise-format-notes{% if field.unit and not field.unit_options %} unit_{{ field.id }}{% endif %}"
                             >
-                            {% if field.unit %}<span class="input-group-text" id="unit_{{ field.id }}">{{ field.unit }}</span>{% endif %}
+                            {% if field.unit_options %}
+                            <select class="form-select exercise-unit-select" name="unit_{{ field.id }}" aria-label="Unidad">
+                                {% for unit in field.unit_options %}
+                                <option value="{{ unit }}"{% if unit == (chosen_unit or field.unit) %} selected{% endif %}>{{ unit }}</option>
+                                {% endfor %}
+                            </select>
+                            {% elif field.unit %}<span class="input-group-text" id="unit_{{ field.id }}">{{ field.unit }}</span>{% endif %}
                         </div>
                         {% else %}
                         <textarea

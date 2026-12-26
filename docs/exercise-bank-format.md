@@ -125,15 +125,28 @@ con los apartados del enunciado) y, opcionalmente, `prompt`, `input_help`,
 | `numeric` | `expected_value`, `tolerance` (absoluta), `unit`, opcional `accepted_forms`, `significant_figures`, `rounding` | Correcto si \|respuesta − esperado\| ≤ `tolerance`, o si coincide con una de `accepted_forms` (fracciones exactas, por ejemplo). Acepta coma o punto y notación científica. |
 | `vector` | `expected_components`, `tolerance`, `component_order`, `unit` | El alumno escribe `(x; y)`. Cada componente se compara con la tolerancia. |
 | `single_choice` | `options` (`[{id, label}]`), `correct_option_id` | Coincidencia exacta de la opción. |
-| `function` | `canonical_expression`, `accepted_forms`, `variable`, `domain`, `unit`, `variable_unit` | Equivalencia numérica de la expresión. Se escribe con `*` y `^`; la expresión canónica no lleva `**`, `;` ni `<`. |
+| `function` | `canonical_expression`, `accepted_forms`, `variable`, `domain`, `unit`, `variable_unit` | Expresión equivalente. En los polinomios cada coeficiente puede diferir un 0,6 % (redondeo a tres cifras: 4,91 por 4,905); usar g = 10 sigue estando mal. Se escribe con `*` y `^`; la expresión canónica no lleva `**`, `;` ni `<`. |
 | `unit_expression` | `expected_value` (la unidad), `accepted_forms`, opcional `unit_system: "base_si"` | Compara dimensiones de la unidad escrita. Solo para ejercicios que preguntan la unidad. |
 | `short_text` | `accepted_forms` | Coincidencia tras normalizar. T1 no lo usa. |
 
 Si falta lo necesario para corregir, o la respuesta no se puede interpretar, la
 respuesta queda en `pending_review`.
 
-**Decisión (22/11/2026): el corrector solo comprueba el valor.** `unit` se
-muestra como etiqueta fija junto al campo y el alumno no la escribe.
+**Unidades (decisión de Edgar, 25/12/2026): son una ayuda, no un castigo.** En
+los campos `numeric` y `vector`, la `unit` del ejercicio aparece ya elegida en
+una lista. El alumno puede cambiarla por otra equivalente que le resulte más
+cómoda (kN en vez de N, mm en vez de m) y el corrector convierte el número.
+
+- `unit` es la unidad por defecto: la del SI, o la de los datos si el enunciado
+  usa otra (todo en mm, respuesta en mm).
+- Los grupos de unidades equivalentes están en `services/exercise_units.py`.
+  Una unidad que no esté en ningún grupo se muestra como etiqueta fija.
+- `"fixed_unit": true` deja la unidad fija. Úsalo cuando el ejercicio pide
+  convertir ("en m/s y en km/h"): si no, el alumno podría copiar el dato sin
+  convertirlo. Todo T0 tiene la unidad fija, porque ahí se practican las unidades.
+- Número y unidad se guardan juntos en la respuesta (`"0,5 kN"`). Un número
+  sin unidad se entiende en la del ejercicio.
+
 `significant_figures` y `rounding` son información para quien escribe el
 ejercicio: el corrector no los mira. La tolerancia tiene que ser lo bastante
 amplia para aceptar la respuesta redondeada a las cifras que pide el
@@ -146,11 +159,19 @@ comprueba así:
 
 | Clave | Obligatoria | Valores |
 | --- | --- | --- |
-| `kind` | sí | `original_teacher_bank` (propio), `adapted_from_pau` (adaptado de un examen PAU) u `official_pau` (enunciado oficial PAU). |
+| `kind` | sí | `original_teacher_bank` (propio), `adapted_from_pau` (enunciado casi literal de un examen PAU, con cambios mínimos) u `official_pau` (enunciado oficial PAU, literal). |
 | `reference` | sí, la clave siempre presente | `null` en los propios. En `adapted_from_pau` y `official_pau` es obligatoria: la fuente externa (convocatoria, año, número de ejercicio). |
 | `source` | sí | El documento interno del que sale el ejercicio: la especificación, el prompt o la revisión. Puede ser una ruta del repo o una descripción si el documento ya no existe. |
 | `batch` | no | Lote de trabajo que lo produjo. Lo usa T0 (`exercise_bank_t0_v4_spec`, `t0_unit_vector_extension`...). |
 | `adaptation_note` | no | Qué se ha cambiado respecto a la fuente, o "propio". Lo usan T1-T6. |
+
+**Regla PAU (decisión de Edgar, 25/12/2026):** los ejercicios PAU son casi
+literales. Conservan el estilo de selectividad: la situación, los datos, los
+apartados y lo que se pregunta en cada uno son los del examen. Solo se cambia
+lo imprescindible (traducción al castellano, erratas, formato de los campos de
+respuesta), y se anota en `adaptation_note`. Sustituye a la regla del
+10/12/2026, "adaptados, no copiados". El riesgo de derechos de autor está
+asumido.
 
 Hoy todos los ejercicios de 1.º son `original_teacher_bank`. El piloto de 2.º
 conserva su formato antiguo (`pilot_adapted`) y no pasa por esta regla.
