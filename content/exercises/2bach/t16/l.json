@@ -1,0 +1,426 @@
+{
+  "exercises": [
+    {
+      "id": "t16_l_001",
+      "number": 5,
+      "version": 1,
+      "title": "Una lente convergente paso a paso",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Lentes y espejos",
+      "family": "l",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "s1",
+          "label": "Posición de la imagen",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15.0,
+          "unit": "cm",
+          "tolerance": 0.15,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "A",
+          "label": "Aumento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -0.5,
+          "unit": "",
+          "tolerance": 0.005,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "y",
+          "label": "Altura de la imagen",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -1.0,
+          "unit": "cm",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "La imagen es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "real y derecha"
+            },
+            {
+              "id": "b",
+              "label": "real e invertida"
+            },
+            {
+              "id": "c",
+              "label": "virtual y derecha"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t16/assets/t16_l_001.svg",
+          "alt": "Lente convergente con un objeto a su izquierda, a 30 centímetros, y los focos a 10 centímetros. La imagen no está dibujada."
+        }
+      ],
+      "tags": [
+        "t16",
+        "l",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la ecuación de las lentes con su criterio de signos.",
+      "prerequisites": [
+        "Lección T16"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "Escribir la distancia al objeto con signo positivo",
+        "Olvidar invertir la fracción al final"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un objeto de \\(2{,}00\\,\\mathrm{cm}\\) de altura está a \\(30{,}0\\,\\mathrm{cm}\\) de una lente convergente de distancia focal \\(f'=10{,}0\\,\\mathrm{cm}\\).\n\nCon el criterio de signos de la lección, el objeto está a la izquierda y \\(s=-30{,}0\\,\\mathrm{cm}\\). La ecuación es \\(\\dfrac1{s'}-\\dfrac1s=\\dfrac1{f'}\\).\n\n(a) Despeja: \\(\\dfrac1{s'}=\\dfrac1{10{,}0}-\\dfrac1{30{,}0}\\). Calcula \\(s'\\).\n(b) El aumento es \\(A=\\dfrac{s'}s\\). Calcúlalo con su signo.\n(c) Multiplica por la altura del objeto para hallar la de la imagen, con su signo.\n(d) Un valor de \\(s'\\) positivo indica que la imagen se recoge en una pantalla. Indica cómo es la imagen.",
+      "solution_source": "(a) \\(\\dfrac1{s'}=\\dfrac{3-1}{30{,}0}=\\dfrac1{15{,}0}\\): \\(s'=15{,}0\\,\\mathrm{cm}\\).\n(b) \\(A=\\dfrac{15{,}0}{-30{,}0}=-0{,}500\\).\n(c) \\(y'=-0{,}500\\cdot2{,}00=-1{,}00\\,\\mathrm{cm}\\).\n(d) \\(s'\\) positivo: real. \\(A\\) negativo: invertida, y de la mitad de tamaño.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t16_l_002",
+      "number": 6,
+      "version": 1,
+      "title": "El espejo de un dentista",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Lentes y espejos",
+      "family": "l",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Distancia focal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -3.0,
+          "unit": "cm",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s1",
+          "label": "Posición de la imagen",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.5,
+          "unit": "cm",
+          "tolerance": 0.045,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "A",
+          "label": "Aumento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.5,
+          "unit": "",
+          "tolerance": 0.025,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Lo ve…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "invertido y aumentado"
+            },
+            {
+              "id": "b",
+              "label": "derecho y reducido"
+            },
+            {
+              "id": "c",
+              "label": "derecho y aumentado"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t16",
+        "l",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la imagen de un espejo cóncavo usado como espejo de aumento.",
+      "prerequisites": [
+        "Lección T16"
+      ],
+      "difficulty_reason": "Cuestión PAU: aplicación directa con signos.",
+      "common_mistakes": [
+        "Olvidar el signo negativo del radio",
+        "Confundir la ecuación del espejo con la de la lente"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un dentista usa un espejo cóncavo de \\(6{,}00\\,\\mathrm{cm}\\) de radio y lo coloca a \\(1{,}80\\,\\mathrm{cm}\\) de un diente. Usa \\(\\dfrac1{s'}+\\dfrac1s=\\dfrac1f\\) con las distancias delante del espejo negativas.\n\n(a) Calcula la distancia focal, con su signo.\n(b) Calcula la posición de la imagen.\n(c) Calcula el aumento.\n(d) Indica cómo ve el diente.",
+      "solution_source": "(a) \\(f=\\dfrac R2=-3{,}00\\,\\mathrm{cm}\\).\n(b) \\(\\dfrac1{s'}=\\dfrac1{-3{,}00}-\\dfrac1{-1{,}80}=0{,}222\\,\\mathrm{cm^{-1}}\\) y \\(s'=4{,}50\\,\\mathrm{cm}\\). Es positiva: está detrás del espejo y es virtual.\n(c) \\(A=-\\dfrac{s'}s=-\\dfrac{4{,}50}{-1{,}80}=2{,}50\\).\n(d) Aumento positivo y mayor que 1: derecho y aumentado. Ocurre porque el diente está entre el foco y el espejo.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t16_l_003",
+      "number": 7,
+      "version": 1,
+      "title": "Elegir la lente de un proyector",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Lentes y espejos",
+      "family": "l",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "s",
+          "label": "Posición de la diapositiva",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -8.0,
+          "unit": "cm",
+          "tolerance": 0.08,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Distancia focal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.8431,
+          "unit": "cm",
+          "tolerance": 0.0784,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "P",
+          "label": "Potencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12.75,
+          "unit": "dioptrías",
+          "tolerance": 0.128,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s2",
+          "label": "Nueva posición",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -7.947,
+          "unit": "cm",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Hay que ponerla…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "más lejos de la lente"
+            },
+            {
+              "id": "b",
+              "label": "boca abajo"
+            },
+            {
+              "id": "c",
+              "label": "entre el foco y la lente"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "e"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t16",
+        "l",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Diseñar un sistema de proyección a partir del aumento.",
+      "prerequisites": [
+        "Lección T16"
+      ],
+      "difficulty_reason": "Problema PAU: problema inverso con la ecuación de la lente.",
+      "common_mistakes": [
+        "Tomar el aumento como positivo",
+        "Mezclar metros y centímetros"
+      ],
+      "parts_count": 5,
+      "statement_source": "Un proyector forma en una pantalla, a \\(4{,}00\\,\\mathrm{m}\\) de la lente, una imagen 50 veces mayor que la diapositiva. La imagen es invertida.\n\n(a) Calcula la posición de la diapositiva respecto a la lente, con su signo.\n(b) Calcula la distancia focal.\n(c) Calcula la potencia de la lente.\n(d) La pantalla se aleja hasta \\(6{,}00\\,\\mathrm{m}\\). Calcula la nueva posición de la diapositiva para que la imagen siga enfocada.\n(e) Indica cómo hay que colocar la diapositiva para ver la imagen derecha.",
+      "solution_source": "(a) \\(A=\\dfrac{s'}s=-50\\): \\(s=\\dfrac{400}{-50}=-8{,}00\\,\\mathrm{cm}\\).\n(b) \\(\\dfrac1{f'}=\\dfrac1{400}-\\dfrac1{-8{,}00}=0{,}1275\\,\\mathrm{cm^{-1}}\\) y \\(f'=7{,}84\\,\\mathrm{cm}\\).\n(c) \\(P=\\dfrac1{f'}=\\dfrac1{0{,}07843\\,\\mathrm{m}}=12{,}8\\) dioptrías.\n(d) \\(\\dfrac1s=\\dfrac1{600}-\\dfrac1{7{,}843}\\), y \\(s=-7{,}95\\,\\mathrm{cm}\\). Basta con acercarla menos de un milímetro.\n(e) La imagen real de una lente es siempre invertida: se pone la diapositiva boca abajo.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t16_l_004",
+      "number": 8,
+      "version": 1,
+      "title": "Dos posiciones y una sola lente",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Lentes y espejos",
+      "family": "l",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "x1",
+          "label": "Menor distancia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 30.0,
+          "unit": "cm",
+          "tolerance": 0.3,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "x2",
+          "label": "Mayor distancia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 60.0,
+          "unit": "cm",
+          "tolerance": 0.6,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Producto de los aumentos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1,
+          "unit": "",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "D",
+          "label": "Distancia mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 80.0,
+          "unit": "cm",
+          "tolerance": 0.8,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t16/assets/t16_l_004.svg",
+          "alt": "Una vela y una pantalla separadas 90 centímetros, con una lente en medio a una distancia x de la vela."
+        }
+      ],
+      "tags": [
+        "t16",
+        "l",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Plantear una ecuación de segundo grado para una lente.",
+      "prerequisites": [
+        "Lección T16"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: el discriminante da una condición física.",
+      "common_mistakes": [
+        "Tomar la distancia vela-pantalla como distancia a la imagen",
+        "Descartar una de las dos soluciones"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una vela y una pantalla están fijas a \\(90{,}0\\,\\mathrm{cm}\\) una de otra. Entre las dos se mueve una lente convergente de \\(f'=20{,}0\\,\\mathrm{cm}\\). Hay dos posiciones en las que la imagen sale enfocada.\n\n(a) Llama \\(x\\) a la distancia de la vela a la lente. Calcula el menor valor posible de \\(x\\).\n(b) Calcula el mayor.\n(c) Calcula el producto de los dos aumentos.\n(d) Calcula la distancia mínima entre vela y pantalla para que esa lente pueda enfocar.",
+      "solution_source": "\\(s=-x\\) y \\(s'=90{,}0-x\\): \\(\\dfrac1{90{,}0-x}+\\dfrac1x=\\dfrac1{20{,}0}\\). Al quitar denominadores, \\(x^2-90{,}0x+1800=0\\).\n(a) \\(x=30{,}0\\,\\mathrm{cm}\\).\n(b) \\(x=60{,}0\\,\\mathrm{cm}\\). Las dos posiciones son simétricas: se intercambian objeto e imagen.\n(c) \\(A_1=\\dfrac{60{,}0}{-30{,}0}=-2\\) y \\(A_2=\\dfrac{30{,}0}{-60{,}0}=-0{,}5\\). El producto es 1.\n(d) Con una distancia \\(D\\), \\(x^2-Dx+f'D=0\\). Hay solución si \\(D^2\\ge4f'D\\), es decir, \\(D\\ge4f'=80{,}0\\,\\mathrm{cm}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}
