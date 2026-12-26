@@ -246,3 +246,13 @@ def test_t0_calculus_function_fields_accept_equivalent_forms():
             assert _functions_equivalent(form, field["canonical_expression"]), (field["id"], form)
     assert _functions_equivalent("8*t^3 - 3", "-3+8*t^3")
     assert not _functions_equivalent("8*t^2-3", "-3+8*t^3")
+
+
+def test_published_exercises_have_clean_statements_and_unique_field_ids():
+    for exercise in load_topic_bank(BANK_PATH)["exercises"]:
+        if exercise["status"] == "retired":
+            continue
+        assert "Completa:" not in exercise["statement_source"], exercise["id"]
+        assert "`" not in exercise["statement_source"], exercise["id"]
+        field_ids = [field["id"] for field in exercise["response_fields"]]
+        assert len(field_ids) == len(set(field_ids)), exercise["id"]

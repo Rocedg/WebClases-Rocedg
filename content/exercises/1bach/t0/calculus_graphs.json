@@ -228,30 +228,79 @@
       "topic": "t0",
       "concept": "Tema 0",
       "family": "calculus_graphs",
-      "subtype": "short_text_multi",
+      "subtype": "units_plus_functions",
       "difficulty": 4,
       "estimated_minutes": 11,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "v",
-          "label": "Vector velocidad",
+          "id": "unit_a",
+          "label": "Unidad de \\(a\\)",
           "required": true,
-          "type": "numeric",
-          "expected_value": 3.0,
-          "tolerance": 0.01,
-          "tolerance_note": "Tolerancia añadida por contrato técnico al no estar explicitada en la línea abreviada del spec.",
+          "type": "unit_expression",
+          "expected_value": "m s^-3",
+          "accepted_forms": [],
+          "part": "a"
+        },
+        {
+          "id": "unit_b",
+          "label": "Unidad de \\(b\\)",
+          "required": true,
+          "type": "unit_expression",
+          "expected_value": "m s^-1",
+          "accepted_forms": [],
+          "part": "a"
+        },
+        {
+          "id": "unit_c",
+          "label": "Unidad de \\(c\\)",
+          "required": true,
+          "type": "unit_expression",
+          "expected_value": "m",
+          "accepted_forms": [],
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad \\(v(t)\\)",
+          "required": true,
+          "type": "function",
+          "response_kind": "function",
+          "variable": "t",
+          "canonical_expression": "3*a*t^2-b",
+          "accepted_forms": [],
+          "prompt": "Escribe la expresión usando * para multiplicar y ^ para las potencias.",
           "part": "b"
         },
         {
-          "id": "a_x",
-          "label": "A x",
+          "id": "acc",
+          "label": "Aceleración \\(a_x(t)\\)",
           "required": true,
-          "type": "numeric",
-          "expected_value": 6.0,
-          "tolerance": 0.01,
-          "tolerance_note": "Tolerancia añadida por contrato técnico al no estar explicitada en la línea abreviada del spec.",
+          "type": "function",
+          "response_kind": "function",
+          "variable": "t",
+          "canonical_expression": "6*a*t",
+          "accepted_forms": [],
+          "prompt": "Escribe la expresión usando * para multiplicar y ^ para las potencias.",
+          "part": "b"
+        },
+        {
+          "id": "unit_v_term",
+          "label": "Unidad de \\(3at^2\\)",
+          "required": true,
+          "type": "unit_expression",
+          "expected_value": "m s^-1",
+          "accepted_forms": [],
+          "part": "c"
+        },
+        {
+          "id": "unit_a_term",
+          "label": "Unidad de \\(6at\\)",
+          "required": true,
+          "type": "unit_expression",
+          "expected_value": "m s^-2",
+          "accepted_forms": [],
           "part": "c"
         }
       ],
@@ -259,7 +308,7 @@
       "tags": [
         "t0",
         "calculus_graphs",
-        "version_4"
+        "version_5"
       ],
       "origin": {
         "kind": "original_teacher_bank",
@@ -268,15 +317,15 @@
         "source": "content/exercises/1bach/t0/exercise-bank-t0-v4-spec.md"
       },
       "status": "active",
-      "version": 4,
+      "version": 5,
       "learning_objective": "Funciones, gráficas, derivadas e integrales",
       "common_mistakes": [
         "confundir el parámetro a con aceleración",
         "dar las mismas unidades a los tres coeficientes",
         "comprobar solo la fórmula original"
       ],
-      "statement_source": "\\(x(t)=at^3-bt+c\\) representa una posición en m y t se mide en s. \n(b) Obtén velocidad y aceleración.\n(c) Completa: A x.",
-      "solution_source": "`\\([a]=m s\\)^-3`, `\\([b]=m s\\)^-1`, `\\([c]=m`\\); \\(v=3at^2-b\\) en m·s⁻¹; \\(a_x=6at\\) en m·s⁻²; comprobación escrita.",
+      "statement_source": "La posición de un móvil es \\(x(t)=at^3-bt+c\\), con \\(x\\) en metros y \\(t\\) en segundos. Las letras \\(a\\), \\(b\\) y \\(c\\) son constantes: aquí \\(a\\) no es la aceleración.\n\n(a) Deduce la unidad de \\(a\\), de \\(b\\) y de \\(c\\).\n(b) Deriva para obtener la velocidad \\(v(t)\\) y la aceleración \\(a_x(t)\\), en función de \\(a\\), \\(b\\) y \\(t\\).\n(c) Comprueba las unidades: ¿en qué unidad queda el término \\(3at^2\\) de la velocidad? ¿Y el término \\(6at\\) de la aceleración?",
+      "solution_source": "(a) Los tres términos se suman para dar una posición, así que los tres están en metros. De \\([a]\\,\\mathrm{s^3}=\\mathrm{m}\\) sale \\([a]=\\mathrm{m/s^3}\\); de \\([b]\\,\\mathrm{s}=\\mathrm{m}\\) sale \\([b]=\\mathrm{m/s}\\); y \\([c]=\\mathrm{m}\\).\n(b) \\(v(t)=\\dfrac{dx}{dt}=3at^2-b\\) y \\(a_x(t)=\\dfrac{dv}{dt}=6at\\).\n(c) \\([3at^2]=\\mathrm{\\dfrac{m}{s^3}\\cdot s^2=m/s}\\), igual que \\(b\\). \\([6at]=\\mathrm{\\dfrac{m}{s^3}\\cdot s=m/s^2}\\). Son las unidades de una velocidad y de una aceleración.",
       "solution_reference": "exercise-bank-t0-v4-spec.md"
     },
     {
@@ -748,42 +797,63 @@
       "response_fields": [
         {
           "id": "sign",
-          "label": "Sign",
+          "label": "Signo de \\(I\\)",
           "required": true,
           "type": "single_choice",
           "options": [
             {
-              "id": "negative",
-              "label": "negative"
-            },
-            {
               "id": "positive",
-              "label": "positive"
+              "label": "Positivo"
             },
             {
               "id": "zero",
-              "label": "zero"
+              "label": "Cero"
+            },
+            {
+              "id": "negative",
+              "label": "Negativo"
             }
           ],
           "correct_option_id": "negative",
           "part": "a"
         },
         {
+          "id": "reason",
+          "label": "Motivo",
+          "required": true,
+          "type": "single_choice",
+          "options": [
+            {
+              "id": "area",
+              "label": "Un área siempre es positiva"
+            },
+            {
+              "id": "below",
+              "label": "La gráfica está por debajo del eje \\(x\\) en todo el intervalo"
+            },
+            {
+              "id": "compensate",
+              "label": "La parte por encima del eje compensa la de debajo"
+            }
+          ],
+          "correct_option_id": "below",
+          "part": "a"
+        },
+        {
           "id": "I",
-          "label": "I",
+          "label": "Valor de \\(I\\)",
           "required": true,
           "type": "numeric",
           "expected_value": -4.0,
           "tolerance": 0.01,
-          "tolerance_note": "Tolerancia añadida por contrato técnico al no estar explicitada en la línea abreviada del spec.",
-          "part": "a"
+          "part": "b"
         }
       ],
       "assets": [],
       "tags": [
         "t0",
         "calculus_graphs",
-        "version_4"
+        "version_5"
       ],
       "origin": {
         "kind": "original_teacher_bank",
@@ -792,15 +862,15 @@
         "source": "content/exercises/1bach/t0/exercise-bank-t0-v4-spec.md"
       },
       "status": "active",
-      "version": 4,
+      "version": 5,
       "learning_objective": "Funciones, gráficas, derivadas e integrales",
       "common_mistakes": [
         "predecir positivo porque el área geométrica es positiva",
         "cambiar límites",
         "omitir el signo exterior"
       ],
-      "statement_source": "Después calcula I exactamente.\n\n(a) Completa: Sign, I.",
-      "solution_source": "el integrando es siempre negativo, por lo que I<0.\n\n\\(I=-[x^2/2+x]_0^2=-4\\).",
+      "statement_source": "Se quiere calcular la integral definida\n\n\\[I=\\int_0^2 -(x+1)\\,dx\\]\n\n(a) Antes de calcular nada, piensa cómo es la gráfica de \\(y=-(x+1)\\) entre \\(x=0\\) y \\(x=2\\). Predice el signo de \\(I\\) y elige el motivo.\n(b) Calcula ahora el valor exacto de \\(I\\) y comprueba tu predicción.",
+      "solution_source": "(a) Entre \\(x=0\\) y \\(x=2\\), \\(-(x+1)\\) va de \\(-1\\) a \\(-3\\): siempre es negativo. La gráfica está por debajo del eje \\(x\\), así que \\(I\\) es negativa.\n(b) \\(I=-\\left[\\dfrac{x^2}{2}+x\\right]_0^2=-(2+2)=-4\\). El signo coincide con la predicción.",
       "solution_reference": "exercise-bank-t0-v4-spec.md"
     },
     {
@@ -905,7 +975,7 @@
       "topic": "t0",
       "concept": "Tema 0",
       "family": "calculus_graphs",
-      "subtype": "short_text_multi",
+      "subtype": "choice_numeric_multi",
       "difficulty": 3,
       "estimated_minutes": 9,
       "response_mode": "structured",
@@ -913,43 +983,77 @@
       "response_fields": [
         {
           "id": "slope",
-          "label": "Slope",
+          "label": "Valor de la pendiente \\(m\\)",
           "required": true,
           "type": "numeric",
           "expected_value": 2.0,
           "tolerance": 0.01,
-          "tolerance_note": "Tolerancia añadida por contrato técnico al no estar explicitada en la línea abreviada del spec.",
-          "unit": "mA V^-1",
+          "part": "a"
+        },
+        {
+          "id": "unit_slope",
+          "label": "Unidad de la pendiente \\(m\\)",
+          "required": true,
+          "type": "single_choice",
+          "options": [
+            {
+              "id": "v_per_ma",
+              "label": "V/mA"
+            },
+            {
+              "id": "ma_per_v",
+              "label": "mA/V"
+            },
+            {
+              "id": "ma_v",
+              "label": "mA·V"
+            },
+            {
+              "id": "none",
+              "label": "No tiene unidad"
+            }
+          ],
+          "correct_option_id": "ma_per_v",
           "part": "a"
         },
         {
           "id": "intercept",
-          "label": "Intercept",
+          "label": "Ordenada en el origen \\(b\\)",
           "required": true,
           "type": "numeric",
           "expected_value": 0.0,
           "tolerance": 0.01,
-          "tolerance_note": "Tolerancia añadida por contrato técnico al no estar explicitada en la línea abreviada del spec.",
           "unit": "mA",
-          "part": "a"
+          "part": "b"
+        },
+        {
+          "id": "line",
+          "label": "Ecuación \\(y(x)\\)",
+          "required": true,
+          "type": "function",
+          "response_kind": "function",
+          "variable": "x",
+          "canonical_expression": "2*x",
+          "accepted_forms": [],
+          "prompt": "Escribe la expresión usando * para multiplicar y ^ para las potencias.",
+          "part": "b"
         },
         {
           "id": "prediction",
-          "label": "Prediction",
+          "label": "Salida para \\(3{,}5\\,\\mathrm{V}\\)",
           "required": true,
           "type": "numeric",
           "expected_value": 7.0,
           "tolerance": 0.01,
-          "tolerance_note": "Tolerancia añadida por contrato técnico al no estar explicitada en la línea abreviada del spec.",
           "unit": "mA",
-          "part": "a"
+          "part": "c"
         }
       ],
       "assets": [],
       "tags": [
         "t0",
         "calculus_graphs",
-        "version_4"
+        "version_5"
       ],
       "origin": {
         "kind": "original_teacher_bank",
@@ -958,15 +1062,15 @@
         "source": "content/exercises/1bach/t0/exercise-bank-t0-v4-spec.md"
       },
       "status": "active",
-      "version": 4,
+      "version": 5,
       "learning_objective": "Funciones, gráficas, derivadas e integrales",
       "common_mistakes": [
         "hallar pendiente 1/2",
         "escribir y=2x sin aclarar unidades",
         "suponer b=0 sin comprobar"
       ],
-      "statement_source": "Una calibración lineal relaciona entrada x (V) y salida y (mA) y pasa por (1,0 V; 2,0 mA) y (5,0 V; 10,0 mA). Obtén la ecuación, las unidades de pendiente e intercepto y predice y para 3,5 V.\n\n(a) Completa: Slope, Intercept, Prediction.",
-      "solution_source": "pendiente \\((10-2)/(5-1)=2\\) mA/V y \\(b=0\\); para 3,5 V, \\(y=7,0\\) mA.",
+      "statement_source": "Un sensor da una corriente \\(y\\) (en mA) que depende linealmente de la tensión de entrada \\(x\\) (en V): \\(y=mx+b\\). Al calibrarlo se miden dos puntos: \\(1{,}0\\,\\mathrm{V}\\) da \\(2{,}0\\,\\mathrm{mA}\\), y \\(5{,}0\\,\\mathrm{V}\\) da \\(10{,}0\\,\\mathrm{mA}\\).\n\n(a) Calcula la pendiente \\(m\\) y elige su unidad.\n(b) Calcula la ordenada en el origen \\(b\\) y escribe la ecuación \\(y(x)\\), con \\(x\\) en V e \\(y\\) en mA.\n(c) Predice la salida para una entrada de \\(3{,}5\\,\\mathrm{V}\\).",
+      "solution_source": "(a) \\(m=\\dfrac{\\Delta y}{\\Delta x}=\\dfrac{10{,}0-2{,}0}{5{,}0-1{,}0}=2{,}0\\,\\mathrm{mA/V}\\). La unidad es la de \\(y\\) dividida entre la de \\(x\\).\n(b) Con el primer punto: \\(2{,}0=2{,}0\\cdot1{,}0+b\\Rightarrow b=0\\,\\mathrm{mA}\\). La ecuación es \\(y=2x\\), con \\(x\\) en V e \\(y\\) en mA.\n(c) \\(y=2{,}0\\cdot3{,}5=7{,}0\\,\\mathrm{mA}\\).",
       "solution_reference": "exercise-bank-t0-v4-spec.md"
     },
     {
@@ -1060,43 +1164,102 @@
       "topic": "t0",
       "concept": "Tema 0",
       "family": "calculus_graphs",
-      "subtype": "written_upload_plus_text",
+      "subtype": "function_plus_numeric",
       "difficulty": 4,
       "estimated_minutes": 13,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "f",
-          "label": "F",
+          "id": "f_middle",
+          "label": "Expresión de \\(f(x)\\) entre 2 y 4",
+          "required": true,
+          "type": "function",
+          "response_kind": "function",
+          "variable": "x",
+          "canonical_expression": "2*x-3",
+          "accepted_forms": [],
+          "prompt": "Escribe la expresión usando * para multiplicar y ^ para las potencias.",
+          "part": "a"
+        },
+        {
+          "id": "at_2",
+          "label": "Valor de esa expresión en \\(x=2\\)",
           "required": true,
           "type": "numeric",
           "expected_value": 1.0,
           "tolerance": 0.01,
-          "tolerance_note": "Tolerancia añadida por contrato técnico al no estar explicitada en la línea abreviada del spec.",
           "part": "b"
         },
         {
-          "id": "f",
-          "label": "F",
+          "id": "at_4",
+          "label": "Valor de esa expresión en \\(x=4\\)",
+          "required": true,
+          "type": "numeric",
+          "expected_value": 5.0,
+          "tolerance": 0.01,
+          "part": "b"
+        },
+        {
+          "id": "continuous",
+          "label": "¿Es continua \\(f\\) en \\(x=2\\) y en \\(x=4\\)?",
+          "required": true,
+          "type": "single_choice",
+          "options": [
+            {
+              "id": "no",
+              "label": "No, da un salto"
+            },
+            {
+              "id": "only_2",
+              "label": "Solo en \\(x=2\\)"
+            },
+            {
+              "id": "yes",
+              "label": "Sí, en los dos puntos"
+            }
+          ],
+          "correct_option_id": "yes",
+          "part": "b"
+        },
+        {
+          "id": "slope_1",
+          "label": "Pendiente entre 0 y 2",
+          "required": true,
+          "type": "numeric",
+          "expected_value": 0.0,
+          "tolerance": 0.01,
+          "part": "c"
+        },
+        {
+          "id": "slope_2",
+          "label": "Pendiente entre 2 y 4",
           "required": true,
           "type": "numeric",
           "expected_value": 2.0,
           "tolerance": 0.01,
-          "tolerance_note": "Tolerancia añadida por contrato técnico al no estar explicitada en la línea abreviada del spec.",
+          "part": "c"
+        },
+        {
+          "id": "slope_3",
+          "label": "Pendiente entre 4 y 6",
+          "required": true,
+          "type": "numeric",
+          "expected_value": 0.0,
+          "tolerance": 0.01,
           "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t0/assets/c016_piecewise.svg",
-          "alt": "Diagrama obligatorio para t0_c_016."
+          "alt": "Gráfica de f(x): horizontal en 1 entre x = 0 y x = 2, recta creciente hasta 5 en x = 4 y horizontal en 5 hasta x = 6."
         }
       ],
       "tags": [
         "t0",
         "calculus_graphs",
-        "version_4"
+        "version_5"
       ],
       "origin": {
         "kind": "original_teacher_bank",
@@ -1105,15 +1268,15 @@
         "source": "content/exercises/1bach/t0/exercise-bank-t0-v4-spec.md"
       },
       "status": "active",
-      "version": 4,
+      "version": 5,
       "learning_objective": "Funciones, gráficas, derivadas e integrales",
       "common_mistakes": [
         "usar pendiente 4/2 en lugar de (5−1)/(4−2) aunque aquí coincidan sin justificar",
         "generar saltos por intervalos mal definidos",
         "omitir puntos extremos"
       ],
-      "statement_source": "Construye y dibuja \\(f(x)\\): vale 1 de \\(x=0\\) a 2; crece linealmente hasta valer 5 en \\(x=4\\); permanece en 5 hasta \\(x=6\\). \n(b) Completa: F.\n(c) Da la pendiente de cada tramo.",
-      "solution_source": "\\(f=1\\) en [0,2]; \\(f=2x-3\\) en (2,4]; \\(f=5\\) en (4,6]; pendientes 0,2,0; continua en uniones.\n\nDibujo `pending_review`.",
+      "statement_source": "La gráfica muestra una función \\(f(x)\\) definida por tramos: vale 1 entre \\(x=0\\) y \\(x=2\\), crece en línea recta hasta valer 5 en \\(x=4\\) y se mantiene en 5 hasta \\(x=6\\).\n\n(a) Escribe la expresión de \\(f(x)\\) en el tramo que crece, entre \\(x=2\\) y \\(x=4\\).\n(b) Calcula cuánto vale esa expresión en \\(x=2\\) y en \\(x=4\\), y decide si la función es continua en esos dos puntos.\n(c) Da la pendiente de cada uno de los tres tramos.",
+      "solution_source": "(a) La recta pasa por \\((2,\\ 1)\\) y \\((4,\\ 5)\\). Su pendiente es \\(m=\\dfrac{5-1}{4-2}=2\\). Con el primer punto: \\(1=2\\cdot2+b\\Rightarrow b=-3\\). Entre 2 y 4, \\(f(x)=2x-3\\).\n(b) \\(2\\cdot2-3=1\\), que es el valor del primer tramo, y \\(2\\cdot4-3=5\\), que es el del tercero. Los tramos se unen sin saltos: la función es continua en los dos puntos.\n(c) Los tramos horizontales tienen pendiente 0 y el del medio tiene pendiente 2.",
       "solution_reference": "exercise-bank-t0-v4-spec.md"
     },
     {
@@ -1225,34 +1388,142 @@
       "topic": "t0",
       "concept": "Tema 0",
       "family": "calculus_graphs",
-      "subtype": "numeric_multi_plus_text",
+      "subtype": "choice_numeric_multi",
       "difficulty": 4,
       "estimated_minutes": 12,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "no_derivable_en_x",
-          "label": "Punto no derivable (x)",
+          "id": "trend_ab",
+          "label": "Tramo AB",
+          "required": true,
+          "type": "single_choice",
+          "options": [
+            {
+              "id": "grows",
+              "label": "Crece"
+            },
+            {
+              "id": "constant",
+              "label": "Es constante"
+            },
+            {
+              "id": "falls",
+              "label": "Decrece"
+            }
+          ],
+          "correct_option_id": "grows",
+          "part": "a"
+        },
+        {
+          "id": "trend_bc",
+          "label": "Tramo BC",
+          "required": true,
+          "type": "single_choice",
+          "options": [
+            {
+              "id": "grows",
+              "label": "Crece"
+            },
+            {
+              "id": "constant",
+              "label": "Es constante"
+            },
+            {
+              "id": "falls",
+              "label": "Decrece"
+            }
+          ],
+          "correct_option_id": "constant",
+          "part": "a"
+        },
+        {
+          "id": "trend_cd",
+          "label": "Tramo CD",
+          "required": true,
+          "type": "single_choice",
+          "options": [
+            {
+              "id": "grows",
+              "label": "Crece"
+            },
+            {
+              "id": "constant",
+              "label": "Es constante"
+            },
+            {
+              "id": "falls",
+              "label": "Decrece"
+            }
+          ],
+          "correct_option_id": "falls",
+          "part": "a"
+        },
+        {
+          "id": "slope_ab",
+          "label": "Pendiente de AB",
           "required": true,
           "type": "numeric",
           "expected_value": 2.0,
           "tolerance": 0.01,
-          "tolerance_note": "Tolerancia añadida por contrato técnico al no estar explicitada en la línea abreviada del spec.",
-          "unit": "s",
+          "part": "b"
+        },
+        {
+          "id": "slope_bc",
+          "label": "Pendiente de BC",
+          "required": true,
+          "type": "numeric",
+          "expected_value": 0.0,
+          "tolerance": 0.01,
+          "part": "b"
+        },
+        {
+          "id": "slope_cd",
+          "label": "Pendiente de CD",
+          "required": true,
+          "type": "numeric",
+          "expected_value": -1.5,
+          "tolerance": 0.01,
+          "part": "b"
+        },
+        {
+          "id": "corners",
+          "label": "Puntos sin derivada",
+          "required": true,
+          "type": "single_choice",
+          "options": [
+            {
+              "id": "only_2",
+              "label": "Solo \\(x=2\\)"
+            },
+            {
+              "id": "only_4",
+              "label": "Solo \\(x=4\\)"
+            },
+            {
+              "id": "both",
+              "label": "\\(x=2\\) y \\(x=4\\)"
+            },
+            {
+              "id": "none",
+              "label": "Ninguno"
+            }
+          ],
+          "correct_option_id": "both",
           "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t0/assets/c019_growth.svg",
-          "alt": "Diagrama obligatorio para t0_c_019."
+          "alt": "Gráfica formada por tres segmentos que unen A(0, 0), B(2, 4), C(4, 4) y D(6, 1)."
         }
       ],
       "tags": [
         "t0",
         "calculus_graphs",
-        "version_4"
+        "version_5"
       ],
       "origin": {
         "kind": "original_teacher_bank",
@@ -1261,15 +1532,15 @@
         "source": "content/exercises/1bach/t0/exercise-bank-t0-v4-spec.md"
       },
       "status": "active",
-      "version": 4,
+      "version": 5,
       "learning_objective": "Funciones, gráficas, derivadas e integrales",
       "common_mistakes": [
         "incluir las esquinas en intervalos de derivada constante",
         "confundir decrecer con valores negativos",
         "decir que pendiente cero implica y=0"
       ],
-      "statement_source": "Una gráfica lineal por tramos une \\((0,0)\\), \\((2,4)\\), \\((4,4)\\) y \\((6,1)\\). \n(c) Completa: Punto no derivable (x).",
-      "solution_source": "Respuestas indicadas por campos: intervalos `\\((0,2)\\)`, `\\((2,4)\\)`, `\\((4,6)\\)`; pendientes `2`, `0`, `-1.5`; no derivable en \\(x=2\\) y \\(x=4\\) por cambio brusco de pendiente.",
+      "statement_source": "La gráfica une con segmentos rectos los puntos A\\((0,\\ 0)\\), B\\((2,\\ 4)\\), C\\((4,\\ 4)\\) y D\\((6,\\ 1)\\).\n\n(a) Indica si la función crece, es constante o decrece en cada tramo.\n(b) Calcula la pendiente de cada tramo.\n(c) Entre \\(x=0\\) y \\(x=6\\), sin contar los extremos, ¿en qué puntos no existe la derivada?",
+      "solution_source": "(a) En AB crece, en BC es constante y en CD decrece. En CD la función sigue siendo positiva: decrecer no significa ser negativa.\n(b) AB: \\(\\dfrac{4-0}{2-0}=2\\). BC: \\(\\dfrac{4-4}{4-2}=0\\). CD: \\(\\dfrac{1-4}{6-4}=-1{,}5\\).\n(c) En \\(x=2\\) la pendiente pasa de golpe de 2 a 0, y en \\(x=4\\) pasa de 0 a \\(-1{,}5\\). En esas esquinas no hay una única tangente, así que no existe la derivada.",
       "solution_reference": "exercise-bank-t0-v4-spec.md"
     },
     {

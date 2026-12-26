@@ -53,6 +53,15 @@ def validate_math() -> list[str]:
     assert_close(errors, "t0_u_008.a", field(exercises, "t0_u_008", "a"), 0.5, 1e-9)
     assert_close(errors, "t0_u_008.b", field(exercises, "t0_u_008", "b"), -0.5, 1e-9)
     assert_close(errors, "t0_c_015.x_intercept", field(exercises, "t0_c_015", "x_intercept"), 11 / 3, 0.003)
+    integral = -((2**2 / 2 + 2) - 0)
+    assert_close(errors, "t0_c_012.I", field(exercises, "t0_c_012", "I"), integral, 1e-9)
+    calibration_slope = (10.0 - 2.0) / (5.0 - 1.0)
+    assert_close(errors, "t0_c_014.slope", field(exercises, "t0_c_014", "slope"), calibration_slope, 1e-9)
+    assert_close(errors, "t0_c_014.intercept", field(exercises, "t0_c_014", "intercept"), 2.0 - calibration_slope * 1.0, 1e-9)
+    assert_close(errors, "t0_c_014.prediction", field(exercises, "t0_c_014", "prediction"), calibration_slope * 3.5, 1e-9)
+    assert_close(errors, "t0_c_016.slope_2", field(exercises, "t0_c_016", "slope_2"), (5 - 1) / (4 - 2), 1e-9)
+    assert_close(errors, "t0_c_019.slope_ab", field(exercises, "t0_c_019", "slope_ab"), (4 - 0) / (2 - 0), 1e-9)
+    assert_close(errors, "t0_c_019.slope_cd", field(exercises, "t0_c_019", "slope_cd"), (1 - 4) / (6 - 4), 1e-9)
 
     zero_time = 4 / (7 / 2) + 4
     positive_area = 0.5 * 2 * 4 + 2 * 4 + 0.5 * (zero_time - 4) * 4
