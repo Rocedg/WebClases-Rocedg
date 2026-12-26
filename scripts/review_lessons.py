@@ -13,7 +13,7 @@ out = Path('tmp/lesson-review') / stage
 out.mkdir(parents=True, exist_ok=True)
 reports = []
 source_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else Path('static/lessons')
-for pdf in sorted(source_dir.glob('T[0-9]-*.pdf')):
+for pdf in sorted(source_dir.glob('T[0-9]*-*.pdf')):
     doc = fitz.open(pdf)
     pages = []
     for number, page in enumerate(doc, 1):

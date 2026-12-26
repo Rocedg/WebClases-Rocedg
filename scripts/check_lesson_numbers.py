@@ -280,6 +280,28 @@ for name,value,shown,tol in [
     ('train speed',sound*(480-420)/(480+420),22.7,.05), ('train speed km/h',sound/15*3.6,81.6,.05),
 ]: check('T9',name,value,shown,tol)
 
+KE,QE,ME,MP,MU0 = 9e9,1.602e-19,9.11e-31,1.67e-27,4e-7*math.pi
+E1,E2 = KE*5e-9/.05**2, KE*1.6e-9/.04**2
+electron_a = QE*4000/ME
+electron_t = .05/2e7
+proton_v = sqrt(2*QE*500/MP)
+neon = lambda u: u*1.66e-27*5e4/(QE*.2)
+for name,value,shown,tol in [
+    ('E1',E1,1.8e4,1e-6), ('E2',E2,9e3,1e-6), ('Ex',.8*E1-E2,5.4e3,1e-6), ('Ey',-.6*E1,-10.8e3,1e-6),
+    ('E total',math.hypot(.8*E1-E2,.6*E1),1.21e4,.005e4), ('force x',-2e-9*(.8*E1-E2),-1.08e-5,1e-12), ('force y',2e-9*.6*E1,2.16e-5,1e-12),
+    ('zero field same sign',4/.2**2-1/.1**2,0,1e-9), ('zero field opposite sign',4/.6**2-1/.3**2,0,1e-9),
+    ('potential',KE*(5e-9/.05-1.6e-9/.04),540,1e-9), ('work of the field',-2e-6*540,-1.08e-3,1e-12),
+    ('electron acceleration',electron_a,7.03e14,.005e14), ('electron time',electron_t,2.5e-9,1e-15),
+    ('electron deflection',.5*electron_a*electron_t**2,2.2e-3,.005e-3), ('electron vy',electron_a*electron_t,1.76e6,.005e6),
+    ('electron tan',electron_a*electron_t/2e7,.0879,.00005), ('electron angle',math.degrees(math.atan(electron_a*electron_t/2e7)),5.02,.005),
+    ('drop charge',4.9e-15*G/1e5,4.81e-19,.005e-19), ('drop electrons',4.9e-15*G/1e5/QE,3,.005),
+    ('alpha energy',5e6*QE,8.01e-13,.005e-13), ('alpha distance',KE*158*QE/5e6,4.56e-14,.005e-14),
+    ('proton speed',proton_v,3.1e5,.005e5), ('proton radius',MP*proton_v/(QE*.1),3.23e-2,.005e-2), ('proton period',2*math.pi*MP/(QE*.1),6.55e-7,.005e-7),
+    ('neon 20',neon(20),.0518,.00005), ('neon 22',neon(22),.0570,.00005), ('neon separation',2*(neon(22)-neon(20)),.0104,.00005),
+    ('midpoint B',MU0/(2*math.pi)*2/.04,1e-5,1e-12), ('zero B',5/5-3/3,0,1e-12), ('force per metre',MU0*15/(2*math.pi*.08),3.75e-5,1e-12),
+    ('floating wire',.0981/.05,1.96,.005), ('solenoid',MU0*500/.25*2,5.03e-3,.005e-3),
+]: check('T10',name,value,shown,tol)
+
 OUTPUT.write_text(json.dumps(checks,indent=2),encoding='utf8')
 failed=[c for c in checks if not c['passed']]
 print(f'{len(checks)} numerical checks; {len(failed)} failures')

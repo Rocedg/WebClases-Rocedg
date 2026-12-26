@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{webclases-lesson}
+\usetikzlibrary{decorations.markings}
+\renewcommand{\LessonCourse}{2.\textordmasculine}
+\lessonSetup{T10}{v0.1}{T10 - Campo electrico y magnetico}
+\begin{document}
+\shorthandoff{<>}
+\color{Ink}
+\coverHeader{T10 --- Campo el\'ectrico y magn\'etico}{Una carga quieta crea campo el\'ectrico. Una carga en movimiento crea, adem\'as, campo magn\'etico.}
+La primera mitad repite el camino de T7: fuerza, campo, energ\'ia y potencial, ahora con cargas. La segunda mitad
+es nueva: el campo magn\'etico empuja \textbf{de lado} y solo a lo que se mueve.
+\begin{lessonindex}
+\indexentry{sec:b1}{1. Ley de Coulomb y campo el\'ectrico}
+\indexentry{sec:b2}{2. Energ\'ia y potencial el\'ectrico}
+\indexentry{sec:b3}{3. Cargas entre placas}
+\indexentry{sec:b4}{4. La fuerza magn\'etica}
+\indexentry{sec:b5}{5. Corrientes: fuerzas y campos}
+\end{lessonindex}
+\precisionnote
+\textcolor{Muted}{Datos de toda la lecci\'on: $K=9{,}00\times10^9\units{N\,m^2/C^2}$; $e=1{,}602\times10^{-19}\units{C}$;
+$m_e=9{,}11\times10^{-31}\kg$; $m_p=1{,}67\times10^{-27}\kg$; $\mu_0=4\pi\times10^{-7}\units{T\,m/A}$; $g=9{,}81\mpss$.}
+
+\block{1}{Ley de Coulomb y campo el\'ectrico}{sec:b1}
+La carga se mide en culombios (C), se conserva y siempre es un m\'ultiplo de $e$. Cargas del mismo signo se repelen;
+de signo distinto se atraen.
+\begin{formulabox}
+\textbf{Ley de Coulomb.}\quad
+$\displaystyle \vec F=K\,\frac{q\,q'}{r^2}\,\vec u_r$\qquad
+$\vec u_r$: vector unitario que va de $q$ hacia $q'$.
+\end{formulabox}
+Es la ley de Newton de la gravitaci\'on con cargas en lugar de masas. Hay una diferencia: aqu\'i \textbf{no se escribe un signo menos}, porque los
+signos de las cargas ya dan el sentido. Si $qq'>0$, $\vec F$ sigue a $\vec u_r$ y repele. Si $qq'<0$, atrae.
+
+\begin{demobox}{de la fuerza al campo}
+\step{Idea} Igual que en T7: queremos algo que dependa solo de la carga $q$ que crea el campo. Dividimos la
+fuerza entre la carga $q'$ que la sufre:
+\[
+\vec E=\frac{\vec F}{q'}=\frac1{q'}\,K\,\frac{q\,q'}{r^2}\,\vec u_r
+\quad\Longrightarrow\quad
+\boxed{\,\vec E=K\,\frac{q}{r^2}\,\vec u_r\,}\qquad\text{en N/C}
+\]
+\step{Uso} Conocido $\vec E$ en un punto, la fuerza sobre cualquier carga situada all\'i es $\vec F=q'\vec E$. Si $q'$ es negativa, la
+fuerza va \textbf{contra} el campo.
+\end{demobox}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \a in {0,45,...,315} {
+\draw[vectorred] (\a:.28)--(\a:1.25);
+\begin{scope}[xshift=4.3cm] \draw[vector] (\a:1.25)--(\a:.28); \end{scope}}
+\fill[RedLine] (0,0) circle (.24) node[text=white] {$+$};
+\fill[BrandBlue] (4.3,0) circle (.24) node[text=white] {$-$};
+\begin{scope}[xshift=8.2cm,decoration={markings,mark=at position .55 with {\arrow{Latex}}}]
+\draw[Muted,thick,postaction={decorate}] (0,0)--(3.4,0);
+\foreach \o in {35,70} {\draw[Muted,thick,postaction={decorate}] (0,0) to[out=\o,in=180-\o] (3.4,0);
+\draw[Muted,thick,postaction={decorate}] (0,0) to[out=-\o,in=180+\o] (3.4,0);}
+\fill[RedLine] (0,0) circle (.24) node[text=white] {$+$};
+\fill[BrandBlue] (3.4,0) circle (.24) node[text=white] {$-$};
+\end{scope}
+\node at (0,-1.65) {sale de la positiva}; \node at (4.3,-1.65) {entra en la negativa};
+\node at (9.9,-1.65) {de la positiva a la negativa};
+\end{tikzpicture}
+\end{center}
+Las l\'ineas de campo dan la direcci\'on de $\vec E$. Est\'an m\'as juntas donde el campo es m\'as intenso y nunca se cortan.
+
+\Needspace{14\baselineskip}
+\begin{examplebox}{sumar campos con vectores}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Hay una carga $q_1=5{,}00\units{nC}$ en $(0;\,3)\units{cm}$ y otra $q_2=-1{,}60\units{nC}$ en el origen. Halla el campo en
+$P\,(4;\,0)\units{cm}$ y la fuerza sobre una carga de $-2{,}00\units{nC}$ colocada en $P$.
+\solutionblock
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.05cm,y=.8cm]
+\draw[axis] (-.6,0)--(6.6,0) node[right] {$x$}; \draw[axis] (0,-.6)--(0,3.6) node[above] {$y$};
+\draw[guide] (0,3)--(4,0); \node[above right] at (2,1.5) {$5\units{cm}$};
+\fill[RedLine] (0,3) circle (.1) node[left] {$q_1$}; \fill[BrandBlue] (0,0) circle (.1) node[below left] {$q_2$};
+\draw[vectorred] (4,0)--(5.44,-1.08) node[right] {$\vec E_1$};
+\draw[vector] (4,0)--(3.1,0) node[below] {$\vec E_2$};
+\draw[vectorgreen] (4,0)--(4.54,-1.08) node[below] {$\vec E$};
+\fill (4,0) circle (.07) node[above right] {$P$};
+\end{tikzpicture}
+\end{center}
+\step{M\'odulos} $E_1=\dfrac{9\times10^9\cdot5\times10^{-9}}{0{,}05^2}=1{,}80\times10^4\units{N/C}$ y
+$E_2=\dfrac{9\times10^9\cdot1{,}6\times10^{-9}}{0{,}04^2}=9{,}00\times10^3\units{N/C}$.\par\smallskip
+\step{Componentes} De $q_1$ a $P$, el vector unitario es $(4;\,-3)/5=(0{,}8;\,-0{,}6)$. $q_2$ atrae, hacia $-x$:
+\[
+\vec E=(14\,400;\,-10\,800)+(-9000;\,0)=(5{,}40;\,-10{,}8)\times10^3\units{N/C},\qquad E=1{,}21\times10^4\units{N/C}.
+\]
+\step{Fuerza} $\vec F=q'\vec E=-2\times10^{-9}\,\vec E=(-1{,}08;\,2{,}16)\times10^{-5}\N$, contraria al campo.
+\end{examplebox}
+
+\begin{exercisebox}{d\'onde se anula el campo}
+Dos cargas de $4{,}00\units{\mu C}$ y $1{,}00\units{\mu C}$ est\'an separadas $30{,}0\units{cm}$. \textquestiondown En qu\'e punto es nulo el campo?
+\textquestiondown Y si la segunda fuera de $-1{,}00\units{\mu C}$?
+\solutionblock
+Mismo signo: los campos se oponen \textbf{entre} las cargas. Si $x$ es la distancia a la mayor,
+$\dfrac4{x^2}=\dfrac1{(0{,}3-x)^2}$. Con la ra\'iz, $2(0{,}3-x)=x$ y $x=20{,}0\units{cm}$.\par\smallskip
+Signo contrario: entre las cargas los campos se suman. El punto est\'a \textbf{fuera}, del lado de la peque\~na. Si $d$ es la
+distancia a ella, $0{,}3+d=2d$ y $d=30{,}0\units{cm}$.
+\end{exercisebox}
+
+\Needspace{16\baselineskip}
+\block{2}{Energ\'ia y potencial el\'ectrico}{sec:b2}
+La fuerza el\'ectrica es conservativa: su trabajo no depende del camino. Por eso tiene energ\'ia potencial.
+\begin{demobox}{energ\'ia potencial y potencial}
+\step{Planteamiento} Llevamos $q'$ desde $r$ hasta el infinito, donde ponemos $E_p=0$. El trabajo de la fuerza el\'ectrica es
+$W_{A\to B}=-\Delta E_p=E_p(A)-E_p(B)$:
+\[
+E_p(r)-0=\int_r^\infty K\,\frac{qq'}{x^2}\,dx=Kqq'\left[-\frac1x\right]_r^\infty=Kqq'\left(0+\frac1r\right)
+\quad\Longrightarrow\quad\boxed{\,E_p=K\,\frac{q\,q'}{r}\,}
+\]
+\step{Potencial} Dividimos otra vez entre $q'$, como hicimos con el campo:
+\[
+\boxed{\,V=\frac{E_p}{q'}=K\,\frac qr\,}\ \text{en voltios (J/C)}
+\qquad\qquad
+\boxed{\,W_{A\to B}=-q'\,(V_B-V_A)\,}
+\]
+\step{El signo} Dos cargas iguales tienen $E_p>0$: al soltarlas se separan. Dos opuestas tienen $E_p<0$: est\'an ligadas, como
+un sat\'elite.
+\end{demobox}
+\begin{keybox}
+El campo es un \textbf{vector}: se suma por componentes. El potencial es un \textbf{n\'umero con signo}: se suma sin m\'as.
+Una carga positiva libre va hacia potenciales menores; un electr\'on, hacia potenciales mayores.
+\end{keybox}
+
+\begin{examplebox}{potencial y trabajo}
+\origin{Contin\'ua el ejemplo anterior.}
+\step{Planteamiento} Con $q_1$ y $q_2$ del ejemplo anterior, halla el potencial en $P$ y el trabajo necesario para traer hasta all\'i
+una carga de $2{,}00\units{\mu C}$ desde muy lejos.
+\solutionblock
+\step{Potencial} $V=9\times10^9\left(\dfrac{5\times10^{-9}}{0{,}05}-\dfrac{1{,}6\times10^{-9}}{0{,}04}\right)=900-360=540\units{V}$.\par\smallskip
+\step{Trabajo} El campo hace $W=-q'(V_P-V_\infty)=-2\times10^{-6}\cdot540=-1{,}08\times10^{-3}\J$.
+\step{Interpretaci\'on} El trabajo del campo es negativo: la carga es repelida. Un agente externo debe aportar
+$+1{,}08\units{mJ}$ para llevarla despacio.
+\end{examplebox}
+
+\heading{Superficies equipotenciales}
+Son los puntos con el mismo $V$. Al moverse por una de ellas $W=0$, as\'i que la fuerza no tiene componente en esa direcci\'on:
+\textbf{las equipotenciales son perpendiculares a las l\'ineas de campo}. Alrededor de una carga puntual son esferas.
+
+\begin{demobox}{ampliaci\'on: el flujo y la ley de Gauss}
+\step{Flujo} Mide cu\'anto campo atraviesa una superficie. Si $\vec E$ es perpendicular y uniforme, $\Phi=ES$.
+\step{Una esfera alrededor de $q$} El campo vale lo mismo en todos sus puntos y la atraviesa de frente:
+\[
+\Phi=E\,S=K\,\frac q{r^2}\cdot4\pi r^2=4\pi K\,q=\frac q{\varepsilon_0},\qquad \varepsilon_0=\frac1{4\pi K}.
+\]
+\step{Qu\'e significa} El radio desaparece: por cualquier superficie cerrada sale el mismo flujo, y solo cuenta la carga de dentro. Por eso
+una esfera cargada act\'ua, desde fuera, como si toda su carga estuviera en el centro.
+\end{demobox}
+
+\Needspace{17\baselineskip}
+\block{3}{Cargas entre placas}{sec:b3}
+Entre dos placas paralelas con cargas opuestas el campo es \textbf{uniforme}: el mismo en todos los puntos, dirigido de la placa
+positiva a la negativa.
+\begin{demobox}{campo uniforme y electronvoltio}
+\step{Campo y voltaje} Llevamos $q$ de la placa positiva a la negativa, separadas $d$. El trabajo se puede escribir
+de dos formas: $W=F\,d=qE\,d$ y $W=q\,\Delta V$, con $\Delta V$ en valor absoluto. Al igualarlas:
+\[
+\boxed{\,E=\frac{\Delta V}{d}\,}\qquad\text{(V/m, que es lo mismo que N/C)}
+\]
+\step{Acelerar una carga} Si parte del reposo y solo act\'ua el campo, $\Delta E_c=|q|\,\Delta V$:
+\[
+\tfrac12mv^2=|q|\,\Delta V\quad\Longrightarrow\quad\boxed{\,v=\sqrt{\frac{2|q|\,\Delta V}{m}}\,}
+\]
+\step{Electronvoltio} Es la energ\'ia que gana una carga $e$ al atravesar $1\units{V}$: $1\units{eV}=1{,}602\times10^{-19}\J$.
+\end{demobox}
+
+\Needspace{18\baselineskip}
+\begin{examplebox}{un electr\'on que se desv\'ia}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Un electr\'on entra horizontalmente a $2{,}00\times10^7\mps$ entre dos placas de $5{,}00\units{cm}$ de longitud. El campo vale
+$4{,}00\times10^3\units{N/C}$ y va hacia abajo. \textquestiondown Cu\'anto se ha desviado al salir y con qu\'e \'angulo sale?
+\solutionblock
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.1cm,y=.8cm]
+\fill[RedLine!25,draw=RedLine] (0,1.5) rectangle (5,1.7); \fill[BrandBlue!25,draw=BrandBlue] (0,-1.7) rectangle (5,-1.5);
+\foreach \x in {.5,1.3,...,4.6} {\node[text=RedLine,above] at (\x,1.65) {$+$}; \node[text=BrandBlue,below] at (\x,-1.65) {$-$};}
+\foreach \x in {.6,4.4} \draw[force] (\x,-.35)--(\x,-1.25) node[right,pos=.6] {$\vec E$};
+\draw[guide] (-1,0)--(7,0);
+\draw[BrandBlueDark,very thick,domain=0:5,samples=40] plot(\x,{.032*\x*\x});
+\draw[BrandBlueDark,very thick] (-.9,0)--(0,0); \draw[BrandBlueDark,very thick] (5,.8)--(6.4,1.248);
+\fill[BrandBlue] (-.9,0) circle (.09) node[above=2pt] {$e^-$};
+\draw[vectorgreen] (2.5,.2)--(2.5,1.2) node[left] {$\vec F$};
+\draw[<->,color=Muted] (5.25,0)--(5.25,.8) node[midway,right] {$y$};
+\draw[<->,color=Muted] (0,-2.5)--(5,-2.5) node[midway,below] {$L$};
+\end{tikzpicture}
+\end{center}
+\step{Modelo} Es un tiro parab\'olico: MRU en $x$ y MRUA en $y$. La fuerza va hacia arriba, contra el campo, porque la carga es negativa.
+\step{Aceleraci\'on} $a=\dfrac{eE}{m_e}=\dfrac{1{,}602\times10^{-19}\cdot4000}{9{,}11\times10^{-31}}=7{,}03\times10^{14}\mpss$.
+El peso, comparado con esto, no cuenta.\par\smallskip
+\step{Desviaci\'on} $t=\dfrac L{v_0}=2{,}50\times10^{-9}\units{s}$, y $y=\tfrac12at^2=2{,}20\times10^{-3}\units{m}=2{,}20\units{mm}$.\par\smallskip
+\step{\'Angulo} $v_y=at=1{,}76\times10^6\mps$ y $\tan\theta=\dfrac{v_y}{v_0}=0{,}0879$: $\theta=5{,}02^\circ$.
+\end{examplebox}
+
+\begin{exercisebox}{la gota que no cae}
+Una gota de aceite de $4{,}90\times10^{-15}\kg$ queda suspendida entre dos placas horizontales separadas $1{,}00\units{cm}$ cuando la tensi\'on es
+de $1000\units{V}$. \textquestiondown Cu\'antos electrones de m\'as tiene?
+\solutionblock
+Equilibrio: $qE=mg$, con $E=1000/0{,}01=1{,}00\times10^5\units{V/m}$. Entonces
+$q=\dfrac{4{,}9\times10^{-15}\cdot9{,}81}{10^5}=4{,}81\times10^{-19}\units{C}$. Al dividir por $e$ salen $3{,}00$: tres
+electrones. As\'i midi\'o Millikan la carga del electr\'on.
+\end{exercisebox}
+
+\begin{exercisebox}{hasta d\'onde llega una part\'icula alfa}
+Una part\'icula alfa (carga $2e$) de $5{,}00\units{MeV}$ va de frente hacia un n\'ucleo de oro (carga $79e$), que no se mueve. \textquestiondown A qu\'e
+distancia se detiene?
+\solutionblock
+Se conserva la energ\'ia: toda la cin\'etica inicial pasa a potencial, $E_c=K\dfrac{2e\cdot79e}{d}$. Con
+$E_c=5\times10^6\cdot1{,}602\times10^{-19}=8{,}01\times10^{-13}\J$ sale $d=4{,}56\times10^{-14}\units{m}$. Con cuentas as\'i
+Rutherford acot\'o el tama\~no del n\'ucleo.
+\end{exercisebox}
+
+\Needspace{17\baselineskip}
+\block{4}{La fuerza magn\'etica}{sec:b4}
+Un campo magn\'etico $\vec B$ (en teslas, T) no hace nada a una carga quieta. Si la carga se mueve, la fuerza es:
+\begin{formulabox}
+\textbf{Fuerza de Lorentz.}\quad $\vec F=q\,\vec v\times\vec B$\qquad\qquad $F=|q|\,v\,B\sin\alpha$\qquad
+$\alpha$: \'angulo entre $\vec v$ y $\vec B$.
+\end{formulabox}
+\begin{toolbox}{la mano derecha}
+\toolpart{C\'omo} Apunta los dedos de la mano derecha seg\'un $\vec v$ y ci\'erralos hacia $\vec B$. El pulgar se\~nala $\vec v\times\vec B$.
+\toolpart{Signo} Si $q>0$, la fuerza va con el pulgar. Si $q<0$, al rev\'es.
+\toolpart{Dibujo} $\times$ es un vector que entra en el papel; $\bullet$, uno que sale.
+\end{toolbox}
+Si $\vec v$ es paralela a $\vec B$, no hay fuerza. Si es perpendicular, la fuerza es m\'axima.
+
+\begin{demobox}{movimiento circular en un campo magn\'etico}
+\step{No hace trabajo} $\vec F$ es siempre perpendicular a $\vec v$. Por tanto $W=0$, la energ\'ia cin\'etica no cambia y
+\textbf{el m\'odulo de $\vec v$ es constante}. Solo gira.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \x in {-2.4,-1.6,...,2.5} \foreach \y in {-1.5,-.75,0,.75,1.5} \node[text=Muted!80] at (\x,\y) {$\times$};
+\draw[BrandBlue,thick] (0,0) circle (1.2);
+\draw[guide] (0,0)--(-150:1.2) node[midway,below right=-2pt] {$r$};
+\fill[RedLine] (0,-1.2) circle (.11);
+\draw[vector] (0,-1.2)--(1.3,-1.2) node[below] {$\vec v$};
+\draw[vectorgreen] (0,-1.2)--(0,-.3) node[right] {$\vec F$};
+\node[below=2pt,text=RedLine] at (-.1,-1.3) {$q>0$};
+\node[right,align=left] at (3,0) {$\vec B$ entra en el papel.\\Una carga positiva gira en\\sentido antihorario; una negativa,\\en sentido horario.};
+\end{tikzpicture}
+\end{center}
+\step{Radio} La fuerza magn\'etica es la fuerza centr\'ipeta:
+\[
+|q|vB=\frac{mv^2}r\quad\Longrightarrow\quad\boxed{\,r=\frac{mv}{|q|B}\,}
+\]
+\step{Periodo} $T=\dfrac{2\pi r}v$, y al sustituir $r$ se cancela la velocidad:\quad
+$\boxed{\,T=\dfrac{2\pi m}{|q|B}\,}$\par\smallskip
+\step{Qu\'e significa} M\'as r\'apida, c\'irculo m\'as grande, pero tarda lo mismo en dar una vuelta.
+\end{demobox}
+
+\Needspace{12\baselineskip}
+\begin{examplebox}{un prot\'on acelerado y curvado}
+\origin{Elaboraci\'on propia, con el tipo de pregunta habitual en la PAU.}
+\step{Planteamiento} Un prot\'on se acelera desde el reposo con $500\units{V}$ y entra perpendicularmente en un campo de $0{,}100\units{T}$. Halla su
+velocidad, el radio y el periodo.
+\solutionblock
+\step{Velocidad} Act\'ua el campo el\'ectrico: $v=\sqrt{\dfrac{2e\,\Delta V}{m_p}}=\sqrt{\dfrac{2\cdot1{,}602\times10^{-19}\cdot500}{1{,}67\times10^{-27}}}=3{,}10\times10^5\mps$.\par\smallskip
+\step{Radio} $r=\dfrac{m_pv}{eB}=\dfrac{1{,}67\times10^{-27}\cdot3{,}10\times10^5}{1{,}602\times10^{-19}\cdot0{,}1}=3{,}23\times10^{-2}\units{m}=3{,}23\units{cm}$.\par\smallskip
+\step{Periodo} $T=\dfrac{2\pi m_p}{eB}=6{,}55\times10^{-7}\units{s}$.\par\smallskip
+\step{Interpretaci\'on} El campo el\'ectrico cambia la rapidez; el magn\'etico, solo la direcci\'on.
+\end{examplebox}
+
+\begin{demobox}{el selector de velocidades}
+\step{Idea} Cruzamos un campo el\'ectrico y otro magn\'etico para que sus fuerzas sean opuestas. Pasa recta solo la carga que cumple
+\[
+|q|E=|q|vB\quad\Longrightarrow\quad\boxed{\,v=\frac EB\,}
+\]
+\step{Qu\'e significa} No importan ni la carga ni la masa. Las m\'as r\'apidas se desv\'ian hacia el lado de la fuerza magn\'etica; las m\'as lentas, hacia
+el de la el\'ectrica.
+\end{demobox}
+
+\begin{exercisebox}{separar is\'otopos}
+Iones $\mathrm{Ne^+}$ de masas $20{,}0\units{u}$ y $22{,}0\units{u}$ entran a $5{,}00\times10^4\mps$, perpendiculares a un campo de $0{,}200\units{T}$. Describen media vuelta y
+chocan con una placa. \textquestiondown Qu\'e distancia separa los dos impactos? ($1\units{u}=1{,}66\times10^{-27}\kg$)
+\solutionblock
+$r=\dfrac{mv}{eB}$ da $r_{20}=5{,}18\units{cm}$ y $r_{22}=5{,}70\units{cm}$. Cada ion cae a un di\'ametro de la entrada, as\'i que los separa
+$2(r_{22}-r_{20})=1{,}04\units{cm}$. Es un espectr\'ometro de masas.
+\end{exercisebox}
+
+\Needspace{17\baselineskip}
+\block{5}{Corrientes: fuerzas y campos}{sec:b5}
+Una corriente son cargas en movimiento. Por eso un hilo con corriente \textbf{sufre} fuerza en un campo magn\'etico y tambi\'en
+\textbf{crea} campo magn\'etico.
+\begin{demobox}{fuerza sobre un hilo recto}
+\step{Idea} En un tramo de longitud $L$ hay una carga m\'ovil $Q$, que tarda $t$ en recorrerlo. Su velocidad es $v=L/t$ y la corriente,
+$I=Q/t$. Entonces
+\[
+Q\,v=Q\,\frac Lt=I\,L
+\quad\Longrightarrow\quad
+\boxed{\,\vec F=I\,\vec L\times\vec B\,}\qquad F=I\,L\,B\sin\alpha
+\]
+$\vec L$ tiene la longitud del hilo y el sentido de la corriente.
+\end{demobox}
+
+\heading{El campo que crea una corriente}
+\begin{minipage}{.68\linewidth}
+Alrededor de un hilo recto, las l\'ineas de $\vec B$ son circunferencias. Con el pulgar derecho en el sentido de la corriente, los dedos
+marcan el sentido de $\vec B$. Las l\'ineas de $\vec B$ son \textbf{cerradas}: no hay polos magn\'eticos aislados, y por eso un im\'an partido
+da dos imanes.
+\end{minipage}\hfill
+\begin{minipage}{.27\linewidth}\centering
+\begin{tikzpicture}[font=\small]
+\draw[Ink,thick] (0,0) circle (.17); \fill (0,0) circle (.05); \node[right] at (.12,.22) {$I$};
+\foreach \r in {.55,.95,1.35} \draw[BrandBlue,thick,-{Latex}] (\r,0) arc[start angle=0,end angle=350,radius=\r];
+\node[text=BrandBlue] at (1.5,1.0) {$\vec B$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{demobox}{campo de un hilo y de un solenoide, con la ley de Amp\`ere}
+\step{Ley de Amp\`ere} Es un resultado experimental: al recorrer una l\'inea cerrada, la suma de $B$ por la longitud avanzada en su direcci\'on vale $\mu_0$ por la
+corriente que atraviesa la l\'inea.
+\step{Hilo recto} Recorremos una circunferencia de radio $r$. $B$ vale lo mismo en toda ella:
+\[
+B\cdot2\pi r=\mu_0I\quad\Longrightarrow\quad\boxed{\,B=\frac{\mu_0I}{2\pi r}\,}
+\]
+\step{Solenoide largo de $N$ espiras y longitud $L$} Dentro, $B$ es uniforme; fuera, casi nulo. En un rect\'angulo con un lado
+dentro solo cuenta ese lado, y lo atraviesan $N$ corrientes:
+\[
+B\,L=\mu_0NI\quad\Longrightarrow\quad\boxed{\,B=\mu_0\,\frac NL\,I\,}
+\]
+\step{Espira circular} En el centro, $B=\dfrac{\mu_0I}{2R}$. Esta la aceptamos sin demostrar.
+\end{demobox}
+
+\begin{demobox}{fuerza entre dos hilos paralelos}
+\step{Idea} El hilo 1 crea un campo $B_1$ donde est\'a el hilo 2, y ese campo empuja al hilo 2:
+\[
+F=I_2\,L\,B_1=I_2\,L\,\frac{\mu_0I_1}{2\pi d}
+\quad\Longrightarrow\quad\boxed{\,\frac FL=\frac{\mu_0\,I_1I_2}{2\pi d}\,}
+\]
+\step{Sentido} Con la mano derecha: corrientes del \textbf{mismo} sentido se atraen; de sentidos opuestos se repelen. Al rev\'es que las cargas.
+\end{demobox}
+
+\Needspace{18\baselineskip}
+\begin{examplebox}{dos hilos paralelos}
+\origin{Elaboraci\'on propia, con el tipo de pregunta habitual en la PAU.}
+\step{Planteamiento} Dos hilos largos y paralelos, separados $8{,}00\units{cm}$, llevan $5{,}00\units{A}$ y $3{,}00\units{A}$ en el mismo sentido. Halla el campo en el punto
+medio, el punto donde se anula y la fuerza por metro.
+\solutionblock
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.1cm]
+\draw[guide] (0,0)--(8,0);
+\foreach \x/\l in {0/{$I_1=5\units{A}$},8/{$I_2=3\units{A}$}} {\draw[Ink,thick,fill=white] (\x,0) circle (.17); \fill (\x,0) circle (.05); \node[below=5pt] at (\x,0) {\l};}
+\draw[vectorred] (4,0)--(4,1.25) node[left] {$\vec B_1$};
+\draw[vector] (4,0)--(4,-.75) node[left] {$\vec B_2$};
+\fill (4,0) circle (.05); \fill[GreenLine] (5,0) circle (.08) node[above] {$B=0$};
+\draw[vectorgreen] (.25,0)--(1.3,0) node[above] {$\vec F$}; \draw[vectorgreen] (7.75,0)--(6.7,0) node[above] {$\vec F$};
+\end{tikzpicture}
+\end{center}
+\step{Punto medio} Entre los hilos los dos campos son opuestos: $B=\dfrac{\mu_0}{2\pi}\cdot\dfrac{5-3}{0{,}04}=1{,}00\times10^{-5}\units{T}$, en el sentido
+de $\vec B_1$.\par\smallskip
+\step{Campo nulo} $\dfrac5x=\dfrac3{8-x}$ da $x=5{,}00\units{cm}$ desde el hilo de $5\units{A}$: m\'as cerca de la corriente menor.\par\smallskip
+\step{Fuerza} $\dfrac FL=\dfrac{4\pi\times10^{-7}\cdot5\cdot3}{2\pi\cdot0{,}08}=3{,}75\times10^{-5}\units{N/m}$, de atracci\'on.
+\end{examplebox}
+
+\begin{exercisebox}{un hilo que flota y una bobina}
+a) Un hilo horizontal pesa $0{,}0981\units{N}$ por metro y est\'a en un campo horizontal de $0{,}0500\units{T}$, perpendicular a \'el. \textquestiondown Qu\'e corriente lo mantiene en el aire?
+b) Una bobina de $500$ espiras y $25{,}0\units{cm}$ lleva $2{,}00\units{A}$. \textquestiondown Qu\'e campo hay dentro?
+\solutionblock
+a) $ILB=mg$, y $I=0{,}0981/0{,}05=1{,}96\units{A}$, con el sentido que d\'e la fuerza hacia arriba.
+b) $B=\mu_0\cdot\dfrac{500}{0{,}25}\cdot2=5{,}03\times10^{-3}\units{T}$, unas cien veces el campo terrestre.
+\end{exercisebox}
+
+\Needspace{12\baselineskip}
+\heading{Los tres campos, de un vistazo}
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}p{3.9cm}p{4.2cm}Y@{}}
+\toprule
+ & Gravitatorio & El\'ectrico & Magn\'etico\\
+\midrule
+Lo crea & Una masa & Una carga & Una carga en movimiento\\
+Lo sufre & Una masa & Una carga & Una carga en movimiento\\
+Fuerza & $m\vec g$ & $q\vec E$ & $q\vec v\times\vec B$\\
+Sentido & Atrae siempre & Atrae o repele & Perpendicular a $\vec v$ y $\vec B$\\
+Trabajo & Conservativo & Conservativo & Nulo\\
+\bottomrule
+\end{tabularx}
+
+\Needspace{12\baselineskip}
+\heading{Lo que debes saber deducir}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}p{5cm}Y@{}}
+\toprule
+Resultado & Se parte de & Paso clave\\
+\midrule
+$\vec E=Kq\,\vec u_r/r^2$ & Ley de Coulomb & Dividir por $q'$\\
+$E_p=Kqq'/r$ & Trabajo hasta el infinito & Integrar $1/x^2$\\
+$E=\Delta V/d$ & Trabajo entre placas & $qEd=q\,\Delta V$\\
+$r=mv/(|q|B)$ & Fuerza de Lorentz & Es la fuerza centr\'ipeta\\
+$T=2\pi m/(|q|B)$ & $T=2\pi r/v$ & Sustituir $r$; se cancela $v$\\
+$v=E/B$ & Dos fuerzas opuestas & La carga se cancela\\
+$F/L=\mu_0I_1I_2/(2\pi d)$ & $B$ de un hilo y $F=ILB$ & Un hilo est\'a en el campo del otro\\
+\bottomrule
+\end{tabularx}
+
+\Needspace{9\baselineskip}
+\heading{Fuentes y procedencia}
+Redacci\'on, demostraciones, ejemplos y dibujos propios. Se han consultado la selecci\'on de
+contenidos de FisQuiWeb y los ex\'amenes de la PAU de Catalunya de 2025 y 2026.
+\source{https://fisquiweb.es/Apuntes/apun2BFis.htm}{FisQuiWeb / IES La Magdalena: apuntes de F\'isica de 2.\textordmasculine\ (CC BY-NC-SA).}
+\source{https://openstax.org/books/university-physics-volume-2/pages/5-introduction}{OpenStax, University Physics 2, cap\'itulo 5: Electric Charges and Fields.}
+\source{https://openstax.org/books/university-physics-volume-2/pages/11-introduction}{OpenStax, University Physics 2, cap\'itulo 11: Magnetic Forces and Fields.}
+\end{document}

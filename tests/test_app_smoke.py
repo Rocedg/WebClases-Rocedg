@@ -125,3 +125,4 @@ def test_topics_page_lists_t0_lesson_after_login():
     assert b"/lesson/T7-gravitacion" in response.data
     assert b"/lesson/T8-mas-y-ondas" in response.data
     assert b"/lesson/T9-sonido" in response.data
+    assert b"/lesson/T10-campo-electrico-y-magnetico" in response.data
