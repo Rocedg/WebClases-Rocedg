@@ -3,237 +3,656 @@
     {
       "id": "t4_p_001",
       "number": 17,
-      "version": 1,
-      "title": "Bloque 5 kg, plano 20°",
+      "version": 2,
+      "title": "¿Se queda quieta en la rampa?",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
       "block": "Planos con rozamiento",
       "family": "p",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 13,
+      "difficulty": 1,
+      "estimated_minutes": 10,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "rozamiento_estatico",
-          "label": "Rozamiento estático",
+          "id": "par",
+          "label": "Peso paralelo a la rampa",
           "type": "numeric",
           "required": true,
-          "expected_value": 16.8,
+          "expected_value": 16.77608803012405,
           "unit": "N",
-          "tolerance": 0.084,
+          "tolerance": 0.17,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "a"
         },
         {
-          "id": "maximo",
-          "label": "Máximo",
+          "id": "normal",
+          "label": "Normal \\(N\\)",
           "type": "numeric",
           "required": true,
-          "expected_value": 18.4,
+          "expected_value": 46.09192304954881,
           "unit": "N",
-          "tolerance": 0.092,
+          "tolerance": 0.46,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "b"
         },
         {
-          "id": "concepto_3",
-          "label": "Estado",
+          "id": "fmax",
+          "label": "Rozamiento estático máximo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 18.436769219819524,
+          "unit": "N",
+          "tolerance": 0.18,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "quieta",
+          "label": "¿Se queda quieta?",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "reposo",
-              "label": "Reposo"
+              "id": "no",
+              "label": "No: en una rampa siempre resbala"
             },
             {
-              "id": "desliza",
-              "label": "Desliza"
+              "id": "si",
+              "label": "Sí: el rozamiento necesario no llega al máximo"
             },
             {
-              "id": "no_desliza",
-              "label": "No desliza"
+              "id": "igual",
+              "label": "No: la normal es menor que el peso"
             }
           ],
-          "correct_option_id": "reposo",
-          "part": "c"
+          "correct_option_id": "si",
+          "part": "d"
+        },
+        {
+          "id": "fs",
+          "label": "Rozamiento que actúa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 16.77608803012405,
+          "unit": "N",
+          "tolerance": 0.17,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "e"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_p_001.svg",
-          "alt": "DCL con tendencia cuesta abajo."
+          "alt": "Caja de 5 kg en una rampa de 20°, con el peso en vertical, la normal perpendicular a la rampa y el rozamiento cuesta arriba."
         }
       ],
       "tags": [
         "t4",
         "p",
-        "comprension",
-        "diagrama",
-        "original"
+        "planos-inclinados"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Planos con rozamiento: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Descomponer el peso en una rampa y comprobar si hay equilibrio.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Planos con rozamiento"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Guiado: cada apartado indica qué componente usar.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia p"
+        "Usar el peso completo como normal",
+        "Dar al rozamiento su valor máximo"
       ],
-      "parts_count": 3,
-      "statement_source": "Bloque \\(5 kg\\), plano \\(20°\\), \\(μ_s=0,4\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Rozamiento estático.\n(b) Calcula: Máximo.\n(c) Selecciona: Estado.",
-      "solution_source": "Reposo; \\(f_s=16,8 N\\); máximo \\(18,4 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_p_002",
-      "number": 18,
-      "version": 1,
-      "title": "Aumentar ángulo hasta inicio de deslizamiento",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Planos con rozamiento",
-      "family": "p",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "c",
-          "label": "θ c",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 21.8,
-          "unit": "°",
-          "tolerance": 0.2,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_p_002.svg",
-          "alt": "Plano de inclinación variable."
-        }
-      ],
-      "tags": [
-        "t4",
-        "p",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Planos con rozamiento: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Planos con rozamiento"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia p"
-      ],
-      "parts_count": 1,
-      "statement_source": "Aumentar ángulo hasta inicio de deslizamiento, \\(μ_s=0,4\\).\n\n(a) Calcula: θ c.",
-      "solution_source": "\\(θ_c=21,8°\\); relación \\(tanθ_c=μ_s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 5,
+      "statement_source": "Dejas una caja de \\(5\\,\\mathrm{kg}\\) en una rampa de \\(20^\\circ\\) con \\(\\mu_s=0{,}40\\). Quieres saber si se queda quieta. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nEn una rampa, el peso se separa en dos partes: una paralela a la rampa, \\(mg\\sin\\theta\\), que tira hacia abajo, y otra perpendicular, \\(mg\\cos\\theta\\), que aprieta la caja contra ella.\n\n(a) Calcula la parte del peso paralela a la rampa.\n(b) Calcula la normal. Pista: equilibra la parte perpendicular del peso.\n(c) Calcula el rozamiento estático máximo, \\(\\mu_sN\\).\n(d) Compara (a) y (c). ¿Se queda quieta?\n(e) Calcula el rozamiento que actúa. Pista: si está quieta, las fuerzas paralelas a la rampa se compensan.",
+      "solution_source": "(a) \\(mg\\sin20^\\circ=5\\cdot9{,}81\\cdot0{,}342\\) \\(=16{,}8\\,\\mathrm{N}\\).\n(b) \\(N=mg\\cos20^\\circ=46{,}1\\,\\mathrm{N}\\). Es menor que el peso, \\(49{,}1\\,\\mathrm{N}\\).\n(c) \\(f_{s,\\mathrm{máx}}=0{,}40\\cdot46{,}09=18{,}4\\,\\mathrm{N}\\).\n(d) El peso tira con \\(16{,}8\\,\\mathrm{N}\\) y el contacto puede dar hasta \\(18{,}4\\,\\mathrm{N}\\): se queda quieta.\n(e) \\(f_s=mg\\sin20^\\circ=16{,}8\\,\\mathrm{N}\\), cuesta arriba. No alcanza el máximo.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t4_p_003",
-      "number": 19,
-      "version": 1,
-      "title": "Plano 30°, , bloque desliza abajo",
+      "number": 18,
+      "version": 2,
+      "title": "Bajar por la rampa",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
       "block": "Planos con rozamiento",
       "family": "p",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 1,
+      "estimated_minutes": 9,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "aceleracion",
+          "id": "par",
+          "label": "Fuerza rampa abajo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 19.62,
+          "unit": "N",
+          "tolerance": 0.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "normal",
+          "label": "Normal \\(N\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 33.98283684450138,
+          "unit": "N",
+          "tolerance": 0.34,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "fk",
+          "label": "Rozamiento cinético",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.796567368900275,
+          "unit": "N",
+          "tolerance": 0.068,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "a",
           "label": "Aceleración",
           "type": "numeric",
           "required": true,
-          "expected_value": 3.21,
+          "expected_value": 3.205858157774931,
           "unit": "m/s²",
-          "tolerance": 0.016050000000000002,
+          "tolerance": 0.032,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_p_003.svg",
-          "alt": "Fuerzas paralelas opuestas."
+          "alt": "Caja de 4 kg que baja por una rampa de 30°: la velocidad apunta cuesta abajo y el rozamiento, cuesta arriba."
         }
       ],
       "tags": [
         "t4",
         "p",
-        "comprension",
-        "diagrama",
-        "original"
+        "planos-inclinados"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Planos con rozamiento: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Calcular la aceleración de un cuerpo que baja por una rampa con rozamiento.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Planos con rozamiento"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Guiado: una operación por apartado, con la fórmula indicada.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia p"
+        "Intercambiar seno y coseno",
+        "Sumar el rozamiento en lugar de restarlo"
       ],
-      "parts_count": 1,
-      "statement_source": "Plano \\(30°\\), \\(μ_k=0,2\\), bloque desliza abajo. Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Aceleración.",
-      "solution_source": "\\(a=3,21 m/s²\\); \\(N=mg cos30°\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 4,
+      "statement_source": "Una caja de \\(4\\,\\mathrm{kg}\\) baja deslizando por una rampa de \\(30^\\circ\\) con \\(\\mu_k=0{,}20\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la fuerza que tira de la caja rampa abajo, \\(mg\\sin\\theta\\).\n(b) Calcula la normal, \\(mg\\cos\\theta\\).\n(c) Calcula el rozamiento. Pista: la caja ya desliza, así que es cinético, \\(\\mu_kN\\).\n(d) Calcula la aceleración. Pista: el rozamiento va cuesta arriba; réstalo de (a) y divide entre la masa.",
+      "solution_source": "(a) \\(mg\\sin30^\\circ=4\\cdot9{,}81\\cdot0{,}5\\) \\(=19{,}6\\,\\mathrm{N}\\).\n(b) \\(N=mg\\cos30^\\circ=34{,}0\\,\\mathrm{N}\\).\n(c) \\(f_k=0{,}20\\cdot33{,}98=6{,}80\\,\\mathrm{N}\\), cuesta arriba porque la caja baja.\n(d) \\(19{,}62-6{,}80=4a\\) \\(\\Rightarrow a=3{,}21\\,\\mathrm{m/s^2}\\), cuesta abajo.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_p_012",
+      "number": 19,
+      "version": 2,
+      "title": "¿Hacia dónde va el rozamiento?",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Planos con rozamiento",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 7,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "s1",
+          "label": "Quieta, sin tocarla",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "arriba",
+              "label": "Cuesta arriba"
+            },
+            {
+              "id": "abajo",
+              "label": "Cuesta abajo"
+            },
+            {
+              "id": "nulo",
+              "label": "No hay rozamiento"
+            }
+          ],
+          "correct_option_id": "arriba",
+          "part": "a"
+        },
+        {
+          "id": "s2",
+          "label": "Baja deslizando",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "arriba",
+              "label": "Cuesta arriba"
+            },
+            {
+              "id": "abajo",
+              "label": "Cuesta abajo"
+            },
+            {
+              "id": "nulo",
+              "label": "No hay rozamiento"
+            }
+          ],
+          "correct_option_id": "arriba",
+          "part": "b"
+        },
+        {
+          "id": "s3",
+          "label": "Sube deslizando",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "arriba",
+              "label": "Cuesta arriba"
+            },
+            {
+              "id": "abajo",
+              "label": "Cuesta abajo"
+            },
+            {
+              "id": "nulo",
+              "label": "No hay rozamiento"
+            }
+          ],
+          "correct_option_id": "abajo",
+          "part": "c"
+        },
+        {
+          "id": "s4",
+          "label": "Quieta, con la cuerda tirando",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "arriba",
+              "label": "Cuesta arriba"
+            },
+            {
+              "id": "abajo",
+              "label": "Cuesta abajo"
+            },
+            {
+              "id": "nulo",
+              "label": "No hay rozamiento"
+            }
+          ],
+          "correct_option_id": "abajo",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_p_012.svg",
+          "alt": "Cuatro viñetas de una caja en una rampa: quieta, bajando, subiendo y quieta con una cuerda que tira hacia arriba."
+        }
+      ],
+      "tags": [
+        "t4",
+        "p",
+        "planos-inclinados"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Decidir el sentido del rozamiento a partir del deslizamiento o de su tendencia.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Guiado: el enunciado da la pregunta que hay que hacerse en cada caso.",
+      "common_mistakes": [
+        "Dibujar siempre el rozamiento cuesta arriba",
+        "Creer que sin movimiento no hay rozamiento"
+      ],
+      "parts_count": 4,
+      "statement_source": "La misma caja aparece en cuatro situaciones sobre una rampa con rozamiento. En cada una, decide hacia dónde actúa el rozamiento sobre la caja.\n\nEl rozamiento se opone al deslizamiento o, si la caja está quieta, al deslizamiento que habría sin él. Pregúntate siempre: «si no hubiera rozamiento, ¿hacia dónde resbalaría?».\n\n(a) La caja está quieta en la rampa y nadie la toca.\n(b) La caja baja deslizando.\n(c) La caja sube deslizando porque la han lanzado hacia arriba. Pista: se mueve hacia arriba, aunque el peso tire hacia abajo.\n(d) La caja está quieta, pero una cuerda tira de ella hacia arriba con más fuerza que la parte del peso paralela a la rampa.",
+      "solution_source": "(a) Cuesta arriba. Sin rozamiento, la caja resbalaría hacia abajo.\n(b) Cuesta arriba. Se opone al movimiento, que es hacia abajo.\n(c) Cuesta abajo. La caja se mueve hacia arriba y el rozamiento la frena, en el mismo sentido que la parte paralela del peso.\n(d) Cuesta abajo. La cuerda gana al peso, así que sin rozamiento la caja subiría.\n\nEl rozamiento no va «siempre cuesta arriba»: depende del deslizamiento.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_p_002",
+      "number": 20,
+      "version": 2,
+      "title": "La tabla que se inclina",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Planos con rozamiento",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 12,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "mus",
+          "label": "\\(\\mu_s\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.4040262258351568,
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.4814814814814814,
+          "unit": "m/s²",
+          "tolerance": 0.03,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "muk",
+          "label": "\\(\\mu_k\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.24114862660873126,
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "masa",
+          "label": "Con el doble de masa, desliza…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "menor",
+              "label": "a un ángulo menor, porque pesa más"
+            },
+            {
+              "id": "igual",
+              "label": "al mismo ángulo"
+            },
+            {
+              "id": "mayor",
+              "label": "a un ángulo mayor, porque hay más rozamiento"
+            }
+          ],
+          "correct_option_id": "igual",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_p_002.svg",
+          "alt": "Tabla inclinada 22° con un libro que recorre 60 cm a lo largo de ella."
+        }
+      ],
+      "tags": [
+        "t4",
+        "p",
+        "planos-inclinados"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Medir los dos coeficientes de rozamiento con un plano de inclinación variable.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: una condición límite y un paso de cinemática.",
+      "common_mistakes": [
+        "Usar la fórmula del límite para el coeficiente cinético",
+        "Olvidar que el recorrido está en centímetros"
+      ],
+      "parts_count": 3,
+      "statement_source": "Para medir el rozamiento entre un libro y una tabla, se coloca el libro encima y se inclina la tabla poco a poco. El libro empieza a deslizar cuando la tabla forma \\(22^\\circ\\) con la horizontal. Se deja la tabla en ese ángulo y el libro recorre \\(60\\,\\mathrm{cm}\\) en \\(0{,}90\\,\\mathrm{s}\\), partiendo del reposo. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el coeficiente de rozamiento estático.\n(b) Calcula la aceleración del libro y el coeficiente de rozamiento cinético.\n(c) Se repite la medida con un libro del doble de masa y las mismas tapas. ¿A qué ángulo empieza a deslizar?",
+      "solution_source": "(a) En el límite, \\(mg\\sin\\theta=\\mu_smg\\cos\\theta\\) \\(\\Rightarrow\\mu_s=\\tan22^\\circ=0{,}404\\).\n(b) De \\(x=\\dfrac{a}{2}t^2\\), \\(a=\\dfrac{2\\cdot0{,}60}{0{,}90^2}=1{,}48\\,\\mathrm{m/s^2}\\). Con la segunda ley, \\(mg\\sin\\theta-\\mu_kmg\\cos\\theta=ma\\), de donde \\(\\mu_k=\\tan22^\\circ-\\dfrac{a}{g\\cos22^\\circ}\\) \\(=0{,}404-0{,}163=0{,}241\\).\n(c) Al mismo. En \\(\\tan\\theta=\\mu_s\\) no aparece la masa: con el doble de masa se duplican el peso y el rozamiento máximo.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_p_005",
+      "number": 21,
+      "version": 2,
+      "title": "¿Se queda arriba o vuelve a bajar?",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Planos con rozamiento",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 10,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "ang",
+          "label": "Ángulo máximo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 21.80140948635181,
+          "unit": "°",
+          "tolerance": 0.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "baja",
+          "label": "Vuelve a bajar en…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "todas",
+              "label": "las tres"
+            },
+            {
+              "id": "dos",
+              "label": "las de 20° y 30°"
+            },
+            {
+              "id": "solo30",
+              "label": "solo la de 30°"
+            },
+            {
+              "id": "ninguna",
+              "label": "ninguna"
+            }
+          ],
+          "correct_option_id": "solo30",
+          "part": "b"
+        },
+        {
+          "id": "fs",
+          "label": "Rozamiento a \\(15^\\circ\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.078029664911457,
+          "unit": "N",
+          "tolerance": 0.051,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_p_005.svg",
+          "alt": "Tres rampas, de 15°, 20° y 30°, con el mismo bloque parado en cada una."
+        }
+      ],
+      "tags": [
+        "t4",
+        "p",
+        "planos-inclinados"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la condición de equilibrio en un plano inclinado.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: una condición límite aplicada a tres casos.",
+      "common_mistakes": [
+        "Suponer que todo cuerpo parado en una rampa vuelve a bajar",
+        "Calcular el rozamiento con el valor máximo"
+      ],
+      "parts_count": 3,
+      "statement_source": "Lanzas un bloque de \\(2\\,\\mathrm{kg}\\) hacia arriba por una rampa y se acaba parando. Entre el bloque y la rampa, \\(\\mu_s=0{,}40\\). Repites la prueba con la rampa a \\(15^\\circ\\), a \\(20^\\circ\\) y a \\(30^\\circ\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el ángulo máximo con el que el bloque puede quedarse parado.\n(b) ¿En qué rampas vuelve a bajar el bloque?\n(c) Calcula el rozamiento sobre el bloque cuando está parado en la rampa de \\(15^\\circ\\).",
+      "solution_source": "(a) En el límite, \\(mg\\sin\\theta=\\mu_smg\\cos\\theta\\) \\(\\Rightarrow\\theta=\\arctan0{,}40=21{,}8^\\circ\\).\n(b) Solo en la de \\(30^\\circ\\), que supera \\(21{,}8^\\circ\\). En las otras dos se queda parado.\n(c) Está en equilibrio: \\(f_s=mg\\sin15^\\circ\\) \\(=2\\cdot9{,}81\\cdot0{,}259=5{,}08\\,\\mathrm{N}\\), cuesta arriba. El máximo sería \\(7{,}58\\,\\mathrm{N}\\), pero no hace falta tanto.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_p_006",
+      "number": 22,
+      "version": 2,
+      "title": "Subir y bajar una caja a velocidad constante",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Planos con rozamiento",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 12,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "normal",
+          "label": "Normal \\(N\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 71.12703512663629,
+          "unit": "N",
+          "tolerance": 0.71,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "sub",
+          "label": "Fuerza al subir",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 43.83613645040553,
+          "unit": "N",
+          "tolerance": 0.44,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "baj",
+          "label": "Fuerza al bajar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 22.49802591241465,
+          "unit": "N",
+          "tolerance": 0.22,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_p_006.svg",
+          "alt": "Caja de 8 kg en una rampa de 25° con una cuerda paralela a la rampa que tira hacia arriba con fuerza F."
+        }
+      ],
+      "tags": [
+        "t4",
+        "p",
+        "planos-inclinados"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar el sentido del rozamiento con el del movimiento a velocidad constante.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: un equilibrio de fuerzas en dos situaciones.",
+      "common_mistakes": [
+        "Mantener el sentido del rozamiento al bajar",
+        "Creer que hace falta más fuerza que la que equilibra"
+      ],
+      "parts_count": 3,
+      "statement_source": "Quieres subir una caja de \\(8\\,\\mathrm{kg}\\) por una rampa de \\(25^\\circ\\) a velocidad constante, tirando de una cuerda paralela a la rampa. El coeficiente de rozamiento cinético es \\(\\mu_k=0{,}15\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la fuerza normal.\n(b) Calcula la fuerza de la cuerda durante la subida.\n(c) Después la dejas bajar, también a velocidad constante, sujetándola con la cuerda. Calcula la fuerza de la cuerda durante la bajada.",
+      "solution_source": "(a) \\(N=mg\\cos25^\\circ=71{,}1\\,\\mathrm{N}\\).\n(b) Al subir, el rozamiento va cuesta abajo, igual que la parte paralela del peso. Con \\(a=0\\): \\(F=mg\\sin25^\\circ+\\mu_kN\\) \\(=33{,}2+10{,}7=43{,}8\\,\\mathrm{N}\\).\n(c) Al bajar, el rozamiento cambia de sentido y ayuda a sujetar la caja: \\(F=mg\\sin25^\\circ-\\mu_kN\\) \\(=33{,}2-10{,}7=22{,}5\\,\\mathrm{N}\\), también cuesta arriba.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t4_p_004",
-      "number": 20,
-      "version": 1,
-      "title": "Bloque sube inicialmente por plano anterior",
+      "number": 23,
+      "version": 2,
+      "title": "Subir, pararse y volver",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
@@ -241,98 +660,107 @@
       "family": "p",
       "subtype": "multi_step",
       "difficulty": 3,
-      "estimated_minutes": 13,
+      "estimated_minutes": 17,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "aceleracion",
-          "label": "Aceleración",
+          "id": "as",
+          "label": "Aceleración al subir (módulo)",
           "type": "numeric",
           "required": true,
-          "expected_value": -6.6,
+          "expected_value": 6.6041418422250695,
           "unit": "m/s²",
-          "tolerance": 0.033,
+          "tolerance": 0.066,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "a"
         },
         {
-          "id": "parada_desde",
-          "label": "Parada desde",
+          "id": "d",
+          "label": "Distancia hasta pararse",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.757,
-          "unit": "s",
-          "tolerance": 0.01,
+          "expected_value": 1.8927515941705602,
+          "unit": "m",
+          "tolerance": 0.02,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "a"
         },
         {
-          "id": "concepto_3",
-          "label": "Sentido",
+          "id": "vuelve",
+          "label": "Después de pararse, el bloque…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "hacia_arriba",
-              "label": "Hacia arriba"
+              "id": "queda",
+              "label": "se queda parado, porque hay rozamiento"
             },
             {
-              "id": "hacia_abajo",
-              "label": "Hacia abajo"
+              "id": "baja",
+              "label": "vuelve a bajar, porque \\(\\tan30^\\circ>\\mu_s\\)"
             },
             {
-              "id": "sin_direccion_preferente",
-              "label": "Sin dirección preferente"
+              "id": "vuelve",
+              "label": "se queda parado, porque \\(\\mu_s>\\mu_k\\)"
             }
           ],
-          "correct_option_id": "hacia_arriba",
+          "correct_option_id": "baja",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad al volver",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.4836455442002694,
+          "unit": "m/s",
+          "tolerance": 0.035,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
           "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_p_004.svg",
-          "alt": "Vectores velocidad/rozamiento."
+          "alt": "Rampa de 30° con el bloque lanzado hacia arriba a 5 m/s y, en discontinua, la posición en la que se para, a una distancia d."
         }
       ],
       "tags": [
         "t4",
         "p",
-        "comprension",
-        "diagrama",
-        "original"
+        "planos-inclinados"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Planos con rozamiento: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Analizar la subida, la parada y la bajada con rozamiento.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Planos con rozamiento"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Problema de nivel PAU: tres fases encadenadas con distinto sentido del rozamiento.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia p"
+        "Usar la misma aceleración al subir y al bajar",
+        "No comprobar si vuelve a bajar"
       ],
       "parts_count": 3,
-      "statement_source": "Bloque sube inicialmente por plano anterior. Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Aceleración.\n(b) Calcula: Parada desde.\n(c) Selecciona: Sentido.",
-      "solution_source": "\\(a=-6,60 m/s²\\) con eje arriba; parada desde \\(v_0=5\\): \\(0,757 s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "statement_source": "Lanzamos un bloque hacia arriba por un plano inclinado de \\(30^\\circ\\) con una velocidad inicial de \\(5{,}0\\,\\mathrm{m/s}\\). Los coeficientes de rozamiento son \\(\\mu_s=0{,}40\\) y \\(\\mu_k=0{,}20\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Dibuja las fuerzas durante la subida. Calcula el módulo de la aceleración y la distancia que recorre el bloque hasta pararse.\n(b) Justifica si el bloque se queda parado o vuelve a bajar.\n(c) Calcula la velocidad con la que vuelve a pasar por el punto de partida.",
+      "solution_source": "(a) Actúan el peso, la normal y el rozamiento, que va cuesta abajo porque el bloque sube. \\(N=mg\\cos30^\\circ\\) y las dos fuerzas paralelas frenan: \\(a=g(\\sin30^\\circ+\\mu_k\\cos30^\\circ)\\) \\(=6{,}60\\,\\mathrm{m/s^2}\\), cuesta abajo. Con \\(v=5-6{,}604t=0\\), \\(t=0{,}757\\,\\mathrm{s}\\), y \\(d=5t-\\dfrac{6{,}604}{2}t^2=1{,}89\\,\\mathrm{m}\\).\n(b) Para quedarse parado haría falta \\(\\tan30^\\circ\\le\\mu_s\\), pero \\(0{,}577>0{,}40\\): vuelve a bajar.\n(c) Al bajar, el rozamiento va cuesta arriba: \\(a=g(\\sin30^\\circ-\\mu_k\\cos30^\\circ)\\) \\(=3{,}21\\,\\mathrm{m/s^2}\\). Recorre \\(1{,}893\\,\\mathrm{m}\\) desde el reposo: \\(t=\\sqrt{\\dfrac{2\\cdot1{,}893}{3{,}206}}=1{,}09\\,\\mathrm{s}\\) y \\(v=3{,}206\\cdot1{,}087=3{,}48\\,\\mathrm{m/s}\\). Vuelve más despacio de lo que salió.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
-      "id": "t4_p_005",
-      "number": 21,
-      "version": 1,
-      "title": "Tras pararse, decidir si vuelve a bajar con",
+      "id": "t4_p_008",
+      "number": 24,
+      "version": 2,
+      "title": "El bloque y la masa colgante",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
@@ -340,327 +768,205 @@
       "family": "p",
       "subtype": "multi_step",
       "difficulty": 3,
-      "estimated_minutes": 11,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
+          "id": "fmax",
+          "label": "Rozamiento estático máximo",
+          "type": "numeric",
           "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Sí, porque tan30°>0,4; selección de régimen posterior"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
+          "expected_value": 5.097425526675206,
+          "unit": "N",
+          "tolerance": 0.051,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
           "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_p_005.svg",
-          "alt": "Línea temporal de dos fases."
-        }
-      ],
-      "tags": [
-        "t4",
-        "p",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Planos con rozamiento: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Planos con rozamiento"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia p"
-      ],
-      "parts_count": 1,
-      "statement_source": "Tras pararse, decidir si vuelve a bajar con \\(μ_s=0,4\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Sí, porque \\(tan30°>0,4\\); selección de régimen posterior.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_p_006",
-      "number": 22,
-      "version": 1,
-      "title": "Fuerza paralela mantiene velocidad constante cuesta arriba",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Planos con rozamiento",
-      "family": "p",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "f",
-          "label": "F",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 43.8,
-          "unit": "N",
-          "tolerance": 0.219,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_p_006.svg",
-          "alt": "DCL y eje local."
-        }
-      ],
-      "tags": [
-        "t4",
-        "p",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Planos con rozamiento: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Planos con rozamiento"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia p"
-      ],
-      "parts_count": 1,
-      "statement_source": "Fuerza paralela mantiene velocidad constante cuesta arriba, \\(m=8\\), \\(θ=25°\\), \\(μ_k=0,15\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: F.",
-      "solution_source": "\\(F=43,8 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_p_007",
-      "number": 23,
-      "version": 1,
-      "title": "Fuerza horizontal 60 N sobre , plano 30°",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Planos con rozamiento",
-      "family": "p",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 16,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "normal",
-          "label": "Normal",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 115.0,
-          "unit": "N",
-          "tolerance": 0.5750000000000001,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "componente_paralela",
-          "label": "Componente paralela",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 52.0,
-          "unit": "N",
-          "tolerance": 0.26,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "aceleracion",
-          "label": "Aceleración",
-          "type": "numeric",
-          "required": true,
-          "expected_value": -2.01,
-          "unit": "m/s²",
-          "tolerance": 0.01005,
-          "significant_figures": 3,
-          "part": "c",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "concepto_4",
-          "label": "Sentido",
+          "id": "sentido",
+          "label": "Al soltarlo, el sistema…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "hacia_arriba",
-              "label": "Hacia arriba"
+              "id": "quieto",
+              "label": "no se mueve"
             },
             {
-              "id": "hacia_abajo",
-              "label": "Hacia abajo"
+              "id": "sube",
+              "label": "se mueve: el bloque sube por el plano"
             },
             {
-              "id": "sin_direccion_preferente",
-              "label": "Sin dirección preferente"
+              "id": "baja",
+              "label": "se mueve: el bloque baja por el plano, porque pesa más"
             }
           ],
-          "correct_option_id": "hacia_arriba",
-          "part": "d"
-        }
-      ],
-      "assets": [
+          "correct_option_id": "sube",
+          "part": "a"
+        },
         {
-          "path": "static/exercises/1bach/t4/assets/t4_p_007.svg",
-          "alt": "Descomposición de fuerza horizontal."
-        }
-      ],
-      "tags": [
-        "t4",
-        "p",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Planos con rozamiento: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Planos con rozamiento"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia p"
-      ],
-      "parts_count": 4,
-      "statement_source": "Fuerza horizontal \\(60 N\\) sobre \\(m=10 kg\\), plano \\(30°\\), \\(μ_k=0,2\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Normal.\n(b) Calcula: Componente paralela.\n(c) Calcula: Aceleración.\n(d) Selecciona: Sentido.",
-      "solution_source": "\\(N=115,0 N\\); componente paralela \\(52,0 N\\); aceleración \\(-2,01 m/s²\\) si arriba positivo.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_p_008",
-      "number": 24,
-      "version": 1,
-      "title": "Bloque en plano unido a masa colgante",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Planos con rozamiento",
-      "family": "p",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 14,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "aceleracion",
+          "id": "a",
           "label": "Aceleración",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.916,
+          "expected_value": 0.9159594736499803,
           "unit": "m/s²",
-          "tolerance": 0.01,
+          "tolerance": 0.012,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "b"
         },
         {
-          "id": "tension",
+          "id": "T",
           "label": "Tensión",
           "type": "numeric",
           "required": true,
-          "expected_value": 26.7,
+          "expected_value": 26.68212157905006,
           "unit": "N",
-          "tolerance": 0.1335,
+          "tolerance": 0.27,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad tras bajar 1,0 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.3534840033409927,
+          "unit": "m/s",
+          "tolerance": 0.02,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_p_008.svg",
-          "alt": "Dos DCL y sentido comprobado."
+          "alt": "Bloque de 4 kg en un plano de 30°, unido por una cuerda y una polea a una masa de 3 kg que cuelga."
         }
       ],
       "tags": [
         "t4",
         "p",
-        "comprension",
-        "diagrama",
-        "original"
+        "planos-inclinados"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Planos con rozamiento: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Resolver dos cuerpos enlazados con rozamiento, justificando el sentido del movimiento.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Planos con rozamiento"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Problema de nivel PAU: comprobación del arranque, dos cuerpos y cinemática.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia p"
+        "Comparar solo las masas para decidir el sentido",
+        "Suponer que la tensión es el peso colgante"
       ],
-      "parts_count": 2,
-      "statement_source": "Bloque en plano unido a masa colgante; incluir rozamiento. \\(m_1=4\\), \\(m_2=3\\), \\(θ=30°\\), \\(μ_k=0,1\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Aceleración.\n(b) Calcula: Tensión.",
-      "solution_source": "Sentido hacia \\(m_2\\); \\(a=0,916 m/s²\\); \\(T=26,7 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un bloque de \\(4\\,\\mathrm{kg}\\) está en un plano inclinado de \\(30^\\circ\\), unido por una cuerda ligera que pasa por una polea ideal a una masa colgante de \\(3\\,\\mathrm{kg}\\). Entre el bloque y el plano, \\(\\mu_s=0{,}15\\) y \\(\\mu_k=0{,}10\\). El sistema se suelta desde el reposo. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el rozamiento estático máximo y decide hacia dónde se mueve el sistema.\n(b) Calcula la aceleración del sistema y la tensión de la cuerda.\n(c) Calcula la velocidad de la masa colgante cuando ha bajado \\(1{,}0\\,\\mathrm{m}\\).",
+      "solution_source": "(a) La masa colgante tira con \\(3g=29{,}4\\,\\mathrm{N}\\) y el peso del bloque, cuesta abajo, con \\(4g\\sin30^\\circ=19{,}6\\,\\mathrm{N}\\). La diferencia es \\(9{,}81\\,\\mathrm{N}\\). El rozamiento máximo es \\(0{,}15\\cdot4g\\cos30^\\circ=5{,}10\\,\\mathrm{N}\\), menor: el sistema arranca, el bloque sube y la masa baja.\n(b) El rozamiento cinético, \\(0{,}10\\cdot4g\\cos30^\\circ=3{,}40\\,\\mathrm{N}\\), va cuesta abajo. Para el conjunto: \\(29{,}43-19{,}62-3{,}40=7a\\) \\(\\Rightarrow a=0{,}916\\,\\mathrm{m/s^2}\\). Para la masa colgante: \\(3g-T=3a\\Rightarrow T=26{,}7\\,\\mathrm{N}\\).\n(c) De \\(1{,}0=\\dfrac{0{,}9159}{2}t^2\\), \\(t=1{,}48\\,\\mathrm{s}\\) y \\(v=at=1{,}35\\,\\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t4_p_009",
       "number": 25,
-      "version": 1,
-      "title": "Hallar masa colgante para equilibrio en límite de subir, con",
+      "version": 2,
+      "title": "Un contrapeso para subir la carga",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Planos con rozamiento",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 17,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "marr",
+          "label": "Contrapeso a punto de subir",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.472552989258472,
+          "unit": "kg",
+          "tolerance": 0.035,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "mcte",
+          "label": "Contrapeso a velocidad constante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.0193990957401473,
+          "unit": "kg",
+          "tolerance": 0.03,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración con 4 kg",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.0688549856432394,
+          "unit": "m/s²",
+          "tolerance": 0.02,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_p_009.svg",
+          "alt": "Carga de 5 kg en una rampa de 25° unida por una polea a un contrapeso colgante de masa desconocida."
+        }
+      ],
+      "tags": [
+        "t4",
+        "p",
+        "planos-inclinados"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Distinguir el límite de arranque del movimiento a velocidad constante en cuerpos enlazados.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Problema de nivel PAU: tres situaciones del mismo montaje con distinto rozamiento.",
+      "common_mistakes": [
+        "Usar el coeficiente cinético en el arranque",
+        "Dividir solo entre la masa de la carga"
+      ],
+      "parts_count": 3,
+      "statement_source": "Para subir una carga de \\(5\\,\\mathrm{kg}\\) por una rampa de \\(25^\\circ\\) se usa un contrapeso que cuelga de una cuerda ligera, a través de una polea ideal. Entre la carga y la rampa, \\(\\mu_s=0{,}30\\) y \\(\\mu_k=0{,}20\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) La carga está en reposo. Calcula la masa del contrapeso con la que está a punto de empezar a subir.\n(b) Si la carga ya está subiendo, calcula la masa del contrapeso que la mantiene a velocidad constante.\n(c) Calcula la aceleración de la carga, desde el reposo, con un contrapeso de \\(4\\,\\mathrm{kg}\\).",
+      "solution_source": "(a) A punto de subir, el rozamiento es máximo y va cuesta abajo: \\(m_2g\\) \\(=mg\\sin25^\\circ+\\mu_smg\\cos25^\\circ\\). La \\(g\\) se cancela: \\(m_2=5(0{,}423+0{,}30\\cdot0{,}906)\\) \\(=3{,}47\\,\\mathrm{kg}\\).\n(b) Igual, pero con \\(\\mu_k\\): \\(m_2=5(0{,}423+0{,}20\\cdot0{,}906)\\) \\(=3{,}02\\,\\mathrm{kg}\\).\n(c) \\(4\\,\\mathrm{kg}\\) supera los \\(3{,}47\\,\\mathrm{kg}\\) de (a), así que arranca. Para el conjunto, de masa \\(9\\,\\mathrm{kg}\\): \\(4g-3{,}019g=9a\\) \\(\\Rightarrow a=\\dfrac{0{,}981\\cdot9{,}81}{9}\\) \\(=1{,}07\\,\\mathrm{m/s^2}\\).",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_p_007",
+      "number": 26,
+      "version": 2,
+      "title": "Sujetar un bloque empujando en horizontal",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
@@ -668,297 +974,283 @@
       "family": "p",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 13,
+      "estimated_minutes": 22,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "m_2",
-          "label": "m 2",
+          "id": "f0",
+          "label": "Fuerza sin rozamiento",
           "type": "numeric",
           "required": true,
-          "expected_value": 3.47,
-          "unit": "kg",
-          "tolerance": 0.01735,
+          "expected_value": 56.63806140750229,
+          "unit": "N",
+          "tolerance": 0.57,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "a"
+        },
+        {
+          "id": "fmin",
+          "label": "Fuerza mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 23.191223643481944,
+          "unit": "N",
+          "tolerance": 0.23,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "fmax",
+          "label": "Fuerza máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 104.0984401383273,
+          "unit": "N",
+          "tolerance": 1.0,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t4/assets/t4_p_009.svg",
-          "alt": "Dos límites, subir/bajar."
+          "path": "static/exercises/1bach/t4/assets/t4_p_007.svg",
+          "alt": "Bloque de 10 kg en un plano de 30° al que se empuja con una fuerza horizontal F dirigida hacia el plano."
         }
       ],
       "tags": [
         "t4",
         "p",
-        "comprension",
-        "diagrama",
-        "original"
+        "planos-inclinados"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Planos con rozamiento: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Hallar el intervalo de una fuerza que mantiene el equilibrio.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Planos con rozamiento"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Difícil: la fuerza cambia también la normal y hay dos límites con sentidos opuestos.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia p"
+        "Olvidar que la fuerza horizontal aumenta la normal",
+        "Buscar un único valor de equilibrio"
       ],
-      "parts_count": 1,
-      "statement_source": "Hallar masa colgante para equilibrio en límite de subir, con \\(m_1=5 kg\\), \\(θ=25°\\), \\(μ_s=0,30\\).\n\n(a) Calcula: m 2.",
-      "solution_source": "\\(m_2=m_1(sinθ+μ_s cosθ)=3,47 kg\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un bloque de \\(10\\,\\mathrm{kg}\\) está en un plano inclinado de \\(30^\\circ\\) con \\(\\mu_s=0{,}30\\). Para que no resbale, lo empujas con una fuerza horizontal \\(F\\) dirigida hacia el plano. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la fuerza con la que el bloque se mantiene quieto sin ayuda del rozamiento.\n(b) Calcula la fuerza mínima con la que el bloque sigue quieto.\n(c) Calcula la fuerza máxima con la que el bloque sigue quieto.",
+      "solution_source": "La fuerza horizontal tiene una parte cuesta arriba, \\(F\\cos30^\\circ\\), y otra que aprieta el bloque contra el plano, \\(F\\sin30^\\circ\\). Por eso \\(N=mg\\cos30^\\circ+F\\sin30^\\circ\\).\n(a) Sin rozamiento, \\(F\\cos30^\\circ=mg\\sin30^\\circ\\) \\(\\Rightarrow F=mg\\tan30^\\circ=56{,}6\\,\\mathrm{N}\\).\n(b) Con menos fuerza, el bloque tiende a bajar y el rozamiento va cuesta arriba. En el límite, \\(F\\cos30^\\circ+\\mu_sN=mg\\sin30^\\circ\\):\n\\[F_{\\mathrm{mín}}=mg\\,\\frac{\\sin30^\\circ-\\mu_s\\cos30^\\circ}{\\cos30^\\circ+\\mu_s\\sin30^\\circ}\\]\nEl resultado es \\(23{,}2\\,\\mathrm{N}\\).\n(c) Con más fuerza, tiende a subir y el rozamiento va cuesta abajo: \\(F\\cos30^\\circ=mg\\sin30^\\circ+\\mu_sN\\):\n\\[F_{\\mathrm{máx}}=mg\\,\\frac{\\sin30^\\circ+\\mu_s\\cos30^\\circ}{\\cos30^\\circ-\\mu_s\\sin30^\\circ}\\]\nEl resultado es \\(104\\,\\mathrm{N}\\).\nEntre \\(23{,}2\\) y \\(104\\,\\mathrm{N}\\), el rozamiento se ajusta y el bloque no se mueve.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t4_p_010",
-      "number": 26,
-      "version": 1,
-      "title": "Rango de masa colgante que permite reposo",
+      "number": 27,
+      "version": 2,
+      "title": "¿Qué masas lo mantienen quieto?",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
       "block": "Planos con rozamiento",
       "family": "p",
       "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 15,
+      "difficulty": 4,
+      "estimated_minutes": 20,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "mmin",
+          "label": "\\(m_2\\) mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.200961894323342,
+          "unit": "kg",
+          "tolerance": 0.012,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "mmax",
+          "label": "\\(m_2\\) máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.799038105676658,
+          "unit": "kg",
+          "tolerance": 0.038,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "sentido",
+          "label": "Rozamiento con \\(m_2\\) mínima",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Intervalo estructurado [m_min;m_max]"
+              "id": "arriba",
+              "label": "Cuesta arriba"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "abajo",
+              "label": "Cuesta abajo"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "nulo",
+              "label": "No hay rozamiento"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "arriba",
+          "part": "b"
+        },
+        {
+          "id": "f3",
+          "label": "Rozamiento con \\(3{,}0\\,\\mathrm{kg}\\) (módulo)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.905,
+          "unit": "N",
+          "tolerance": 0.049,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "f25",
+          "label": "Rozamiento con \\(2{,}5\\,\\mathrm{kg}\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "N",
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_p_010.svg",
-          "alt": "Banda de equilibrio visual."
+          "alt": "Bloque de 5 kg en un plano de 30° unido por una polea a una masa colgante m₂ desconocida."
         }
       ],
       "tags": [
         "t4",
         "p",
-        "comprension",
-        "diagrama",
-        "original"
+        "planos-inclinados"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Planos con rozamiento: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Determinar un intervalo de equilibrio con rozamiento estático.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Planos con rozamiento"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Difícil: hay que descubrir que existen dos límites con rozamientos opuestos.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia p"
+        "Encontrar solo uno de los dos límites",
+        "Usar el rozamiento máximo dentro del intervalo"
       ],
-      "parts_count": 1,
-      "statement_source": "Rango de masa colgante que permite reposo. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Intervalo estructurado \\([m_min;m_max]\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un bloque de \\(5{,}0\\,\\mathrm{kg}\\) está en un plano inclinado de \\(30^\\circ\\) con \\(\\mu_s=0{,}30\\). Una cuerda ligera paralela al plano pasa por una polea ideal y sostiene una masa \\(m_2\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Halla los valores mínimo y máximo de \\(m_2\\) con los que el sistema sigue en reposo.\n(b) Indica hacia dónde va el rozamiento sobre el bloque cuando \\(m_2\\) tiene su valor mínimo.\n(c) Calcula el rozamiento cuando \\(m_2=3{,}0\\,\\mathrm{kg}\\) y cuando \\(m_2=2{,}5\\,\\mathrm{kg}\\).",
+      "solution_source": "(a) La cuerda tira del bloque con \\(m_2g\\). Si \\(m_2\\) es pequeña, el bloque tiende a bajar y el rozamiento va cuesta arriba: \\(m_2g+\\mu_smg\\cos30^\\circ\\) \\(=mg\\sin30^\\circ\\) \\(\\Rightarrow m_2\\) \\(=5(0{,}5-0{,}30\\cdot0{,}866)\\) \\(=1{,}20\\,\\mathrm{kg}\\). Si es grande, tiende a subir y el rozamiento va cuesta abajo: \\(m_2=5(0{,}5+0{,}30\\cdot0{,}866)\\) \\(=3{,}80\\,\\mathrm{kg}\\).\n(b) Cuesta arriba: ayuda a la cuerda a sujetar el bloque.\n(c) Los dos valores están dentro del intervalo, así que hay equilibrio. Con \\(3{,}0\\,\\mathrm{kg}\\), \\(f_s=3{,}0g-5{,}0g\\sin30^\\circ\\) \\(=4{,}91\\,\\mathrm{N}\\), cuesta abajo. Con \\(2{,}5\\,\\mathrm{kg}\\), la cuerda equilibra exactamente la parte paralela del peso y \\(f_s=0\\).",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t4_p_011",
-      "number": 27,
-      "version": 1,
-      "title": "Comparar un bloque que baja por  con  y con",
+      "number": 28,
+      "version": 2,
+      "title": "El doble de tiempo",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
       "block": "Planos con rozamiento",
       "family": "p",
       "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 17,
+      "difficulty": 4,
+      "estimated_minutes": 20,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "a_0",
-          "label": "a 0",
+          "id": "muk",
+          "label": "\\(\\mu_k\\)",
           "type": "numeric",
           "required": true,
-          "expected_value": 4.91,
-          "unit": "m/s²",
-          "tolerance": 0.024550000000000002,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "a",
-          "label": "a μ",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 3.21,
-          "unit": "m/s²",
-          "tolerance": 0.016050000000000002,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "razon",
-          "label": "Razón",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 0.654,
-          "unit": "m/s²",
+          "expected_value": 0.4330127018922193,
           "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "c",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "a"
+        },
+        {
+          "id": "ratio",
+          "label": "Cociente \\(v_m/v_h\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.5,
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "ang",
+          "label": "Inclinación a velocidad constante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 23.41322444637054,
+          "unit": "°",
+          "tolerance": 0.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_p_011.svg",
-          "alt": "Gráfica lineal con corte."
+          "alt": "Dos rampas iguales de 30°, una de hielo y otra de madera, con un cronómetro que marca t en la primera y 2t en la segunda."
         }
       ],
       "tags": [
         "t4",
         "p",
-        "comprension",
-        "diagrama",
-        "original"
+        "planos-inclinados"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Planos con rozamiento: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Relacionar tiempos, aceleraciones y rozamiento sin datos numéricos de longitud ni masa.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Planos con rozamiento"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Difícil: hay que trabajar con proporciones porque faltan la longitud y la masa.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia p"
+        "Pensar que el doble de tiempo es la mitad de aceleración",
+        "Buscar la longitud de la rampa como dato imprescindible"
       ],
       "parts_count": 3,
-      "statement_source": "Comparar un bloque que baja por \\(θ=30°\\) con \\(μ=0\\) y con \\(μ_k=0,20\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: a 0.\n(b) Calcula: a μ.\n(c) Calcula: Razón.",
-      "solution_source": "\\(a_0=4,91 m/s²\\); \\(a_μ=3,21 m/s²\\); razón \\(0,654\\); función \\(a(μ)=g(sinθ-μcosθ)\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_p_012",
-      "number": 28,
-      "version": 1,
-      "title": "Diagnóstico de signo",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Planos con rozamiento",
-      "family": "p",
-      "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 15,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "concepto_1",
-          "label": "Sentido",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "hacia_arriba",
-              "label": "Hacia arriba"
-            },
-            {
-              "id": "hacia_abajo",
-              "label": "Hacia abajo"
-            },
-            {
-              "id": "sin_direccion_preferente",
-              "label": "Sin dirección preferente"
-            }
-          ],
-          "correct_option_id": "hacia_abajo",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_p_012.svg",
-          "alt": "Cuatro viñetas de tendencia."
-        }
-      ],
-      "tags": [
-        "t4",
-        "p",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Planos con rozamiento: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Planos con rozamiento"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia p"
-      ],
-      "parts_count": 1,
-      "statement_source": "Diagnóstico de signo: alumno pone rozamiento siempre cuesta arriba.\n\n(a) Selecciona: Sentido.",
-      "solution_source": "Seleccionar caso incorrecto: bloque que sube; dirección correcta cuesta abajo.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "statement_source": "Dos rampas tienen la misma longitud y la misma inclinación, \\(30^\\circ\\). Una es de hielo y su rozamiento es despreciable; la otra es de madera. Se suelta un bloque desde lo alto de cada una y el de la rampa de madera tarda exactamente el doble en llegar abajo.\n\n(a) Calcula el coeficiente de rozamiento cinético de la rampa de madera.\n(b) Calcula el cociente entre la velocidad final en la rampa de madera y la velocidad final en la de hielo.\n(c) Calcula con qué inclinación bajaría el bloque a velocidad constante por la rampa de madera.",
+      "solution_source": "(a) Las dos distancias son iguales: \\(\\dfrac{a_h}{2}t^2=\\dfrac{a_m}{2}(2t)^2\\Rightarrow a_m=\\dfrac{a_h}{4}\\). Como \\(a_h=g\\sin30^\\circ\\) y \\(a_m=g(\\sin30^\\circ-\\mu_k\\cos30^\\circ)\\), queda \\(\\mu_k\\cos30^\\circ=\\dfrac34\\sin30^\\circ\\) \\(\\Rightarrow\\mu_k=\\dfrac34\\tan30^\\circ=0{,}433\\). No hacen falta ni la longitud ni la masa.\n(b) \\(\\dfrac{v_m}{v_h}=\\dfrac{a_m\\cdot2t}{a_h\\cdot t}=\\dfrac14\\cdot2=0{,}500\\).\n(c) Con \\(a=0\\), \\(\\tan\\theta=\\mu_k\\Rightarrow\\theta=23{,}4^\\circ\\).",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     }
   ]
 }
