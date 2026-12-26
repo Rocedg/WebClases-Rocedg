@@ -1,0 +1,318 @@
+{
+  "exercises": [
+    {
+      "id": "t10_e_001",
+      "number": 1,
+      "version": 1,
+      "title": "Dos cargas que se atraen",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo y potencial eléctrico",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "F",
+          "label": "Fuerza",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.6,
+          "unit": "N",
+          "tolerance": 0.006,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "La fuerza sobre \\(q_2\\) va…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia \\(q_1\\)"
+            },
+            {
+              "id": "b",
+              "label": "en sentido contrario a \\(q_1\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "F2",
+          "label": "Fuerza al doble de distancia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.15,
+          "unit": "N",
+          "tolerance": 0.0015,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "Recibe una fuerza mayor…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(q_1\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(q_2\\)"
+            },
+            {
+              "id": "c",
+              "label": "ninguna: son iguales"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "e",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la ley de Coulomb con sus unidades y su sentido.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "Dejar los microculombios o los centímetros sin convertir",
+        "Creer que la carga mayor sufre más fuerza"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una carga \\(q_1=3{,}00\\,\\mathrm{\\mu{}C}\\) y otra \\(q_2=-2{,}00\\,\\mathrm{\\mu{}C}\\) están separadas \\(30{,}0\\,\\mathrm{cm}\\). \\(K=9{,}00\\times10^{9}\\,\\mathrm{N\\,m^2/C^2}\\).\n\nEl módulo de la fuerza es \\(F=K\\dfrac{\\lvert q_1\\rvert\\lvert q_2\\rvert}{r^2}\\). Las cargas van en culombios (\\(1\\,\\mathrm{\\mu{}C}=10^{-6}\\,\\mathrm{C}\\)) y la distancia, en metros.\n\n(a) Calcula la fuerza.\n(b) Fíjate en los signos de las cargas. Indica hacia dónde va la fuerza sobre \\(q_2\\).\n(c) La distancia está al cuadrado en el denominador. Calcula la fuerza si la distancia se duplica.\n(d) Indica cuál de las dos cargas recibe una fuerza mayor.",
+      "solution_source": "(a) \\(F=9{,}00\\times10^{9}\\cdot\\dfrac{3{,}00\\times10^{-6}\\cdot2{,}00\\times10^{-6}}{0{,}300^2}=0{,}600\\,\\mathrm{N}\\).\n(b) Signos opuestos: se atraen. La fuerza sobre \\(q_2\\) va hacia \\(q_1\\).\n(c) El doble de distancia divide la fuerza entre \\(2^2=4\\): \\(0{,}150\\,\\mathrm{N}\\).\n(d) Son iguales y de sentidos opuestos, por la tercera ley de Newton, aunque las cargas sean distintas.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_e_002",
+      "number": 2,
+      "version": 1,
+      "title": "Cuatro cargas en un cuadrado",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo y potencial eléctrico",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "E0",
+          "label": "Campo con las cuatro cargas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "N/C",
+          "tolerance": 1.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "V",
+          "label": "Potencial con las cuatro cargas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1018.2,
+          "unit": "V",
+          "tolerance": 10.2,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "E1",
+          "label": "Campo con tres cargas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3600.0,
+          "unit": "N/C",
+          "tolerance": 36.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "V3",
+          "label": "Potencial con tres cargas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 763.68,
+          "unit": "V",
+          "tolerance": 7.64,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t10/assets/t10_e_002.svg",
+          "alt": "Cuadrado de 10 centímetros de lado con una carga positiva q en cada vértice. Las diagonales, discontinuas, se cortan en el centro O."
+        }
+      ],
+      "tags": [
+        "t10",
+        "e",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Contrastar la suma vectorial del campo con la suma escalar del potencial.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Cuestión PAU: simetría para el campo y suma para el potencial.",
+      "common_mistakes": [
+        "Sumar los módulos de los campos",
+        "Deducir que el potencial es cero porque lo es el campo"
+      ],
+      "parts_count": 4,
+      "statement_source": "En los vértices de un cuadrado de \\(10{,}0\\,\\mathrm{cm}\\) de lado hay cuatro cargas iguales de \\(2{,}00\\,\\mathrm{nC}\\). \\(K=9{,}00\\times10^{9}\\,\\mathrm{N\\,m^2/C^2}\\).\n\n(a) Calcula el módulo del campo eléctrico en el centro.\n(b) Calcula el potencial en el centro.\n(c) Se quita una de las cargas. Calcula el módulo del campo en el centro.\n(d) Calcula el nuevo potencial.",
+      "solution_source": "Del centro a cada vértice hay \\(r=\\dfrac{0{,}100\\sqrt2}2=0{,}0707\\,\\mathrm{m}\\).\n\n(a) Los campos de dos cargas opuestas por la diagonal se anulan: el total es cero.\n(b) El potencial es un número y se suma: \\(V=4\\cdot\\dfrac{Kq}r=1{,}02\\times10^{3}\\,\\mathrm{V}\\). El campo es cero y el potencial no.\n(c) Queda sin pareja la carga opuesta a la que falta: \\(E=\\dfrac{Kq}{r^2}=3{,}60\\times10^{3}\\,\\mathrm{N/C}\\).\n(d) \\(V=3\\cdot\\dfrac{Kq}r=764\\,\\mathrm{V}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_e_003",
+      "number": 3,
+      "version": 1,
+      "title": "Dos péndulos cargados",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo y potencial eléctrico",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "d",
+          "label": "Distancia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.17365,
+          "unit": "m",
+          "tolerance": 0.00174,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "F",
+          "label": "Fuerza eléctrica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0034595,
+          "unit": "N",
+          "tolerance": 3.46e-05,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "q",
+          "label": "Carga",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.0766e-07,
+          "unit": "C",
+          "tolerance": 1.08e-09,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a",
+          "label": "Los ángulos son…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "mayor el de la esfera con más carga"
+            },
+            {
+              "id": "b",
+              "label": "iguales entre sí"
+            },
+            {
+              "id": "c",
+              "label": "mayor el de la esfera con menos carga"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t10/assets/t10_e_003.svg",
+          "alt": "Dos esferas colgadas del mismo punto con hilos de 50 centímetros. Cada hilo forma 10 grados con la vertical."
+        }
+      ],
+      "tags": [
+        "t10",
+        "e",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar el equilibrio de fuerzas con la ley de Coulomb.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Problema PAU: equilibrio en dos ejes y ley de Coulomb.",
+      "common_mistakes": [
+        "Usar la longitud del hilo como distancia entre cargas",
+        "Suponer que la esfera con más carga se separa más"
+      ],
+      "parts_count": 4,
+      "statement_source": "Dos esferas iguales de \\(2{,}00\\,\\mathrm{g}\\) cuelgan del mismo punto con hilos aislantes de \\(50{,}0\\,\\mathrm{cm}\\). Se les da la misma carga y se separan hasta que cada hilo forma \\(10{,}0\\,\\mathrm{^\\circ}\\) con la vertical. \\(K=9{,}00\\times10^{9}\\,\\mathrm{N\\,m^2/C^2}\\), \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la distancia entre las esferas.\n(b) Calcula la fuerza eléctrica sobre cada una.\n(c) Calcula la carga de cada esfera.\n(d) Una de las dos recibe el doble de carga que la otra. Indica cómo son ahora los dos ángulos.",
+      "solution_source": "(a) \\(d=2L\\,\\mathrm{sen}\\,10^\\circ=2\\cdot0{,}500\\cdot0{,}174=0{,}174\\,\\mathrm{m}\\).\n(b) Hay equilibrio entre la tensión, el peso y la fuerza eléctrica. En vertical, \\(T\\cos10^\\circ=mg\\); en horizontal, \\(T\\,\\mathrm{sen}\\,10^\\circ=F\\). Al dividir, \\(F=mg\\tan10^\\circ=3{,}46\\times10^{-3}\\,\\mathrm{N}\\).\n(c) \\(F=K\\dfrac{q^2}{d^2}\\), y \\(q=d\\sqrt{\\dfrac FK}=1{,}08\\times10^{-7}\\,\\mathrm{C}\\). El signo no se puede saber: solo que es el mismo en las dos.\n(d) Las fuerzas son acción y reacción, siempre iguales. Con la misma masa, los ángulos son iguales entre sí.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

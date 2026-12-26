@@ -1,0 +1,470 @@
+{
+  "exercises": [
+    {
+      "id": "t10_b_001",
+      "number": 7,
+      "version": 1,
+      "title": "Un protón en un campo magnético",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo magnético",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "F",
+          "label": "Fuerza",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.612e-14,
+          "unit": "N",
+          "tolerance": 9.61e-16,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "Sobre el protón, la fuerza va…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia arriba"
+            },
+            {
+              "id": "b",
+              "label": "hacia abajo"
+            },
+            {
+              "id": "c",
+              "label": "hacia fuera del papel"
+            },
+            {
+              "id": "d",
+              "label": "hacia la derecha"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "e",
+          "label": "Sobre el electrón, la fuerza va…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia arriba"
+            },
+            {
+              "id": "b",
+              "label": "hacia abajo"
+            },
+            {
+              "id": "c",
+              "label": "hacia dentro del papel"
+            },
+            {
+              "id": "d",
+              "label": "hacia la izquierda"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "c",
+          "label": "La energía cinética…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "aumenta"
+            },
+            {
+              "id": "b",
+              "label": "disminuye"
+            },
+            {
+              "id": "c",
+              "label": "no cambia"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t10/assets/t10_b_001.svg",
+          "alt": "Campo magnético que entra en el papel, dibujado con cruces. Un protón se mueve hacia la derecha."
+        }
+      ],
+      "tags": [
+        "t10",
+        "b",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Determinar el módulo y el sentido de la fuerza de Lorentz.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Cuestión PAU: módulo y sentido de una sola fuerza.",
+      "common_mistakes": [
+        "No invertir el sentido para el electrón",
+        "Creer que la fuerza magnética acelera la partícula"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un protón se mueve hacia la derecha a \\(3{,}00\\times10^{6}\\,\\mathrm{m/s}\\) en un campo magnético de \\(0{,}200\\,\\mathrm{T}\\) que entra en el papel. \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\).\n\n(a) Calcula la fuerza magnética.\n(b) Indica hacia dónde va esa fuerza.\n(c) Indica hacia dónde iría si fuera un electrón.\n(d) Indica qué ocurre con la energía cinética del protón.",
+      "solution_source": "(a) La velocidad y el campo son perpendiculares: \\(F=evB=9{,}61\\times10^{-14}\\,\\mathrm{N}\\).\n(b) Mano derecha: los dedos siguen a \\(\\vec v\\), a la derecha, y se cierran hacia \\(\\vec B\\), hacia dentro. El pulgar señala hacia arriba.\n(c) La carga es negativa: sentido contrario, hacia abajo.\n(d) La fuerza es perpendicular a la velocidad y no hace trabajo. La energía cinética no cambia, solo la dirección.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_b_002",
+      "number": 8,
+      "version": 1,
+      "title": "Medir un campo con una báscula",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo magnético",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "F",
+          "label": "Fuerza sobre el imán",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.08005,
+          "unit": "N",
+          "tolerance": 0.0008,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "B",
+          "label": "Campo magnético",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.40025,
+          "unit": "T",
+          "tolerance": 0.004,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "La fuerza sobre el cable va…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia arriba"
+            },
+            {
+              "id": "b",
+              "label": "hacia abajo"
+            },
+            {
+              "id": "c",
+              "label": "en horizontal"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "m",
+          "label": "La báscula marca…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "lo mismo"
+            },
+            {
+              "id": "b",
+              "label": "\\(8{,}16\\,\\mathrm{g}\\) menos"
+            },
+            {
+              "id": "c",
+              "label": "\\(8{,}16\\,\\mathrm{g}\\) más"
+            },
+            {
+              "id": "d",
+              "label": "\\(16{,}3\\,\\mathrm{g}\\) menos"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "b",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar la fuerza sobre una corriente con la tercera ley de Newton.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Problema PAU: fuerza magnética medida de forma indirecta.",
+      "common_mistakes": [
+        "Asignar el mismo sentido a las dos fuerzas",
+        "Trabajar con gramos en lugar de newtons"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un imán está sobre una báscula. Entre sus polos hay un campo horizontal uniforme. Un tramo horizontal de cable de \\(5{,}00\\,\\mathrm{cm}\\), fijo a un soporte aparte, cruza ese campo en dirección perpendicular. Cuando pasa una corriente de \\(4{,}00\\,\\mathrm{A}\\), la báscula marca \\(8{,}16\\,\\mathrm{g}\\) más que antes. \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la fuerza que el cable hace sobre el imán.\n(b) Calcula el campo magnético.\n(c) Indica hacia dónde va la fuerza del campo sobre el cable.\n(d) Se invierte la corriente. Indica qué marca la báscula respecto a la situación sin corriente.",
+      "solution_source": "(a) La báscula nota \\(8{,}16\\,\\mathrm{g}\\) de más: \\(F=8{,}16\\times10^{-3}\\cdot9{,}81=0{,}0800\\,\\mathrm{N}\\), hacia abajo.\n(b) \\(F=ILB\\), y \\(B=\\dfrac{0{,}0800}{4{,}00\\cdot0{,}0500}=0{,}400\\,\\mathrm{T}\\).\n(c) Por la tercera ley de Newton, si el cable empuja el imán hacia abajo, el imán empuja el cable hacia arriba.\n(d) La fuerza cambia de sentido y conserva su módulo: \\(8{,}16\\,\\mathrm{g}\\) menos que sin corriente.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_b_003",
+      "number": 9,
+      "version": 1,
+      "title": "Una espira junto a un hilo",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo magnético",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "F1",
+          "label": "Fuerza sobre el lado próximo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8e-06,
+          "unit": "N",
+          "tolerance": 8e-08,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "F2",
+          "label": "Fuerza sobre el lado lejano",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.6667e-06,
+          "unit": "N",
+          "tolerance": 2.67e-08,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "o",
+          "label": "Las otras dos fuerzas…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "son cero"
+            },
+            {
+              "id": "b",
+              "label": "se anulan entre sí"
+            },
+            {
+              "id": "c",
+              "label": "apuntan hacia el hilo"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "F",
+          "label": "Fuerza total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.3333e-06,
+          "unit": "N",
+          "tolerance": 5.33e-08,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t10/assets/t10_b_003.svg",
+          "alt": "Hilo vertical con corriente hacia arriba y, a su derecha, una espira cuadrada. La corriente del lado izquierdo de la espira va hacia arriba."
+        }
+      ],
+      "tags": [
+        "t10",
+        "b",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la fuerza neta sobre un circuito en un campo no uniforme.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: el campo no es uniforme y hay que tratar cada lado por separado.",
+      "common_mistakes": [
+        "Tomar 10,0 cm como distancia al lado lejano",
+        "Suponer que la fuerza sobre una espira cerrada siempre es cero"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un hilo recto y largo lleva \\(I_1=10{,}0\\,\\mathrm{A}\\). A su lado, en el mismo plano, hay una espira cuadrada de \\(10{,}0\\,\\mathrm{cm}\\) de lado con \\(I_2=2{,}00\\,\\mathrm{A}\\). El lado más próximo está a \\(5{,}00\\,\\mathrm{cm}\\) del hilo y su corriente va en el mismo sentido que \\(I_1\\). \\(\\mu_0=4\\pi\\cdot10^{-7}\\,\\mathrm{T\\,m/A}\\).\n\n(a) Calcula la fuerza sobre el lado más próximo.\n(b) Calcula la fuerza sobre el lado más lejano.\n(c) Indica qué ocurre con las fuerzas sobre los otros dos lados.\n(d) Calcula la fuerza total sobre la espira e interpreta su sentido con la figura. Escribe el módulo.",
+      "solution_source": "El campo del hilo es \\(B=\\dfrac{\\mu_0I_1}{2\\pi r}\\) y es perpendicular al plano de la espira.\n\n(a) \\(F_1=I_2\\,a\\,B=\\dfrac{\\mu_0I_1I_2a}{2\\pi\\cdot0{,}0500}=8{,}00\\times10^{-6}\\,\\mathrm{N}\\). Corrientes del mismo sentido: atracción.\n(b) Con \\(r=5{,}00+10{,}0=15{,}0\\,\\mathrm{cm}\\), \\(F_2=2{,}67\\times10^{-6}\\,\\mathrm{N}\\). La corriente va en sentido contrario: repulsión.\n(c) En los lados perpendiculares al hilo el campo cambia de un punto a otro, pero igual en los dos. Sus fuerzas son opuestas y se anulan entre sí.\n(d) \\(F=F_1-F_2=5{,}33\\times10^{-6}\\,\\mathrm{N}\\), hacia el hilo. El lado próximo está en un campo mayor y gana.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_b_004",
+      "number": 10,
+      "version": 1,
+      "title": "Un electrón en espiral",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo magnético",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "La trayectoria es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "una circunferencia"
+            },
+            {
+              "id": "b",
+              "label": "una parábola"
+            },
+            {
+              "id": "c",
+              "label": "una hélice"
+            },
+            {
+              "id": "d",
+              "label": "una recta"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "r",
+          "label": "Radio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.012312,
+          "unit": "m",
+          "tolerance": 0.000123,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "T",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.7865e-08,
+          "unit": "s",
+          "tolerance": 1.79e-10,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Avance por vuelta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.044663,
+          "unit": "m",
+          "tolerance": 0.000447,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "b",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Descomponer un movimiento en un campo magnético en giro y avance.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Muy difícil, más allá de la lección: la velocidad no es perpendicular al campo, caso que la lección no trata.",
+      "common_mistakes": [
+        "Usar la velocidad total en el radio",
+        "Creer que la componente paralela también gira"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un electrón entra a \\(5{,}00\\times10^{6}\\,\\mathrm{m/s}\\) en un campo magnético uniforme de \\(2{,}00\\,\\mathrm{mT}\\). Su velocidad forma \\(60{,}0\\,\\mathrm{^\\circ}\\) con el campo. \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\), \\(m_e=9{,}11\\times10^{-31}\\,\\mathrm{kg}\\).\n\nPista: separa la velocidad en una componente paralela al campo y otra perpendicular, y piensa qué hace el campo con cada una.\n\n(a) Indica la forma de la trayectoria.\n(b) Calcula el radio.\n(c) Calcula el periodo de giro.\n(d) Calcula cuánto avanza en la dirección del campo en cada vuelta.",
+      "solution_source": "(a) La componente paralela, \\(v_\\parallel=v\\cos60^\\circ=2{,}50\\times10^{6}\\,\\mathrm{m/s}\\), no sufre fuerza y sigue constante. La perpendicular, \\(v_\\perp=v\\,\\mathrm{sen}\\,60^\\circ=4{,}33\\times10^{6}\\,\\mathrm{m/s}\\), da un giro circular. Girar y avanzar a la vez es una hélice.\n(b) En el radio solo cuenta la componente perpendicular: \\(r=\\dfrac{m_ev_\\perp}{eB}=0{,}0123\\,\\mathrm{m}\\).\n(c) \\(T=\\dfrac{2\\pi m_e}{eB}=1{,}79\\times10^{-8}\\,\\mathrm{s}\\). No depende de la velocidad ni del ángulo.\n(d) \\(p=v_\\parallel T=0{,}0447\\,\\mathrm{m}\\). Así bajan las partículas del Sol por las líneas del campo terrestre hasta los polos, donde forman las auroras.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}
