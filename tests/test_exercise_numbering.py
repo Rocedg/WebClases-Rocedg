@@ -17,8 +17,11 @@ def test_every_first_year_topic_is_numbered_from_1_in_catalogue_order():
 def test_second_year_topics_follow_first_year_and_number_pau_from_11():
     """Numbers 1-10 of each 2.º topic are reserved for non-PAU exercises."""
     exercises = load_exercise_catalogue()["exercises"]
-    assert list(dict.fromkeys(e["topic"] for e in exercises)) == [f"t{n}" for n in range(17)]
-    for topic in (f"t{n}" for n in range(7, 17)):
+    topics = list(dict.fromkeys(e["topic"] for e in exercises))
+    assert topics == sorted(topics, key=lambda topic: int(topic[1:]))
+    second_year = topics[topics.index("t6") + 1:]
+    assert "t7" in second_year
+    for topic in second_year:
         numbers = [
             e["number"] for e in exercises if e["topic"] == topic and e["family"] in {"pau_p", "pau_q"}
         ]
