@@ -1,0 +1,948 @@
+{
+  "exercises": [
+    {
+      "id": "t11_pau_q_001",
+      "number": 19,
+      "version": 1,
+      "title": "Generador doméstico",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 50.0,
+          "unit": "Hz",
+          "tolerance": 1.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i",
+          "label": "Intensidad máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.0,
+          "unit": "A",
+          "tolerance": 0.06,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Intensidad (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(I=3\\sin(100\\pi t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(I=6\\sin(100\\pi t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(I=3\\cos(100\\pi t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(I=3\\sin(50\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_q_001.svg",
+          "alt": "Seno de amplitud 3 A y periodo 0,02 s que empieza en cero y sube."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "induccion",
+        "alterna",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2022, sèrie 3, problema P7, apartat a",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; El apartado b del original no se puede resolver: falta la tensión del generador, como reconoce la pauta oficial. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Leer una corriente alterna en una gráfica y escribir su ecuación.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "tomar medio periodo como periodo"
+      ],
+      "parts_count": 1,
+      "statement_source": "Considera un pequeño generador eléctrico doméstico que está formado por una bobina que puede girar cortando las líneas de campo magnético de un imán fijo. Este generador produce la corriente alterna representada en el gráfico.\n\n(a) A partir del gráfico, deduce la frecuencia de giro de la bobina (en Hz) y el valor de la intensidad máxima \\(I_{máx}\\). Escribe la función \\(I(t)\\) que describe la relación entre la intensidad y el tiempo que muestra el gráfico.",
+      "solution_source": "(a) La oscilación se repite cada \\(T=\\)\\(0,02\\ \\mathrm{s}\\): \\(f=\\dfrac1T=\\)\\(50,0\\ \\mathrm{Hz}\\). El máximo es \\(I_{máx}=\\)\\(3,0\\ \\mathrm{A}\\).\n\\(\\omega=2\\pi f=100\\pi\\ \\mathrm{rad/s}\\). En \\(t=0\\) la intensidad es cero y crece: \\(I(t)=3\\sin(100\\pi t)\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_q_002",
+      "number": 20,
+      "version": 1,
+      "title": "Espira junto a un hilo: test",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Si aumenta la intensidad",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "en la espira se induce una corriente eléctrica en sentido horario."
+            },
+            {
+              "id": "b",
+              "label": "en la espira se induce una corriente eléctrica en sentido antihorario."
+            },
+            {
+              "id": "c",
+              "label": "en la espira no se induce ninguna corriente eléctrica."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "Si acercamos la espira",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "en la espira se induce una corriente eléctrica en sentido antihorario."
+            },
+            {
+              "id": "b",
+              "label": "en la espira se induce una corriente eléctrica en sentido horario."
+            },
+            {
+              "id": "c",
+              "label": "en la espira no se induce ninguna corriente eléctrica."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_q_002.svg",
+          "alt": "Hilo vertical con corriente hacia arriba y una espira rectangular a su derecha."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "induccion",
+        "lenz"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2008, sèrie 5, qüestió Q4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la ley de Lenz a una espira junto a un hilo.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que hace falta mover la espira para inducir corriente"
+      ],
+      "parts_count": 2,
+      "statement_source": "Por un hilo conductor que podemos considerar infinitamente largo circula una corriente eléctrica ascendente. Tal como se indica en la figura, cerca del hilo hay una espira rectangular con dos lados paralelos al hilo.\n\n(a) Si aumenta la intensidad de la corriente que circula por el hilo:\n\n(b) Si mantenemos constante la intensidad de la corriente que pasa por el hilo y movemos la espira paralelamente a sí misma acercándola al hilo conductor:",
+      "solution_source": "(a) A la derecha del hilo el campo es entrante. Si \\(I\\) aumenta, el flujo entrante aumenta y la corriente inducida crea un campo saliente: sentido antihorario.\n\n(b) Al acercar la espira el campo que la atraviesa es mayor y el flujo entrante también aumenta: otra vez sentido antihorario.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_q_003",
+      "number": 21,
+      "version": 1,
+      "title": "Fem a partir de una tabla de flujo",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "g",
+          "label": "La gráfica es...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "una recta de pendiente 20 Wb/s."
+            },
+            {
+              "id": "b",
+              "label": "una curva que pasa por cero en t = 5 s."
+            },
+            {
+              "id": "c",
+              "label": "una recta de pendiente −20 Wb/s."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "e",
+          "label": "Fuerza electromotriz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20.0,
+          "unit": "V",
+          "tolerance": 0.2,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "induccion",
+        "faraday"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2008, sèrie 5, qüestió Q3 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener la fem de la pendiente de una gráfica de flujo.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que la fem es cero cuando el flujo es cero"
+      ],
+      "parts_count": 1,
+      "statement_source": "En una experiencia de laboratorio, se mide el flujo magnético a través de la superficie de una espira y se observa que varía con el tiempo de acuerdo con la tabla siguiente:\n\\[\\begin{array}{lrrrrrrrrrrr}\\Phi\\ (\\mathrm{Wb})&100&80&60&40&20&0&-20&-40&-60&-80&-100\\\\t\\ (\\mathrm s)&0&1&2&3&4&5&6&7&8&9&10\\end{array}\\]\n\n(a) Representa el gráfico \\(\\Phi\\)-\\(t\\) y, de acuerdo con este, deduce el valor de la fuerza electromotriz de la corriente inducida en la espira.",
+      "solution_source": "(a) El flujo baja \\(20\\ \\mathrm{Wb}\\) cada segundo: la gráfica es una recta, \\(\\Phi=100-20\\,t\\). \\(\\varepsilon=-\\dfrac{d\\Phi}{dt}=\\)\\(20\\ \\mathrm{V}\\), constante también en \\(t=\\)\\(5\\ \\mathrm{s}\\), cuando el flujo es cero.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_q_004",
+      "number": 22,
+      "version": 1,
+      "title": "Fem a partir de la gráfica del campo",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "b",
+          "label": "Campo magnético (B en T, t en s)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(B=0,06\\,t\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(B=100\\,t\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(B=0,1\\,t\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(B=0,01\\,t\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "e",
+          "label": "Fem inducida (valor absoluto)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0005,
+          "unit": "V",
+          "tolerance": 1e-05,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_q_004.svg",
+          "alt": "Recta que pasa por el origen y por los puntos 0,1 s y 10 mT, 0,2 s y 20 mT, hasta 0,6 s y 60 mT."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "induccion",
+        "faraday",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2009, sèrie 4, qüestió Q3 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Pasar de la gráfica del campo a la fem inducida.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "no pasar los militeslas y los cm² a unidades SI"
+      ],
+      "parts_count": 2,
+      "statement_source": "En un circuito de \\(50\\ \\mathrm{cm^{2}}\\) de superficie, aplicamos un campo magnético perpendicular al plano que define el circuito. Su módulo varía con el tiempo, tal como se representa en la gráfica.\n\n(a) Determina la ecuación con que se obtiene la variación del campo magnético en función del tiempo.\n\n(b) Calcula el valor de la fuerza electromotriz inducida en el circuito.",
+      "solution_source": "(a) Es una recta que pasa por el origen y por (\\(0,6\\ \\mathrm{s}\\); \\(60\\ \\mathrm{mT}\\)): la pendiente es \\(\\dfrac{0,060}{0,6}=\\)\\(0,1\\ \\mathrm{T/s}\\), y \\(B=0,1\\,t\\).\n\n(b) \\(|\\varepsilon|=S\\dfrac{\\Delta B}{\\Delta t}=50\\cdot10^{-4}\\cdot0,1=\\)\\(5,00\\cdot10^{-4}\\ \\mathrm{V}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_q_005",
+      "number": 23,
+      "version": 1,
+      "title": "Espira que entra en un campo magnético",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "s",
+          "label": "Sentido de la corriente inducida",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Horario"
+            },
+            {
+              "id": "b",
+              "label": "No hay corriente inducida"
+            },
+            {
+              "id": "c",
+              "label": "Antihorario"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_q_005.svg",
+          "alt": "Espira cuadrada que se mueve hacia la derecha hacia una zona con campo magnético entrante."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "induccion",
+        "lenz"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2007, sèrie 1, qüestió Q4 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la ley de Lenz a una espira que entra en un campo.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "dar el sentido que refuerza el flujo"
+      ],
+      "parts_count": 1,
+      "statement_source": "Una espira cuadrada se desplaza hacia una zona donde hay un campo magnético uniforme perpendicular al plano de la espira, como se indica en la figura.\n\n(a) Deduce razonadamente el sentido de la corriente inducida en la espira cuando esta está entrando dentro de la zona del campo magnético.",
+      "solution_source": "(a) El campo es entrante y, mientras la espira entra, el flujo aumenta. Por la ley de Lenz, la corriente inducida crea un campo saliente que se opone: por la regla de la mano derecha, circula en sentido antihorario.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_q_006",
+      "number": 24,
+      "version": 1,
+      "title": "Corriente inducida y transformadores: test",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Hace falta que el circuito...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "sea atravesado por un campo eléctrico variable."
+            },
+            {
+              "id": "b",
+              "label": "sea atravesado por un campo magnético constante."
+            },
+            {
+              "id": "c",
+              "label": "sea atravesado por un campo magnético variable."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "Los transformadores...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se fundamentan en la inducción electromagnética entre circuitos."
+            },
+            {
+              "id": "b",
+              "label": "funcionan tanto en corriente continua como en corriente alterna."
+            },
+            {
+              "id": "c",
+              "label": "cambian la frecuencia de la corriente alterna."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "induccion",
+        "transformador"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2006, sèrie 4, qüestió Q4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Reconocer las condiciones de la inducción y el fundamento de un transformador.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que un campo constante induce corriente"
+      ],
+      "parts_count": 2,
+      "statement_source": "(a) Para que se genere corriente inducida en un circuito indeformable en reposo, hace falta que:\n\n(b) Los transformadores:",
+      "solution_source": "(a) Si el circuito no se mueve ni se deforma, el flujo solo puede variar si varía el campo magnético.\n\n(b) La corriente alterna del primario crea un flujo variable que induce una fem en el secundario. Con corriente continua no funcionan, y la frecuencia es la misma en los dos circuitos.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_q_007",
+      "number": 25,
+      "version": 1,
+      "title": "Barra sobre un conductor: test",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a1",
+          "label": "Con velocidad constante, la corriente...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "circula en el sentido de giro de las agujas del reloj."
+            },
+            {
+              "id": "b",
+              "label": "circula en sentido contrario al de las agujas del reloj."
+            },
+            {
+              "id": "c",
+              "label": "crece en el tiempo."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "a2",
+          "label": "Fuerza electromotriz en los primeros 5 s",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "5 V"
+            },
+            {
+              "id": "b",
+              "label": "0,5 V"
+            },
+            {
+              "id": "c",
+              "label": "0,1 V"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "b1",
+          "label": "Con movimiento armónico...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la fuerza electromotriz tendría un valor constante."
+            },
+            {
+              "id": "b",
+              "label": "la corriente inducida sería una corriente alterna."
+            },
+            {
+              "id": "c",
+              "label": "no se induciría corriente, porque el circuito no contiene ningún generador."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "b2",
+          "label": "Con la barra inmóvil y B disminuyendo...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no se induciría corriente."
+            },
+            {
+              "id": "b",
+              "label": "se induciría corriente en el sentido de las agujas del reloj."
+            },
+            {
+              "id": "c",
+              "label": "se induciría corriente en sentido contrario al de las agujas del reloj."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "b3",
+          "label": "Si el conductor girara en torno a M...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "circularía una corriente de intensidad constante."
+            },
+            {
+              "id": "b",
+              "label": "no circularía corriente."
+            },
+            {
+              "id": "c",
+              "label": "circularía una corriente de intensidad variable."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_q_007.svg",
+          "alt": "Conductor en forma de C abierto por la derecha, con una barra vertical M, en un campo magnético entrante."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "induccion",
+        "lenz",
+        "faraday"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2005, sèrie 1, qüestió Q4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar las leyes de Faraday y Lenz a cinco situaciones.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "multiplicar 0,1 V por los 5 s"
+      ],
+      "parts_count": 2,
+      "statement_source": "Sobre el conductor metálico en forma de ⊂ de la figura puede deslizar la barra metálica M. Todo el conjunto se encuentra en un plano horizontal, en presencia de un campo magnético uniforme de módulo \\(B\\), dirección perpendicular al plano del papel y sentido hacia dentro.\n\n(a) La barra desliza a velocidad constante en el sentido en que aumenta la superficie delimitada por el circuito. Además, si el flujo magnético a través de la superficie delimitada por el circuito viene dado por \\(\\Phi=0,1\\cdot t\\) (en unidades del SI), ¿qué valor tiene la fuerza electromotriz en los primeros \\(5\\ \\mathrm{s}\\)?\n\n(b) ¿Qué pasaría si la barra deslizara con un movimiento vibratorio armónico, si se mantuviera inmóvil y disminuyera progresivamente el campo magnético, o si el conductor girara en torno al eje vertical definido por la barra M?",
+      "solution_source": "(a) El flujo entrante aumenta: la corriente se opone con un campo saliente, en sentido contrario al de las agujas del reloj. \\(|\\varepsilon|=\\dfrac{d\\Phi}{dt}=\\)\\(0,1\\ \\mathrm{V}\\), constante.\n\n(b) Con un movimiento armónico el flujo aumenta y disminuye de forma periódica: la corriente es alterna.\nSi \\(B\\) disminuye, el flujo entrante disminuye y la corriente lo refuerza: sentido de las agujas del reloj.\nSi el conductor gira, el flujo varía como un coseno y la corriente es de intensidad variable, como en un alternador.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_q_008",
+      "number": 26,
+      "version": 1,
+      "title": "Espira en movimiento en un campo uniforme",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "c",
+          "label": "Se induce corriente eléctrica...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "en todos los casos."
+            },
+            {
+              "id": "b",
+              "label": "solo en el caso D."
+            },
+            {
+              "id": "c",
+              "label": "en los casos A y B."
+            },
+            {
+              "id": "d",
+              "label": "en los casos A, B y C."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_q_008.svg",
+          "alt": "Una espira circular en un campo entrante. En A se mueve a la derecha; en B, a la izquierda; en C, hacia arriba; en D gira alrededor de su diámetro vertical."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "induccion",
+        "faraday"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2004, sèrie 3, qüestió Q4 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Reconocer cuándo varía el flujo a través de una espira en movimiento.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que cualquier movimiento induce corriente"
+      ],
+      "parts_count": 1,
+      "statement_source": "Una espira se mueve en el seno del campo magnético uniforme representado en la figura, en el sentido que se indica en cada caso. El símbolo × indica que el campo entra en el papel. A: hacia la derecha. B: hacia la izquierda. C: hacia arriba. D: girando alrededor del diámetro vertical.\n\n(a) ¿En qué casos se induce corriente eléctrica en la espira? Razona la respuesta.",
+      "solution_source": "(a) Hay corriente si el flujo varía. En A, B y C la espira se traslada sin salir del campo uniforme: ni el campo, ni la superficie, ni el ángulo cambian, y el flujo es constante.\nEn D cambia el ángulo entre el campo y la espira: \\(\\Phi=BS\\cos\\theta\\) varía y se induce corriente.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_q_009",
+      "number": 27,
+      "version": 1,
+      "title": "Fem a partir de la gráfica del flujo",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Fuerza electromotriz inducida",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "20 V"
+            },
+            {
+              "id": "b",
+              "label": "50 V"
+            },
+            {
+              "id": "c",
+              "label": "100 V"
+            },
+            {
+              "id": "d",
+              "label": "500 V"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_q_009.svg",
+          "alt": "Recta decreciente que pasa por 0,1 s y 50 Wb y por 0,5 s y 10 Wb."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "induccion",
+        "faraday",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2004, sèrie 3, qüestió Q4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la fem con la pendiente de la gráfica del flujo.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "dividir el flujo entre el tiempo en un solo punto"
+      ],
+      "parts_count": 1,
+      "statement_source": "En este gráfico se representa la variación del flujo magnético con el tiempo en un circuito.\n\n(a) Escoge el valor de la fuerza electromotriz inducida y justifica la respuesta.",
+      "solution_source": "(a) \\(|\\varepsilon|=\\left|\\dfrac{\\Delta\\Phi}{\\Delta t}\\right|=\\dfrac{50-10}{0,5-0,1}=\\)\\(100\\ \\mathrm{V}\\). Es constante, porque la gráfica es una recta.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_q_010",
+      "number": 28,
+      "version": 1,
+      "title": "¿Marcará corriente el amperímetro?",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Girando alrededor de L₁",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "No, porque el flujo es siempre cero."
+            },
+            {
+              "id": "b",
+              "label": "Sí, porque el flujo varía."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "Girando alrededor de L₂",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Sí, porque el flujo varía."
+            },
+            {
+              "id": "b",
+              "label": "No, porque el flujo es siempre cero."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_q_010.svg",
+          "alt": "Espira rectangular en un campo magnético vertical hacia arriba, paralelo a su plano. L1 es un eje horizontal y L2, un eje vertical, los dos por el centro de la espira."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "induccion",
+        "faraday"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2002, sèrie 2, qüestió Q4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Razonar cuándo varía el flujo al girar una espira.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "pensar que cualquier giro induce corriente"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una espira rectangular está sometida a la acción de un campo magnético uniforme, como indican las flechas de la figura. Razona si el amperímetro A marcará paso de corriente:\n\n(a) Si se hace girar la espira alrededor de la línea de puntos horizontal (\\(L_1\\)).\n\n(b) Si se hace girar la espira alrededor de la línea de puntos vertical (\\(L_2\\)).",
+      "solution_source": "(a) Al principio el campo es paralelo al plano de la espira y el flujo es cero. Al girar alrededor de \\(L_1\\), perpendicular al campo, el campo atraviesa la espira y el flujo cambia: marca corriente.\n\n(b) Al girar alrededor de \\(L_2\\), paralela al campo, la espira sigue siempre paralela al campo. El flujo es cero en todo momento y no hay corriente.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}

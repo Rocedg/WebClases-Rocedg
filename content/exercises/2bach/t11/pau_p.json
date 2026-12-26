@@ -1,0 +1,2311 @@
+{
+  "exercises": [
+    {
+      "id": "t11_pau_p_001",
+      "number": 1,
+      "version": 1,
+      "title": "Una espira cruza un campo magnético",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f1",
+          "label": "Flujo en t = 1,00 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.5e-05,
+          "unit": "Wb",
+          "tolerance": 2.5e-07,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f5",
+          "label": "Flujo en t = 5,00 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5e-05,
+          "unit": "Wb",
+          "tolerance": 5e-07,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f7",
+          "label": "Flujo en t = 7,00 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.5e-05,
+          "unit": "Wb",
+          "tolerance": 2.5e-07,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Fem inducida (valor absoluto) mientras entra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.5e-05,
+          "unit": "V",
+          "tolerance": 2.5e-07,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i",
+          "label": "Hay fuerza electromotriz...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "de 2 a 6 s."
+            },
+            {
+              "id": "b",
+              "label": "de 0 a 2 s y de 6 a 8 s."
+            },
+            {
+              "id": "c",
+              "label": "de 0 a 2 s."
+            },
+            {
+              "id": "d",
+              "label": "de 0 a 8 s."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "s",
+          "label": "Sentido de la corriente",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Horario al entrar y antihorario al salir"
+            },
+            {
+              "id": "b",
+              "label": "Antihorario al entrar y horario al salir"
+            },
+            {
+              "id": "c",
+              "label": "Antihorario al entrar y al salir"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_001.svg",
+          "alt": "Una espira cuadrada de 10,0 cm de lado se mueve hacia la derecha. En t = 0 su lado derecho toca el borde de una región de 30,0 cm de ancho con campo magnético entrante."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "lenz",
+        "faraday"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2026, sèrie 2, exercici 2 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; La gráfica se pregunta con el valor de la fem y los intervalos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular flujo y fem en una espira que cruza un campo, y aplicar la ley de Lenz.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que hay fem mientras la espira se mueve dentro del campo uniforme"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una espira cuadrada de \\(10,0\\ \\mathrm{cm}\\) de lado se desplaza a una velocidad constante de \\(5,00\\ \\mathrm{cm\\,s^{-1}}\\) y entra en una región donde hay un campo magnético uniforme, perpendicular al plano del papel y dirigido hacia dentro. El módulo del campo magnético es de \\(5,00\\ \\mathrm{mT}\\). La anchura de la región con campo magnético es de \\(30,0\\ \\mathrm{cm}\\). Se toma como instante inicial \\(t=\\)\\(0\\ \\mathrm{s}\\) el momento en que la espira comienza a entrar en la región con campo magnético.\n\n(a) Calcula el valor absoluto del flujo magnético que atraviesa la espira en los instantes \\(t=\\)\\(1,00\\ \\mathrm{s}\\), \\(t=\\)\\(5,00\\ \\mathrm{s}\\) y \\(t=\\)\\(7,00\\ \\mathrm{s}\\).\n\n(b) Representa el valor absoluto de la fuerza electromotriz inducida en función del tiempo durante los primeros \\(9,00\\ \\mathrm{s}\\). Justifica el sentido de la corriente inducida en los diferentes intervalos en que se genera la fuerza electromotriz.",
+      "solution_source": "(a) En \\(1,00\\ \\mathrm{s}\\) ha entrado \\(5,00\\ \\mathrm{cm}\\), la mitad de la espira: \\(\\Phi=BS=5,00\\cdot10^{-3}\\cdot0,100\\cdot0,0500=\\)\\(2,50\\cdot10^{-5}\\ \\mathrm{Wb}\\).\nEn \\(5,00\\ \\mathrm{s}\\) ha avanzado \\(25,0\\ \\mathrm{cm}\\) y está toda dentro: \\(\\Phi=\\)\\(5,00\\cdot10^{-5}\\ \\mathrm{Wb}\\).\nEn \\(7,00\\ \\mathrm{s}\\) ha avanzado \\(35,0\\ \\mathrm{cm}\\): ha salido la mitad y \\(\\Phi=\\)\\(2,50\\cdot10^{-5}\\ \\mathrm{Wb}\\).\n\n(b) Al entrar (de 0 a \\(2\\ \\mathrm{s}\\)) y al salir (de 6 a \\(8\\ \\mathrm{s}\\)), \\(|\\varepsilon|=\\left|\\dfrac{\\Delta\\Phi}{\\Delta t}\\right|=Blv=\\)\\(2,50\\cdot10^{-5}\\ \\mathrm{V}\\). Entre \\(2\\ \\mathrm{s}\\) y \\(6\\ \\mathrm{s}\\), y después de \\(8\\ \\mathrm{s}\\), el flujo no cambia y la fem es cero.\nAl entrar aumenta el flujo entrante: la corriente crea un campo saliente que se opone, en sentido antihorario. Al salir el flujo entrante disminuye y la corriente lo refuerza: sentido horario.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_002",
+      "number": 2,
+      "version": 1,
+      "title": "Varilla sobre un conductor en forma de U",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Flujo inicial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.00048,
+          "unit": "Wb",
+          "tolerance": 4.8e-06,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "La varilla se mueve...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia la derecha."
+            },
+            {
+              "id": "b",
+              "label": "hacia la izquierda."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "e",
+          "label": "Fem inducida (valor absoluto)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.048,
+          "unit": "V",
+          "tolerance": 0.00048,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "fm",
+          "label": "Fuerza magnética sobre la varilla",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.6e-05,
+          "unit": "N",
+          "tolerance": 9.6e-07,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "Sentido de la fuerza",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "No hay fuerza"
+            },
+            {
+              "id": "b",
+              "label": "Hacia la izquierda"
+            },
+            {
+              "id": "c",
+              "label": "Hacia la derecha"
+            },
+            {
+              "id": "d",
+              "label": "Hacia arriba"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_002.svg",
+          "alt": "Conductor en forma de U abierto por la derecha, de 4 cm de alto, con una varilla vertical, en un campo saliente. Figura 1: la varilla está a 3 cm de la parte izquierda. Figura 2: corriente en sentido horario, hacia abajo por la varilla."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "lenz",
+        "fuerza"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2025, sèrie 3, exercici 2 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la ley de Lenz a una varilla deslizante y calcular la fuerza sobre ella.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que la fuerza magnética empuja la varilla en el sentido en que se mueve"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una varilla metálica se desplaza a una velocidad constante de \\(3,00\\ \\mathrm{m\\,s^{-1}}\\) sobre un conductor en forma de U dentro de un campo magnético uniforme \\(B=\\)\\(0,40\\ \\mathrm{T}\\), perpendicular al plano y en el sentido indicado en las figuras. En el instante inicial, la varilla se encuentra a una distancia de \\(3,00\\ \\mathrm{cm}\\) de la parte izquierda del conductor.\n\n(a) Calcula el flujo magnético a través del circuito cerrado por la varilla en el instante inicial indicado en la figura 1. En el momento en que la varilla se pone en movimiento, aparece una corriente inducida en el sentido indicado en la figura 2. Justifica cuál es el sentido de movimiento de la varilla, a la izquierda o a la derecha. Determina la fem inducida mientras la varilla se mueve a \\(3,00\\ \\mathrm{m\\,s^{-1}}\\).\n\n(b) Considera la situación ilustrada en la figura 2, en que la intensidad inducida es de \\(6,00\\ \\mathrm{mA}\\). Justifica si en estas condiciones aparecerá alguna fuerza magnética sobre la varilla. En caso afirmativo, calcula el módulo de la fuerza magnética sobre la varilla e indica su sentido.",
+      "solution_source": "(a) \\(\\Phi=BS=0,40\\cdot0,040\\cdot0,030=\\)\\(4,80\\cdot10^{-4}\\ \\mathrm{Wb}\\).\nLa corriente inducida es horaria y crea un campo entrante, contrario al externo. Por la ley de Lenz, el flujo saliente está aumentando: la superficie crece y la varilla va hacia la derecha.\n\\(|\\varepsilon|=Blv=0,40\\cdot0,040\\cdot3,00=\\)\\(0,0480\\ \\mathrm{V}\\).\n\n(b) Sí: una corriente en un campo perpendicular recibe una fuerza \\(F=IlB=6,00\\cdot10^{-3}\\cdot0,040\\cdot0,40=\\)\\(9,60\\cdot10^{-5}\\ \\mathrm{N}\\).\nEn la varilla la corriente baja y el campo es saliente: la fuerza va hacia la izquierda y se opone al movimiento.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_003",
+      "number": 3,
+      "version": 1,
+      "title": "Barra que baja por un cable en forma de U",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Flujo magnético (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(\\Phi=0,60-10\\,t\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(\\Phi=0,15-2,5\\,t\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(\\Phi=2,5\\,t\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(\\Phi=0,15+2,5\\,t\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "e",
+          "label": "Fem inducida (valor absoluto)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.5,
+          "unit": "V",
+          "tolerance": 0.025,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "Sentido de la corriente",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Antihorario"
+            },
+            {
+              "id": "b",
+              "label": "Horario"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "i",
+          "label": "Intensidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.05,
+          "unit": "A",
+          "tolerance": 0.0005,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "fm",
+          "label": "Fuerza magnética sobre la barra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.025,
+          "unit": "N",
+          "tolerance": 0.00025,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "Sentido de la fuerza",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Hacia arriba"
+            },
+            {
+              "id": "b",
+              "label": "Hacia la derecha"
+            },
+            {
+              "id": "c",
+              "label": "Hacia abajo"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_003.svg",
+          "alt": "Cable en forma de U de 0,25 m de ancho cerrado por arriba con una barra horizontal, a 0,30 m de la base. La barra baja con velocidad v en un campo magnético saliente."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "faraday",
+        "lenz"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2025, sèrie 1, exercici 2 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Escribir el flujo en función del tiempo y aplicar las leyes de Faraday, Lenz y Ohm.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que el flujo aumenta",
+        "dar a la fuerza el sentido del movimiento"
+      ],
+      "parts_count": 2,
+      "statement_source": "Formamos un circuito con un cable metálico en forma de U y cerramos la parte superior con una barra metálica que puede deslizar libremente, tal como muestra la figura. La anchura de la U es de \\(0,25\\ \\mathrm{m}\\), e inicialmente la altura del circuito es de \\(0,30\\ \\mathrm{m}\\). A continuación, desplazamos la barra hacia abajo a una velocidad constante de \\(5,00\\ \\mathrm{m\\,s^{-1}}\\). Este circuito se encuentra situado en una región del espacio donde hay un campo magnético de módulo \\(B=\\)\\(2,00\\ \\mathrm{T}\\), perpendicular al plano que forma el circuito y con sentido hacia fuera del papel.\n\n(a) Calcula la expresión del flujo magnético del circuito en función del tiempo y la fuerza electromotriz inducida en el circuito. Indica el sentido de circulación de la corriente inducida y justifica la respuesta.\n\n(b) Supongamos que la barra presenta una resistencia de \\(50,0\\ \\mathrm{\\Omega}\\) y el resto del circuito no presenta ninguna resistencia. Calcula la intensidad eléctrica que circulará por el circuito. Calcula la fuerza magnética que actúa sobre la barra e indica su sentido.",
+      "solution_source": "(a) La altura es \\(0,30-5,00\\,t\\): \\(\\Phi=BS=2,00\\cdot0,25\\,(0,30-5,00\\,t)=0,15-2,5\\,t\\), en Wb. \\(\\varepsilon=-\\dfrac{d\\Phi}{dt}=\\)\\(2,50\\ \\mathrm{V}\\).\nEl flujo saliente disminuye. Por la ley de Lenz, la corriente crea un campo saliente para compensarlo: sentido antihorario.\n\n(b) \\(I=\\dfrac\\varepsilon R=\\dfrac{2,50}{50,0}=\\)\\(0,0500\\ \\mathrm{A}\\) y \\(F=IlB=0,0500\\cdot0,25\\cdot2,00=\\)\\(0,0250\\ \\mathrm{N}\\).\nEn la barra la corriente va hacia la izquierda y el campo es saliente: la fuerza va hacia arriba y se opone al movimiento.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_004",
+      "number": 4,
+      "version": 1,
+      "title": "Detector de metales",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "El anillo genera un campo magnético porque...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la corriente de la espira pasa al anillo."
+            },
+            {
+              "id": "b",
+              "label": "es de metal y se imanta con la corriente."
+            },
+            {
+              "id": "c",
+              "label": "el campo variable de la espira induce en él una corriente."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "c",
+          "label": "Con corriente continua no funcionaría porque...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la corriente sería demasiado pequeña."
+            },
+            {
+              "id": "b",
+              "label": "la espira no crearía ningún campo magnético."
+            },
+            {
+              "id": "c",
+              "label": "el flujo en el anillo sería constante y no habría fem inducida."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "g",
+          "label": "Gráfico correcto",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "a"
+            },
+            {
+              "id": "b",
+              "label": "b"
+            },
+            {
+              "id": "c",
+              "label": "c"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Tensión máxima si va el doble de rápido",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.0,
+          "unit": "V",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Duración si va el doble de rápido",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 100.0,
+          "unit": "s",
+          "tolerance": 1.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_004.svg",
+          "alt": "Arriba, un imán que se acerca con el polo norte a una bobina conectada a un voltímetro. Abajo, tres gráficas de la tensión de 0 a 200 s: a) sube a 2 V, baja a −2 V y vuelve a cero; b) dos máximos de 2 V, siempre positiva; c) un solo máximo de 2 V."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "faraday",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2024 (tribunal especial), sèrie 5, problema P4",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; No se pide el dibujo del campo de la espira. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Explicar la inducción en un detector de metales y reconocer la gráfica de una fem.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que la tensión tiene el mismo signo al acercar y al alejar el imán"
+      ],
+      "parts_count": 2,
+      "statement_source": "El esquema básico de un detector de metales de objetos enterrados es una espira de corriente por la cual se hace circular una corriente alterna. El detector incorpora un sensor de campos magnéticos que cuando detecta un campo magnético externo genera una señal acústica.\n\n(a) Si el detector se encuentra inmóvil encima de un anillo conductor que está enterrado en la arena, a partir de las leyes de la física, explica cómo el anillo generará un campo magnético. ¿Por qué el detector de metales no funcionaría si la corriente de la espira del detector fuera una corriente continua?\n\n(b) El imán de la figura se mueve horizontalmente siguiendo unos pasos concretos: primero se mueve hacia la bobina hasta que el polo norte llega al centro de la bobina. Seguidamente, retrocede para volver a la posición original. Durante el desplazamiento del imán registramos la evolución temporal de la tensión generada entre los extremos de la bobina. ¿Cuál de los tres gráficos que muestran la evolución de la tensión en función del tiempo (a, b o c) corresponde a esta experiencia? Justifica la respuesta. Explica cómo cambiaría la representación de \\(V(t)\\) si el desplazamiento del imán se hiciera el doble de rápido, es decir, si se tardara la mitad de tiempo en realizar el desplazamiento completo del imán.",
+      "solution_source": "(a) La corriente alterna de la espira crea un campo magnético variable, y el flujo a través del anillo varía. Por la ley de Faraday-Lenz se induce una fem y, como el anillo es conductor, una corriente que crea su propio campo magnético. Eso es lo que detecta el sensor.\nCon corriente continua el campo y el flujo serían constantes: no habría fem inducida.\n\n(b) Es el gráfico a. Al acercarse el imán el flujo aumenta y al alejarse disminuye: la tensión cambia de signo. Se anula cuando el imán se para en el centro. Es el único gráfico con cambio de signo.\nSi va el doble de rápido, el flujo varía en la mitad de tiempo: la tensión se duplica (máximo de \\(4\\ \\mathrm{V}\\)) y la gráfica dura \\(100\\ \\mathrm{s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_005",
+      "number": 5,
+      "version": 1,
+      "title": "Flujo variable en una espira",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "s",
+          "label": "Sentido de la corriente",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Horario, sin corriente y horario"
+            },
+            {
+              "id": "b",
+              "label": "Antihorario, sin corriente y antihorario"
+            },
+            {
+              "id": "c",
+              "label": "Antihorario, antihorario y antihorario"
+            },
+            {
+              "id": "d",
+              "label": "Antihorario, sin corriente y horario"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "g",
+          "label": "Variación del campo",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "a"
+            },
+            {
+              "id": "b",
+              "label": "b"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "i1",
+          "label": "Intensidad de 0 a 4 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.12,
+          "unit": "A",
+          "tolerance": 0.0024,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i2",
+          "label": "Intensidad de 4 a 8 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0,
+          "unit": "A",
+          "tolerance": 0.001,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i3",
+          "label": "Intensidad de 8 a 12 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.24,
+          "unit": "A",
+          "tolerance": 0.0048,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_005.svg",
+          "alt": "Espira circular en un campo entrante. El flujo sube de 0 a 2,4 · 10⁻³ Wb entre 0 y 4 s, es constante hasta 8 s y sube a 7,2 · 10⁻³ Wb en 12 s. Abajo, dos posibles variaciones del campo: a) creciente, de 0 a 3 T; b) decreciente, de 3 T a 0."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "faraday",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2023, sèrie 1, problema P6",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; R = 5 mΩ. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener la corriente inducida de una gráfica de flujo.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que en el tramo horizontal hay corriente porque hay flujo"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una espira se encuentra fija en una región donde hay un campo magnético uniforme en dirección perpendicular a la hoja y hacia dentro, tal como se indica en la figura. La gráfica de la derecha muestra la variación del flujo que atraviesa la espira en función del tiempo.\n\n(a) Determina el sentido de la corriente inducida en el intervalo de tiempo de \\(0\\ \\mathrm{s}\\) a \\(4\\ \\mathrm{s}\\), en el intervalo de \\(4\\ \\mathrm{s}\\) a \\(8\\ \\mathrm{s}\\) y en el intervalo de \\(8\\ \\mathrm{s}\\) a \\(12\\ \\mathrm{s}\\). Justifica cuál de las variaciones de campo magnético representadas abajo (a o b) provoca la variación de flujo.\n\n(b) Calcula la intensidad de corriente eléctrica en cada intervalo de tiempo si la resistencia de la espira es de \\(5\\ \\mathrm{m\\Omega}\\).",
+      "solution_source": "(a) De 0 a \\(4\\ \\mathrm{s}\\) y de 8 a \\(12\\ \\mathrm{s}\\) el flujo entrante aumenta. La corriente inducida se opone creando un campo saliente: sentido antihorario. De 4 a \\(8\\ \\mathrm{s}\\) el flujo es constante y no hay corriente.\n\\(\\Phi=BS\\) con \\(S\\) constante: el campo tiene que variar como el flujo, y es la gráfica a.\n\n(b) \\(|\\varepsilon|=\\dfrac{\\Delta\\Phi}{\\Delta t}\\) e \\(I=\\dfrac{|\\varepsilon|}R\\).\nDe 0 a \\(4\\ \\mathrm{s}\\): \\(\\dfrac{2,4\\cdot10^{-3}}4=\\)\\(6,00\\cdot10^{-4}\\ \\mathrm{V}\\) e \\(I=\\)\\(0,120\\ \\mathrm{A}\\). De 4 a \\(8\\ \\mathrm{s}\\): \\(I=0\\).\nDe 8 a \\(12\\ \\mathrm{s}\\): \\(\\dfrac{(7,2-2,4)\\cdot10^{-3}}4=\\)\\(1,20\\cdot10^{-3}\\ \\mathrm{V}\\) e \\(I=\\)\\(0,240\\ \\mathrm{A}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_006",
+      "number": 6,
+      "version": 1,
+      "title": "El transformador de una masía",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ip",
+          "label": "Intensidad en el primario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.8,
+          "unit": "A",
+          "tolerance": 0.008,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "is",
+          "label": "Intensidad en el secundario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 81.82,
+          "unit": "A",
+          "tolerance": 0.818,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "np",
+          "label": "Espiras del primario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1600.0,
+          "unit": "",
+          "tolerance": 16.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ns",
+          "label": "Espiras del secundario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15.0,
+          "unit": "",
+          "tolerance": 1,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "transformador"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2022, sèrie 5, problema P6",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; Se acepta también 14, el redondeo de 14,1. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la potencia, el rendimiento y la relación de espiras a un transformador.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar el rendimiento al calcular la potencia del primario"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una línea de media tensión de \\(25,0\\ \\mathrm{kV}\\) provee a una masía cercana de la energía eléctrica necesaria. La necesidad de potencia de la masía es de \\(18,0\\ \\mathrm{kW}\\). Todos los aparatos de la masía funcionan a \\(220\\ \\mathrm{V}\\), por lo que dispone de un transformador que tiene un rendimiento del \\(90\\ \\%\\) y su primario requiere, como mínimo, una espira por cada \\(0,50\\ \\mathrm{mA}\\). Calcula:\n\n(a) La intensidad eléctrica en el primario y en el secundario del transformador.\n\n(b) El número mínimo de espiras que tendrá cada una de las dos bobinas del transformador.",
+      "solution_source": "(a) En el secundario, \\(I_s=\\dfrac{P_s}{V_s}=\\dfrac{18\\,000}{220}=81,8\\ \\mathrm{A}\\).\nEl primario tiene que recibir \\(P_p=\\dfrac{18,0}{0,90}=\\)\\(20,0\\ \\mathrm{kW}\\): \\(I_p=\\dfrac{20\\,000}{25\\,000}=\\)\\(0,800\\ \\mathrm{A}\\).\n\n(b) \\(N_p=\\dfrac{0,800}{0,50\\cdot10^{-3}}=1600\\) espiras. Con \\(\\dfrac{N_s}{N_p}=\\dfrac{V_s}{V_p}\\), \\(N_s=1600\\cdot\\dfrac{220}{25\\,000}=14,1\\). Para llegar a \\(220\\ \\mathrm{V}\\) hacen falta como mínimo 15 espiras.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_007",
+      "number": 7,
+      "version": 1,
+      "title": "Un alternador",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Flujo en una espira con θ = 0",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.2e-05,
+          "unit": "Wb",
+          "tolerance": 3.2e-07,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "Flujo para un ángulo θ (Wb)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(3,20\\cdot10^{-5}\\sin\\theta\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(3,20\\cdot10^{-5}\\cos\\theta\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(3,20\\cdot10^{-3}\\cos\\theta\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "e",
+          "label": "Fuerza electromotriz (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(\\varepsilon=1,21\\sin(60\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(\\varepsilon=1,21\\cos(120\\pi t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(\\varepsilon=1,21\\sin(120\\pi t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(\\varepsilon=0,0121\\sin(120\\pi t)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "m",
+          "label": "Fuerza electromotriz máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.206,
+          "unit": "V",
+          "tolerance": 0.0121,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_007.svg",
+          "alt": "Bobina rectangular que gira alrededor de un eje dentro de un campo magnético B. El vector S, perpendicular a la bobina, forma un ángulo θ con B."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "alternador",
+        "faraday"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2021, sèrie 1, problema P7",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir la fem de un alternador a partir del flujo.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar multiplicar por el número de espiras"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un alternador consiste en una bobina de 100 espiras rectangulares. Las dimensiones de los lados largo y corto de la bobina son \\(2,0\\ \\mathrm{cm}\\) y \\(1,6\\ \\mathrm{cm}\\), respectivamente. La bobina gira con una frecuencia de 60 vueltas por segundo dentro de un campo magnético uniforme de magnitud \\(B=\\)\\(0,1\\ \\mathrm{T}\\). La orientación relativa entre el campo magnético y la bobina viene dada por el ángulo \\(\\theta\\) que forman el campo magnético y el vector \\(\\vec S\\) perpendicular al plano que contiene la bobina.\n\n(a) Determina el valor del flujo del campo magnético a través de una espira de la bobina cuando el campo magnético es perpendicular a la superficie de la espira (ángulo \\(\\theta=\\)\\(0\\ \\mathrm{rad}\\)) y para una orientación cualquiera (indica el resultado en función del ángulo \\(\\theta\\)).\n\n(b) A partir del flujo del campo magnético a través de la bobina, determina la evolución de la fuerza electromotriz en función del tiempo, suponiendo que inicialmente el ángulo \\(\\theta\\) es igual a \\(0\\ \\mathrm{rad}\\). Calcula el valor máximo de la fuerza electromotriz inducida en la bobina.",
+      "solution_source": "(a) \\(\\Phi=BS\\cos\\theta\\), con \\(S=0,020\\cdot0,016=\\)\\(3,20\\cdot10^{-4}\\ \\mathrm{m^{2}}\\). Con \\(\\theta=0\\), \\(\\Phi=\\)\\(3,20\\cdot10^{-5}\\ \\mathrm{Wb}\\); en general, \\(\\Phi=3,20\\cdot10^{-5}\\cos\\theta\\).\n\n(b) \\(\\theta=\\omega t=2\\pi\\cdot60\\,t=120\\pi t\\). En las 100 espiras, \\(\\Phi_T=3,20\\cdot10^{-3}\\cos(120\\pi t)\\).\n\\(\\varepsilon=-\\dfrac{d\\Phi_T}{dt}=3,20\\cdot10^{-3}\\cdot120\\pi\\sin(120\\pi t)\\). El máximo es \\(1,21\\ \\mathrm{V}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_008",
+      "number": 8,
+      "version": 1,
+      "title": "Espira en un campo que crece con el tiempo",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Líneas de campo",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Circunferencias en el plano XY"
+            },
+            {
+              "id": "b",
+              "label": "Rectas paralelas al eje x"
+            },
+            {
+              "id": "c",
+              "label": "Rectas paralelas al eje z, hacia arriba"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "i",
+          "label": "¿Se induce corriente?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Sí, porque el flujo varía con el tiempo."
+            },
+            {
+              "id": "b",
+              "label": "No, porque la espira está quieta."
+            },
+            {
+              "id": "c",
+              "label": "No, porque el campo es uniforme."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "f",
+          "label": "Flujo (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(2,75\\cdot10^{-3}\\,t^2\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(1,40\\cdot10^{-2}\\,t^2\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(2,75\\cdot10^{-3}\\,t\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "e",
+          "label": "Fem inducida, en valor absoluto (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(5,50\\cdot10^{-3}\\,t\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(2,75\\cdot10^{-3}\\,t\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(5,50\\cdot10^{-3}\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "s",
+          "label": "Sentido, visto desde arriba (z positivo)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Horario"
+            },
+            {
+              "id": "b",
+              "label": "Antihorario"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "faraday",
+        "lenz"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2021, sèrie 5, problema P2",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la ley de Faraday a un campo variable.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que sin movimiento no hay inducción"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una espira conductora y circular de \\(25\\ \\mathrm{cm}\\) de radio descansa sobre el plano \\(XY\\) (centrada en el origen de coordenadas) y está sometida a un campo magnético uniforme dado por la expresión \\(\\vec B(t)=0,014\\cdot t^2\\,\\vec k\\), donde el tiempo está expresado en segundos y el campo magnético en teslas.\n\n(a) Representa las líneas de campo magnético a través de la espira. ¿Se induce una corriente en la espira? Justifica la respuesta.\n\n(b) Determina la expresión del flujo magnético en función del tiempo. Determina el valor de la fuerza electromotriz inducida. Indica el sentido de la corriente inducida y justifica la respuesta.",
+      "solution_source": "(a) Las líneas de campo son verticales y perpendiculares a la espira. El campo aumenta con el tiempo, el flujo varía y, por la ley de Faraday, se induce una corriente.\n\n(b) \\(\\Phi=BS=0,014\\,t^2\\cdot\\pi\\cdot0,25^2=2,75\\cdot10^{-3}\\,t^2\\) (Wb). \\(|\\varepsilon|=\\dfrac{d\\Phi}{dt}=5,50\\cdot10^{-3}\\,t\\) (V).\nEl flujo hacia arriba aumenta. La corriente inducida crea un campo hacia abajo: visto desde arriba, circula en sentido horario.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_009",
+      "number": 9,
+      "version": 1,
+      "title": "Un imán que oscila en una bobina",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Flujo a través de una espira",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(B_0S\\,\\omega\\sin(\\omega t+\\varphi_0)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(B_0S\\cos(\\omega t+\\varphi_0)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(NB_0S\\cos(\\omega t+\\varphi_0)\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "e",
+          "label": "Fuerza electromotriz",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(NB_0S\\sin(\\omega t+\\varphi_0)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(NB_0S\\,\\omega\\sin(\\omega t+\\varphi_0)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(-NB_0S\\,\\omega\\cos(\\omega t+\\varphi_0)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(NB_0S\\cos(\\omega t+\\varphi_0)\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "i",
+          "label": "Corriente máxima",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(NB_0S\\,\\omega R\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(\\dfrac{NB_0S}R\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(\\dfrac{NB_0S\\,\\omega}R\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "g",
+          "label": "Gráfica correcta",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "label": "B"
+            },
+            {
+              "id": "c",
+              "label": "C"
+            },
+            {
+              "id": "d",
+              "label": "D"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_009.svg",
+          "alt": "La fem original oscila con amplitud 3,5 V. A: menor amplitud y mayor periodo. B: mayor amplitud y mayor periodo. C: menor amplitud y menor periodo. D: mayor amplitud y menor periodo."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "faraday",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2021, sèrie 2, problema P6",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir la fem de un campo variable y cómo depende de la frecuencia.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que la amplitud de la fem no depende de la frecuencia"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un imán se desplaza horizontalmente, entrando y saliendo de una bobina plana (de \\(N\\) espiras y sección \\(S\\)), siguiendo un movimiento armónico simple, que crea un campo magnético \\(\\vec B\\) perpendicular a la bobina y de módulo \\(B(t)=B_0\\cos(\\omega t+\\varphi_0)\\).\n\n(a) Determina el flujo del campo magnético a través de una espira y la fuerza electromotriz (fem) en función de los parámetros \\(B_0\\), \\(\\omega\\), \\(\\varphi_0\\), \\(N\\) y \\(S\\).\n\n(b) Si la bobina tiene una resistencia \\(R\\), determina la corriente máxima que puede circular por la bobina. Indica cuál de las gráficas (de la A a la D) muestra correctamente la fem si se reduce la frecuencia del movimiento del imán. Justifica la respuesta. En todas las gráficas se utiliza la misma escala para el tiempo y para la fem.",
+      "solution_source": "(a) \\(\\Phi=BS=B_0S\\cos(\\omega t+\\varphi_0)\\) en una espira. En las \\(N\\) espiras, \\(\\varepsilon=-N\\dfrac{d\\Phi}{dt}=NB_0S\\,\\omega\\sin(\\omega t+\\varphi_0)\\).\n\n(b) El seno vale como máximo 1: \\(I_{máx}=\\dfrac{\\varepsilon_{máx}}R=\\dfrac{NB_0S\\,\\omega}R\\).\nSi se reduce la frecuencia, el periodo aumenta y la amplitud de la fem, proporcional a \\(\\omega\\), disminuye. La única gráfica con las dos cosas es la A.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_010",
+      "number": 10,
+      "version": 1,
+      "title": "Varilla sobre una horquilla conductora",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Fuerza electromotriz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.0,
+          "unit": "V",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "Sentido de la corriente",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Antihorario"
+            },
+            {
+              "id": "b",
+              "label": "Horario"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "i",
+          "label": "Intensidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1,
+          "unit": "A",
+          "tolerance": 0.001,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Fuerza sobre la varilla",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.05,
+          "unit": "N",
+          "tolerance": 0.0005,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "Sentido de la fuerza que hay que hacer",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Hacia la derecha, el sentido de v"
+            },
+            {
+              "id": "b",
+              "label": "No hace falta ninguna fuerza"
+            },
+            {
+              "id": "c",
+              "label": "Hacia la izquierda, contra v"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_010.svg",
+          "alt": "Horquilla abierta por la derecha, de 2 m de ancho, con una varilla vertical que se mueve hacia la derecha en un campo magnético saliente."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "lenz",
+        "fuerza"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2014, sèrie 4, problema P4 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la fem y la fuerza necesaria para mover una varilla a velocidad constante.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que a velocidad constante no hace falta ninguna fuerza"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una varilla metálica se desplaza a una velocidad constante \\(v=\\)\\(6\\ \\mathrm{m/s}\\) sobre una horquilla conductora dentro de un campo magnético uniforme, \\(B=\\)\\(0,25\\ \\mathrm{T}\\), perpendicular al plano y en sentido saliente. Si suponemos que la resistencia de la varilla es de \\(30\\ \\mathrm{\\Omega}\\) y que la de la horquilla es despreciable, calcula:\n\n(a) La fuerza electromotriz de la corriente inducida en el circuito y explica razonadamente el sentido de la circulación de la corriente.\n\n(b) La intensidad de la corriente que circula por el circuito y la fuerza que hay que hacer sobre la varilla, en módulo, dirección y sentido, para mantener la velocidad constante sobre la horquilla.",
+      "solution_source": "(a) \\(\\Phi=BLvt\\) y \\(|\\varepsilon|=BLv=0,25\\cdot2\\cdot6=\\)\\(3,00\\ \\mathrm{V}\\).\nEl flujo saliente aumenta, y la corriente inducida se opone creando un campo entrante: sentido horario.\n\n(b) \\(I=\\dfrac\\varepsilon R=\\)\\(0,100\\ \\mathrm{A}\\). El campo hace sobre la varilla una fuerza \\(F=ILB=\\)\\(0,0500\\ \\mathrm{N}\\) hacia la izquierda, que la frena.\nPara que la velocidad sea constante, hay que hacer una fuerza igual y opuesta: \\(0,0500\\ \\mathrm{N}\\) hacia la derecha.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_011",
+      "number": 11,
+      "version": 1,
+      "title": "Barra que oscila sobre una horquilla",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Flujo en t = 0",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.0,
+          "unit": "Wb",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "Flujo en función del tiempo (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(1-0,3\\cos(32t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(0,5-0,15\\sin(32t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(1-0,3\\sin(32t)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "e",
+          "label": "Fuerza electromotriz (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(9,6\\cos(32t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(0,3\\cos(32t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(9,6\\sin(32t)\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "m",
+          "label": "Fuerza electromotriz máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.6,
+          "unit": "V",
+          "tolerance": 0.096,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_011.svg",
+          "alt": "Horquilla abierta por la derecha, de 2 m de ancho, en un campo magnético entrante. La barra vertical está en x0."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "faraday",
+        "mas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2014, sèrie 3, problema P4 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar un MAS con la ley de Faraday.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "derivar sin multiplicar por 32"
+      ],
+      "parts_count": 2,
+      "statement_source": "Sobre una horquilla conductora como la de la figura, desliza una barra metálica con un movimiento vibratorio armónico simple alrededor de la posición de equilibrio \\(x_0=\\)\\(1\\ \\mathrm{m}\\), según la ecuación de movimiento siguiente (todas las magnitudes están expresadas en el sistema internacional, SI):\n\\[x(t)=x_0-0,3\\sin(32t)\\]\nTodo el conjunto se encuentra dentro de un campo magnético uniforme, perpendicular al plano de la horquilla y en el sentido de entrada al plano del papel, de módulo \\(B=\\)\\(0,5\\ \\mathrm{T}\\).\n\n(a) ¿Qué valor tiene el flujo de campo magnético a través de la superficie comprendida entre la barra metálica y la parte cerrada de la horquilla en el instante \\(t=0\\)? ¿Cuál es la expresión de este flujo en función del tiempo?\n\n(b) Determina la fuerza electromotriz de la corriente inducida en función del tiempo. Obtén su valor máximo.",
+      "solution_source": "(a) \\(\\Phi=BLx\\). En \\(t=0\\), \\(x=\\)\\(1\\ \\mathrm{m}\\) y \\(\\Phi=0,5\\cdot2\\cdot1=\\)\\(1,00\\ \\mathrm{Wb}\\). En general, \\(\\Phi=0,5\\cdot2\\,(1-0,3\\sin(32t))=1-0,3\\sin(32t)\\).\n\n(b) \\(\\varepsilon=-\\dfrac{d\\Phi}{dt}=0,3\\cdot32\\cos(32t)=9,6\\cos(32t)\\). El máximo es \\(9,60\\ \\mathrm{V}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_012",
+      "number": 12,
+      "version": 1,
+      "title": "Un aparato de soldadura eléctrica",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Tensión del secundario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.4,
+          "unit": "V",
+          "tolerance": 0.044,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i",
+          "label": "Intensidad del primario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "A",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Potencia consumida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 440.0,
+          "unit": "W",
+          "tolerance": 4.4,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "transformador"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2014, sèrie 3, problema P4 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la relación de transformación y la conservación de la potencia.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "invertir la relación de espiras para la tensión"
+      ],
+      "parts_count": 2,
+      "statement_source": "Encontramos una aplicación de la inducción electromagnética en los aparatos de soldadura eléctrica. En uno de estos aparatos desmontado vemos dos bobinas como las de un transformador. La bobina primaria tiene 1000 espiras y la secundaria tiene 20. En la bobina secundaria, hecha de un hilo mucho más grueso, es donde va conectado el electrodo para hacer la soldadura.\nSabemos, por las especificaciones técnicas impresas en la máquina, que por el circuito secundario circula una intensidad de corriente de \\(100\\ \\mathrm{A}\\). Desprecia cualquier tipo de disipación de energía. Determina:\n\n(a) La tensión del circuito secundario cuando se conecta la máquina, es decir, cuando se conecta el circuito primario a una tensión alterna de \\(220\\ \\mathrm{V}\\).\n\n(b) La intensidad que circula por el circuito primario y la potencia consumida por la máquina.",
+      "solution_source": "(a) \\(\\dfrac{V_s}{V_p}=\\dfrac{N_s}{N_p}\\Rightarrow V_s=220\\cdot\\dfrac{20}{1000}=\\)\\(4,40\\ \\mathrm{V}\\).\n\n(b) Sin pérdidas, la potencia es la misma en los dos circuitos: \\(P=V_sI_s=4,40\\cdot100=\\)\\(440\\ \\mathrm{W}\\), e \\(I_p=\\dfrac P{V_p}=\\)\\(2,00\\ \\mathrm{A}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_013",
+      "number": 13,
+      "version": 1,
+      "title": "Pequeño generador y transformador",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Fuerza electromotriz máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.01005,
+          "unit": "V",
+          "tolerance": 0.000101,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.04,
+          "unit": "s",
+          "tolerance": 0.0004,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "x",
+          "label": "Instantes de los valores extremos",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "0,02 s y 0,04 s"
+            },
+            {
+              "id": "b",
+              "label": "0,01 s y 0,03 s"
+            },
+            {
+              "id": "c",
+              "label": "0 s y 0,02 s"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "n",
+          "label": "Vueltas del secundario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 500.0,
+          "unit": "",
+          "tolerance": 5.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i",
+          "label": "Intensidad eficaz del primario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.0,
+          "unit": "A",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "alternador",
+        "transformador"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2013, sèrie 3, problema P5 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; Se fija el origen de tiempos en el flujo máximo; la gráfica se pregunta con sus valores. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la fem de un generador y dimensionar un transformador.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "no pasar los cm² a m²"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un pequeño generador está formado por una bobina de 200 espiras que puede girar cortando las líneas del campo magnético de un imán fijo. La superficie del cuadrado que forma la bobina y que es atravesado por las líneas del campo magnético de manera perpendicular en el momento en que el flujo es máximo, tiene \\(16\\ \\mathrm{cm^{2}}\\). El imán crea un campo magnético constante de \\(2\\cdot10^{-4}\\ \\mathrm{T}\\) en la zona que atraviesa la bobina y esta gira con una frecuencia de \\(25\\ \\mathrm{Hz}\\).\n\n(a) Representa la fuerza electromotriz generada en función del tiempo para un periodo completo, tomando \\(t=0\\) cuando el flujo es máximo. Señala claramente los valores extremos de esta fuerza electromotriz y el valor del tiempo en que se dan.\n\n(b) Enviamos la corriente generada en un dispositivo similar al del apartado anterior al primario de un transformador que tiene 10 vueltas. Supongamos que la fem eficaz que llega a este primario es de \\(0,05\\ \\mathrm{V}\\). Calcula el número de vueltas que son necesarias en el secundario para obtener \\(2,5\\ \\mathrm{V}\\) eficaces. Calcula también la intensidad eficaz que debe llegar al primario para que en el secundario circulen \\(20\\ \\mathrm{mA}\\).",
+      "solution_source": "(a) \\(\\Phi=NBS\\cos(\\omega t)\\) y \\(\\varepsilon=NBS\\,\\omega\\sin(\\omega t)\\), con \\(\\omega=2\\pi\\cdot25=50\\pi\\ \\mathrm{rad/s}\\) y \\(T=\\)\\(0,0400\\ \\mathrm{s}\\).\n\\(\\varepsilon_{máx}=200\\cdot2\\cdot10^{-4}\\cdot16\\cdot10^{-4}\\cdot50\\pi=0,0101\\ \\mathrm{V}\\). Es un seno: el máximo está en \\(\\dfrac T4=\\)\\(0,0100\\ \\mathrm{s}\\) y el mínimo (\\(-0,0101\\) V) en \\(\\dfrac{3T}4=\\)\\(0,0300\\ \\mathrm{s}\\).\n\n(b) \\(N_s=10\\cdot\\dfrac{2,5}{0,05}=500\\) vueltas. Sin pérdidas, \\(V_pI_p=V_sI_s\\Rightarrow I_p=\\dfrac{2,5\\cdot0,020}{0,05}=\\)\\(1,00\\ \\mathrm{A}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_014",
+      "number": 14,
+      "version": 1,
+      "title": "Campo variable en una bobina",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Flujo total de 0 a 5,0 s (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(5,00\\cdot10^{-3}\\,t\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(6,25\\cdot10^{-3}\\,t\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(6,25\\,t\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(3,13\\cdot10^{-6}\\,t\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "g",
+          "label": "Flujo total de 5,0 a 8,0 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.03125,
+          "unit": "Wb",
+          "tolerance": 0.000625,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e1",
+          "label": "Fem de 0 a 5,0 s (valor absoluto)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.00625,
+          "unit": "V",
+          "tolerance": 0.000125,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e2",
+          "label": "Fem de 5,0 a 8,0 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0,
+          "unit": "V",
+          "tolerance": 1e-05,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e3",
+          "label": "Fem de 8,0 a 10,0 s (valor absoluto)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.01562,
+          "unit": "V",
+          "tolerance": 0.000313,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_014.svg",
+          "alt": "El campo sube de 0 a 25 mT entre 0 y 5 s, es constante hasta 8 s y baja a cero en 10 s."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "faraday",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2013, sèrie 3, problema P4 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener el flujo y la fem de una gráfica del campo magnético.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar el número de espiras",
+        "no pasar los militeslas a teslas"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un campo magnético penetra perpendicularmente en una bobina de 2000 espiras cuadradas y \\(2,5\\ \\mathrm{cm}\\) de lado. Este campo varía tal como muestra la figura.\n\n(a) Determina la ecuación que relaciona el flujo magnético que pasa a través de la bobina con el tiempo en dos de los intervalos (de \\(0,0\\ \\mathrm{s}\\) a \\(5,0\\ \\mathrm{s}\\) y de \\(5,0\\ \\mathrm{s}\\) a \\(8,0\\ \\mathrm{s}\\)) que se ven en la figura.\n\n(b) Calcula la tensión inducida (fem) en la bobina en cada uno de los intervalos: de \\(0,0\\ \\mathrm{s}\\) a \\(5,0\\ \\mathrm{s}\\), de \\(5,0\\ \\mathrm{s}\\) a \\(8,0\\ \\mathrm{s}\\) y de \\(8,0\\ \\mathrm{s}\\) a \\(10,0\\ \\mathrm{s}\\).",
+      "solution_source": "(a) \\(\\Phi=NBS\\), con \\(S=0,025^2=\\)\\(6,25\\cdot10^{-4}\\ \\mathrm{m^{2}}\\) y \\(NS=\\)\\(1,25\\ \\mathrm{m^{2}}\\).\nDe 0 a \\(5\\ \\mathrm{s}\\) el campo crece \\(5,0\\cdot10^{-3}\\ \\mathrm{T}\\) cada segundo: \\(\\Phi=1,25\\cdot5,0\\cdot10^{-3}\\,t=6,25\\cdot10^{-3}\\,t\\).\nDe 5 a \\(8\\ \\mathrm{s}\\), \\(B=\\)\\(25\\ \\mathrm{mT}\\) es constante: \\(\\Phi=\\)\\(0,0313\\ \\mathrm{Wb}\\).\n\n(b) \\(\\varepsilon=-\\dfrac{\\Delta\\Phi}{\\Delta t}\\). En el primer tramo, \\(|\\varepsilon|=\\)\\(6,25\\cdot10^{-3}\\ \\mathrm{V}\\); en el segundo, cero.\nEn el tercero el flujo baja de \\(0,0313\\ \\mathrm{Wb}\\) a 0 en \\(2\\ \\mathrm{s}\\): \\(|\\varepsilon|=\\)\\(0,0156\\ \\mathrm{V}\\), con el signo contrario al del primero.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_015",
+      "number": 15,
+      "version": 1,
+      "title": "Corriente en una espira por tramos",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "s",
+          "label": "Corriente en los tres intervalos",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Antihoraria, antihoraria y horaria"
+            },
+            {
+              "id": "b",
+              "label": "Antihoraria, nula y antihoraria"
+            },
+            {
+              "id": "c",
+              "label": "Antihoraria, nula y horaria"
+            },
+            {
+              "id": "d",
+              "label": "Horaria, nula y antihoraria"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "i1",
+          "label": "Intensidad de 0 a 10 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.007854,
+          "unit": "A",
+          "tolerance": 0.000157,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i2",
+          "label": "Intensidad de 10 a 40 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0,
+          "unit": "A",
+          "tolerance": 1e-05,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i3",
+          "label": "Intensidad de 40 a 50 s (valor absoluto)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.007854,
+          "unit": "A",
+          "tolerance": 0.000157,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_015.svg",
+          "alt": "Espira circular en un campo entrante. El campo sube de 0 a 2 T en 10 s, es constante hasta 40 s y baja a cero en 50 s."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "lenz",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2011, sèrie 1, problema P5 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar las leyes de Faraday y Lenz a un campo que varía por tramos.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "dar el mismo sentido cuando el campo aumenta y cuando disminuye"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una espira de radio \\(r=\\)\\(25\\ \\mathrm{cm}\\) está sometida a un campo magnético que es perpendicular a la superficie que delimita la espira y de sentido entrante. En la gráfica se muestra el valor de la inducción magnética \\(B\\) en función del tiempo.\n\n(a) Explica razonadamente si circula corriente eléctrica por la espira en cada uno de los intervalos de tiempo indicados y determina, si procede, el sentido de circulación.\n\n(b) Calcula la intensidad de corriente eléctrica en cada intervalo de tiempo, si la resistencia de la espira es \\(5\\ \\mathrm{\\Omega}\\).",
+      "solution_source": "(a) De 0 a \\(10\\ \\mathrm{s}\\) el flujo entrante aumenta y la corriente crea un campo saliente: sentido antihorario. De 10 a \\(40\\ \\mathrm{s}\\) el flujo es constante y no hay corriente. De 40 a \\(50\\ \\mathrm{s}\\) el flujo entrante disminuye y la corriente lo refuerza: sentido horario.\n\n(b) \\(S=\\pi r^2=0,196\\ \\mathrm{m^{2}}\\). En el primer y el tercer intervalo, \\(|\\varepsilon|=S\\left|\\dfrac{\\Delta B}{\\Delta t}\\right|=0,196\\cdot\\dfrac2{10}=0,0393\\ \\mathrm{V}\\), e \\(I=\\dfrac{|\\varepsilon|}R=7,85\\cdot10^{-3}\\ \\mathrm{A}\\). En el segundo, \\(I=0\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_016",
+      "number": 16,
+      "version": 1,
+      "title": "Espira cerca de un hilo con corriente variable",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "c",
+          "label": "Campo en la espira",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Perpendicular al papel y saliente"
+            },
+            {
+              "id": "b",
+              "label": "Perpendicular al papel y entrante"
+            },
+            {
+              "id": "c",
+              "label": "En el plano del papel, hacia abajo"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "k",
+          "label": "¿Es constante?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Sí, es el mismo en todos los puntos."
+            },
+            {
+              "id": "b",
+              "label": "No, varía con el tiempo."
+            },
+            {
+              "id": "c",
+              "label": "Sí en el tiempo, pero es menor lejos del hilo."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "i",
+          "label": "Hay corriente inducida...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "de 0 a 20 s y de 80 a 120 s."
+            },
+            {
+              "id": "b",
+              "label": "de 20 a 80 s."
+            },
+            {
+              "id": "c",
+              "label": "en los tres intervalos."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "m",
+          "label": "Es mayor...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "de 0 a 20 s."
+            },
+            {
+              "id": "b",
+              "label": "de 20 a 80 s."
+            },
+            {
+              "id": "c",
+              "label": "de 80 a 120 s."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_016.svg",
+          "alt": "Hilo vertical con corriente hacia abajo y una espira rectangular a su derecha. La corriente sube de 0 a 1 A en 20 s, es constante hasta 80 s y baja a cero en 120 s."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "hilo",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2012, sèrie 3, problema P5 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar la variación de la corriente de un hilo con la corriente inducida.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que la inducción es mayor cuando la corriente es máxima"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una espira rectangular se encuentra cerca de un hilo conductor rectilíneo infinito por el cual circula una intensidad de corriente \\(I\\) hacia abajo, tal como muestra la figura.\n\n(a) Si la intensidad de corriente \\(I\\) es constante, dibuja el campo magnético creado por el hilo conductor en la región donde se encuentra la espira. ¿Se trata de un campo magnético constante? Justifica la respuesta.\n\n(b) Si el conductor y la espira no se mueven, pero la intensidad de corriente que circula por el conductor varía con el tiempo tal como indica el gráfico, explica razonadamente si se induce o no corriente en la espira en los intervalos de tiempo siguientes: de 0 a \\(20\\ \\mathrm{s}\\), de 20 a \\(80\\ \\mathrm{s}\\) y de 80 a \\(120\\ \\mathrm{s}\\). ¿En cuál de los tres intervalos de tiempo la corriente inducida es mayor? Justifica la respuesta.",
+      "solution_source": "(a) Con el pulgar de la mano derecha hacia abajo, a la derecha del hilo el campo sale del papel. \\(B=\\dfrac{\\mu_0I}{2\\pi r}\\) no cambia con el tiempo si \\(I\\) es constante, pero disminuye al alejarse del hilo: no es uniforme.\n\n(b) El flujo es proporcional a \\(I\\). Hay corriente inducida cuando \\(I\\) varía: de 0 a \\(20\\ \\mathrm{s}\\) y de 80 a \\(120\\ \\mathrm{s}\\). De 20 a \\(80\\ \\mathrm{s}\\) el flujo es constante y no hay.\nLa fem depende de la rapidez con que varía el flujo: \\(I\\) cambia \\(1\\ \\mathrm{A}\\) en \\(20\\ \\mathrm{s}\\) en el primer intervalo y en \\(40\\ \\mathrm{s}\\) en el tercero. Es mayor de 0 a \\(20\\ \\mathrm{s}\\), el doble.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_017",
+      "number": 17,
+      "version": 1,
+      "title": "El transformador de un timbre",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "n",
+          "label": "Espiras del primario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 366.7,
+          "unit": "",
+          "tolerance": 3.67,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i",
+          "label": "Intensidad del primario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.01091,
+          "unit": "A",
+          "tolerance": 0.000109,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "c",
+          "label": "Intensidad por el timbre con corriente continua",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0,
+          "unit": "A",
+          "tolerance": 0.0001,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "transformador"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2010, sèrie 2, problema P5 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular un transformador ideal y razonar por qué necesita corriente alterna.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "aplicar la relación de transformación a una corriente continua"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un timbre funciona a \\(12,0\\ \\mathrm{V}\\) de tensión y \\(0,200\\ \\mathrm{A}\\) de intensidad. Para poderlo conectar a la red eléctrica y que funcione correctamente, dispone de un transformador ideal que tiene 20 espiras en el secundario.\n\n(a) Conectamos el primario del transformador a una corriente alterna de \\(220\\ \\mathrm{V}\\). Calcula cuántas espiras tiene el primario y qué intensidad de corriente circula por él.\n\n(b) Si conectamos el primario de este transformador a una corriente continua de \\(24\\ \\mathrm{V}\\), ¿qué intensidad de corriente circulará por el timbre? Justifica la respuesta.",
+      "solution_source": "(a) \\(\\dfrac{N_p}{N_s}=\\dfrac{V_p}{V_s}\\Rightarrow N_p=20\\cdot\\dfrac{220}{12,0}=367\\) espiras. En un transformador ideal, \\(V_pI_p=V_sI_s\\): \\(I_p=\\dfrac{12,0\\cdot0,200}{220}=0,0109\\ \\mathrm{A}\\).\n\n(b) Ninguna. Una corriente continua crea un flujo constante, y sin variación de flujo no se induce ninguna fem en el secundario.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t11_pau_p_018",
+      "number": 18,
+      "version": 1,
+      "title": "Espira encima de un hilo",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "x",
+          "label": "Al moverla en la dirección x",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "No hay corriente inducida."
+            },
+            {
+              "id": "b",
+              "label": "Hay corriente inducida."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "y",
+          "label": "Al moverla en la dirección y",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Hay corriente inducida."
+            },
+            {
+              "id": "b",
+              "label": "No hay corriente inducida."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "Campo del hilo en la espira",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Saliente"
+            },
+            {
+              "id": "b",
+              "label": "Paralelo al eje y"
+            },
+            {
+              "id": "c",
+              "label": "Entrante"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "f",
+          "label": "Fuerzas sobre los lados paralelos al hilo",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Los dos son atraídos."
+            },
+            {
+              "id": "b",
+              "label": "El lado cercano es atraído y el lejano, repelido."
+            },
+            {
+              "id": "c",
+              "label": "El lado cercano es repelido y el lejano, atraído."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "m",
+          "label": "Es mayor la fuerza sobre...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "ninguno: son iguales."
+            },
+            {
+              "id": "b",
+              "label": "el lado cercano al hilo."
+            },
+            {
+              "id": "c",
+              "label": "el lado lejano al hilo."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_pau_p_018.svg",
+          "alt": "Hilo horizontal sobre el eje x con corriente hacia la izquierda y una espira rectangular encima, centrada en el eje y."
+        }
+      ],
+      "tags": [
+        "t11",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "induccion",
+        "hilo",
+        "fuerza"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2010, sèrie 5, problema P5 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; El dibujo de las fuerzas se pregunta con opciones. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Razonar la inducción y las fuerzas sobre una espira junto a un hilo.",
+      "prerequisites": [
+        "T11: Inducción electromagnética"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que cualquier movimiento induce corriente"
+      ],
+      "parts_count": 2,
+      "statement_source": "Tenemos una espira cerca de un hilo rectilíneo indefinido, tal como indica la figura.\n\n(a) Justifica si aparecerá una corriente inducida en la espira si la movemos en la dirección \\(x\\) y si la movemos en la dirección \\(y\\).\n\n(b) Determina el campo magnético creado por el hilo rectilíneo indefinido y la fuerza que actúa sobre cada lado de la espira, cuando circula por ella una corriente eléctrica en sentido horario. De las dos fuerzas que actúan sobre los dos lados paralelos al hilo rectilíneo indefinido, ¿cuál es la mayor? Justifica la respuesta.",
+      "solution_source": "(a) El campo del hilo solo depende de la distancia. En la dirección \\(x\\) la distancia no cambia, el flujo es constante y no hay corriente. En la dirección \\(y\\) la distancia cambia, el flujo varía y hay corriente inducida.\n\n(b) La corriente va hacia la izquierda: por la regla de la mano derecha, encima del hilo el campo es entrante.\nEn la espira, el lado cercano lleva la corriente hacia la izquierda, como el hilo, y es atraído; el lejano la lleva hacia la derecha y es repelido. Las fuerzas sobre los otros dos lados son iguales y opuestas, hacia fuera.\nComo \\(F=IlB\\) y \\(B\\) disminuye con la distancia, es mayor la fuerza sobre el lado cercano.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
