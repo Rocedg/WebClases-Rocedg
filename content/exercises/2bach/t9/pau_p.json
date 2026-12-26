@@ -1,0 +1,1630 @@
+{
+  "exercises": [
+    {
+      "id": "t9_pau_p_001",
+      "number": 1,
+      "version": 1,
+      "title": "El bramido de un elefante",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "h",
+          "label": "Altura del segundo observador",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.941,
+          "unit": "m",
+          "tolerance": 0.298,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.25,
+          "unit": "m",
+          "tolerance": 0.0425,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "x1",
+          "label": "Punto más cercano al primer elefante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.812,
+          "unit": "m",
+          "tolerance": 0.0181,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "x2",
+          "label": "Segundo punto (distancia al primer elefante)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.938,
+          "unit": "m",
+          "tolerance": 0.0394,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "x3",
+          "label": "Tercer punto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.062,
+          "unit": "m",
+          "tolerance": 0.0606,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "x4",
+          "label": "Cuarto punto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.188,
+          "unit": "m",
+          "tolerance": 0.0819,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t9/assets/t9_pau_p_001.svg",
+          "alt": "Un elefante entre dos árboles. El observador 1 está a 15,0 m en horizontal y a 5,00 m de altura; el observador 2, a 20,0 m en horizontal y a una altura h."
+        }
+      ],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "sonido",
+        "decibelios",
+        "interferencia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2026, sèrie 2, exercici 3 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar nivel sonoro y distancia, y localizar puntos de interferencia destructiva.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar la distancia horizontal en lugar de la distancia real",
+        "olvidar el segundo orden de interferencia"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un elefante se encuentra en un parque nacional y, en un momento determinado, es observado por dos investigadores escondidos en árboles con el objetivo de hacer un estudio científico.\nDatos: velocidad del sonido en el aire \\(=\\)\\(340\\ \\mathrm{m\\,s^{-1}}\\); \\(I_0=\\)\\(1\\cdot10^{-12}\\ \\mathrm{W\\,m^{-2}}\\). Asume que el frente de onda es esférico.\n\n(a) El elefante brama y el observador 1 percibe un nivel de intensidad sonora de \\(65,0\\ \\mathrm{dB}\\). Este observador se encuentra a una distancia horizontal de \\(15,0\\ \\mathrm{m}\\) del elefante y está situado a una altura de \\(5,00\\ \\mathrm{m}\\) sobre el suelo. Un segundo observador percibe el sonido con un nivel de intensidad de \\(62,0\\ \\mathrm{dB}\\) y se encuentra a una distancia horizontal de \\(20,0\\ \\mathrm{m}\\) del elefante. Determina a qué altura está situado el segundo observador.\n\n(b) En otra observación se detectan dos elefantes separados \\(10,0\\ \\mathrm{m}\\) sobre el plano. Suponiendo que los dos emiten un sonido coherente a una frecuencia de \\(80,0\\ \\mathrm{Hz}\\), y con la misma amplitud y en fase, determina en qué puntos de la línea recta que une los dos elefantes no se percibe ningún sonido.",
+      "solution_source": "(a) \\(I_1=10^{-12}\\cdot10^{6,5}=3,16\\cdot10^{-6}\\ \\mathrm{W/m^{2}}\\) y \\(I_2=10^{-12}\\cdot10^{6,2}=1,58\\cdot10^{-6}\\ \\mathrm{W/m^{2}}\\). La potencia es la misma: \\(I_1r_1^2=I_2r_2^2\\).\n\\(r_1=\\sqrt{15^2+5^2}=15,8\\ \\mathrm{m}\\), así que \\(r_2=r_1\\sqrt{\\dfrac{I_1}{I_2}}=22,3\\ \\mathrm{m}\\) y \\(h=\\sqrt{r_2^2-20^2}=9,94\\ \\mathrm{m}\\).\n\n(b) \\(\\lambda=\\dfrac vf=\\)\\(4,25\\ \\mathrm{m}\\). No se oye nada donde la interferencia es destructiva: \\(|x_1-x_2|=(2n+1)\\dfrac\\lambda2\\), con \\(x_1+x_2=\\)\\(10\\ \\mathrm{m}\\).\n\\(n=0\\): la diferencia es \\(2,125\\ \\mathrm{m}\\), en \\(x=\\)\\(3,94\\ \\mathrm{m}\\) y \\(6,06\\ \\mathrm{m}\\). \\(n=1\\): \\(6,375\\ \\mathrm{m}\\), en \\(x=\\)\\(1,81\\ \\mathrm{m}\\) y \\(8,19\\ \\mathrm{m}\\). Para \\(n=2\\) la diferencia superaría los \\(10\\ \\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t9_pau_p_002",
+      "number": 2,
+      "version": 1,
+      "title": "La flauta travesera",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f1",
+          "label": "Frecuencia del primer armónico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 256.0,
+          "unit": "Hz",
+          "tolerance": 2.56,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f3",
+          "label": "Frecuencia del tercer armónico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 767.9,
+          "unit": "Hz",
+          "tolerance": 7.68,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n",
+          "label": "Nodo del primer armónico (desde un extremo)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 33.5,
+          "unit": "cm",
+          "tolerance": 0.335,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Nodos del tercer armónico",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "22,3 cm y 44,7 cm"
+            },
+            {
+              "id": "b",
+              "label": "11,2 cm, 33,5 cm y 55,8 cm"
+            },
+            {
+              "id": "c",
+              "label": "0 cm, 22,3 cm, 44,7 cm y 67,0 cm"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "l1",
+          "label": "Longitud de onda del primer modo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.68,
+          "unit": "m",
+          "tolerance": 0.0268,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g1",
+          "label": "Frecuencia del primer modo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 128.0,
+          "unit": "Hz",
+          "tolerance": 1.28,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l2",
+          "label": "Longitud de onda del segundo modo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.8933,
+          "unit": "m",
+          "tolerance": 0.00893,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g2",
+          "label": "Frecuencia del segundo modo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 384.0,
+          "unit": "Hz",
+          "tolerance": 3.84,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "m",
+          "label": "En el extremo tapado hay siempre...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "un vientre."
+            },
+            {
+              "id": "b",
+              "label": "un nodo."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "sonido",
+        "estacionarias"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2025, sèrie 1, exercici 3 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; Los dibujos se preguntan con las posiciones de nodos y vientres. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular los armónicos de un tubo abierto y de uno semiabierto.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "poner nodos en los extremos abiertos",
+        "usar L = λ/2 en el tubo tapado"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una flauta travesera es un tubo metálico abierto por los dos extremos que tiene una longitud de \\(67,0\\ \\mathrm{cm}\\). Su sonido abarca un intervalo extenso de frecuencias y es un instrumento muy común en orquestas.\nDato: velocidad del sonido en el aire \\(=\\)\\(343\\ \\mathrm{m\\,s^{-1}}\\).\n\n(a) Para tocar la nota más grave, el flautista tiene que tapar con los dedos todos los agujeros laterales del tubo. Calcula las frecuencias del primer y el tercer armónicos de una flauta travesera en este caso. Dibuja estos dos armónicos y calcula para cada uno la posición de los nodos y los vientres respecto de un extremo de la flauta.\n\n(b) Tapamos uno de los extremos de la flauta de manera que esta se comporta como un tubo con un extremo abierto y uno cerrado. Dibuja la onda estacionaria correspondiente al primer y el segundo modos de vibración posibles e indica sus nodos y vientres. Calcula la longitud de onda y la frecuencia de estos dos modos de vibración.",
+      "solution_source": "(a) En los dos extremos abiertos hay vientres: \\(L=n\\dfrac{\\lambda_n}2\\) y \\(f_n=\\dfrac{nv}{2L}\\). \\(f_1=256\\ \\mathrm{Hz}\\) y \\(f_3=3f_1=768\\ \\mathrm{Hz}\\).\nPrimer armónico: vientres en \\(0\\ \\mathrm{cm}\\) y \\(67,0\\ \\mathrm{cm}\\), y un nodo en \\(33,5\\ \\mathrm{cm}\\).\nTercer armónico (\\(\\lambda_3=\\)\\(44,7\\ \\mathrm{cm}\\)): vientres en \\(0\\ \\mathrm{cm}\\), \\(22,3\\ \\mathrm{cm}\\), \\(44,7\\ \\mathrm{cm}\\) y \\(67,0\\ \\mathrm{cm}\\); nodos en el punto medio entre vientres, \\(11,2\\ \\mathrm{cm}\\), \\(33,5\\ \\mathrm{cm}\\) y \\(55,8\\ \\mathrm{cm}\\).\n\n(b) Ahora hay un nodo en el extremo tapado y un vientre en el abierto.\nPrimer modo: \\(L=\\dfrac{\\lambda}4\\), \\(\\lambda=4L=\\)\\(2,68\\ \\mathrm{m}\\) y \\(f=128\\ \\mathrm{Hz}\\).\nSegundo modo: \\(L=\\dfrac{3\\lambda}4\\), \\(\\lambda=0,893\\ \\mathrm{m}\\) y \\(f=384\\ \\mathrm{Hz}\\). Desde el extremo tapado hay nodos en \\(0\\) y \\(44,7\\ \\mathrm{cm}\\), y vientres en \\(22,3\\ \\mathrm{cm}\\) y \\(67,0\\ \\mathrm{cm}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t9_pau_p_003",
+      "number": 3,
+      "version": 1,
+      "title": "Cohetes en la verbena de San Juan",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "p",
+          "label": "Potencia sonora",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 314.2,
+          "unit": "W",
+          "tolerance": 3.14,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Energía sonora",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.425,
+          "unit": "J",
+          "tolerance": 0.0942,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "h",
+          "label": "Altura de la explosión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 150.0,
+          "unit": "m",
+          "tolerance": 1.5,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "b",
+          "label": "Nivel sonoro con dos cohetes",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 93.01,
+          "unit": "dB",
+          "tolerance": 0.93,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "sonido",
+        "decibelios"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2024, sèrie 1, problema P5",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar potencia, intensidad, nivel sonoro y distancia.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "duplicar los decibelios al duplicar los cohetes",
+        "dar r como altura"
+      ],
+      "parts_count": 2,
+      "statement_source": "Ainhoa está intrigada por saber a qué altura explotan los cohetes lanzados en la verbena de San Juan. Para poder determinarlo se sitúa a una distancia de \\(50\\ \\mathrm{m}\\) del punto donde se lanzan los cohetes y registra, con un sonómetro, un nivel de intensidad sonora de \\(100\\ \\mathrm{dB}\\) en la explosión de un cohete que no ha despegado.\nConsidera que las ondas sonoras se propagan en las tres dimensiones del espacio y su energía se distribuye en superficies esféricas. Dato: \\(I_0=\\)\\(1\\cdot10^{-12}\\ \\mathrm{W\\,m^{-2}}\\).\n\n(a) ¿Qué potencia sonora emite el cohete en el momento de la explosión? Si la explosión ha durado \\(0,03\\ \\mathrm{s}\\), ¿qué energía sonora se ha liberado?\n\n(b) Desde la misma distancia al punto de lanzamiento, registra \\(90\\ \\mathrm{dB}\\) de intensidad sonora en el caso de un cohete igual al anterior que ha despegado verticalmente y ha explotado a cierta altura. Calcula a qué altura ha explotado el cohete. Si dos cohetes idénticos al anterior explotan simultáneamente a la misma altura que antes, ¿qué nivel de intensidad sonora percibirá Ainhoa, si está situada en la misma posición de antes?",
+      "solution_source": "(a) \\(I=I_0\\cdot10^{\\beta/10}=\\)\\(1,00\\cdot10^{-2}\\ \\mathrm{W/m^{2}}\\). \\(P=I\\cdot4\\pi r^2=314\\ \\mathrm{W}\\) y \\(E=P\\,t=9,42\\ \\mathrm{J}\\).\n\n(b) Con \\(90\\ \\mathrm{dB}\\), \\(I=\\)\\(1,00\\cdot10^{-3}\\ \\mathrm{W/m^{2}}\\), diez veces menor, así que \\(r^2=10\\cdot50^2\\). La altura es \\(h=\\sqrt{r^2-50^2}=\\sqrt{9\\cdot50^2}=\\)\\(150\\ \\mathrm{m}\\).\nCon dos cohetes la intensidad se duplica: \\(\\beta=10\\log\\dfrac{2\\cdot10^{-3}}{10^{-12}}=93,0\\ \\mathrm{dB}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t9_pau_p_004",
+      "number": 4,
+      "version": 1,
+      "title": "Dos altavoces y dos oyentes",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f1",
+          "label": "Frecuencia menor con intensidad máxima en A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 277.2,
+          "unit": "Hz",
+          "tolerance": 2.77,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f2",
+          "label": "Frecuencia mayor con intensidad máxima en A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 369.6,
+          "unit": "Hz",
+          "tolerance": 3.7,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia que A oye al máximo y B al mínimo",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Ninguna de las dos"
+            },
+            {
+              "id": "b",
+              "label": "La menor de las dos"
+            },
+            {
+              "id": "c",
+              "label": "Las dos"
+            },
+            {
+              "id": "d",
+              "label": "La mayor de las dos"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "a"
+        },
+        {
+          "id": "i1",
+          "label": "Intensidad del altavoz 1 en A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.512e-06,
+          "unit": "W/m²",
+          "tolerance": 7.51e-08,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i2",
+          "label": "Intensidad del altavoz 2 en A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.493e-06,
+          "unit": "W/m²",
+          "tolerance": 2.49e-08,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "b",
+          "label": "Nivel de intensidad en A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 70.0,
+          "unit": "dB",
+          "tolerance": 0.7,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t9/assets/t9_pau_p_004.svg",
+          "alt": "Altavoces 1 y 2 separados una distancia 2d. La persona A está a d1 del altavoz 1 y a d2 del altavoz 2; la persona B, a d′1 del altavoz 1 y a d′2 del altavoz 2."
+        }
+      ],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "sonido",
+        "interferencia",
+        "decibelios"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2024, sèrie 3, problema P2",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar las condiciones de interferencia y sumar intensidades sonoras.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "sumar los decibelios de cada altavoz",
+        "dejar fuera frecuencias del intervalo"
+      ],
+      "parts_count": 2,
+      "statement_source": "Dos altavoces están separados entre sí una distancia \\(2d\\) y emiten una señal armónica y en fase. Producimos el sonido con un generador de señales que podemos ajustar entre los \\(200\\ \\mathrm{Hz}\\) y los \\(400\\ \\mathrm{Hz}\\). La persona A está situada a \\(d_1=\\)\\(5,00\\ \\mathrm{m}\\) del altavoz 1 y a \\(d_2=\\)\\(8,68\\ \\mathrm{m}\\) del altavoz 2. Una segunda persona B está situada a \\(d'_1=\\)\\(8,14\\ \\mathrm{m}\\) del altavoz 1 y a \\(d'_2=\\)\\(4,00\\ \\mathrm{m}\\) del altavoz 2.\nConsidera que las ondas sonoras se propagan en las tres dimensiones del espacio y que su energía se distribuye en superficies esféricas. Datos: \\(I_0=\\)\\(1\\cdot10^{-12}\\ \\mathrm{W\\,m^{-2}}\\); velocidad del sonido en el aire: \\(340\\ \\mathrm{m/s}\\).\n\n(a) Calcula todas las frecuencias que podemos escoger en el generador para que la persona A sienta las señales con una intensidad máxima. ¿Qué frecuencia de las anteriores tenemos que escoger para que la persona A sienta la señal con intensidad máxima y la persona B no la pueda sentir (es decir, la sienta con intensidad mínima)?\n\n(b) Ahora emitimos música por los dos altavoces con una potencia de \\(2,36\\cdot10^{-3}\\ \\mathrm{W}\\) cada uno. Calcula la intensidad sonora generada por cada altavoz en la posición de la persona A. Determina el nivel de intensidad sonora que percibe esta persona.",
+      "solution_source": "(a) En A hay un máximo si \\(|d_2-d_1|=3,68=n\\lambda\\), es decir, \\(f=n\\dfrac{340}{3,68}\\). Entre 200 y \\(400\\ \\mathrm{Hz}\\) caben \\(n=3\\), \\(277\\ \\mathrm{Hz}\\), y \\(n=4\\), \\(370\\ \\mathrm{Hz}\\).\nEn B hay un mínimo si \\(|d'_1-d'_2|=4,14=\\left(n+\\tfrac12\\right)\\lambda\\), es decir, \\(f=\\left(n+\\tfrac12\\right)\\dfrac{340}{4,14}\\): \\(205\\ \\mathrm{Hz}\\), \\(287\\ \\mathrm{Hz}\\) y \\(370\\ \\mathrm{Hz}\\). La que cumple las dos condiciones es \\(370\\ \\mathrm{Hz}\\).\n\n(b) \\(I_1=\\dfrac P{4\\pi d_1^2}=7,51\\cdot10^{-6}\\ \\mathrm{W/m^{2}}\\) e \\(I_2=\\dfrac P{4\\pi d_2^2}=2,49\\cdot10^{-6}\\ \\mathrm{W/m^{2}}\\).\nCon música se suman las intensidades: \\(I=1,00\\cdot10^{-5}\\ \\mathrm{W/m^{2}}\\) y \\(\\beta=10\\log\\dfrac I{I_0}=\\)\\(70,0\\ \\mathrm{dB}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t9_pau_p_005",
+      "number": 5,
+      "version": 1,
+      "title": "Interferencia de dos altavoces",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "m",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n1",
+          "label": "Longitudes de onda sobre R₁",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.0,
+          "unit": "",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n2",
+          "label": "Longitudes de onda sobre R₂",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5,
+          "unit": "",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i",
+          "label": "Interferencia en el punto 1",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Constructiva"
+            },
+            {
+              "id": "b",
+              "label": "No hay interferencia"
+            },
+            {
+              "id": "c",
+              "label": "Destructiva"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "s1",
+          "label": "Un altavoz deja de funcionar",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La misma frecuencia; se sigue sin oír nada."
+            },
+            {
+              "id": "b",
+              "label": "La mitad de frecuencia, con la misma intensidad."
+            },
+            {
+              "id": "c",
+              "label": "La misma frecuencia; se pasa de no oír nada a oír un altavoz."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "s2",
+          "label": "El altavoz se acerca 1,00 m",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La misma frecuencia; interferencia destructiva, no se oye nada."
+            },
+            {
+              "id": "b",
+              "label": "Mayor frecuencia, con la misma intensidad."
+            },
+            {
+              "id": "c",
+              "label": "La misma frecuencia; interferencia constructiva, intensidad máxima."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "s3",
+          "label": "Punto equidistante de los dos altavoces",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "La misma frecuencia; interferencia destructiva, no se oye nada."
+            },
+            {
+              "id": "b",
+              "label": "La misma frecuencia; interferencia constructiva, intensidad máxima."
+            },
+            {
+              "id": "c",
+              "label": "El doble de frecuencia, porque llegan dos ondas."
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "sonido",
+        "interferencia"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2024 (tribunal especial), sèrie 5, problema P3",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; Las gráficas de la amplitud se sustituyen por el número de longitudes de onda en cada recta. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Decidir el tipo de interferencia a partir de la diferencia de caminos.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que la interferencia cambia la frecuencia"
+      ],
+      "parts_count": 2,
+      "statement_source": "Cuando dos o más señales acústicas coherentes coinciden en el espacio, las ondas se combinan y la onda resultante es la suma algebraica de las ondas individuales. Este fenómeno se conoce como interferencia. En una experiencia de interferencias disponemos de dos altavoces conectados a un ordenador y separados entre ellos \\(6,00\\ \\mathrm{m}\\) y equidistantes del ordenador. Ambos altavoces emiten la misma onda armónica con una frecuencia de \\(170\\ \\mathrm{Hz}\\) y con la misma fase inicial.\nDato: la velocidad del sonido en el aire es de \\(340\\ \\mathrm{m\\,s^{-1}}\\).\n\n(a) Determina la longitud de onda emitida por los altavoces. El punto 1 se encuentra a una distancia de \\(6,00\\ \\mathrm{m}\\) de un altavoz (recta \\(R_1\\)) y a \\(3,00\\ \\mathrm{m}\\) del otro altavoz (recta \\(R_2\\)). Calcula cuántas longitudes de onda recorre el sonido sobre la recta \\(R_1\\) y sobre la recta \\(R_2\\), y determina qué tipo de interferencia tiene lugar en el punto 1. Justifica la respuesta.\n\n(b) Determina cómo variará el sonido en cuanto a la frecuencia y la intensidad en las situaciones siguientes: si uno de los altavoces deja de funcionar; si el altavoz de la izquierda se desplaza \\(1,00\\ \\mathrm{m}\\) a lo largo de la recta \\(R_1\\) de manera que el punto 1 queda situado a \\(5,00\\ \\mathrm{m}\\) de este altavoz y se mantiene a \\(3,00\\ \\mathrm{m}\\) del altavoz de la derecha; si cambiamos el punto donde medimos la intensidad sonora, y ahora el nuevo punto está a \\(3,00\\ \\mathrm{m}\\) del ordenador y equidistante de los dos altavoces. Justifica las respuestas.",
+      "solution_source": "(a) \\(\\lambda=\\dfrac vf=\\)\\(2,00\\ \\mathrm{m}\\). Sobre \\(R_1\\) caben \\(6/2=3\\) longitudes de onda, y sobre \\(R_2\\), \\(3/2=1,5\\). La diferencia de caminos es \\(3\\,\\mathrm m=1,5\\lambda\\): las ondas llegan en oposición de fase y la interferencia es destructiva.\n\n(b) La frecuencia es siempre \\(170\\ \\mathrm{Hz}\\), porque la fijan los altavoces. Con un solo altavoz ya no hay interferencia, y se oye el sonido de ese altavoz.\nSi \\(R_1\\) mide \\(5,00\\ \\mathrm{m}\\), la diferencia es \\(2\\,\\mathrm m=\\lambda\\): las ondas llegan en fase y la amplitud es la suma de las dos.\nEn un punto equidistante la diferencia es cero, y la interferencia también es constructiva.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t9_pau_p_006",
+      "number": 6,
+      "version": 1,
+      "title": "Resonancia en un tubo con agua",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a1",
+          "label": "Primera resonancia",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Primer armónico: vientre en el agua y nodo arriba"
+            },
+            {
+              "id": "b",
+              "label": "Primer armónico: nodo en el agua y vientre arriba"
+            },
+            {
+              "id": "c",
+              "label": "Primer armónico: nodos en los dos extremos"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "a2",
+          "label": "Segunda resonancia",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Cuarto armónico"
+            },
+            {
+              "id": "b",
+              "label": "Segundo armónico"
+            },
+            {
+              "id": "c",
+              "label": "Tercer armónico"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "l",
+          "label": "La longitud de onda no varía porque...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el tubo tiene siempre la misma longitud."
+            },
+            {
+              "id": "b",
+              "label": "el agua absorbe el sonido."
+            },
+            {
+              "id": "c",
+              "label": "la frecuencia y la velocidad del sonido en el aire son las mismas."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "l5",
+          "label": "Longitud para el quinto armónico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.966,
+          "unit": "m",
+          "tolerance": 0.00966,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad del sonido en el aire",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 341.5,
+          "unit": "m/s",
+          "tolerance": 3.42,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "g",
+          "label": "Con glicerina, el resultado...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "aumenta, porque el sonido va más rápido en la glicerina."
+            },
+            {
+              "id": "b",
+              "label": "disminuye, porque la glicerina es más densa."
+            },
+            {
+              "id": "c",
+              "label": "no varía, porque la onda se propaga por el aire del tubo."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t9/assets/t9_pau_p_006.svg",
+          "alt": "Un tubo abierto sujeto a un soporte está sumergido en parte en una probeta con agua. Sobre el extremo superior vibra un diapasón. L es la altura de la columna de aire, desde el agua hasta el extremo superior."
+        }
+      ],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "sonido",
+        "estacionarias"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2023, sèrie 2, problema P3",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Medir la velocidad del sonido con las resonancias de un tubo semiabierto.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "llamar segundo armónico a la segunda resonancia",
+        "usar la velocidad del sonido en el agua"
+      ],
+      "parts_count": 2,
+      "statement_source": "Realizamos una experiencia de resonancia en un tubo con agua que consiste en sumergir un tubo abierto por los dos extremos en un recipiente que contiene agua, tal como se muestra en la figura. Encima del extremo superior del tubo hacemos vibrar un diapasón, que emite un sonido de frecuencia \\(442\\ \\mathrm{Hz}\\). La longitud de la columna de aire (\\(L\\)) se ajusta elevando el tubo fuera del agua hasta encontrar un punto donde se produce la resonancia (se oye una nota intensa). Comenzamos la experiencia con todo el tubo sumergido y observamos la primera resonancia cuando \\(L=\\)\\(19,3\\ \\mathrm{cm}\\) y la segunda resonancia cuando \\(L=\\)\\(58,0\\ \\mathrm{cm}\\).\nDatos: la velocidad del sonido en el agua es de \\(1493\\ \\mathrm{m\\,s^{-1}}\\). La velocidad del sonido en la glicerina es de \\(1904\\ \\mathrm{m\\,s^{-1}}\\).\n\n(a) Dibuja la forma de la onda resonante para la primera y la segunda resonancias. Indica en los dos casos de qué armónico se trata e identifica los vientres y los nodos. Justifica por qué en los dos casos la longitud de onda no varía. Determina la longitud del tubo que debe quedar por encima del agua cuando resuena el quinto armónico.\n\n(b) A partir de los resultados de la experiencia, determina la velocidad del sonido en el aire. Si sustituimos el agua por glicerina, ¿variará este resultado? Razona la respuesta.",
+      "solution_source": "(a) En la superficie del agua hay un nodo, y en el extremo abierto, un vientre: \\(L=n\\dfrac\\lambda4\\) con \\(n\\) impar.\nPrimera resonancia, primer armónico: \\(\\lambda=4L=\\)\\(0,772\\ \\mathrm{m}\\). Segunda, tercer armónico (un nodo y un vientre más): \\(\\lambda=\\dfrac{4L}3=\\)\\(0,773\\ \\mathrm{m}\\). Es la misma porque \\(\\lambda=v/f\\), y ni el diapasón ni el aire cambian.\nQuinto armónico: \\(L=\\dfrac{5\\lambda}4=\\)\\(0,966\\ \\mathrm{m}\\).\n\n(b) \\(v=\\lambda f=0,773\\cdot442=342\\ \\mathrm{m/s}\\). El líquido solo refleja la onda; el sonido se propaga por el aire, y con glicerina el resultado sería el mismo.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t9_pau_p_007",
+      "number": 7,
+      "version": 1,
+      "title": "El sonido del volcán Cumbre Vieja",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 62.96,
+          "unit": "m",
+          "tolerance": 0.63,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Perfil de la onda estacionaria",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Un vientre en el extremo cerrado y un nodo en el abierto"
+            },
+            {
+              "id": "b",
+              "label": "Un nodo en el extremo cerrado y un vientre en el abierto"
+            },
+            {
+              "id": "c",
+              "label": "Un nodo en cada extremo"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "t",
+          "label": "Longitud del tubo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15.74,
+          "unit": "m",
+          "tolerance": 0.157,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i",
+          "label": "Intensidad en El Hierro",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.069e-08,
+          "unit": "W/m²",
+          "tolerance": 1.01e-09,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "b",
+          "label": "Nivel de intensidad en El Hierro",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 47.05,
+          "unit": "dB",
+          "tolerance": 0.47,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "sonido",
+        "estacionarias",
+        "decibelios"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2022, sèrie 3, problema P3",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el modo fundamental de un tubo semiabierto y un nivel sonoro a otra distancia.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar L = λ/2",
+        "repartir los decibelios en proporción a la distancia"
+      ],
+      "parts_count": 2,
+      "statement_source": "El volcán Cumbre Vieja entró en erupción el 19 de septiembre de 2021 en la isla de La Palma. El sonido de la erupción volcánica fue medido por un equipo de vulcanólogos, que detectaron que estaba formado por diferentes frecuencias y que tenía un nivel de intensidad sonora variable. En cuanto al sonido que produce en algunos momentos de la erupción, un volcán se puede modelizar como si fuera un instrumento musical de viento gigante. De una manera simplificada, podemos considerar un volcán como un tubo de aire con un extremo cerrado y el otro abierto, donde se producen ondas estacionarias de una manera parecida a una trompeta.\nDatos: \\(I_0=\\)\\(1\\cdot10^{-12}\\ \\mathrm{W\\,m^{-2}}\\). La velocidad del sonido en el aire es de \\(340\\ \\mathrm{m/s}\\).\n\n(a) En un momento determinado de la erupción del Cumbre Vieja, se detectó que la frecuencia fundamental del sonido que emitía era de \\(5,40\\ \\mathrm{Hz}\\). Calcula la longitud de onda de este sonido. Dibuja el perfil de la onda estacionaria correspondiente y calcula la longitud del tubo, que corresponde a la longitud del tramo de la chimenea lleno de aire.\n\n(b) En un momento de la erupción, se detectó un nivel de intensidad sonora de \\(72,0\\ \\mathrm{dB}\\) en la localidad de Todoque, que está a \\(5,22\\ \\mathrm{km}\\) del cono del volcán. Calcula el nivel de intensidad sonora que se oirá desde la costa de la isla de El Hierro, que está a \\(92,3\\ \\mathrm{km}\\) del volcán Cumbre Vieja. (Supón que no hay obstáculos en la propagación del sonido entre el volcán y la isla.)",
+      "solution_source": "(a) \\(\\lambda=\\dfrac vf=63,0\\ \\mathrm{m}\\). En el modo fundamental hay un nodo en el extremo cerrado (la lava) y un vientre en el abierto, un cuarto de longitud de onda: \\(L=\\dfrac\\lambda4=15,7\\ \\mathrm{m}\\).\n\n(b) En Todoque, \\(I_1=I_0\\cdot10^{7,2}=1,58\\cdot10^{-5}\\ \\mathrm{W/m^{2}}\\). La intensidad disminuye con el cuadrado de la distancia: \\(I_2=I_1\\left(\\dfrac{5,22}{92,3}\\right)^2=5,07\\cdot10^{-8}\\ \\mathrm{W/m^{2}}\\).\n\\(\\beta_2=10\\log\\dfrac{I_2}{I_0}=47,0\\ \\mathrm{dB}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t9_pau_p_008",
+      "number": 8,
+      "version": 1,
+      "title": "¿Oboe o piano?",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Frecuencia fundamental",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 440.0,
+          "unit": "Hz",
+          "tolerance": 13.2,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i",
+          "label": "El instrumento es...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "un oboe: el siguiente armónico es el triple del fundamental."
+            },
+            {
+              "id": "b",
+              "label": "un piano: solo aparecen dos frecuencias."
+            },
+            {
+              "id": "c",
+              "label": "un piano: el siguiente armónico es el doble del fundamental."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "l",
+          "label": "Longitud del tubo o de la cuerda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1932,
+          "unit": "m",
+          "tolerance": 0.0058,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Potencia de cada instrumento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0002827,
+          "unit": "W",
+          "tolerance": 2.83e-06,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t9/assets/t9_pau_p_008.svg",
+          "alt": "Amplitud en función de la frecuencia f. Hay dos picos: uno de amplitud 2 cerca de 440 Hz y otro de amplitud 1,5 cerca de 1320 Hz."
+        }
+      ],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "sonido",
+        "estacionarias",
+        "decibelios",
+        "grafica"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2022, sèrie 2, problema P7",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Figura redibujada. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Identificar un instrumento por sus armónicos y calcular su potencia sonora.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "dividir los decibelios entre cinco",
+        "usar la superficie de la esfera completa"
+      ],
+      "parts_count": 2,
+      "statement_source": "Para identificar los instrumentos musicales se puede utilizar un espectro de frecuencias. En la figura se representa el espectro de un instrumento que se quiere identificar. El oboe es un instrumento que tiene un extremo abierto y un extremo cerrado que es la embocadura con una caña. En el extremo abierto, la amplitud de la vibración de las moléculas es máxima: tenemos un vientre. En cambio, en el otro extremo, el tudel por donde se sopla es una caña que comunica presión al aire e impide que este se pueda mover con libertad: es un nodo. Por otra parte, en un piano las cuerdas están pinzadas por los dos extremos, es decir, los dos extremos de la cuerda son nodos.\nDatos: \\(I_0=\\)\\(1\\cdot10^{-12}\\ \\mathrm{W\\,m^{-2}}\\). La velocidad del sonido en el aire es de \\(340\\ \\mathrm{m\\,s^{-1}}\\).\n\n(a) ¿Cuál es la frecuencia fundamental de este espectro? Determina si se trata de un oboe o de un piano, y justifica la respuesta. Determina también la longitud del tubo o de la cuerda.\n\n(b) Un quinteto de viento acostumbra a estar formado por cinco instrumentistas, normalmente flauta travesera, oboe, clarinete, trompa y fagot. Al inicio de la interpretación de una composición los 5 tocan de forma suave y con la misma intensidad, generando un nivel de intensidad sonora de \\(80\\ \\mathrm{dB}\\) a un espectador que se encuentra a una distancia de \\(1,5\\ \\mathrm{m}\\). ¿Cuál es la potencia sonora de cada instrumento? Supón que esta potencia se distribuye uniformemente por toda el área de una semiesfera.",
+      "solution_source": "(a) El primer pico, \\(440\\ \\mathrm{Hz}\\), es la frecuencia fundamental. El segundo está en \\(1320\\ \\mathrm{Hz}\\) \\(=3\\cdot440\\,\\mathrm{Hz}\\).\nUna cuerda fija por los dos extremos (piano) tiene todos los armónicos, y aparecería \\(880\\ \\mathrm{Hz}\\). Un tubo con un extremo cerrado (oboe) solo tiene los impares: es un oboe. En él \\(L=\\dfrac\\lambda4=\\dfrac v{4f}=0,193\\ \\mathrm{m}\\).\n\n(b) La intensidad total es \\(I_0\\cdot10^8=\\)\\(1,00\\cdot10^{-4}\\ \\mathrm{W/m^{2}}\\), y la de cada instrumento, la quinta parte, \\(2,00\\cdot10^{-5}\\ \\mathrm{W/m^{2}}\\).\n\\(P=I\\cdot2\\pi r^2=2,83\\cdot10^{-4}\\ \\mathrm{W}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t9_pau_p_009",
+      "number": 9,
+      "version": 1,
+      "title": "La sirena de una alarma",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2500.0,
+          "unit": "Hz",
+          "tolerance": 25.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "k",
+          "label": "Número de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 46.2,
+          "unit": "rad/m",
+          "tolerance": 0.462,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ec",
+          "label": "Ecuación de la onda (SI)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(A=A_0\\sin(46,2\\,x+15710\\,t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(A=A_0\\sin(46,2\\,x-15710\\,t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(A=A_0\\sin(0,136\\,x-2500\\,t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(A=A_0\\sin(15710\\,x-46,2\\,t)\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "c",
+          "label": "La frecuencia percibida...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "aumenta: el sonido es más agudo."
+            },
+            {
+              "id": "b",
+              "label": "disminuye: el sonido es más grave."
+            },
+            {
+              "id": "c",
+              "label": "no cambia, porque la sirena está quieta."
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "g",
+          "label": "Argumento correcto",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "1"
+            },
+            {
+              "id": "b",
+              "label": "2"
+            },
+            {
+              "id": "c",
+              "label": "3"
+            },
+            {
+              "id": "d",
+              "label": "4"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "n",
+          "label": "Fenómeno",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Interferencia"
+            },
+            {
+              "id": "b",
+              "label": "Efecto Doppler"
+            },
+            {
+              "id": "c",
+              "label": "Resonancia"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "sonido",
+        "doppler"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2022, sèrie 5, problema P7",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Escribir la ecuación de una onda sonora y explicar el efecto Doppler.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que cambia la longitud de onda en el aire"
+      ],
+      "parts_count": 2,
+      "statement_source": "La sirena de una alarma de un edificio emite una onda sonora de \\(0,136\\ \\mathrm{m}\\) de longitud de onda, que en el aire se propaga a una velocidad de unos \\(340\\ \\mathrm{m/s}\\). La onda sonora llega a un observador que está parado en un semáforo, según la dirección del eje \\(x\\) en sentido positivo y con una amplitud \\(A_0\\).\n\n(a) Escribe la ecuación de la onda armónica plana, \\(A(x,t)\\), que llega al observador. Supón que la fase inicial es cero.\n\n(b) A continuación, el semáforo se pone verde, y el observador se pone en movimiento y se acerca a la alarma a una velocidad constante. En estas condiciones, el observador percibe un cambio de la frecuencia de la onda. ¿Qué cambio de la frecuencia percibe el observador? ¿Cuál o cuáles de los argumentos siguientes describen mejor este fenómeno?\n1. El cambio de la frecuencia es debido al movimiento de la fuente.\n2. El aparente cambio de la frecuencia es debido al movimiento relativo entre la fuente y el observador.\n3. El cambio en la longitud de onda de la fuente es debido al movimiento del observador.\n4. El aparente cambio de la longitud de onda es debido al movimiento del observador.\nJustifica la elección y por qué has descartado el resto de argumentos, e indica el fenómeno en que te has basado.",
+      "solution_source": "(a) \\(f=\\dfrac v\\lambda=\\)\\(2500\\ \\mathrm{Hz}\\), \\(\\omega=2\\pi f=\\)\\(1,571\\cdot10^{4}\\ \\mathrm{rad/s}\\) y \\(k=\\dfrac{2\\pi}\\lambda=46,2\\ \\mathrm{rad/m}\\). Hacia \\(x\\) positivo: \\(A(x,t)=A_0\\sin(46,2\\,x-15710\\,t)\\).\n\n(b) Percibe una frecuencia mayor, por el efecto Doppler: al acercarse, encuentra las crestas más seguidas. El argumento correcto es el 2.\nEl 1 no vale porque la fuente está en reposo. El 3 y el 4 no valen porque la longitud de onda del sonido en el aire no cambia: lo que cambia es la frecuencia con que el observador recibe las crestas.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t9_pau_p_010",
+      "number": 10,
+      "version": 1,
+      "title": "El Magnificat de Bach",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "n",
+          "label": "Nodos y vientres del tercer armónico",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "2 nodos y 1 vientre"
+            },
+            {
+              "id": "b",
+              "label": "3 nodos y 2 vientres"
+            },
+            {
+              "id": "c",
+              "label": "3 nodos y 4 vientres"
+            },
+            {
+              "id": "d",
+              "label": "4 nodos y 3 vientres"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "a"
+        },
+        {
+          "id": "l1",
+          "label": "Longitud de onda del fundamental",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.65,
+          "unit": "m",
+          "tolerance": 0.0065,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l3",
+          "label": "Longitud de onda del tercer armónico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2167,
+          "unit": "m",
+          "tolerance": 0.00217,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad de propagación en la cuerda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 25.28,
+          "unit": "m/s",
+          "tolerance": 0.253,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia fundamental con 27 cm",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 46.81,
+          "unit": "Hz",
+          "tolerance": 0.468,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Potencia de los violines",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.648e-06,
+          "unit": "W",
+          "tolerance": 6.65e-08,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "b",
+          "label": "Nivel con la mitad de violinistas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 26.99,
+          "unit": "dB",
+          "tolerance": 0.27,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "sonido",
+        "estacionarias",
+        "decibelios"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2021, sèrie 2, problema P7",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; El dibujo de los armónicos se pregunta con el número de nodos y vientres. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular armónicos en una cuerda y el efecto de reducir las fuentes sonoras.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que con la mitad de violines hay la mitad de decibelios"
+      ],
+      "parts_count": 2,
+      "statement_source": "El Magnificat en re mayor (BWV 243) es una de las grandes obras vocales de Johann Sebastian Bach, publicada en 1723 y escrita para coro a cinco voces y orquesta. La cuerda de un violín mide \\(32,5\\ \\mathrm{cm}\\) de longitud y la frecuencia fundamental correspondiente al re mayor es de \\(38,89\\ \\mathrm{Hz}\\).\nDato: \\(I_0=\\)\\(1\\cdot10^{-12}\\ \\mathrm{W\\,m^{-2}}\\).\n\n(a) Dibuja el armónico fundamental y el tercer armónico e indica sus nodos y vientres. Determina las longitudes de onda de cada uno de los armónicos y calcula la velocidad de propagación de la onda que produce esta nota en la cuerda del violín. ¿Cuál será la frecuencia del armónico fundamental si reducimos la longitud de la cuerda a \\(27\\ \\mathrm{cm}\\) manteniendo la misma tensión en la cuerda?\n\n(b) Un espectador situado en el segundo piso del Palau de la Música Catalana percibe un nivel de intensidad sonora de \\(30\\ \\mathrm{dB}\\), correspondiente al sonido de los violines, situados a \\(23\\ \\mathrm{m}\\). ¿Cuál es la potencia con que los violines emiten el sonido? Si, debido a las restricciones por la COVID-19, el número de violinistas se reduce a la mitad, ¿cuál será el nivel de la intensidad sonora generada por los violines a \\(23\\ \\mathrm{m}\\) de distancia?",
+      "solution_source": "(a) La cuerda está fija por los dos extremos, que son nodos: \\(\\lambda_n=\\dfrac{2L}n\\). El fundamental tiene 2 nodos y 1 vientre; el tercero, 4 nodos y 3 vientres.\n\\(\\lambda_1=2L=\\)\\(0,650\\ \\mathrm{m}\\) y \\(\\lambda_3=\\dfrac{2L}3=0,217\\ \\mathrm{m}\\). \\(v=\\lambda_1f_1=25,3\\ \\mathrm{m/s}\\).\nCon la misma tensión la velocidad no cambia: \\(f'=\\dfrac v{2L'}=46,8\\ \\mathrm{Hz}\\).\n\n(b) \\(I=I_0\\cdot10^3=\\)\\(1,00\\cdot10^{-9}\\ \\mathrm{W/m^{2}}\\) y \\(P=I\\cdot4\\pi r^2=6,65\\cdot10^{-6}\\ \\mathrm{W}\\).\nCon la mitad de violines, la intensidad es la mitad: \\(\\beta'=10\\log\\dfrac{0,5\\cdot10^{-9}}{10^{-12}}=27,0\\ \\mathrm{dB}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t9_pau_p_011",
+      "number": 11,
+      "version": 1,
+      "title": "Cuerda con cuatro nodos",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad de propagación",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 80.0,
+          "unit": "m/s",
+          "tolerance": 0.8,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.4,
+          "unit": "m",
+          "tolerance": 0.004,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "vm",
+          "label": "Velocidad vertical máxima en el centro",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 25.13,
+          "unit": "m/s",
+          "tolerance": 0.251,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "a1",
+          "label": "Amplitud a 10 cm del extremo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "cm",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "a2",
+          "label": "Amplitud a 20 cm del extremo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0,
+          "unit": "cm",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "estacionarias"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2021, sèrie 5, problema P3",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Reconocer nodos y vientres en una cuerda y calcular sus amplitudes.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "contar cuatro medias longitudes de onda por haber cuatro nodos"
+      ],
+      "parts_count": 2,
+      "statement_source": "Una cuerda de \\(60\\ \\mathrm{cm}\\) tiene los extremos fijos y oscila con una frecuencia de \\(200\\ \\mathrm{Hz}\\) en un modo que tiene cuatro nodos: dos nodos en los extremos y dos nodos internos. El punto central de la cuerda oscila con una amplitud de \\(2\\ \\mathrm{cm}\\). Calcula:\n\n(a) La velocidad de propagación de la onda por la cuerda, la longitud de la onda y la velocidad vertical máxima en el centro de la cuerda.\n\n(b) La amplitud de la oscilación de un punto de la cuerda situado a \\(10\\ \\mathrm{cm}\\) de uno de los extremos. La amplitud de la oscilación de un punto de la cuerda situado a \\(20\\ \\mathrm{cm}\\) de uno de los extremos. Justifica las respuestas.",
+      "solution_source": "(a) Con cuatro nodos hay tres medias longitudes de onda: \\(0,60=\\dfrac{3\\lambda}2\\Rightarrow\\lambda=\\)\\(0,400\\ \\mathrm{m}\\). \\(v=\\lambda f=\\)\\(80,0\\ \\mathrm{m/s}\\).\n\\(v_{máx}=A\\omega=0,02\\cdot2\\pi\\cdot200=25,1\\ \\mathrm{m/s}\\).\n\n(b) Los nodos están cada \\(20\\ \\mathrm{cm}\\), y los vientres, en el punto medio, a 10, 30 y \\(50\\ \\mathrm{cm}\\). El centro (a \\(30\\ \\mathrm{cm}\\)) es un vientre de amplitud \\(2\\ \\mathrm{cm}\\).\nA \\(10\\ \\mathrm{cm}\\) hay otro vientre: la amplitud es \\(2\\ \\mathrm{cm}\\). A \\(20\\ \\mathrm{cm}\\) hay un nodo: la amplitud es cero.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t9_pau_p_012",
+      "number": 12,
+      "version": 1,
+      "title": "La cuerda de un violín",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Longitud de onda en la cuerda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.64,
+          "unit": "m",
+          "tolerance": 0.0064,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n",
+          "label": "Segundo armónico",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Nodos en 0 y 32 cm; vientre en 16 cm"
+            },
+            {
+              "id": "b",
+              "label": "Nodos en 8 y 24 cm; vientres en 0, 16 y 32 cm"
+            },
+            {
+              "id": "c",
+              "label": "Nodos en 0, 16 y 32 cm; vientres en 8 y 24 cm"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia en el aire",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 196.0,
+          "unit": "Hz",
+          "tolerance": 1.96,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "la",
+          "label": "Longitud de onda en el aire",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.735,
+          "unit": "m",
+          "tolerance": 0.0173,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "sonido",
+        "estacionarias"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2021, sèrie 1, problema P3",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; El dibujo del segundo armónico se pregunta con opciones. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Distinguir la onda en la cuerda y la onda sonora que produce.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar en el aire la longitud de onda de la cuerda"
+      ],
+      "parts_count": 2,
+      "statement_source": "La cuerda de un violín mide \\(32\\ \\mathrm{cm}\\) de largo y vibra con una frecuencia fundamental de \\(196\\ \\mathrm{Hz}\\).\nDato: la velocidad del sonido en el aire es de \\(340\\ \\mathrm{m\\,s^{-1}}\\).\n\n(a) ¿Cuál es la longitud de onda del primer armónico (fundamental)? Justifica la respuesta. Representa el segundo armónico e indica la posición de los nodos y los vientres.\n\n(b) ¿Cuál es la frecuencia y la longitud de onda del sonido que es producido por el primer armónico del violín y que se propaga por el aire?",
+      "solution_source": "(a) Los dos extremos son nodos, y en el modo fundamental cabe media longitud de onda: \\(\\lambda=2L=\\)\\(0,640\\ \\mathrm{m}\\).\nEn el segundo armónico cabe una longitud de onda entera: nodos en 0, 16 y \\(32\\ \\mathrm{cm}\\), y vientres en 8 y \\(24\\ \\mathrm{cm}\\).\n\n(b) La frecuencia no cambia al pasar al aire: \\(196\\ \\mathrm{Hz}\\). La velocidad sí, y \\(\\lambda=\\dfrac vf=1,73\\ \\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}

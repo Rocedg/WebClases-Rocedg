@@ -1,0 +1,167 @@
+{
+  "exercises": [
+    {
+      "id": "t9_pau_q_001",
+      "number": 13,
+      "version": 1,
+      "title": "Cinco violines",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "d",
+          "label": "Aumento del nivel sonoro",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.99,
+          "unit": "dB",
+          "tolerance": 0.0699,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "i",
+          "label": "Intensidad de un violín",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.978e-06,
+          "unit": "W/m²",
+          "tolerance": 2e-07,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "sonido",
+        "decibelios"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2021, sèrie 1, problema P6",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Sumar intensidades de varias fuentes y pasarlas a decibelios.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "multiplicar los decibelios por cinco"
+      ],
+      "parts_count": 2,
+      "statement_source": "Un violinista interpreta un solo durante un concierto. De repente, cuatro violines más lo acompañan, tocando con la misma intensidad que el primero.\nDato: \\(I_0=\\)\\(1\\cdot10^{-12}\\ \\mathrm{W\\,m^{-2}}\\).\n\n(a) ¿Cuántos decibelios ha aumentado el nivel de intensidad del sonido?\n\n(b) Ahora los cinco violines pasan de mezzo piano a forte y medimos un nivel de intensidad del sonido de \\(76,98\\ \\mathrm{dB}\\). Suponiendo que todos los violines tocan con la misma intensidad, ¿cuál es la intensidad \\(I\\) con la que toca un solo violín?",
+      "solution_source": "(a) \\(\\Delta\\beta=10\\log\\dfrac{5I}{I_0}-10\\log\\dfrac I{I_0}=10\\log5=6,99\\ \\mathrm{dB}\\).\n\n(b) \\(5I=I_0\\cdot10^{7,698}\\Rightarrow I=9,98\\cdot10^{-6}\\ \\mathrm{W/m^{2}}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t9_pau_q_002",
+      "number": 14,
+      "version": 1,
+      "title": "La onda sonora de un la: test",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Cuestiones PAU",
+      "family": "pau_q",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 6,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Ecuación de la onda",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(y=5\\cdot10^{-3}\\sin\\left(\\dfrac{44\\pi}{17}t-880\\pi x\\right)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(y=5\\cdot10^{-3}\\sin\\left(440\\,t-\\dfrac{440}{340}x\\right)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(y=5\\cdot10^{-3}\\sin\\left(880\\pi t-\\dfrac{44\\pi}{17}x\\right)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "d",
+          "label": "Distancia mínima en fase",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "0,773 m"
+            },
+            {
+              "id": "b",
+              "label": "0,386 m"
+            },
+            {
+              "id": "c",
+              "label": "340 m"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "pau",
+        "catalunya",
+        "cuestion",
+        "adaptado",
+        "sonido",
+        "ondas"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2009, sèrie 1, qüestió Q3 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Reconocer la ecuación de una onda sonora.",
+      "prerequisites": [
+        "T9: Sonido"
+      ],
+      "difficulty_reason": "Cuestión corta de selectividad: un concepto clave y poco cálculo.",
+      "common_mistakes": [
+        "intercambiar ω y k",
+        "olvidar el factor 2π"
+      ],
+      "parts_count": 2,
+      "statement_source": "La cuerda del violín, al producir la nota la\\({}_3\\), vibra con una frecuencia de \\(440\\ \\mathrm{Hz}\\), y esta vibración se transmite al aire como una onda acústica de \\(5\\ \\mathrm{mm}\\) de amplitud.\nDato: la velocidad del sonido en el aire es de \\(340\\ \\mathrm{m/s}\\).\n\n(a) La onda acústica generada por la cuerda del violín es descrita por la ecuación (en unidades del SI):\n\n(b) La distancia mínima entre dos puntos que están en fase es de:",
+      "solution_source": "(a) \\(\\omega=2\\pi f=880\\pi\\ \\mathrm{rad/s}\\) multiplica al tiempo, y \\(k=\\dfrac\\omega v=\\dfrac{880\\pi}{340}=\\dfrac{44\\pi}{17}\\ \\mathrm{rad/m}\\) multiplica a \\(x\\).\n\n(b) Es la longitud de onda: \\(\\lambda=\\dfrac vf=\\dfrac{340}{440}=\\)\\(0,773\\ \\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
