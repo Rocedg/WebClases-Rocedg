@@ -1,0 +1,408 @@
+{
+  "exercises": [
+    {
+      "id": "t11_b_001",
+      "number": 5,
+      "version": 1,
+      "title": "La tensión entre las alas de un avión",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Conductores en movimiento",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e1",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.6,
+          "unit": "V",
+          "tolerance": 0.006,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e2",
+          "label": "Tensión a media velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.3,
+          "unit": "V",
+          "tolerance": 0.003,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "Por la bombilla…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "pasa corriente"
+            },
+            {
+              "id": "b",
+              "label": "no pasa corriente"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "b",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la fuerza electromotriz de una barra en movimiento.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "Creer que siempre que hay tensión hay corriente",
+        "Usar la velocidad en km/h"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un avión vuela en horizontal a \\(250\\,\\mathrm{m/s}\\). Sus alas miden, de punta a punta, \\(60{,}0\\,\\mathrm{m}\\). La componente vertical del campo terrestre es de \\(4{,}00\\times10^{-5}\\,\\mathrm{T}\\).\n\nUna barra de longitud \\(L\\) que corta las líneas del campo en dirección perpendicular tiene entre sus extremos \\(\\varepsilon=vBL\\).\n\n(a) Sustituye los datos y calcula la tensión entre las puntas de las alas.\n(b) El avión reduce su velocidad a la mitad. La tensión es proporcional a la velocidad: calcula la nueva.\n(c) Un pasajero quiere encender una bombilla uniendo las dos puntas con un cable que viaja con el avión. Ese cable también corta las líneas del campo. Indica qué ocurre.",
+      "solution_source": "(a) \\(\\varepsilon=250\\cdot4{,}00\\times10^{-5}\\cdot60{,}0=0{,}600\\,\\mathrm{V}\\).\n(b) La mitad: \\(0{,}300\\,\\mathrm{V}\\).\n(c) En el cable aparece la misma tensión que en las alas y las dos se compensan. Visto de otro modo, el flujo a través del circuito no cambia. No pasa corriente.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_b_002",
+      "number": 6,
+      "version": 1,
+      "title": "Una vagoneta que frena con un campo",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Conductores en movimiento",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "E1",
+          "label": "Fuerza electromotriz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.96,
+          "unit": "V",
+          "tolerance": 0.0096,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "I",
+          "label": "Corriente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 19.2,
+          "unit": "A",
+          "tolerance": 0.192,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "F",
+          "label": "Fuerza de frenado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.608,
+          "unit": "N",
+          "tolerance": 0.0461,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Dentro del campo, el frenado…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "sigue igual"
+            },
+            {
+              "id": "b",
+              "label": "desaparece"
+            },
+            {
+              "id": "c",
+              "label": "es el doble"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_b_002.svg",
+          "alt": "Vagoneta con una espira rectangular que entra hacia la derecha en una zona de campo magnético dibujada con cruces."
+        }
+      ],
+      "tags": [
+        "t11",
+        "b",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Encadenar fuerza electromotriz, corriente y fuerza sobre una espira.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Problema PAU: cadena de tres pasos y análisis del flujo.",
+      "common_mistakes": [
+        "Usar el largo de la espira en lugar del alto",
+        "Suponer que frena mientras haya campo"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una vagoneta lleva una espira rectangular de \\(0{,}300\\,\\mathrm{m}\\) de alto y \\(0{,}500\\,\\mathrm{m}\\) de largo, con una resistencia de \\(0{,}0500\\,\\mathrm{\\Omega}\\). Entra a \\(4{,}00\\,\\mathrm{m/s}\\) en una zona con un campo horizontal de \\(0{,}800\\,\\mathrm{T}\\) perpendicular a la espira.\n\n(a) Calcula la fuerza electromotriz al empezar a entrar.\n(b) Calcula la corriente en ese momento.\n(c) Calcula la fuerza de frenado en ese momento.\n(d) La espira está ya entera dentro del campo. Indica qué ocurre con el frenado.",
+      "solution_source": "(a) Solo el lado delantero corta el campo: \\(\\varepsilon=vBL=4{,}00\\cdot0{,}800\\cdot0{,}300=0{,}960\\,\\mathrm{V}\\).\n(b) \\(I=\\dfrac{\\varepsilon}R=\\dfrac{0{,}960}{0{,}0500}=19{,}2\\,\\mathrm{A}\\).\n(c) \\(F=ILB=19{,}2\\cdot0{,}300\\cdot0{,}800=4{,}61\\,\\mathrm{N}\\), contra el movimiento.\n(d) El flujo ya no cambia: no hay corriente ni frenado. Volverá a frenar al salir.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_b_003",
+      "number": 7,
+      "version": 1,
+      "title": "Una barra que cae entre dos carriles",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Conductores en movimiento",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.81,
+          "unit": "m/s²",
+          "tolerance": 0.0581,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad límite",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4525,
+          "unit": "m/s",
+          "tolerance": 0.0245,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "P",
+          "label": "Potencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.203,
+          "unit": "W",
+          "tolerance": 0.012,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Con el doble de resistencia…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "las dos se duplican"
+            },
+            {
+              "id": "b",
+              "label": "la velocidad se duplica y la potencia no cambia"
+            },
+            {
+              "id": "c",
+              "label": "la velocidad no cambia y la potencia se reduce a la mitad"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_b_003.svg",
+          "alt": "Dos carriles verticales unidos arriba por una resistencia. Una barra horizontal cae apoyada en ellos dentro de un campo que entra en el papel."
+        }
+      ],
+      "tags": [
+        "t11",
+        "b",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Hallar la velocidad límite de una barra frenada por inducción.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: dinámica con una fuerza que depende de la velocidad.",
+      "common_mistakes": [
+        "Suponer aceleración constante",
+        "Creer que más resistencia frena más"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una barra horizontal de \\(50{,}0\\,\\mathrm{g}\\) y \\(0{,}400\\,\\mathrm{m}\\) de longitud cae sin rozamiento apoyada en dos carriles verticales unidos arriba por una resistencia de \\(0{,}800\\,\\mathrm{\\Omega}\\). Un campo horizontal de \\(1{,}00\\,\\mathrm{T}\\) es perpendicular al plano de los carriles. \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la aceleración de la barra cuando su velocidad es de \\(1{,}00\\,\\mathrm{m/s}\\).\n(b) La velocidad acaba siendo constante. Calcula esa velocidad límite.\n(c) Calcula la potencia que se disipa en la resistencia a esa velocidad.\n(d) Se cambia la resistencia por otra del doble. Indica qué ocurre con la velocidad límite y con la potencia.",
+      "solution_source": "La fuerza magnética se opone a la caída: \\(F=ILB=\\dfrac{vB^2L^2}R\\).\n\n(a) \\(F=\\dfrac{1{,}00\\cdot1{,}00^2\\cdot0{,}400^2}{0{,}800}=0{,}200\\,\\mathrm{N}\\). \\(a=g-\\dfrac Fm=9{,}81-\\dfrac{0{,}200}{0{,}0500}=5{,}81\\,\\mathrm{m/s^2}\\).\n(b) Con velocidad constante, \\(mg=\\dfrac{vB^2L^2}R\\): \\(v=\\dfrac{mgR}{B^2L^2}=2{,}45\\,\\mathrm{m/s}\\).\n(c) La energía cinética no cambia, así que toda la potencia del peso acaba en la resistencia: \\(P=mgv=1{,}20\\,\\mathrm{W}\\). Da lo mismo que \\(\\varepsilon^2/R\\).\n(d) \\(v\\) es proporcional a \\(R\\) y \\(P=mgv\\) también crece: las dos se duplican.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_b_004",
+      "number": 8,
+      "version": 1,
+      "title": "Un radio de bicicleta que gira en un campo",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Conductores en movimiento",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "w",
+          "label": "Velocidad angular",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12.566,
+          "unit": "rad/s",
+          "tolerance": 0.126,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "E1",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.46181,
+          "unit": "V",
+          "tolerance": 0.00462,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "Con 36 radios la tensión es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "36 veces mayor"
+            },
+            {
+              "id": "b",
+              "label": "la misma"
+            },
+            {
+              "id": "c",
+              "label": "cero, porque se compensan"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "Distancia al eje",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.24749,
+          "unit": "m",
+          "tolerance": 0.00247,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "b",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir la fuerza electromotriz de un conductor que gira.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Muy difícil, más allá de la lección: la velocidad cambia a lo largo del conductor y hay que construir la fórmula.",
+      "common_mistakes": [
+        "Usar la velocidad de la llanta en toda la barra",
+        "Sumar las tensiones de radios en paralelo"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una rueda metálica de \\(0{,}350\\,\\mathrm{m}\\) de radio gira a 120 vueltas por minuto en un campo uniforme de \\(0{,}600\\,\\mathrm{T}\\) paralelo al eje. Cada radio de la rueda corta las líneas del campo, pero sus puntos no van todos a la misma velocidad.\n\nPista: calcula la superficie que barre un radio en una vuelta y divide el flujo cortado entre el tiempo.\n\n(a) Calcula la velocidad angular.\n(b) Calcula la tensión entre el eje y la llanta.\n(c) La rueda tiene 36 radios iguales. Indica la tensión entre el eje y la llanta con todos ellos.\n(d) Calcula a qué distancia del eje está el punto del radio que divide la tensión en dos partes iguales.",
+      "solution_source": "(a) \\(\\omega=\\dfrac{120\\cdot2\\pi}{60}=12{,}6\\,\\mathrm{rad/s}\\).\n(b) En una vuelta barre \\(\\pi L^2\\) en un tiempo \\(\\dfrac{2\\pi}\\omega\\): \\(\\varepsilon=\\dfrac{B\\pi L^2}{2\\pi/\\omega}=\\tfrac12B\\omega L^2=0{,}462\\,\\mathrm{V}\\). Es \\(vBL\\) con la velocidad del punto medio.\n(c) Todos los radios unen el eje con la llanta: están en paralelo. La tensión es la misma, y la corriente puede ser mayor.\n(d) Hasta una distancia \\(x\\) la tensión es \\(\\tfrac12B\\omega x^2\\). Para la mitad, \\(x^2=\\dfrac{L^2}2\\) y \\(x=\\dfrac{0{,}350}{\\sqrt2}=0{,}247\\,\\mathrm{m}\\). La mitad exterior aporta más.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}
