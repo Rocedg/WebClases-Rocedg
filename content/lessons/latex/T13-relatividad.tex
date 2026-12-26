@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{webclases-lesson}
+\renewcommand{\LessonCourse}{2.\textordmasculine}
+\lessonSetup{T13}{v0.1}{T13 - Relatividad especial}
+\begin{document}
+\shorthandoff{<>}
+\color{Ink}
+\coverHeader{T13 --- Relatividad especial}{Si la velocidad de la luz es la misma para todos, el tiempo y la longitud no pueden serlo.}
+En T12 sali\'o $c$ de dos constantes, sin decir respecto a qui\'en se mide. Einstein se lo tom\'o en serio: es la misma para cualquier
+observador. Toda la lecci\'on es consecuencia de esa frase.
+\begin{lessonindex}
+\indexentry{sec:b1}{1. Dos postulados}
+\indexentry{sec:b2}{2. El tiempo se dilata}
+\indexentry{sec:b3}{3. La longitud se contrae}
+\indexentry{sec:b4}{4. Masa y energ\'ia}
+\end{lessonindex}
+\precisionnote
+\textcolor{Muted}{Datos de toda la lecci\'on: $c=3{,}00\times10^8\mps$; $m_e=9{,}11\times10^{-31}\kg$; $1\units{eV}=1{,}602\times10^{-19}\J$.}
+
+\block{1}{Dos postulados}{sec:b1}
+Vas en un tren a $30\mps$ y lanzas una pelota hacia delante a $10\mps$. Desde el and\'en va a $40\mps$: las velocidades se suman. Es la
+\textbf{relatividad de Galileo}, y funciona en la vida diaria.\par
+Si en lugar de una pelota enciendes una linterna, desde el and\'en la luz \textbf{no} va a $c+30\mps$. Va a $c$. Michelson y Morley lo
+buscaron en 1887 con el movimiento de la Tierra, y no hallaron ninguna diferencia.
+\begin{keybox}
+\textbf{Postulado 1.} Las leyes de la f\'isica son las mismas en todos los sistemas inerciales (los que no aceleran).\\
+\textbf{Postulado 2.} La luz en el vac\'io va a $c$ para todos los observadores inerciales, se muevan como se muevan el foco o ellos.
+\end{keybox}
+Velocidad es espacio entre tiempo. Si dos observadores ven recorrer distancias distintas a la misma luz, y ambos miden $c$, tienen que medir
+\textbf{tiempos distintos}.
+
+\begin{defbox}{factor de Lorentz}
+$\displaystyle \gamma=\frac1{\sqrt{1-v^2/c^2}}$. Siempre $\gamma\ge1$. Dice cu\'anto se nota la relatividad.
+\end{defbox}
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$v/c$ & $0{,}1$ & $0{,}5$ & $0{,}6$ & $0{,}8$ & $0{,}9$ & $0{,}99$\\
+\midrule
+$\gamma$ & $1{,}005$ & $1{,}15$ & $1{,}25$ & $1{,}67$ & $2{,}29$ & $7{,}09$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{17\baselineskip}
+\block{2}{El tiempo se dilata}{sec:b2}
+\begin{demobox}{el reloj de luz}
+\step{Idea} Un reloj sencillo: un destello va y vuelve entre dos espejos separados $L$. Cada viaje de ida es medio \guillemotleft{}tic\guillemotright{}. El reloj va dentro de una nave
+que pasa a velocidad $v$.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[Ink,very thick] (-.6,0)--(.6,0) (-.6,2)--(.6,2);
+\draw[vectorred] (-.08,.05)--(-.08,1.95); \draw[vectorred] (.08,1.95)--(.08,.05);
+\draw[<->,color=Muted] (-.9,0)--(-.9,2) node[midway,left] {$L$};
+\node[align=center] at (0,-.65) {Desde la nave:\\$2L=c\,\Delta t_0$};
+\begin{scope}[xshift=4.4cm]
+\foreach \x in {0,2.4,4.8} \draw[Ink!60,very thick] (\x-.5,0)--(\x+.5,0) (\x-.5,2)--(\x+.5,2);
+\draw[vectorred] (0,.05)--(2.4,1.95) node[midway,above left] {$c\,\Delta t/2$};
+\draw[vectorred] (2.4,1.95)--(4.8,.05);
+\draw[guide] (2.4,0)--(2.4,1.95) node[midway,right] {$L$};
+\draw[<->,color=Muted] (0,-.25)--(2.4,-.25) node[midway,below] {$v\,\Delta t/2$};
+\draw[vector] (5.7,1)--(6.7,1) node[right] {$v$};
+\node[align=center] at (4.6,-.65) {Desde fuera:\\la luz recorre m\'as};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\step{Desde fuera} Mientras la luz sube, la nave avanza. La luz recorre la hipotenusa, y va tambi\'en a $c$ (postulado 2). Pit\'agoras:
+\[
+\left(\frac{c\,\Delta t}2\right)^2=L^2+\left(\frac{v\,\Delta t}2\right)^2,\qquad\text{con}\quad L=\frac{c\,\Delta t_0}2.
+\]
+\step{Despejamos} Multiplicamos por 4 y agrupamos $\Delta t$:
+\[
+(c^2-v^2)\,\Delta t^2=c^2\,\Delta t_0^2
+\quad\Longrightarrow\quad
+\boxed{\,\Delta t=\frac{\Delta t_0}{\sqrt{1-v^2/c^2}}=\gamma\,\Delta t_0\,}
+\]
+\step{Qu\'e significa} Desde fuera, el reloj de la nave va lento. No es un fallo del reloj: todo lo que ocurre en la nave va igual de lento, tambi\'en el coraz\'on
+del piloto. \'El no nota nada raro.
+\end{demobox}
+\begin{defbox}{tiempo propio}
+$\Delta t_0$ es el tiempo entre dos sucesos medido por quien los ve ocurrir \textbf{en el mismo lugar}. Es siempre el menor.
+\end{defbox}
+\begin{warnbox}
+Antes de usar la f\'ormula, pregunta: \textquestiondown qui\'en est\'a junto al reloj, a la part\'icula o al viajero? Ese mide $\Delta t_0$. El otro mide $\gamma\,\Delta t_0$.
+\end{warnbox}
+
+\begin{exercisebox}{por qu\'e no lo notamos}
+Un avi\'on vuela $10{,}0$ horas a $250\mps$. \textquestiondown Cu\'anto se retrasa su reloj? Para velocidades peque\~nas, $\gamma-1\approx\dfrac{v^2}{2c^2}$.
+\solutionblock
+$\gamma-1=\dfrac{250^2}{2\cdot(3\times10^8)^2}=3{,}47\times10^{-13}$. El retraso es
+$3{,}47\times10^{-13}\cdot36\,000=1{,}25\times10^{-8}\units{s}$: $12{,}5\units{ns}$. Es min\'usculo, pero los relojes at\'omicos lo miden.
+\end{exercisebox}
+
+\Needspace{17\baselineskip}
+\block{3}{La longitud se contrae}{sec:b3}
+\begin{demobox}{contracci\'on de la longitud}
+\step{Idea} Una nave va de la Tierra a una estrella a velocidad $v$. La distancia medida desde la Tierra es $L_0$. Los dos observadores est\'an de acuerdo en
+la velocidad relativa $v$, pero no en el tiempo.
+\step{Desde la Tierra} $L_0=v\,\Delta t$.
+\step{Desde la nave} La Tierra se aleja y la estrella llega. Ambos sucesos ocurren junto al piloto, as\'i que \'el mide el tiempo propio: $L=v\,\Delta t_0$.
+\step{Dividimos}
+\[
+\frac L{L_0}=\frac{\Delta t_0}{\Delta t}=\frac1\gamma\quad\Longrightarrow\quad
+\boxed{\,L=\frac{L_0}\gamma=L_0\sqrt{1-\frac{v^2}{c^2}}\,}
+\]
+\step{Qu\'e significa} Un objeto que se mueve mide menos \textbf{en la direcci\'on del movimiento}. En las otras no cambia. $L_0$, la longitud propia, la mide
+quien est\'a en reposo respecto al objeto, y es la mayor.
+\end{demobox}
+
+\begin{examplebox}{los muones que no deber\'ian llegar}
+\origin{Elaboraci\'on propia, a partir de un experimento cl\'asico.}
+\step{Planteamiento} Un mu\'on se crea a $10{,}0\units{km}$ de altura y baja a $0{,}995c$. En reposo vive de media $2{,}20\units{\mu s}$. \textquestiondown Cu\'anto recorre sin
+relatividad y con ella? \textquestiondown C\'omo lo ve el mu\'on?
+\solutionblock
+\step{Sin relatividad} $d=0{,}995\cdot3\times10^8\cdot2{,}2\times10^{-6}=657\units{m}$: casi ninguno llegar\'ia al suelo.
+\step{Desde la Tierra} $\gamma=\dfrac1{\sqrt{1-0{,}995^2}}=10{,}0$. Vive $\Delta t=\gamma\,\Delta t_0=22{,}0\units{\mu s}$ y recorre de media $6{,}58\units{km}$. Muchos llegan.\par\smallskip
+\step{Desde el mu\'on} \'El vive $2{,}20\units{\mu s}$, pero la atm\'osfera que tiene delante mide $L=10/10{,}0=1{,}00\units{km}$.
+\step{Interpretaci\'on} Cada uno lo explica a su manera, uno con el tiempo y otro con la longitud, y ambos predicen lo mismo. En el suelo se detectan
+muones: la relatividad se comprueba.
+\end{examplebox}
+
+\begin{exercisebox}{un viaje a las estrellas}
+Una nave va a $0{,}800c$ hacia una estrella situada a $8{,}00$ a\~nos luz de la Tierra. \textquestiondown Cu\'anto dura el viaje seg\'un la Tierra y seg\'un la tripulaci\'on? \textquestiondown Qu\'e distancia mide la tripulaci\'on?
+\solutionblock
+Tierra: $\Delta t=8/0{,}8=10{,}0$ a\~nos. $\gamma=1/\sqrt{1-0{,}64}=5/3$. Tripulaci\'on: $\Delta t_0=10\cdot3/5=6{,}00$ a\~nos, y
+$L=8\cdot3/5=4{,}80$ a\~nos luz. Comprobaci\'on: $4{,}8/6=0{,}8$, la misma velocidad.
+\end{exercisebox}
+
+\heading{Simult\'aneo, \textquestiondown para qui\'en?}
+Un destello sale del centro de un vag\'on. Para un pasajero, llega a la vez a las dos paredes. Desde el and\'en, la pared trasera va al encuentro de la luz y la delantera
+huye: como la luz va a $c$ en ambos sentidos, llega \textbf{antes} a la trasera. Dos sucesos en lugares distintos pueden ser simult\'aneos para uno y no para otro.
+
+\Needspace{17\baselineskip}
+\block{4}{Masa y energ\'ia}{sec:b4}
+A velocidades altas $p=mv$ deja de conservarse en los choques. La cantidad que s\'i se conserva es $p=\gamma mv$, y con ella la
+energ\'ia tambi\'en cambia de forma.
+\begin{demobox}{la energ\'ia cin\'etica relativista}
+\step{Punto de partida} El trabajo que acelera un cuerpo desde el reposo es $E_c=\int F\,dx$. Con $F=\dfrac{dp}{dt}$ y $dx=v\,dt$ queda
+$E_c=\int v\,dp$.\par\smallskip
+\step{Por partes} $\int v\,dp=pv-\int p\,dv$, con $p=\gamma mv$. La \'ultima integral es inmediata, porque la derivada de $\sqrt{1-v^2/c^2}$ es
+$-\gamma v/c^2$:
+\[
+E_c=\gamma mv^2-\int_0^v\gamma mv\,dv=\gamma mv^2+mc^2\left[\sqrt{1-\frac{v^2}{c^2}}\,\right]_0^v
+=\gamma mv^2+\frac{mc^2}\gamma-mc^2.
+\]
+\step{Simplificamos} $\gamma mv^2+\dfrac{mc^2}\gamma=\gamma mc^2\left(\dfrac{v^2}{c^2}+1-\dfrac{v^2}{c^2}\right)=\gamma mc^2$. Por tanto
+\[
+\boxed{\,E_c=\gamma mc^2-mc^2=(\gamma-1)\,mc^2\,}
+\]
+\step{Qu\'e significa} La energ\'ia cin\'etica es lo que se a\~nade a una cantidad que ya estaba: $E_0=mc^2$, la \textbf{energ\'ia en reposo}. La energ\'ia total es
+$E=\gamma mc^2$.
+\step{A baja velocidad} Con $\gamma-1\approx\dfrac{v^2}{2c^2}$ sale $E_c\approx\tfrac12mv^2$. Newton es el l\'imite para velocidades peque\~nas.
+\end{demobox}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=7cm,y=.9cm]
+\draw[axis] (0,0)--(1.25,0) node[right] {$v/c$}; \draw[axis] (0,0)--(0,3.4) node[left] {$E_c/(mc^2)$};
+\draw[guide] (1,0)--(1,3.2); \node[below] at (1,0) {$1$}; \node[below] at (.5,0) {$0{,}5$}; \draw (.5,.05)--(.5,-.05);
+\foreach \y in {1,2,3} \draw (.008,\y)--(-.008,\y) node[left] {$\y$};
+\draw[BrandBlue,very thick,domain=0:.968,samples=150] plot(\x,{1/sqrt(1-\x*\x)-1});
+\draw[RedLine,thick,dashed,domain=0:1.2,samples=50] plot(\x,{.5*\x*\x});
+\node[text=BrandBlue,left] at (.9,2.2) {relativista}; \node[text=RedLine,right] at (1.08,.95) {$\tfrac12mv^2$};
+\end{tikzpicture}
+\end{center}
+Al acercarse a $c$, cada peque\~no aumento de velocidad cuesta m\'as energ\'ia, y llegar a $c$ costar\'ia una energ\'ia infinita. \textbf{Nada con masa alcanza la
+velocidad de la luz.}
+
+\begin{examplebox}{un electr\'on de 1 MeV}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Un electr\'on se acelera desde el reposo con $1{,}00\times10^6\units{V}$. Halla su velocidad con Newton y con la relatividad.
+\solutionblock
+\step{Con Newton} $v=\sqrt{2E_c/m}=\sqrt{\dfrac{2\cdot1{,}602\times10^{-13}}{9{,}11\times10^{-31}}}=5{,}93\times10^8\mps$: casi el doble de $c$. Imposible.\par\smallskip
+\step{Energ\'ia en reposo} $m_ec^2=9{,}11\times10^{-31}\cdot9\times10^{16}=8{,}20\times10^{-14}\J=0{,}512\units{MeV}$.
+\step{Con relatividad} $\gamma=1+\dfrac{E_c}{mc^2}=1+\dfrac1{0{,}512}=2{,}95$. Despejamos la velocidad:
+\[
+v=c\,\sqrt{1-\frac1{\gamma^2}}=0{,}941c=2{,}82\times10^8\mps.
+\]
+\step{Interpretaci\'on} Compara $E_c$ con $mc^2$. Si es mucho menor, Newton basta. Si se parece o es mayor, no.
+\end{examplebox}
+
+\heading{La masa es energ\'ia}
+Si un sistema pierde energ\'ia $\Delta E$, su masa baja $\Delta m=\Delta E/c^2$. En una reacci\'on qu\'imica es tan poco que no se
+mide. En una reacci\'on nuclear s\'i se nota, y ser\'a la base de T15.
+
+\begin{exercisebox}{el Sol adelgaza}
+El Sol emite $3{,}83\times10^{26}\units{W}$. \textquestiondown Cu\'anta masa pierde cada segundo? \textquestiondown A qu\'e velocidad la energ\'ia cin\'etica de una part\'icula iguala a su energ\'ia en reposo?
+\solutionblock
+$\Delta m=\dfrac{3{,}83\times10^{26}}{9\times10^{16}}=4{,}26\times10^9\kg$ cada segundo: m\'as de cuatro millones de toneladas.\par\smallskip
+$(\gamma-1)mc^2=mc^2$ da $\gamma=2$, y $v=c\sqrt{1-1/4}=0{,}866c$, para cualquier part\'icula.
+\end{exercisebox}
+
+\begin{demobox}{energ\'ia y cantidad de movimiento}
+\step{C\'alculo} Con $E=\gamma mc^2$ y $p=\gamma mv$, restamos los cuadrados:
+\[
+E^2-p^2c^2=\gamma^2m^2c^4\left(1-\frac{v^2}{c^2}\right)=m^2c^4
+\quad\Longrightarrow\quad\boxed{\,E^2=(pc)^2+(mc^2)^2\,}
+\]
+\step{Sin masa} Para la luz, $m=0$ y $E=pc$: la luz no tiene masa, pero \textbf{s\'i} cantidad de movimiento. Lo usaremos en T14.
+\end{demobox}
+
+\Needspace{12\baselineskip}
+\heading{Lo que debes saber deducir}
+\begin{tabularx}{\linewidth}{@{}p{4.4cm}p{5.4cm}Y@{}}
+\toprule
+Resultado & Se parte de & Paso clave\\
+\midrule
+$\Delta t=\gamma\,\Delta t_0$ & Reloj de luz y postulado 2 & Pit\'agoras con la luz a $c$\\
+$L=L_0/\gamma$ & Misma $v$ para los dos & Dividir $L=v\Delta t_0$ y $L_0=v\Delta t$\\
+$E_c=(\gamma-1)mc^2$ & $E_c=\int v\,dp$ & Integrar por partes\\
+$E_c\approx\tfrac12mv^2$ & $\gamma-1\approx v^2/(2c^2)$ & Velocidad peque\~na\\
+$E^2=(pc)^2+(mc^2)^2$ & $E=\gamma mc^2$, $p=\gamma mv$ & Restar los cuadrados\\
+\bottomrule
+\end{tabularx}
+
+\Needspace{8\baselineskip}
+\heading{Fuentes y procedencia}
+Redacci\'on, demostraciones, ejemplos y dibujos propios. Se han consultado la selecci\'on de
+contenidos de FisQuiWeb y los ex\'amenes de la PAU de Catalunya de 2025 y 2026.
+\source{https://fisquiweb.es/Apuntes/apun2BFis.htm}{FisQuiWeb / IES La Magdalena: apuntes de F\'isica de 2.\textordmasculine\ (CC BY-NC-SA).}
+\source{https://openstax.org/books/university-physics-volume-3/pages/5-introduction}{OpenStax, University Physics 3, cap\'itulo 5: Relativity.}
+\end{document}

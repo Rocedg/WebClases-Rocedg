@@ -325,6 +325,22 @@ for name,value,shown,tol in [
     ('antenna 100 m',20/(4*math.pi*1e4),1.59e-4,.005e-4), ('antenna 200 m',20/(4*math.pi*4e4),3.98e-5,.005e-5),
 ]: check('T12',name,value,shown,tol)
 
+gamma = lambda b: 1/sqrt(1-b*b)
+MUON = gamma(.995)
+MEV = 1.602e-13
+rest = 9.11e-31*9e16
+g1 = 1+MEV/rest
+for name,value,shown,tol in [
+    *[(f'gamma {b}',gamma(b),shown,tol) for b,shown,tol in [(.1,1.005,.0005),(.5,1.15,.005),(.6,1.25,1e-9),(.8,1.67,.005),(.9,2.29,.005),(.99,7.09,.005)]],
+    ('plane gamma',250**2/(2*9e16),3.47e-13,.005e-13), ('plane delay',250**2/(2*9e16)*36000,1.25e-8,.005e-8),
+    ('muon classical',.995*3e8*2.2e-6,657,.5), ('muon gamma',MUON,10.0,.05), ('muon life',MUON*2.2,22,.05),
+    ('muon range',MUON*.995*3e8*2.2e-6,6.58e3,.005e3), ('muon atmosphere',10/MUON,1,.005),
+    ('trip crew',10/gamma(.8),6,1e-9), ('trip length',8/gamma(.8),4.8,1e-9),
+    ('electron newton',sqrt(2*MEV/9.11e-31),5.93e8,.005e8), ('electron rest J',rest,8.2e-14,.005e-14), ('electron rest MeV',rest/MEV,.512,.0005),
+    ('electron gamma',g1,2.95,.005), ('electron beta',sqrt(1-1/g1**2),.941,.0005), ('electron speed',3e8*sqrt(1-1/g1**2),2.82e8,.005e8),
+    ('sun mass loss',3.83e26/9e16,4.26e9,.005e9), ('kinetic equals rest',sqrt(3)/2,.866,.0005),
+]: check('T13',name,value,shown,tol)
+
 OUTPUT.write_text(json.dumps(checks,indent=2),encoding='utf8')
 failed=[c for c in checks if not c['passed']]
 print(f'{len(checks)} numerical checks; {len(failed)} failures')
