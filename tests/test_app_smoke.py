@@ -121,3 +121,14 @@ def test_topics_page_lists_t0_lesson_after_login():
     assert b"/resource/lesson_pdf/T0-introduccion/download" in response.data
     assert b"/resource/lesson_pdf/T0-introduccion/open" not in response.data
     assert "Ver apunte".encode("utf-8") in response.data
+    assert "Segundo de Bachillerato".encode("utf-8") in response.data
+    assert b"/lesson/T7-gravitacion" in response.data
+    assert b"/lesson/T8-mas-y-ondas" in response.data
+    assert b"/lesson/T9-sonido" in response.data
+    assert b"/lesson/T10-campo-electrico-y-magnetico" in response.data
+    assert b"/lesson/T11-induccion" in response.data
+    assert b"/lesson/T12-ondas-electromagneticas" in response.data
+    assert b"/lesson/T13-relatividad" in response.data
+    assert b"/lesson/T14-fisica-cuantica" in response.data
+    assert b"/lesson/T15-nuclear-y-particulas" in response.data
+    assert b"/lesson/T16-optica" in response.data

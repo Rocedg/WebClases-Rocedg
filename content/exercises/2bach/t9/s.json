@@ -1,0 +1,436 @@
+{
+  "exercises": [
+    {
+      "id": "t9_s_001",
+      "number": 1,
+      "version": 1,
+      "title": "De intensidad a decibelios",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Intensidad y decibelios",
+      "family": "s",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "n",
+          "label": "Exponente \\(n\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7,
+          "unit": "",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "L",
+          "label": "Nivel sonoro",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 70.0,
+          "unit": "dB",
+          "tolerance": 0.7,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "Lb",
+          "label": "Nivel de noche",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 60.0,
+          "unit": "dB",
+          "tolerance": 0.6,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "s",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular un nivel sonoro a partir de la intensidad.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "Dividir los decibelios entre diez",
+        "Restar los exponentes con el signo cambiado"
+      ],
+      "parts_count": 3,
+      "statement_source": "Junto a una carretera, la intensidad del sonido es \\(I=1{,}00\\times10^{-5}\\,\\mathrm{W/m^2}\\). La intensidad umbral es \\(I_0=1{,}00\\times10^{-12}\\,\\mathrm{W/m^2}\\).\n\nEl nivel en decibelios es \\(L=10\\log\\dfrac I{I_0}\\). El logaritmo de una potencia de diez es su exponente: \\(\\log10^3=3\\).\n\n(a) Divide \\(I\\) entre \\(I_0\\). El resultado es \\(10^n\\). Escribe \\(n\\).\n(b) Multiplica por 10 para obtener el nivel.\n(c) De noche pasan diez veces menos coches y la intensidad baja a la décima parte. Al dividir entre 10, el exponente baja una unidad. Calcula el nuevo nivel.",
+      "solution_source": "(a) \\(\\dfrac{I}{I_0}=\\dfrac{10^{-5}}{10^{-12}}=10^{7}\\), y \\(n=7\\).\n(b) \\(L=10\\cdot7=70\\,\\mathrm{dB}\\).\n(c) El cociente pasa a ser \\(10^6\\) y \\(L=60\\,\\mathrm{dB}\\). Diez veces menos intensidad son \\(10\\,\\mathrm{dB}\\) menos, no diez veces menos decibelios.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t9_s_002",
+      "number": 2,
+      "version": 1,
+      "title": "El sonar de un barco pesquero",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Intensidad y decibelios",
+      "family": "s",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "p",
+          "label": "Profundidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 180.0,
+          "unit": "m",
+          "tolerance": 1.8,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.03,
+          "unit": "m",
+          "tolerance": 0.0003,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "q",
+          "label": "No cambia…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la velocidad"
+            },
+            {
+              "id": "b",
+              "label": "la longitud de onda"
+            },
+            {
+              "id": "c",
+              "label": "la frecuencia"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "s",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar el eco y la relación entre velocidad, frecuencia y longitud de onda.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Cuestión PAU: un dato por apartado, con ida y vuelta.",
+      "common_mistakes": [
+        "Olvidar que el sonido hace el camino dos veces",
+        "Creer que la frecuencia cambia con el medio"
+      ],
+      "parts_count": 3,
+      "statement_source": "El sonar de un barco emite pulsos de \\(50{,}0\\,\\mathrm{kHz}\\). En el agua de mar el sonido va a \\(1500\\,\\mathrm{m/s}\\). El eco del fondo llega \\(0{,}240\\,\\mathrm{s}\\) después de la emisión.\n\n(a) Calcula la profundidad.\n(b) Calcula la longitud de onda en el agua.\n(c) El mismo pulso pasa al aire, donde el sonido va a \\(340\\,\\mathrm{m/s}\\). Indica qué magnitud no cambia.",
+      "solution_source": "(a) El sonido va y vuelve: \\(2d=vt\\), y \\(d=\\dfrac{1500\\cdot0{,}240}2=180\\,\\mathrm{m}\\).\n(b) \\(\\lambda=\\dfrac vf=\\dfrac{1500}{5{,}00\\times10^{4}}=0{,}0300\\,\\mathrm{m}\\).\n(c) La frecuencia la fija el emisor. Al cambiar de medio cambian la velocidad y, con ella, la longitud de onda.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t9_s_003",
+      "number": 3,
+      "version": 1,
+      "title": "Alejarse de un martillo neumático",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Intensidad y decibelios",
+      "family": "s",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "L",
+          "label": "Nivel a 20,0 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 70.0,
+          "unit": "dB",
+          "tolerance": 0.7,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Distancia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 63246.0,
+          "unit": "m",
+          "tolerance": 632.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "Porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el aire absorbe energía y hay otros ruidos"
+            },
+            {
+              "id": "b",
+              "label": "la frecuencia baja con la distancia"
+            },
+            {
+              "id": "c",
+              "label": "la velocidad del sonido disminuye"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "s",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar nivel sonoro y distancia y valorar los límites del modelo.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Cuestión PAU: diferencia de niveles con la distancia.",
+      "common_mistakes": [
+        "Dividir los decibelios entre el cociente de distancias",
+        "Usar 10 en lugar de 20 delante del logaritmo"
+      ],
+      "parts_count": 3,
+      "statement_source": "A \\(2{,}00\\,\\mathrm{m}\\) de un martillo neumático se miden \\(90{,}0\\,\\mathrm{dB}\\). Supón que el sonido se reparte por igual en todas las direcciones y que el aire no absorbe nada.\n\n(a) Calcula el nivel a \\(20{,}0\\,\\mathrm{m}\\).\n(b) Calcula a qué distancia el nivel sería de \\(0\\,\\mathrm{dB}\\).\n(c) En la práctica el martillo deja de oírse mucho antes. Indica la causa principal.",
+      "solution_source": "(a) \\(L_1-L_2=20\\log\\dfrac{r_2}{r_1}=20\\log10=20\\,\\mathrm{dB}\\), y \\(L_2=70{,}0\\,\\mathrm{dB}\\).\n(b) \\(90{,}0=20\\log\\dfrac{r}{2{,}00}\\), de donde \\(r=2{,}00\\cdot10^{4{,}5}=6{,}32\\times10^{4}\\,\\mathrm{m}\\), más de \\(60\\,\\mathrm{km}\\).\n(c) El modelo solo cuenta el reparto de la energía. El aire absorbe una parte y el ruido de fondo tapa el resto. El resultado de (b) avisa de que el modelo deja de valer.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t9_s_004",
+      "number": 4,
+      "version": 1,
+      "title": "Un coro en el escenario",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Intensidad y decibelios",
+      "family": "s",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "I",
+          "label": "Intensidad de un cantante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.1623e-06,
+          "unit": "W/m²",
+          "tolerance": 3.16e-08,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "L",
+          "label": "Nivel de 40 cantantes",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 81.021,
+          "unit": "dB",
+          "tolerance": 0.81,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Número de cantantes",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 100.0,
+          "unit": "",
+          "tolerance": 1.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "s",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Sumar fuentes sonoras iguales mediante sus intensidades.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Problema PAU: paso de decibelios a intensidad y vuelta.",
+      "common_mistakes": [
+        "Sumar los decibelios de cada cantante",
+        "Suponer que el doble de voces dobla el nivel"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un cantante produce, en la primera fila, un nivel de \\(65{,}0\\,\\mathrm{dB}\\). Todos los cantantes de un coro están a la misma distancia de esa fila y cantan con la misma intensidad. \\(I_0=1{,}00\\times10^{-12}\\,\\mathrm{W/m^2}\\).\n\n(a) Calcula la intensidad que produce un cantante.\n(b) Calcula el nivel de un coro de 40 cantantes.\n(c) Calcula cuántos cantantes hacen falta para llegar a \\(85{,}0\\,\\mathrm{dB}\\).",
+      "solution_source": "(a) \\(I=I_0\\,10^{L/10}=10^{-12}\\cdot10^{6{,}5}=3{,}16\\times10^{-6}\\,\\mathrm{W/m^2}\\).\n(b) Se suman las intensidades: \\(40I\\). \\(L=10\\log\\dfrac{40I}{I_0}=65{,}0+10\\log40=81{,}0\\,\\mathrm{dB}\\).\n(c) \\(85{,}0-65{,}0=10\\log n\\), y \\(n=10^2=100\\). Para subir \\(20\\,\\mathrm{dB}\\) hay que multiplicar por 100 el número de voces.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t9_s_005",
+      "number": 5,
+      "version": 1,
+      "title": "El ruido de una máquina en un taller",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Intensidad y decibelios",
+      "family": "s",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "I",
+          "label": "Intensidad de la máquina",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.00021623,
+          "unit": "W/m²",
+          "tolerance": 2.16e-06,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "L",
+          "label": "Nivel de la máquina sola",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 83.349,
+          "unit": "dB",
+          "tolerance": 0.3,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Distancia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.4114,
+          "unit": "m",
+          "tolerance": 0.0441,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "M",
+          "label": "Nivel medido",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 83.01,
+          "unit": "dB",
+          "tolerance": 0.3,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "s",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Separar una fuente sonora del ruido de fondo.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: obliga a restar intensidades y a usar después la distancia.",
+      "common_mistakes": [
+        "Restar los decibelios",
+        "Olvidar el fondo en el último apartado"
+      ],
+      "parts_count": 4,
+      "statement_source": "Con una máquina encendida, un sonómetro situado a \\(3{,}00\\,\\mathrm{m}\\) de ella marca \\(85{,}0\\,\\mathrm{dB}\\). Con la máquina apagada, el ruido de fondo es de \\(80{,}0\\,\\mathrm{dB}\\) en todo el taller. \\(I_0=1{,}00\\times10^{-12}\\,\\mathrm{W/m^2}\\).\n\n(a) Calcula la intensidad que llega solo de la máquina.\n(b) Calcula el nivel que produciría la máquina sola en ese punto.\n(c) Calcula a qué distancia de la máquina su sonido tiene la misma intensidad que el fondo. Trátala como un foco puntual.\n(d) Calcula lo que marcaría el sonómetro en ese lugar.",
+      "solution_source": "(a) Las intensidades se suman, así que se restan: \\(I_{total}=10^{-3{,}5}=3{,}16\\times10^{-4}\\,\\mathrm{W/m^2}\\) e \\(I_{fondo}=10^{-4}\\,\\mathrm{W/m^2}\\). \\(I=2{,}16\\times10^{-4}\\,\\mathrm{W/m^2}\\).\n(b) \\(L=10\\log\\dfrac{2{,}16\\times10^{-4}}{10^{-12}}=83{,}3\\,\\mathrm{dB}\\). No son \\(5\\,\\mathrm{dB}\\).\n(c) \\(\\dfrac{I_1}{I_2}=\\left(\\dfrac{r_2}{r_1}\\right)^2\\): \\(r_2=3{,}00\\sqrt{\\dfrac{2{,}16\\times10^{-4}}{1{,}00\\times10^{-4}}}=4{,}41\\,\\mathrm{m}\\).\n(d) Dos intensidades iguales suman \\(3\\,\\mathrm{dB}\\) a cada una: \\(83{,}0\\,\\mathrm{dB}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

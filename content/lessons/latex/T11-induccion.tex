@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{webclases-lesson}
+\renewcommand{\LessonCourse}{2.\textordmasculine}
+\lessonSetup{T11}{v0.1}{T11 - Induccion electromagnetica}
+\begin{document}
+\shorthandoff{<>}
+\color{Ink}
+\coverHeader{T11 --- Inducci\'on electromagn\'etica}{Mover un im\'an junto a una espira crea corriente. As\'i se genera casi toda la electricidad que usamos.}
+En T10 una corriente creaba un campo magn\'etico. Aqu\'i va al rev\'es: un campo magn\'etico puede crear una corriente, pero solo
+mientras \textbf{algo cambia}. Ese \guillemotleft{}algo\guillemotright{} es el flujo.
+\begin{lessonindex}
+\indexentry{sec:b1}{1. El flujo magn\'etico}
+\indexentry{sec:b2}{2. Leyes de Faraday y de Lenz}
+\indexentry{sec:b3}{3. Una barra que se mueve}
+\indexentry{sec:b4}{4. El alternador}
+\indexentry{sec:b5}{5. El transformador}
+\end{lessonindex}
+\precisionnote
+
+\block{1}{El flujo magn\'etico}{sec:b1}
+El flujo mide cu\'anto campo atraviesa una superficie. Piensa en lluvia que entra por un aro: depende de la intensidad, del tama\~no del
+aro y de c\'omo lo inclines.\par\medskip\noindent
+\begin{minipage}{.60\linewidth}
+\begin{formulabox}
+\textbf{Flujo magn\'etico.}\quad $\Phi=\vec B\cdot\vec S=B\,S\cos\theta$\\[2pt]
+Se mide en webers: $1\units{Wb}=1\units{T\,m^2}$.
+\end{formulabox}
+$\vec S$ es un vector \textbf{perpendicular} a la superficie, con m\'odulo igual al \'area. Por eso $\theta$ es el \'angulo entre $\vec B$ y la
+\textbf{normal}, no entre $\vec B$ y el plano de la espira.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[font=\small]
+\foreach \y in {-.8,-.4,0,.4,.8} \draw[BrandBlue!55,-{Latex}] (-1.7,\y)--(1.9,\y);
+\draw[Ink,very thick,fill=white,fill opacity=.75,rotate=40] (0,0) ellipse (.22 and 1.05);
+\draw[vectorgreen] (0,0)--(40:1.5) node[above] {$\vec S$};
+\draw[Muted] (.75,0) arc (0:40:.75); \node at (20:.98) {$\theta$};
+\node[text=BrandBlue] at (2.05,-.45) {$\vec B$};
+\end{tikzpicture}
+\end{minipage}\par\medskip
+Si la bobina tiene $N$ espiras iguales, cada una aporta el mismo flujo: el total es $N\Phi$.
+
+\begin{exercisebox}{flujo a trav\'es de una espira}
+Una espira cuadrada de $10{,}0\units{cm}$ de lado est\'a en un campo de $0{,}300\units{T}$. Halla el flujo si el campo forma: a) $0^\circ$ con la normal;
+b) $60{,}0^\circ$ con la normal; c) $0^\circ$ con el plano de la espira.
+\solutionblock
+$S=0{,}0100\units{m^2}$. a) $\Phi=0{,}3\cdot0{,}01=3{,}00\times10^{-3}\units{Wb}$.
+b) $\Phi=3\times10^{-3}\cos60^\circ=1{,}50\times10^{-3}\units{Wb}$. c) La normal forma $90^\circ$ con el campo: $\Phi=0$.
+\end{exercisebox}
+
+\Needspace{16\baselineskip}
+\block{2}{Leyes de Faraday y de Lenz}{sec:b2}
+Faraday observ\'o que en una bobina sin pila aparece corriente al acercar un im\'an, al alejarlo, al girar la bobina o al encender otra
+bobina cercana. Si todo est\'a quieto y constante, no pasa nada. Lo com\'un a todos los casos es que \textbf{cambia el flujo}.
+\begin{formulabox}
+\textbf{Ley de Faraday-Lenz.}\quad
+$\displaystyle \varepsilon=-N\,\frac{d\Phi}{dt}$\qquad\qquad
+si el cambio es uniforme:\quad $\displaystyle \varepsilon=-N\,\frac{\Delta\Phi}{\Delta t}$
+\end{formulabox}
+$\varepsilon$ es la \textbf{fuerza electromotriz} (fem), en voltios: lo que har\'ia una pila. La corriente es
+$I=|\varepsilon|/R$.
+
+\begin{defbox}{ley de Lenz}
+La corriente inducida crea un campo que \textbf{se opone al cambio} del flujo que la produce. Eso es lo que dice el signo menos.
+\end{defbox}
+\begin{keybox}
+\textbf{M\'etodo en tres pasos.}
+1) \textquestiondown Hacia d\'onde va $\vec B$ a trav\'es de la espira?
+2) \textquestiondown El flujo aumenta o disminuye?
+3) Si aumenta, la corriente crea campo \textbf{en contra} de $\vec B$. Si disminuye, \textbf{a favor}. La mano derecha da el sentido de $I$.
+\end{keybox}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \x/\s/\m/\d/\t/\a in {0/{$\times$}/{aumenta}/{sale}/{antihorario}/-300,4/{$\times$}/{disminuye}/{entra}/{horario}/300,8/{$\bullet$}/{aumenta}/{entra}/{horario}/300,12/{$\bullet$}/{disminuye}/{sale}/{antihorario}/-300} {
+\begin{scope}[xshift=\x cm]
+\foreach \i in {-.45,0,.45} \foreach \j in {-.45,0,.45} \node[text=BrandBlue] at (\i,\j) {\s};
+\draw[Ink,thick] (0,0) circle (.95);
+\ifdim\a pt<0pt \draw[vectorgreen] (20:.95) arc (20:75:.95); \else \draw[vectorgreen] (75:.95) arc (75:20:.95); \fi
+\node[text=GreenLine!80!black] at (48:1.22) {$I$};
+\node[align=center] at (0,-1.7) {$\Phi$ \textbf{\m}\\$B$ inducido \d\\$I$ \t};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+
+\begin{demobox}{por qu\'e el signo tiene que ser menos}
+\step{Suponemos lo contrario} Acercamos el polo norte de un im\'an y la corriente inducida \textbf{ayuda}: la espira le presenta un polo sur y lo atrae.
+\step{Consecuencia} El im\'an se acelerar\'ia solo, el flujo cambiar\'ia m\'as deprisa, la corriente crecer\'ia y tirar\'ia a\'un m\'as. Ganar\'iamos
+energ\'ia cin\'etica y el\'ectrica sin gastar nada.
+\step{Conclusi\'on} La conservaci\'on de la energ\'ia lo proh\'ibe. La espira debe \textbf{frenar} el im\'an: hay que hacer un trabajo para acercarlo, y ese
+trabajo es la energ\'ia el\'ectrica que aparece.
+\end{demobox}
+
+\begin{examplebox}{un campo que se apaga}
+\origin{Elaboraci\'on propia, con el tipo de pregunta habitual en la PAU.}
+\step{Planteamiento} Una bobina de $200$ espiras de $4{,}00\units{cm}$ de radio y $10{,}0\units{\Omega}$ de resistencia est\'a perpendicular a un campo que baja
+uniformemente de $0{,}500$ a $0{,}100\units{T}$ en $80{,}0\units{ms}$. Halla la fem y la corriente.
+\solutionblock
+\step{Modelo} $S=\pi r^2=5{,}03\times10^{-3}\units{m^2}$. El \'area y el \'angulo no cambian: solo cambia $B$.
+\[
+|\varepsilon|=N\,\frac{S\,|\Delta B|}{\Delta t}=200\cdot\frac{5{,}03\times10^{-3}\cdot0{,}4}{0{,}08}=5{,}03\units{V},\qquad
+I=\frac{|\varepsilon|}R=0{,}503\units{A}.
+\]
+\step{Sentido} El flujo disminuye, as\'i que la corriente crea campo a favor del original.
+\step{Interpretaci\'on} Cuando el campo llega a $0{,}100\units{T}$ y se queda ah\'i, sigue habiendo flujo, pero ya no hay corriente.
+\end{examplebox}
+
+\begin{exercisebox}{un campo que depende del tiempo}
+Una bobina de $100$ espiras y $400\units{cm^2}$ es perpendicular a un campo $B=0{,}0500\,t^2$ (SI). Halla la fem en funci\'on del tiempo y su valor en
+$t=3{,}00\units{s}$.
+\solutionblock
+Flujo total: $N\Phi=100\cdot0{,}04\cdot0{,}05\,t^2=0{,}2\,t^2$. Derivamos: $\varepsilon=-0{,}4\,t$. En $t=3\units{s}$,
+$|\varepsilon|=1{,}20\units{V}$. Como el cambio no es uniforme, aqu\'i no vale usar $\Delta\Phi/\Delta t$.
+\end{exercisebox}
+
+\Needspace{19\baselineskip}
+\block{3}{Una barra que se mueve}{sec:b3}
+Una barra conductora desliza sobre dos ra\'iles dentro de un campo perpendicular. Es el caso m\'as importante, porque se puede
+resolver de dos maneras distintas.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \x in {.5,1.3,...,7} \foreach \y in {.4,1.15,1.9} \node[text=Muted!75] at (\x,\y) {$\times$};
+\draw[Ink,thick] (6.9,0)--(0,0)--(0,2.3)--(6.9,2.3);
+\fill[white,draw=Ink] (-.15,.8) rectangle (.15,1.5); \node[left] at (-.18,1.15) {$R$};
+\fill[AmberLine!60,draw=AmberLine] (4.25,-.12) rectangle (4.45,2.42);
+\draw[vector] (4.45,1.55)--(5.8,1.55) node[above] {$\vec v$};
+\draw[vectorred] (4.25,.75)--(3.1,.75) node[above,fill=white,inner sep=1.5pt,outer sep=2pt] {$\vec F_m$};
+\draw[vectorgreen] (4.35,.95)--(4.35,2.05) node[left=2pt,pos=.7] {$I$};
+\draw[vectorgreen] (2.6,2.3)--(1.6,2.3) node[above] {$I$};
+\draw[<->,color=Muted] (7.35,0)--(7.35,2.3) node[midway,right] {$\ell$};
+\draw[<->,color=Muted] (0,-.4)--(4.35,-.4) node[midway,below] {$x$};
+\end{tikzpicture}
+\end{center}
+
+\begin{demobox}{la fem de la barra, por dos caminos}
+\step{Con el flujo} El circuito tiene \'area $S=\ell x$, y $\Phi=B\ell x$. Al moverse la barra solo cambia $x$:
+\[
+|\varepsilon|=\frac{d\Phi}{dt}=B\,\ell\,\frac{dx}{dt}\quad\Longrightarrow\quad\boxed{\,|\varepsilon|=B\,\ell\,v\,}
+\]
+\step{Con la fuerza de Lorentz} Las cargas de la barra se mueven con ella, y cada una sufre una fuerza $F=qvB$ a lo largo de la barra. Al
+recorrerla, esa fuerza hace un trabajo $W=qvB\,\ell$. La fem es el trabajo por unidad de carga:
+\[
+|\varepsilon|=\frac Wq=B\,\ell\,v.
+\]
+\step{Qu\'e significa} En este caso la ley de Faraday no es nueva: es la fuerza magn\'etica de T10. Lo nuevo es que tambi\'en funciona cuando nada se mueve y
+solo cambia $B$.
+\end{demobox}
+
+\begin{demobox}{de d\'onde sale la energ\'ia}
+\step{Fuerza de frenado} Por la barra circula $I=B\ell v/R$, y el campo la frena con $F_m=I\ell B$.
+\step{Potencia} Para mantener $v$ constante hay que tirar con esa misma fuerza. La potencia que aportamos es
+\[
+P=F_m\,v=I\ell B\,v=I\,(B\ell v)=I\,\varepsilon=I^2R.
+\]
+\step{Qu\'e significa} Todo el trabajo que hacemos al tirar aparece como calor en la resistencia. La energ\'ia cuadra gracias al signo de Lenz.
+\end{demobox}
+
+\Needspace{12\baselineskip}
+\begin{examplebox}{tirar de la barra}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} En la figura, $B=0{,}400\units{T}$, $\ell=25{,}0\units{cm}$, $R=0{,}600\units{\Omega}$ y la barra se mueve a $3{,}00\mps$ constantes. Halla la corriente, su
+sentido, la fuerza necesaria y la potencia.
+\solutionblock
+\step{Corriente} $|\varepsilon|=B\ell v=0{,}4\cdot0{,}25\cdot3=0{,}300\units{V}$, e $I=0{,}3/0{,}6=0{,}500\units{A}$.
+\step{Sentido} El flujo entra en el papel y aumenta. La corriente crea campo saliente: sentido antihorario.
+\step{Fuerza} $F=I\ell B=0{,}5\cdot0{,}25\cdot0{,}4=0{,}0500\N$, hacia la derecha para compensar el frenado.
+\step{Comprobaci\'on} $Fv=0{,}150\units{W}$, y $I^2R=0{,}5^2\cdot0{,}6=0{,}150\units{W}$. Coinciden.
+\end{examplebox}
+
+\begin{exercisebox}{una espira cruza un campo}
+Una espira cuadrada de $10{,}0\units{cm}$ de lado y $0{,}200\units{\Omega}$ atraviesa a $2{,}00\mps$ una regi\'on ancha con $B=0{,}500\units{T}$, perpendicular a ella. Describe la
+corriente y halla la energ\'ia disipada en total.
+\solutionblock
+\textbf{Al entrar}, el flujo crece: $|\varepsilon|=0{,}5\cdot0{,}1\cdot2=0{,}100\units{V}$ e $I=0{,}500\units{A}$, durante $0{,}0500\units{s}$.
+\textbf{Dentro}, el flujo es constante: no hay corriente. \textbf{Al salir}, el mismo valor, en sentido contrario.\par\smallskip
+Energ\'ia: $I^2R\,t=0{,}5^2\cdot0{,}2\cdot(2\cdot0{,}05)=5{,}00\times10^{-3}\J$.
+\end{exercisebox}
+
+\Needspace{17\baselineskip}
+\block{4}{El alternador}{sec:b4}
+Si una bobina gira con velocidad angular constante en un campo, el \'angulo cambia sin parar, y el flujo tambi\'en.
+\begin{demobox}{corriente alterna}
+\step{Flujo} Con $\theta=\omega t$:\quad $N\Phi=NBS\cos(\omega t)$.
+\step{Derivamos} La derivada de $\cos(\omega t)$ es $-\omega\,\mathrm{sen}(\omega t)$, y el menos de Lenz lo compensa:
+\[
+\boxed{\,\varepsilon=NBS\,\omega\,\mathrm{sen}(\omega t)\,}\qquad\qquad \varepsilon_{\max}=NBS\,\omega
+\]
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.95cm,y=.8cm]
+\draw[axis] (0,0)--(9.6,0) node[right] {$t$}; \draw[axis] (0,-1.35)--(0,1.5);
+\draw[BrandBlue,thick,domain=0:9,samples=100] plot(\x,{cos(80*\x)});
+\draw[RedLine,thick,domain=0:9,samples=100] plot(\x,{1.2*sin(80*\x)});
+\draw[guide] (1.125,-1.2)--(1.125,1.3); \draw[guide] (2.25,-1.2)--(2.25,1.3);
+\node[text=BrandBlue,right] at (9.05,.95) {$\Phi$}; \node[text=RedLine,right] at (9.05,-.35) {$\varepsilon$};
+\node[below] at (4.7,-1.25) {$T$}; \draw[<->,color=Muted] (0,-1.3)--(4.5,-1.3);
+\end{tikzpicture}
+\end{center}
+\step{Qu\'e significa} La fem es m\'axima cuando el flujo es \textbf{cero}, porque ah\'i cambia m\'as deprisa. Cuando el flujo es m\'aximo, la fem es cero.
+Es la misma relaci\'on que hay entre posici\'on y velocidad en un MAS.
+\end{demobox}
+
+\begin{examplebox}{un alternador de 50 Hz}
+\origin{Elaboraci\'on propia, con el tipo de pregunta habitual en la PAU.}
+\step{Planteamiento} Una bobina de $100$ espiras de $200\units{cm^2}$ gira a $50{,}0\units{Hz}$ en un campo de $0{,}250\units{T}$. Escribe la fem. \textquestiondown Qu\'e cambia si gira
+al doble de velocidad?
+\solutionblock
+\step{C\'alculo} $\omega=2\pi f=314\units{rad/s}$, y $\varepsilon_{\max}=100\cdot0{,}25\cdot0{,}02\cdot314=157\units{V}$:
+\[
+\varepsilon=157\,\mathrm{sen}(314\,t)\quad\text{(SI)}.
+\]
+\step{Al doble} Se duplican la frecuencia, $100\units{Hz}$, y tambi\'en la fem m\'axima, $314\units{V}$.
+\step{Interpretaci\'on} En una central, el agua, el viento o el vapor hacen girar la bobina o el im\'an. La ley es la misma.
+\end{examplebox}
+\textbf{Valor eficaz.} Es el de una corriente continua que calentar\'ia igual: $V_{ef}=V_{\max}/\sqrt2$. Los $230\units{V}$ de un enchufe son eficaces; el
+m\'aximo es de $325\units{V}$.
+
+\Needspace{17\baselineskip}
+\block{5}{El transformador}{sec:b5}
+Dos bobinas comparten el mismo n\'ucleo de hierro. Una corriente alterna en la primera crea un flujo variable, que atraviesa tambi\'en la
+segunda.
+\begin{demobox}{relaci\'on de transformaci\'on}
+\step{Mismo flujo por espira} El hierro gu\'ia las l\'ineas de campo, as\'i que $d\Phi/dt$ es igual en las dos bobinas:
+\[
+V_1=N_1\left|\frac{d\Phi}{dt}\right|,\quad V_2=N_2\left|\frac{d\Phi}{dt}\right|
+\quad\Longrightarrow\quad\boxed{\,\frac{V_1}{V_2}=\frac{N_1}{N_2}\,}
+\]
+\step{Energ\'ia} Si no hay p\'erdidas, la potencia que entra es la que sale: $V_1I_1=V_2I_2$. Subir la tensi\'on baja la corriente.
+\step{Qu\'e significa} Con corriente continua el flujo es constante y no hay tensi\'on en la segunda bobina. Un transformador solo funciona con
+corriente variable.
+\end{demobox}
+
+\begin{exercisebox}{un cargador}
+Un transformador ideal pasa de $230\units{V}$ a $12{,}0\units{V}$ y alimenta un aparato de $36{,}0\units{W}$. La primera bobina tiene $920$ espiras. Halla las espiras de la
+segunda y las dos corrientes.
+\solutionblock
+$N_2=920\cdot\dfrac{12}{230}=48$ espiras. $I_2=36/12=3{,}00\units{A}$, e $I_1=36/230=0{,}157\units{A}$.
+\end{exercisebox}
+
+\begin{examplebox}{por qu\'e hay cables de alta tensi\'on}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Hay que enviar $100\units{kW}$ por una l\'inea de $2{,}00\units{\Omega}$. Compara el calor perdido en la l\'inea si se env\'ian a $1000\units{V}$ y a $20{,}0\units{kV}$.
+\solutionblock
+\step{Modelo} La corriente es $I=P/V$ y la l\'inea pierde $I^2R$.
+\step{A 1000 V} $I=100\units{A}$, y se pierden $100^2\cdot2=2{,}00\times10^4\units{W}$: el $20$\,\%.
+\step{A 20 kV} $I=5{,}00\units{A}$, y se pierden $5^2\cdot2=50{,}0\units{W}$: el $0{,}05$\,\%.
+\step{Interpretaci\'on} Con $20$ veces m\'as tensi\'on hay $400$ veces menos p\'erdidas. Por eso se sube la tensi\'on para transportar y se baja al llegar.
+\end{examplebox}
+
+\Needspace{12\baselineskip}
+\heading{Lo que debes saber deducir}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}p{5cm}Y@{}}
+\toprule
+Resultado & Se parte de & Paso clave\\
+\midrule
+El signo de Lenz & Conservaci\'on de la energ\'ia & Con el signo contrario habr\'ia energ\'ia gratis\\
+$|\varepsilon|=B\ell v$ & $\Phi=B\ell x$ & Derivar $x$; o el trabajo de $qvB$\\
+$Fv=I^2R$ & $F=I\ell B$ y $\varepsilon=B\ell v$ & Reordenar los factores\\
+$\varepsilon=NBS\omega\,\mathrm{sen}(\omega t)$ & $\Phi=BS\cos(\omega t)$ & Derivar el coseno\\
+$V_1/V_2=N_1/N_2$ & Faraday en cada bobina & Mismo flujo por espira\\
+\bottomrule
+\end{tabularx}
+
+\Needspace{8\baselineskip}
+\heading{Fuentes y procedencia}
+Redacci\'on, demostraciones, ejemplos y dibujos propios. Se han consultado la selecci\'on de
+contenidos de FisQuiWeb y los ex\'amenes de la PAU de Catalunya de 2025 y 2026.
+\source{https://fisquiweb.es/Apuntes/apun2BFis.htm}{FisQuiWeb / IES La Magdalena: apuntes de F\'isica de 2.\textordmasculine\ (CC BY-NC-SA).}
+\source{https://openstax.org/books/university-physics-volume-2/pages/13-introduction}{OpenStax, University Physics 2, cap\'itulo 13: Electromagnetic Induction.}
+\end{document}

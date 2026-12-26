@@ -1,0 +1,276 @@
+{
+  "exercises": [
+    {
+      "id": "t7_c_001",
+      "number": 1,
+      "version": 1,
+      "title": "El peso de un astronauta en la Luna",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Campo gravitatorio",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "gl",
+          "label": "Campo en la superficie lunar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.6193,
+          "unit": "N/kg",
+          "tolerance": 0.0162,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Peso en la Luna",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 129.54,
+          "unit": "N",
+          "tolerance": 1.3,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "Al volver a la Tierra…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "aumentan la masa y el peso"
+            },
+            {
+              "id": "b",
+              "label": "la masa no cambia y el peso aumenta"
+            },
+            {
+              "id": "c",
+              "label": "la masa aumenta y el peso no cambia"
+            },
+            {
+              "id": "d",
+              "label": "no cambia ninguno de los dos"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "c",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el campo en la superficie de un astro y distinguir masa y peso.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "No elevar el radio al cuadrado",
+        "Confundir masa y peso"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un astronauta tiene una masa de \\(80{,}0\\,\\mathrm{kg}\\). La Luna tiene una masa de \\(7{,}35\\times10^{22}\\,\\mathrm{kg}\\) y un radio de \\(1{,}74\\times10^{6}\\,\\mathrm{m}\\). Datos: \\(G=6{,}67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\).\n\nLa intensidad del campo gravitatorio en la superficie de un astro dice cuántos newtons atraen a cada kilogramo: \\(g=\\dfrac{GM}{R^2}\\). El peso es \\(P=mg\\).\n\n(a) Sustituye la masa y el radio de la Luna en la fórmula y calcula \\(g_L\\). No olvides elevar el radio al cuadrado.\n(b) Multiplica por la masa del astronauta para hallar su peso en la Luna.\n(c) Al volver a la Tierra el campo es unas seis veces mayor. Indica qué ocurre con su masa y con su peso.",
+      "solution_source": "(a) \\(g_L=\\dfrac{6{,}67\\times10^{-11}\\cdot7{,}35\\times10^{22}}{(1{,}74\\times10^{6})^2}=1{,}62\\,\\mathrm{N/kg}\\).\n(b) \\(P=80{,}0\\cdot1{,}62=130\\,\\mathrm{N}\\).\n(c) La masa es la cantidad de materia y no depende del lugar. El peso es la fuerza con que atrae el astro, y aumenta con \\(g\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_c_002",
+      "number": 2,
+      "version": 1,
+      "title": "Donde pesas la mitad",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Campo gravitatorio",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "h",
+          "label": "Altura",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2638.5,
+          "unit": "km",
+          "tolerance": 26.4,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "q",
+          "label": "Cociente \\(g/g_0\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.25,
+          "unit": "",
+          "tolerance": 0.0025,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Flotan porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "allí no hay gravedad"
+            },
+            {
+              "id": "b",
+              "label": "el aire los sostiene"
+            },
+            {
+              "id": "c",
+              "label": "ellos y la estación caen juntos alrededor de la Tierra"
+            },
+            {
+              "id": "d",
+              "label": "la Luna compensa la atracción terrestre"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "c",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar el campo con la distancia al centro del planeta.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Cuestión PAU: proporcionalidad inversa al cuadrado sin datos de masa.",
+      "common_mistakes": [
+        "Medir la distancia desde la superficie",
+        "Creer que en órbita no hay gravedad"
+      ],
+      "parts_count": 3,
+      "statement_source": "El campo gravitatorio en la superficie de la Tierra vale \\(g_0\\). El radio terrestre es \\(R_T=6{,}37\\times10^{6}\\,\\mathrm{m}\\).\n\n(a) Calcula a qué altura sobre la superficie el campo vale \\(g_0/2\\).\n(b) Calcula cuánto vale el cociente \\(g/g_0\\) a una altura igual al radio terrestre.\n(c) La Estación Espacial está a unos \\(400\\,\\mathrm{km}\\) de altura. Indica por qué flotan sus tripulantes.",
+      "solution_source": "El campo depende de la distancia al centro: \\(\\dfrac g{g_0}=\\left(\\dfrac{R_T}{R_T+h}\\right)^2\\).\n\n(a) \\(\\left(\\dfrac{R_T}{R_T+h}\\right)^2=\\dfrac12\\), de donde \\(R_T+h=\\sqrt2\\,R_T\\) y \\(h=(\\sqrt2-1)R_T=2{,}64\\times10^{3}\\,\\mathrm{km}\\).\n(b) Con \\(h=R_T\\) la distancia al centro se duplica: \\(g/g_0=1/4=0{,}25\\).\n(c) A \\(400\\,\\mathrm{km}\\) el campo es casi el \\(88{,}5\\,\\mathrm{\\%}\\) del de la superficie. La gravedad existe y los hace caer con la misma aceleración que la nave: por eso no se apoyan en ella.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_c_003",
+      "number": 3,
+      "version": 1,
+      "title": "El punto donde se compensan la Tierra y la Luna",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Campo gravitatorio",
+      "family": "c",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "x",
+          "label": "Distancia al centro de la Tierra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 345650000.0,
+          "unit": "m",
+          "tolerance": 3460000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "El potencial en P es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "negativo"
+            },
+            {
+              "id": "b",
+              "label": "cero"
+            },
+            {
+              "id": "c",
+              "label": "positivo"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t7/assets/t7_c_003.svg",
+          "alt": "La Tierra a la izquierda y la Luna a la derecha, separadas una distancia d. El punto P está entre ambas, más cerca de la Luna, a una distancia x del centro de la Tierra."
+        }
+      ],
+      "tags": [
+        "t7",
+        "c",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la superposición al campo y al potencial.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Cuestión PAU: igualdad de campos y diferencia entre campo y potencial.",
+      "common_mistakes": [
+        "Suponer que el punto está en el medio",
+        "Creer que si el campo es cero también lo es el potencial"
+      ],
+      "parts_count": 2,
+      "statement_source": "La distancia entre los centros de la Tierra y de la Luna es \\(d=3{,}84\\times10^{8}\\,\\mathrm{m}\\). Sus masas son \\(5{,}97\\times10^{24}\\,\\mathrm{kg}\\) y \\(7{,}35\\times10^{22}\\,\\mathrm{kg}\\). En el punto P de la figura el campo gravitatorio total es cero.\n\n(a) Calcula la distancia \\(x\\) del punto P al centro de la Tierra.\n(b) Indica cómo es el potencial gravitatorio total en P, con el origen en el infinito.",
+      "solution_source": "(a) Los dos campos tienen sentidos opuestos y deben valer lo mismo: \\(\\dfrac{GM_T}{x^2}=\\dfrac{GM_L}{(d-x)^2}\\). Se toma la raíz para no resolver una ecuación de segundo grado:\n\\(\\dfrac{d-x}x=\\sqrt{\\dfrac{M_L}{M_T}}=0{,}111\\), y \\(x=\\dfrac d{1+0{,}111}=3{,}46\\times10^{8}\\,\\mathrm{m}\\).\n(b) El potencial es un escalar y las dos masas aportan un término negativo, \\(-GM/r\\). La suma es negativa. Campo cero no significa potencial cero.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

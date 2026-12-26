@@ -201,6 +201,198 @@ for e, answers in [(0,(8,8,64)),(.5,(7,9,65)),(1,(6,10,68))]:
 for name,value,shown in zip(['v1','v2'],collision(1,4,10,6,1)[:2],(3.6,7.6)):
     check('T6','unequal elastic '+name,value,shown,1e-10)
 
+# T7 uses the data printed on its first page.
+GN, MT, RT, ML, RL = 6.67e-11, 5.97e24, 6.37e6, 7.35e22, 1.74e6
+GMT, GML, DAY = GN*MT, GN*ML, 86400
+moon = 3.84e8
+null = moon/(1+sqrt(ML/MT))
+asteroid = GN*1e15/5000**2
+perigee, apogee = 7.00e6, 2.10e7
+va = sqrt(GMT*(1/perigee-1/apogee)/4)
+fall = GMT*500*(1/RT-1/(RT+4e5))
+low, high = RT+4e5, RT+8e5
+year = 365.25*DAY
+for name,value,shown,tol in [
+    ('surface field',GMT/RT**2,9.81,.005), ('moon radius ratio',moon/RT,60.3,.05),
+    ('moon expected acceleration',9.81/60.3**2,2.70e-3,.005e-3),
+    ('moon real acceleration',(2*math.pi/(27.3*DAY))**2*moon,2.72e-3,.0051e-3),
+    ('field at 2R',9.81/4,2.45,.005), ('field at 3R',9.81/9,1.09,.005),
+    ('field at 400 km',GMT/low**2,8.69,.005), ('field fraction at 400 km',(RT/low)**2,.89,.007),
+    ('null point',null,3.46e8,.005e8), ('null point to moon',moon-null,3.84e7,.005e7),
+    ('null point potential',-GMT/null-GML/(moon-null),-1.28e6,.005e6),
+    ('asteroid field',asteroid,2.67e-3,.005e-3), ('asteroid total',1.6*asteroid,4.27e-3,.005e-3),
+    ('probe force',200*1.6*asteroid,.854,.0005),
+    ('fall energy',fall,1.85e9,.005e9), ('fall speed',sqrt(2*fall/500),2.72e3,.005e3),
+    ('mgh estimate',500*G*4e5,1.96e9,.005e9), ('mgh excess',500*G*4e5/fall-1,.06,.005),
+    ('orbit speed',sqrt(GMT/6.87e6),7.61e3,.005e3),
+    ('orbit period',2*math.pi*sqrt(6.87e6**3/GMT),5.67e3,.005e3),
+    ('orbit turns',DAY/(2*math.pi*sqrt(6.87e6**3/GMT)),15.2,.05),
+    ('geostationary radius',(GMT*DAY**2/(4*math.pi**2))**(1/3),4.22e7,.005e7),
+    ('geostationary height',(GMT*DAY**2/(4*math.pi**2))**(1/3)-RT,3.59e7,.005e7),
+    ('ellipse apogee speed',va,3.08e3,.005e3), ('ellipse perigee speed',3*va,9.24e3,.005e3),
+    ('ellipse period',2*math.pi*sqrt(((perigee+apogee)/2)**3/GMT),1.65e4,.005e4),
+    ('ellipse energy check',(3*va)**2/2-GMT/perigee,-GMT/(perigee+apogee),1),
+    ('circular at perigee',sqrt(GMT/perigee),7.54e3,.005e3),
+    ('sun mass',4*math.pi**2*1.5e11**3/(GN*year**2),2.01e30,.005e30), ('mars year',1.52**1.5,1.87,.005),
+    ('earth escape',sqrt(2*GMT/RT),1.12e4,.005e4), ('moon escape',sqrt(2*GML/RL),2.37e3,.005e3),
+    ('moon launch height',1/(1/RL-1500**2/(2*GML))-RL,1.16e6,.005e6),
+    ('moon launch residual speed',sqrt(3000**2-2*GML/RL),1.83e3,.005e3),
+    ('raise orbit energy',GMT*500*(1/low-1/high),1.64e9,.005e9),
+    ('raise orbit potential',GMT*1000*(1/low-1/high),3.28e9,.005e9),
+    ('low orbit speed',sqrt(GMT/low),7.67e3,.005e3), ('high orbit speed',sqrt(GMT/high),7.45e3,.005e3),
+]: check('T7',name,value,shown,tol)
+
+slope = (4.04-1.61)/(1.00-.400)
+chair_k = 4*math.pi**2*12/.9**2
+string_v = 2*.33*440
+for name,value,shown,tol in [
+    ('omega',2*math.pi/.8,7.85,.005), ('start position',.04*sin(30),.02,1e-10),
+    ('max speed',.04*2.5*math.pi,.314,.0005), ('max acceleration',.04*(2.5*math.pi)**2,2.47,.005),
+    ('chair spring',chair_k,585,.5), ('astronaut mass',chair_k*2.2**2/(4*math.pi**2)-12,59.7,.05),
+    *[(f'pendulum T2 {t}',t*t,shown,.005) for t,shown in [(1.27,1.61),(1.55,2.40),(1.79,3.20),(2.01,4.04)]],
+    ('pendulum slope',slope,4.05,.005), ('pendulum g',4*math.pi**2/slope,9.75,.005),
+    ('pendulum g error',1-9.75/G,.006,.0005),
+    ('oscillator energy',.5*50*.1**2,.25,1e-10), ('oscillator max speed',sqrt(2*.25/.5),1,1e-10),
+    ('oscillator omega check',.1*sqrt(50/.5),1,1e-10), ('oscillator Ep',.5*50*.06**2,.09,1e-10),
+    ('oscillator speed at 6 cm',sqrt(2*.16/.5),.8,1e-10), ('equal energies',10/sqrt(2),7.07,.005),
+    ('wave length',4/5,.8,1e-10), ('wave number over pi',2/.8,2.5,1e-10),
+    ('vibration speed',.02*10*math.pi,.628,.0005), ('phase gap over pi',2.5*.2,.5,1e-10),
+    ('read wave length',2/(1/2),4,1e-10), ('read wave speed',4*2,8,1e-10),
+    ('water path ratio',(47.5-40)/(50/10),1.5,1e-10), ('water path ratio 20 Hz',7.5/(50/20),3,1e-10),
+    ('string speed',string_v,290,.5), ('string third harmonic',3*440,1320,0),
+    ('string shorter length',string_v/(2*523),.278,.0005), ('string shortening cm',33-100*string_v/(2*523),5.2,.05),
+]: check('T8',name,value,shown,tol)
+
+sound=340
+alarm=.02/(4*math.pi*25)
+level=lambda i: 10*math.log10(i/1e-12)
+for name,value,shown,tol in [
+    ('air wavelength',sound/440,.773,.0005), ('water wavelength',1480/440,3.36,.005), ('echo',sound*1.5/2,255,1e-10),
+    ('double distance dB',20*math.log10(2),6.0,.05), ('two sources dB',10*math.log10(2),3.0,.05),
+    ('alarm intensity',alarm,6.37e-5,.005e-5), ('alarm level',level(alarm),78,.05),
+    ('alarm distance',sqrt(.02/(4*math.pi*1e-6)),39.9,.05), ('three alarms',level(3*alarm),82.8,.05),
+    ('level ratio',10**.3,1.995,.0005), ('sound meter distance',10/(10**.3-1),10,.05),
+    ('open tube',sound/(2*.5),340,1e-10), ('closed tube',sound/(4*.5),170,1e-10),
+    ('closed tube third',3*sound/2,510,1e-10), ('closed tube fifth',5*sound/2,850,1e-10),
+    ('resonance speed',2*(.491-.159)*512,340,.5),
+    ('speaker silence 1',sound/200/4,.425,1e-10), ('speaker silence 2',3*sound/200/4,1.28,.0051), ('speaker silence 3',5*sound/200/4,2.13,.0051),
+    ('siren approaching',700*340/315,756,.5), ('siren receding',700*340/365,652,.5),
+    ('train speed',sound*(480-420)/(480+420),22.7,.05), ('train speed km/h',sound/15*3.6,81.6,.05),
+]: check('T9',name,value,shown,tol)
+
+KE,QE,ME,MP,MU0 = 9e9,1.602e-19,9.11e-31,1.67e-27,4e-7*math.pi
+E1,E2 = KE*5e-9/.05**2, KE*1.6e-9/.04**2
+electron_a = QE*4000/ME
+electron_t = .05/2e7
+proton_v = sqrt(2*QE*500/MP)
+neon = lambda u: u*1.66e-27*5e4/(QE*.2)
+for name,value,shown,tol in [
+    ('E1',E1,1.8e4,1e-6), ('E2',E2,9e3,1e-6), ('Ex',.8*E1-E2,5.4e3,1e-6), ('Ey',-.6*E1,-10.8e3,1e-6),
+    ('E total',math.hypot(.8*E1-E2,.6*E1),1.21e4,.005e4), ('force x',-2e-9*(.8*E1-E2),-1.08e-5,1e-12), ('force y',2e-9*.6*E1,2.16e-5,1e-12),
+    ('zero field same sign',4/.2**2-1/.1**2,0,1e-9), ('zero field opposite sign',4/.6**2-1/.3**2,0,1e-9),
+    ('potential',KE*(5e-9/.05-1.6e-9/.04),540,1e-9), ('work of the field',-2e-6*540,-1.08e-3,1e-12),
+    ('electron acceleration',electron_a,7.03e14,.005e14), ('electron time',electron_t,2.5e-9,1e-15),
+    ('electron deflection',.5*electron_a*electron_t**2,2.2e-3,.005e-3), ('electron vy',electron_a*electron_t,1.76e6,.005e6),
+    ('electron tan',electron_a*electron_t/2e7,.0879,.00005), ('electron angle',math.degrees(math.atan(electron_a*electron_t/2e7)),5.02,.005),
+    ('drop charge',4.9e-15*G/1e5,4.81e-19,.005e-19), ('drop electrons',4.9e-15*G/1e5/QE,3,.005),
+    ('alpha energy',5e6*QE,8.01e-13,.005e-13), ('alpha distance',KE*158*QE/5e6,4.56e-14,.005e-14),
+    ('proton speed',proton_v,3.1e5,.005e5), ('proton radius',MP*proton_v/(QE*.1),3.23e-2,.005e-2), ('proton period',2*math.pi*MP/(QE*.1),6.55e-7,.005e-7),
+    ('neon 20',neon(20),.0518,.00005), ('neon 22',neon(22),.0570,.00005), ('neon separation',2*(neon(22)-neon(20)),.0104,.00005),
+    ('midpoint B',MU0/(2*math.pi)*2/.04,1e-5,1e-12), ('zero B',5/5-3/3,0,1e-12), ('force per metre',MU0*15/(2*math.pi*.08),3.75e-5,1e-12),
+    ('floating wire',.0981/.05,1.96,.005), ('solenoid',MU0*500/.25*2,5.03e-3,.005e-3),
+]: check('T10',name,value,shown,tol)
+
+coil_s = math.pi*.04**2
+for name,value,shown,tol in [
+    ('loop flux',.3*.01,3e-3,1e-12), ('tilted loop flux',.3*.01*cos(60),1.5e-3,1e-12),
+    ('coil area',coil_s,5.03e-3,.005e-3), ('coil emf',200*coil_s*.4/.08,5.03,.005), ('coil current',200*coil_s*.4/.08/10,.503,.0005),
+    ('varying field emf',2*100*.04*.05*3,1.2,1e-10), ('rod emf',.4*.25*3,.3,1e-10), ('rod current',.3/.6,.5,1e-10),
+    ('rod force',.5*.25*.4,.05,1e-10), ('rod power',.05*3-.5**2*.6,0,1e-10), ('crossing emf',.5*.1*2,.1,1e-10),
+    ('crossing energy',.5**2*.2*2*.1/2,5e-3,1e-10), ('alternator omega',100*math.pi,314,.5),
+    ('alternator emf',100*.25*.02*100*math.pi,157,.5), ('alternator double',100*.25*.02*200*math.pi,314,.5),
+    ('mains peak',230*sqrt(2),325,.5), ('charger turns',920*12/230,48,1e-10), ('charger I1',36/230,.157,.0005),
+    ('line loss 1 kV',100**2*2/1e5,.2,1e-10), ('line loss 20 kV',5**2*2/1e5,.0005,1e-10),
+]: check('T11',name,value,shown,tol)
+
+C0,EPS0 = 3e8,8.85e-12
+sun_e = sqrt(2*1000/(C0*EPS0))
+for name,value,shown,tol in [
+    ('light speed',1/sqrt(4e-7*math.pi*EPS0),3e8,.005e8), ('red frequency',C0/6e-7,5e14,1e3),
+    ('wave number',2*math.pi/6e-7,1.05e7,.005e7), ('omega',2*math.pi*5e14,3.14e15,.005e15), ('B amplitude',120/C0,4e-7,1e-15),
+    ('radio wave speed',1e8*3,3e8,1e-3), ('radio B',6/C0,2e-8,1e-16), ('FM wavelength',C0/98.1e6,3.06,.005),
+    ('wifi wavelength',C0/2.45e9,.122,.0005), ('green frequency',C0/550e-9,5.45e14,.005e14), ('radar',C0*2e-4/2,3e4,1e-6),
+    ('moon',3.84e8/C0,1.28,1e-10), ('sun E',sun_e,868,.5), ('sun B',sun_e/C0,2.89e-6,.005e-6), ('earth ratio',5e-5/(sun_e/C0),17,.5),
+    ('antenna 100 m',20/(4*math.pi*1e4),1.59e-4,.005e-4), ('antenna 200 m',20/(4*math.pi*4e4),3.98e-5,.005e-5),
+]: check('T12',name,value,shown,tol)
+
+gamma = lambda b: 1/sqrt(1-b*b)
+MUON = gamma(.995)
+MEV = 1.602e-13
+rest = 9.11e-31*9e16
+g1 = 1+MEV/rest
+for name,value,shown,tol in [
+    *[(f'gamma {b}',gamma(b),shown,tol) for b,shown,tol in [(.1,1.005,.0005),(.5,1.15,.005),(.6,1.25,1e-9),(.8,1.67,.005),(.9,2.29,.005),(.99,7.09,.005)]],
+    ('plane gamma',250**2/(2*9e16),3.47e-13,.005e-13), ('plane delay',250**2/(2*9e16)*36000,1.25e-8,.005e-8),
+    ('muon classical',.995*3e8*2.2e-6,657,.5), ('muon gamma',MUON,10.0,.05), ('muon life',MUON*2.2,22,.05),
+    ('muon range',MUON*.995*3e8*2.2e-6,6.58e3,.005e3), ('muon atmosphere',10/MUON,1,.005),
+    ('trip crew',10/gamma(.8),6,1e-9), ('trip length',8/gamma(.8),4.8,1e-9),
+    ('electron newton',sqrt(2*MEV/9.11e-31),5.93e8,.005e8), ('electron rest J',rest,8.2e-14,.005e-14), ('electron rest MeV',rest/MEV,.512,.0005),
+    ('electron gamma',g1,2.95,.005), ('electron beta',sqrt(1-1/g1**2),.941,.0005), ('electron speed',3e8*sqrt(1-1/g1**2),2.82e8,.005e8),
+    ('sun mass loss',3.83e26/9e16,4.26e9,.005e9), ('kinetic equals rest',sqrt(3)/2,.866,.0005),
+]: check('T13',name,value,shown,tol)
+
+HP = 6.63e-34
+HC = HP*3e8
+photon = HC/4e-7
+kin = photon/QE-2.28
+planck = QE*1.66/4e14
+bohr_r = HP**2/(4*math.pi**2*KE*ME*QE**2)
+pe = sqrt(2*ME*QE*100)
+for name,value,shown,tol in [
+    ('laser photon J',HC/650e-9,3.06e-19,.005e-19), ('laser photon eV',HC/650e-9/QE,1.91,.005), ('laser photons',5e-3/(HC/650e-9),1.63e16,.005e16),
+    ('sodium threshold',HC/(2.28*QE),545e-9,.5e-9), ('sodium photon J',photon,4.97e-19,.005e-19), ('sodium photon eV',photon/QE,3.10,.005),
+    ('sodium kinetic eV',kin,.824,.0005), ('sodium kinetic J',kin*QE,1.32e-19,.005e-19), ('sodium speed',sqrt(2*kin*QE/ME),5.38e5,.005e5),
+    ('planck slope',planck,6.65e-34,.005e-34), ('planck work',planck*6e14/QE-.2,2.29,.005),
+    ('electron momentum',pe,5.4e-24,.005e-24), ('electron wavelength',HP/pe,1.23e-10,.005e-10), ('ball wavelength',HP/(.0577*50),2.3e-34,.005e-34),
+    ('bohr radius nm',bohr_r*1e9,.0529,.00005), ('ground level',KE*QE**2/(2*bohr_r)/QE,13.6,.05), ('level 2',13.6/4,3.4,1e-9), ('level 3',13.6/9,1.51,.005),
+    ('red line eV',13.6*5/36,1.89,.005), ('red line J',13.6*5/36*QE,3.03e-19,.005e-19), ('red line nm',HC/(13.6*5/36*QE)*1e9,657,.5),
+    ('lyman nm',HC/(13.6*.75*QE)*1e9,122,.5), ('ionisation nm',HC/(13.6*QE)*1e9,91.3,.05),
+    ('electron uncertainty',HP/(4*math.pi*ME*1e-10),5.79e5,.005e5), ('ball uncertainty',HP/(4*math.pi*.0577*1e-6),9.14e-28,.005e-28),
+]: check('T14',name,value,shown,tol)
+
+helium = 2*1.007276+2*1.008665-4.001506
+iodine = math.log(2)/(8.02*86400)
+iodine_n = 1e-6/131*6.022e23
+fission = 235.043930-140.914411-91.926156-2*1.008665
+fusion = 2.014102+3.016049-4.002602-1.008665
+grams = 6.022e23/235.04
+for name,value,shown,tol in [
+    ('nuclear density',1.66e-27/(4/3*math.pi*1.2e-15**3),2.3e17,.05e17), ('helium defect',helium,.030376,1e-9),
+    ('helium binding',931.5*helium,28.3,.05), ('helium per nucleon',931.5*helium/4,7.07,.005),
+    ('iodine constant',iodine,1e-6,.005e-6), ('iodine nuclei',iodine_n,4.6e15,.005e15), ('iodine activity',iodine*iodine_n,4.6e9,.005e9),
+    ('iodine 30 d',iodine*iodine_n*2**(-30/8.02),3.44e8,.005e8), ('iodine fraction',2**(-30/8.02),.0748,.00005), ('iodine 1 percent',8.02*math.log2(100),53.3,.05),
+    ('carbon age',-math.log(.6)/math.log(2)*5730,4.22e3,.005e3),
+    ('fission defect',fission,.186033,1e-9), ('fission energy',931.5*fission,173,.5), ('fission energy long',931.5*fission,173.3,.05),
+    ('uranium nuclei',grams,2.56e21,.005e21), ('uranium gram',grams*931.5*fission*1.602e-13,7.11e10,.005e10), ('coal tonnes',7.11e10/3e7/1000,2.37,.005),
+    ('fusion defect',fusion,.018884,1e-9), ('fusion energy',931.5*fusion,17.6,.05), ('fusion per nucleon',931.5*fusion/5,3.52,.005), ('fission per nucleon',931.5*fission/236,.734,.0005),
+    ('annihilation photon',9.11e-31*9e16,8.2e-14,.005e-14), ('annihilation MeV',9.11e-31*9e16/1.602e-13,.512,.0005), ('annihilation wavelength',HC/(9.11e-31*9e16),2.43e-12,.005e-12),
+]: check('T15',name,value,shown,tol)
+
+asin = lambda x: math.degrees(math.asin(x))
+image = lambda s,f: 1/(1/f+1/s)
+mirror = lambda s,f: 1/(1/f-1/s)
+fibre = 90-asin(1.46/1.48)
+for name,value,shown,tol in [
+    ('snell sine',sin(40)/1.33,.483,.0005), ('snell angle',asin(sin(40)/1.33),28.9,.05), ('water speed',3e8/1.33,2.26e8,.005e8), ('water wavelength',600/1.33,451,.5),
+    ('water critical',asin(1/1.33),48.8,.05), ('glass critical',asin(1/1.5),41.8,.05), ('fibre critical',90-fibre,80.6,.05), ('fibre axis',fibre,9.43,.005),
+    ('fibre sine',1.48*sin(fibre),.242,.0005), ('fibre entry',asin(1.48*sin(fibre)),14.0,.05),
+    ('red ray',asin(sin(50)/1.51),30.49,.005), ('violet ray',asin(sin(50)/1.53),30.05,.005), ('dispersion',asin(sin(50)/1.51)-asin(sin(50)/1.53),.44,.005),
+    ('fringes',6.33e-7*1.5/2e-4,4.75e-3,.005e-3), ('lens 15 cm',image(-15,10),30,1e-9), ('lens 15 cm A',image(-15,10)/-15,-2,1e-9),
+    ('lens 6 cm',image(-6,10),-15,1e-9), ('lens 6 cm A',image(-6,10)/-6,2.5,1e-9), ('diverging',image(-15,-10),-6,1e-9), ('diverging A',image(-15,-10)/-15,.4,1e-9),
+    ('concave',mirror(-30,-20),-60,1e-9), ('concave A',-mirror(-30,-20)/-30,-2,1e-9), ('convex',mirror(-30,20),12,1e-9), ('convex A',-mirror(-30,20)/-30,.4,1e-9),
+    ('myopia',1/-.5,-2,1e-9), ('hyperopia',1/-1-1/-.25,3,1e-9), ('magnifier',25/5,5,1e-9),
+]: check('T16',name,value,shown,tol)
+
 OUTPUT.write_text(json.dumps(checks,indent=2),encoding='utf8')
 failed=[c for c in checks if not c['passed']]
 print(f'{len(checks)} numerical checks; {len(failed)} failures')

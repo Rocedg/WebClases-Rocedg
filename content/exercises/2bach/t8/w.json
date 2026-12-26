@@ -1,0 +1,404 @@
+{
+  "exercises": [
+    {
+      "id": "t8_w_001",
+      "number": 7,
+      "version": 1,
+      "title": "La información de una ecuación de onda",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Ondas",
+      "family": "w",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.0,
+          "unit": "Hz",
+          "tolerance": 0.05,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.4,
+          "unit": "m",
+          "tolerance": 0.004,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "m/s",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "La onda avanza hacia…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(x\\) positivas"
+            },
+            {
+              "id": "b",
+              "label": "\\(x\\) negativas"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "w",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Identificar las magnitudes de una onda en su ecuación.",
+      "prerequisites": [
+        "Lección T8"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "Tomar 0,400 como el número de onda",
+        "Confundir la velocidad de la onda con la de los puntos de la cuerda"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una onda recorre una cuerda. Su ecuación, en unidades del SI, es \\(y=0{,}0300\\,\\mathrm{sen}\\!\\left[2\\pi\\left(5{,}00\\,t-\\dfrac x{0{,}400}\\right)\\right]\\).\n\nLa forma general es \\(y=A\\,\\mathrm{sen}\\!\\left[2\\pi\\left(\\dfrac tT-\\dfrac x\\lambda\\right)\\right]\\). Compara término a término.\n\n(a) El número que multiplica a \\(t\\) es \\(1/T\\), es decir, la frecuencia. Escríbela.\n(b) El número que divide a \\(x\\) es la longitud de onda. Escríbela.\n(c) Calcula la velocidad de la onda con \\(v=\\lambda f\\).\n(d) Si los términos en \\(t\\) y en \\(x\\) tienen signos opuestos, la onda avanza hacia \\(x\\) positivas. Indica hacia dónde va esta.",
+      "solution_source": "(a) \\(f=5{,}00\\,\\mathrm{Hz}\\).\n(b) \\(\\lambda=0{,}400\\,\\mathrm{m}\\).\n(c) \\(v=0{,}400\\cdot5{,}00=2{,}00\\,\\mathrm{m/s}\\).\n(d) El término en \\(t\\) es positivo y el término en \\(x\\), negativo: avanza hacia \\(x\\) positivas. Para seguir una cresta, si \\(t\\) crece, \\(x\\) también debe crecer.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t8_w_002",
+      "number": 8,
+      "version": 1,
+      "title": "Los armónicos de una guitarra",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Ondas",
+      "family": "w",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 254.8,
+          "unit": "m/s",
+          "tolerance": 2.55,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f3",
+          "label": "Tercer armónico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 588.0,
+          "unit": "Hz",
+          "tolerance": 5.88,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Número de nodos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Nueva frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 294.23,
+          "unit": "Hz",
+          "tolerance": 2.94,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "w",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar las condiciones de una onda estacionaria en una cuerda.",
+      "prerequisites": [
+        "Lección T8"
+      ],
+      "difficulty_reason": "Cuestión PAU: ondas estacionarias con extremos fijos.",
+      "common_mistakes": [
+        "Tomar la longitud de la cuerda como longitud de onda",
+        "Olvidar los nodos de los extremos"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una cuerda de guitarra de \\(65{,}0\\,\\mathrm{cm}\\), fija por los dos extremos, vibra en su modo fundamental a \\(196\\,\\mathrm{Hz}\\).\n\n(a) Calcula la velocidad de las ondas en la cuerda.\n(b) Calcula la frecuencia del tercer armónico.\n(c) Escribe cuántos nodos tiene ese armónico, contando los extremos.\n(d) Se pisa la cuerda y solo vibran \\(43{,}3\\,\\mathrm{cm}\\). Calcula la nueva frecuencia fundamental.",
+      "solution_source": "(a) En el modo fundamental cabe media onda: \\(\\lambda=2L=1{,}30\\,\\mathrm{m}\\), y \\(v=\\lambda f=255\\,\\mathrm{m/s}\\).\n(b) Los armónicos son múltiplos: \\(f_3=3\\cdot196=588\\,\\mathrm{Hz}\\).\n(c) Tres medias ondas tienen cuatro nodos: los dos extremos y dos interiores.\n(d) La velocidad no cambia, porque la cuerda y la tensión son las mismas. \\(f=\\dfrac v{2L'}=\\dfrac{255}{2\\cdot0{,}433}=294\\,\\mathrm{Hz}\\), vez y media la inicial.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t8_w_003",
+      "number": 9,
+      "version": 1,
+      "title": "Máximos entre dos focos",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Ondas",
+      "family": "w",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.0,
+          "unit": "cm",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "En P hay…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "un máximo de interferencia"
+            },
+            {
+              "id": "b",
+              "label": "un mínimo de interferencia"
+            },
+            {
+              "id": "c",
+              "label": "una situación intermedia"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "n",
+          "label": "Número de máximos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9,
+          "unit": "",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Distancia entre máximos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "cm",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t8/assets/t8_w_003.svg",
+          "alt": "Dos focos separados 17 centímetros en la parte inferior y un punto P arriba a la derecha, a 26 centímetros del foco izquierdo y a 20 del derecho."
+        }
+      ],
+      "tags": [
+        "t8",
+        "w",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Contar máximos de interferencia y calcular su separación.",
+      "prerequisites": [
+        "Lección T8"
+      ],
+      "difficulty_reason": "Problema PAU: condición de interferencia aplicada a un punto y a un segmento.",
+      "common_mistakes": [
+        "Contar solo los máximos de un lado",
+        "Creer que los máximos están separados una longitud de onda"
+      ],
+      "parts_count": 4,
+      "statement_source": "En una cubeta de agua, dos punzones separados \\(17{,}0\\,\\mathrm{cm}\\) golpean a la vez la superficie \\(8{,}00\\) veces por segundo. Las ondas avanzan a \\(32{,}0\\,\\mathrm{cm/s}\\).\n\n(a) Calcula la longitud de onda.\n(b) El punto P de la figura está a \\(26{,}0\\,\\mathrm{cm}\\) de un foco y a \\(20{,}0\\,\\mathrm{cm}\\) del otro. Indica qué ocurre en P.\n(c) Escribe cuántos máximos hay en el segmento que une los dos focos.\n(d) Calcula la distancia entre dos máximos seguidos de ese segmento.",
+      "solution_source": "(a) \\(\\lambda=\\dfrac vf=\\dfrac{32{,}0}{8{,}00}=4{,}00\\,\\mathrm{cm}\\).\n(b) La diferencia de caminos es \\(26{,}0-20{,}0=6{,}00\\,\\mathrm{cm}=1{,}5\\lambda\\). Las ondas llegan en oposición: es un mínimo.\n(c) En el segmento la diferencia de caminos va de \\(-17\\) a \\(17\\,\\mathrm{cm}\\). Hay máximo si vale \\(n\\lambda=4n\\), y eso exige \\(\\lvert n\\rvert\\le4{,}25\\). Los valores \\(n=0,\\pm1,\\pm2,\\pm3,\\pm4\\) son \\(9\\) máximos.\n(d) Al moverse una distancia \\(s\\) por el segmento, un camino crece \\(s\\) y el otro disminuye \\(s\\). La diferencia cambia \\(2s\\), y debe cambiar \\(\\lambda\\): \\(s=\\dfrac\\lambda2=2{,}00\\,\\mathrm{cm}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t8_w_004",
+      "number": 10,
+      "version": 1,
+      "title": "Dos puntos de una cuerda",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Ondas",
+      "family": "w",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.8,
+          "unit": "m",
+          "tolerance": 0.008,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.50265,
+          "unit": "m/s",
+          "tolerance": 0.00503,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Desfase",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5708,
+          "unit": "rad",
+          "tolerance": 0.0157,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "El segundo punto está…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "también en su máxima altura"
+            },
+            {
+              "id": "b",
+              "label": "pasando por el equilibrio"
+            },
+            {
+              "id": "c",
+              "label": "en su punto más bajo"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "w",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Distinguir la velocidad de la onda de la de sus puntos y calcular un desfase.",
+      "prerequisites": [
+        "Lección T8"
+      ],
+      "difficulty_reason": "Problema PAU: relaciona la onda con el movimiento de dos puntos concretos.",
+      "common_mistakes": [
+        "Dar la velocidad de la onda como velocidad de los puntos",
+        "Calcular el desfase sin dividir por la longitud de onda"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un vibrador mueve el extremo de una cuerda larga con una amplitud de \\(2{,}00\\,\\mathrm{cm}\\) y una frecuencia de \\(4{,}00\\,\\mathrm{Hz}\\). La onda avanza a \\(3{,}20\\,\\mathrm{m/s}\\) hacia \\(x\\) positivas.\n\n(a) Calcula la longitud de onda.\n(b) Calcula la velocidad máxima de un punto cualquiera de la cuerda.\n(c) Calcula el desfase entre dos puntos separados \\(0{,}200\\,\\mathrm{m}\\).\n(d) En cierto instante el primero de esos puntos está en su máxima altura. Indica dónde está el segundo, más alejado del vibrador.",
+      "solution_source": "(a) \\(\\lambda=\\dfrac vf=\\dfrac{3{,}20}{4{,}00}=0{,}800\\,\\mathrm{m}\\).\n(b) Cada punto hace un movimiento armónico: \\(v_{\\text{máx}}=A\\,2\\pi f=0{,}0200\\cdot2\\pi\\cdot4{,}00=0{,}503\\,\\mathrm{m/s}\\). No es la velocidad de la onda.\n(c) \\(\\Delta\\varphi=2\\pi\\dfrac{\\Delta x}\\lambda=2\\pi\\dfrac{0{,}200}{0{,}800}=\\dfrac\\pi2=1{,}57\\,\\mathrm{rad}\\).\n(d) Un desfase de \\(\\pi/2\\) es un cuarto de oscilación de retraso. El segundo pasa por el equilibrio y sube: llegará arriba un cuarto de periodo después.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

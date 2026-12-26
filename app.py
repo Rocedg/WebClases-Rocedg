@@ -226,11 +226,19 @@ from services.exercise_taxonomy import (
     exercise_topic_title,
     exercise_type_key,
     exercise_type_title,
+    topic_sort_key,
 )
 
 
 def exercise_bank_paths():
     return [str(path) for path, _ in load_topic_banks(Path(CONTENT_DIR) / 'exercises')]
+
+
+def is_catalogue_exercise(exercise):
+    # 2.º uses the same format as 1.º; the old induction pilot has no response_mode and stays out.
+    return exercise.get('course') == '1bach' or (
+        exercise.get('course') == '2bach' and bool(exercise.get('response_mode'))
+    )
 
 
 def load_exercise_catalogue():
@@ -242,7 +250,7 @@ def load_exercise_catalogue():
                 isinstance(exercise, dict)
                 and exercise.get('id')
                 and exercise.get('status') != 'retired'
-                and exercise.get('course') == '1bach'
+                and is_catalogue_exercise(exercise)
             ):
                 exercise.setdefault('version', 1)
                 exercises.append(exercise)
@@ -419,7 +427,7 @@ def teacher_student_summary(username, exercises):
 
 def lesson_topic_key(lesson):
     prefix = str(lesson.get('id') or '').split('-', 1)[0].lower()
-    return prefix if prefix in {'t0', 't1', 't2', 't3', 't4', 't5', 't6'} else None
+    return prefix if prefix in {f't{number}' for number in range(17)} else None
 
 
 def find_by_id(items, item_id):
@@ -506,7 +514,7 @@ def exercise_filter_options(exercises):
         topics.setdefault(str(exercise.get('topic')), exercise_topic_title(exercise))
     return {
         'courses': sorted({exercise.get('course') for exercise in exercises if exercise.get('course')}),
-        'topics': sorted(topics.items(), key=lambda item: item[0]),
+        'topics': sorted(topics.items(), key=lambda item: topic_sort_key(item[0])),
         'types': [
             (group['title'], group['types'])
             for group in type_groups.values()
@@ -904,6 +912,16 @@ TEACHER_TOPIC_LABELS = {
     't4': 'T4',
     't5': 'T5',
     't6': 'T6',
+    't7': 'T7 · Gravitación',
+    't8': 'T8 · MAS y ondas',
+    't9': 'T9 · Sonido',
+    't10': 'T10 · Campo eléctrico y magnético',
+    't11': 'T11 · Inducción electromagnética',
+    't12': 'T12 · Ondas electromagnéticas',
+    't13': 'T13 · Relatividad',
+    't14': 'T14 · Física cuántica',
+    't15': 'T15 · Física nuclear',
+    't16': 'T16 · Óptica',
 }
 
 
@@ -911,7 +929,7 @@ def exercises_by_topic():
     grouped = {}
     for exercise in load_exercise_catalogue().get('exercises', []):
         grouped.setdefault(str(exercise.get('topic')), []).append(exercise)
-    return dict(sorted(grouped.items()))
+    return dict(sorted(grouped.items(), key=lambda item: topic_sort_key(item[0])))
 
 
 @app.route('/teacher/exercises')
@@ -1011,6 +1029,7 @@ def logout():
 def topics():
     lessons_data = load_lessons()
     y1_lessons = [lesson for lesson in lessons_data['lessons'] if lesson.get('year') == 'y1']
+    y2_lessons = [lesson for lesson in lessons_data['lessons'] if lesson.get('year') == 'y2']
     record_activity_event(
         current_username(),
         'topics_page_view',
@@ -1020,7 +1039,8 @@ def topics():
     )
     return render_template(
         'user/topics.html',
-        lessons=y1_lessons
+        lessons=y1_lessons,
+        y2_lessons=y2_lessons
     )
 
 

@@ -1,0 +1,222 @@
+{
+  "exercises": [
+    {
+      "id": "t16_o_001",
+      "number": 9,
+      "version": 1,
+      "title": "Las gafas y las lentillas",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "El ojo y los instrumentos",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "P1",
+          "label": "Potencia de las lentillas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -2.5,
+          "unit": "dioptrías",
+          "tolerance": 0.025,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "La lente es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "convergente"
+            },
+            {
+              "id": "b",
+              "label": "divergente"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "P2",
+          "label": "Potencia de las gafas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -2.5974,
+          "unit": "dioptrías",
+          "tolerance": 0.026,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Distancia al objeto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 13.333,
+          "unit": "cm",
+          "tolerance": 0.133,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t16",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Corregir la miopía y ver el efecto de la distancia lente-ojo.",
+      "prerequisites": [
+        "Lección T16"
+      ],
+      "difficulty_reason": "Problema PAU: ecuación de la lente en tres situaciones.",
+      "common_mistakes": [
+        "Usar una lente convergente",
+        "Olvidar la distancia entre las gafas y el ojo"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una persona miope no ve bien más allá de \\(40{,}0\\,\\mathrm{cm}\\). Quiere ver lejos.\n\n(a) Calcula la potencia de unas lentillas, pegadas al ojo, que formen la imagen de un objeto muy lejano a \\(40{,}0\\,\\mathrm{cm}\\) delante del ojo.\n(b) Indica el tipo de lente.\n(c) Calcula la potencia de unas gafas situadas a \\(1{,}50\\,\\mathrm{cm}\\) del ojo que hagan lo mismo.\n(d) Sin gafas, su punto próximo está a \\(10{,}0\\,\\mathrm{cm}\\). Con las lentillas puestas, calcula a qué distancia está el objeto más cercano que ve nítido.",
+      "solution_source": "(a) Objeto en el infinito: \\(s'=f'\\). La imagen está delante, \\(f'=-0{,}400\\,\\mathrm{m}\\), y \\(P=\\dfrac1{-0{,}400}=-2{,}50\\) dioptrías.\n(b) Potencia negativa: divergente.\n(c) La imagen queda a \\(40{,}0-1{,}50=38{,}5\\,\\mathrm{cm}\\) de la lente: \\(P=\\dfrac1{-0{,}385}=-2{,}60\\) dioptrías. Por eso las gafas y las lentillas de una misma persona tienen graduaciones distintas.\n(d) La imagen tiene que estar a \\(10{,}0\\,\\mathrm{cm}\\): \\(\\dfrac1s=\\dfrac1{s'}-P=-10{,}0+2{,}50=-7{,}50\\,\\mathrm{m^{-1}}\\). \\(s=-0{,}133\\,\\mathrm{m}\\): el objeto está a \\(13{,}3\\,\\mathrm{cm}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t16_o_002",
+      "number": 10,
+      "version": 1,
+      "title": "Construir un microscopio con dos lentes",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "El ojo y los instrumentos",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "s1",
+          "label": "Distancia de la primera imagen",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 175.0,
+          "unit": "mm",
+          "tolerance": 1.75,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "x",
+          "label": "Distancia de la muestra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.3832,
+          "unit": "mm",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "A",
+          "label": "Aumento del objetivo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -20.875,
+          "unit": "",
+          "tolerance": 0.209,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "M",
+          "label": "Aumento total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -208.75,
+          "unit": "",
+          "tolerance": 2.09,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Se gana…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "ver átomos"
+            },
+            {
+              "id": "b",
+              "label": "ver detalles diez veces menores"
+            },
+            {
+              "id": "c",
+              "label": "una imagen mayor, sin detalles nuevos"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "e"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t16/assets/t16_o_002.svg",
+          "alt": "Microscopio: a la izquierda el objetivo con la muestra muy cerca; a 200 milímetros, el ocular y el ojo."
+        }
+      ],
+      "tags": [
+        "t16",
+        "o",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Encadenar dos lentes y reconocer el límite de la difracción.",
+      "prerequisites": [
+        "Lección T16"
+      ],
+      "difficulty_reason": "Muy difícil, más allá de la lección: la lección trata lentes sueltas; aquí la imagen de una es el objeto de la otra.",
+      "common_mistakes": [
+        "Sumar los dos aumentos en lugar de multiplicarlos",
+        "Medir la primera imagen desde el ocular"
+      ],
+      "parts_count": 5,
+      "statement_source": "Un microscopio tiene un objetivo de \\(f'_1=8{,}00\\,\\mathrm{mm}\\) y, a \\(200\\,\\mathrm{mm}\\) de él, un ocular de \\(f'_2=25{,}0\\,\\mathrm{mm}\\). El ocular se usa como lupa: su objeto es la imagen que forma el objetivo. El ojo trabaja relajado si esa imagen cae justo en el foco del ocular.\n\nPista: resuelve de atrás hacia delante.\n\n(a) Calcula a qué distancia del objetivo tiene que formarse la primera imagen.\n(b) Calcula a qué distancia del objetivo hay que poner la muestra.\n(c) Calcula el aumento del objetivo, con su signo.\n(d) Un ojo normal acerca los objetos hasta \\(250\\,\\mathrm{mm}\\), y la lupa aumenta \\(250\\,\\mathrm{mm}/f'_2\\). Calcula el aumento total, con su signo.\n(e) Con luz de \\(500\\,\\mathrm{nm}\\) no se distinguen detalles mucho menores que esa longitud. Indica qué se gana con un ocular mucho más potente.",
+      "solution_source": "(a) Debe caer en el foco del ocular, a \\(25{,}0\\,\\mathrm{mm}\\) de él: \\(200-25{,}0=175\\,\\mathrm{mm}\\).\n(b) \\(\\dfrac1s=\\dfrac1{175}-\\dfrac1{8{,}00}=-0{,}119\\,\\mathrm{mm^{-1}}\\): la muestra está a \\(8{,}38\\,\\mathrm{mm}\\), algo más lejos que el foco.\n(c) \\(A_1=\\dfrac{s'}s=\\dfrac{175}{-8{,}38}=-20{,}9\\). Real, invertida y aumentada.\n(d) La lupa aumenta \\(\\dfrac{250}{25{,}0}=10{,}0\\). En total, \\(-20{,}9\\cdot10{,}0=-209\\).\n(e) El límite lo pone la difracción, no el aumento. La imagen sale mayor pero borrosa. Para ver más detalle se necesita una longitud de onda menor, como la de los electrones.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

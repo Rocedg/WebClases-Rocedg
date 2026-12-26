@@ -77,7 +77,7 @@ def test_exercise_catalogue_loads_t0_t1_and_t2_as_separate_banks():
     exercises = load_exercise_catalogue()["exercises"]
 
     assert exercises
-    assert all(exercise["course"] == "1bach" for exercise in exercises)
+    assert {exercise["course"] for exercise in exercises} == {"1bach", "2bach"}
     assert "faraday_area_motional_001" not in {exercise["id"] for exercise in exercises}
     topics = {exercise["topic"] for exercise in exercises}
     assert {"t0", "t1", "t2"}.issubset(topics)

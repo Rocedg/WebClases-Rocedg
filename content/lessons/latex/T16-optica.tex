@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{webclases-lesson}
+\renewcommand{\LessonCourse}{2.\textordmasculine}
+\lessonSetup{T16}{v0.1}{T16 - Optica}
+\begin{document}
+\shorthandoff{<>}
+\color{Ink}
+\coverHeader{T16 --- \'Optica}{Qu\'e hace la luz al chocar con un espejo, entrar en el agua o cruzar una lente.}
+Primero tratamos la luz como onda, con las ideas de T8, y deducimos hacia d\'onde se desv\'ia. Despu\'es la tratamos como rayos rectos, que es m\'as c\'omodo para
+saber d\'onde se forma una imagen.
+\begin{lessonindex}
+\indexentry{sec:b1}{1. Reflexi\'on y refracci\'on}
+\indexentry{sec:b2}{2. Reflexi\'on total}
+\indexentry{sec:b3}{3. Colores y franjas}
+\indexentry{sec:b4}{4. Lentes}
+\indexentry{sec:b5}{5. Espejos}
+\indexentry{sec:b6}{6. El ojo y la lupa}
+\end{lessonindex}
+\precisionnote
+\textcolor{Muted}{Datos de toda la lecci\'on: $c=3{,}00\times10^8\mps$; \'indice del aire, $1{,}00$; del agua, $1{,}33$.}
+
+\block{1}{Reflexi\'on y refracci\'on}{sec:b1}
+Cuando la luz llega a la frontera entre dos medios, una parte vuelve (se \textbf{refleja}) y otra pasa y cambia de direcci\'on (se \textbf{refracta}). La causa del
+cambio es que la velocidad es distinta en cada medio.
+\begin{defbox}{\'indice de refracci\'on}
+$n=\dfrac cv$. Siempre $n\ge1$. Cuanto mayor es $n$, m\'as despacio va la luz.
+\end{defbox}
+Al cambiar de medio la \textbf{frecuencia no cambia}: la marca el foco. Como $v=\lambda f$, s\'i cambia la longitud de onda: $\lambda=\lambda_0/n$, con $\lambda_0$ la del vac\'io.
+
+\begin{demobox}{la ley de Snell, con el principio de Huygens}
+\step{Principio de Huygens} Cada punto de un frente de onda es un foco de ondas nuevas. El frente siguiente es la l\'inea que las envuelve.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.9cm,y=.9cm]
+\fill[BrandBlue!10] (-1.2,-2) rectangle (5.4,0); \draw[Ink,thick] (-1.2,0)--(5.4,0);
+\draw[guide] (0,-1.95)--(0,2);
+\draw[vectorred] (-1.5,1.5)--(0,0); \draw[vectorred] (2,2)--(4,0) node[midway,above right=-1pt] {$v_1t$};
+\draw[vectorred] (0,0)--(.882,-1.658) node[pos=.6,right] {$v_2t$}; \draw[vectorred] (4,0)--(4.85,-1.6);
+\draw[BrandBlueDark,very thick] (0,0)--(2,2); \draw[BrandBlueDark,very thick] (4,0)--(.882,-1.658);
+\draw[Muted] (.7,0) arc (0:45:.7); \node at (22:.95) {$i$};
+\draw[Muted] (2.9,0) arc (180:208:1.1); \node at (2.6,-.33) {$r$};
+\draw[Muted] (0,.75) arc (90:135:.75); \node at (-.38,.95) {$i$}; \draw[Muted] (0,-.8) arc (-90:-62:.8); \node at (.22,-1.1) {$r$};
+\node[below left] at (0,0) {$A$}; \node[above] at (2,2) {$B$}; \node[above right] at (4,0) {$C$}; \node[below] at (.95,-1.6) {$D$};
+\node[right] at (4.25,1.2) {medio 1, $v_1$}; \node[right] at (5.4,-1.2) {medio 2, $v_2$};
+\end{tikzpicture}
+\end{center}
+\step{Mismo tiempo} El frente $AB$ llega inclinado. Mientras $B$ recorre $BC=v_1t$ en el medio 1, la onda que naci\'o en $A$ recorre $AD=v_2t$ en el medio 2.
+\step{Dos tri\'angulos con la misma hipotenusa} $AC$ es com\'un a los tri\'angulos rect\'angulos $ABC$ y $ADC$:
+\[
+\mathrm{sen}\,i=\frac{v_1t}{AC},\qquad \mathrm{sen}\,r=\frac{v_2t}{AC}
+\quad\Longrightarrow\quad\frac{\mathrm{sen}\,i}{\mathrm{sen}\,r}=\frac{v_1}{v_2}.
+\]
+\step{Con \'indices} Como $v=c/n$:\qquad $\boxed{\,n_1\,\mathrm{sen}\,i=n_2\,\mathrm{sen}\,r\,}$
+\end{demobox}
+\textbf{Y la reflexi\'on.} El mismo dibujo, con la onda de $A$ de vuelta en el medio 1, da $AD=BC$: los tri\'angulos son iguales y \textbf{el \'angulo de reflexi\'on es igual al de incidencia}.
+\begin{warnbox}
+Los \'angulos se miden desde la \textbf{normal}, no desde la superficie. Al pasar a un medio de mayor $n$ el rayo se acerca a la normal; al rev\'es, se aleja.
+\end{warnbox}
+
+\begin{examplebox}{del aire al agua}
+\origin{Elaboraci\'on propia, con el tipo de pregunta habitual en la PAU.}
+\step{Planteamiento} Una luz de $600\units{nm}$ en el vac\'io llega al agua con un \'angulo de $40{,}0^\circ$. Halla el \'angulo de refracci\'on, y la velocidad, la frecuencia y la
+longitud de onda en el agua.
+\solutionblock
+\step{\'Angulo} $\mathrm{sen}\,r=\dfrac{\mathrm{sen}\,40^\circ}{1{,}33}=0{,}483$, y $r=28{,}9^\circ$. El rayo se acerca a la normal.\par\smallskip
+\step{Velocidad} $v=c/n=2{,}26\times10^8\mps$.
+\step{Frecuencia} La misma que en el vac\'io: $f=c/\lambda_0=5{,}00\times10^{14}\units{Hz}$.
+\step{Longitud de onda} $\lambda=\lambda_0/n=451\units{nm}$. El color que vemos no cambia, porque depende de la frecuencia.
+\end{examplebox}
+
+\Needspace{17\baselineskip}
+\block{2}{Reflexi\'on total}{sec:b2}
+Al pasar a un medio de \textbf{menor} \'indice el rayo se aleja de la normal. Si aumentamos $i$, llega un momento en que el refractado sale rasante. M\'as all\'a no hay refracci\'on: toda la luz se refleja.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\fill[BrandBlue!10] (-1.5,-1.5) rectangle (11.6,0); \draw[Ink,thick] (-1.5,0)--(11.6,0);
+\foreach \x/\i/\r in {0/25/34.2,4.6/48.8/90} {\draw[guide] (\x,-1.4)--(\x,1.4); \draw[vectorred] ({\x-1.4*tan(\i)*min(1,1/tan(\i))},{-1.4*min(1,1/tan(\i))})--(\x,0); \draw[vectorred] (\x,0)--({\x+1.6*sin(\r)},{1.6*cos(\r)});}
+\draw[guide] (9.6,-1.4)--(9.6,1.4); \draw[vectorred] (7.7,-.886)--(9.6,0); \draw[vectorred] (9.6,0)--(11.5,-.886);
+\node at (-1,1) {$i<i_c$}; \node at (3.6,1) {$i=i_c$}; \node at (8.6,1) {$i>i_c$};
+\node[text=BrandBlue,right] at (.5,-1.2) {agua}; \node[right,text=Muted] at (1.5,.35) {aire};
+\end{tikzpicture}
+\end{center}
+\begin{demobox}{el \'angulo cr\'itico}
+\step{Condici\'on l\'imite} El \'angulo cr\'itico $i_c$ es el que da $r=90^\circ$. En Snell, $n_1\,\mathrm{sen}\,i_c=n_2\,\mathrm{sen}\,90^\circ$:
+\[
+\boxed{\,\mathrm{sen}\,i_c=\frac{n_2}{n_1}\,}
+\]
+\step{Cu\'ando existe} El seno no puede pasar de $1$. Por tanto hace falta $n_2<n_1$: del agua al aire s\'i; del aire al agua, nunca.
+\end{demobox}
+
+\begin{exercisebox}{agua, vidrio y una fibra \'optica}
+a) Halla el \'angulo cr\'itico del agua al aire y de un vidrio de $n=1{,}50$ al aire. b) Una fibra tiene un n\'ucleo de $n_1=1{,}48$ y una cubierta de $n_2=1{,}46$. \textquestiondown Con qu\'e \'angulo m\'aximo respecto a su eje
+puede entrar la luz desde el aire para quedar atrapada?
+\solutionblock
+a) $\mathrm{sen}\,i_c=1/1{,}33$: $48{,}8^\circ$. Para el vidrio, $\mathrm{sen}\,i_c=1/1{,}5$: $41{,}8^\circ$.\par\smallskip
+b) En la pared, $\mathrm{sen}\,i_c=1{,}46/1{,}48$ e $i_c=80{,}6^\circ$. El rayo forma entonces $90^\circ-80{,}6^\circ=9{,}43^\circ$ con el eje. A la entrada,
+$\mathrm{sen}\,\alpha=1{,}48\,\mathrm{sen}\,9{,}43^\circ=0{,}242$, y $\alpha=14{,}0^\circ$. Con menos \'angulo, rebota kil\'ometros sin salir.
+\end{exercisebox}
+
+\Needspace{17\baselineskip}
+\block{3}{Colores y franjas}{sec:b3}
+\textbf{Dispersi\'on.} El \'indice de un vidrio depende un poco del color: es mayor para el violeta que para el rojo. Por eso el violeta se desv\'ia m\'as y un prisma separa la luz blanca. El arco\'iris es
+lo mismo en gotas de agua.\par
+\textbf{Difracci\'on.} Una onda que pasa por una abertura parecida a su $\lambda$ se abre en todas direcciones. Con la luz hace falta una rendija fin\'isima; el sonido, con $\lambda$ de un metro,
+rodea las puertas.
+
+\begin{demobox}{las franjas de Young}
+\step{Montaje} Luz de un solo color atraviesa dos rendijas separadas $d$. En una pantalla a distancia $D$, mucho mayor que $d$, se ven franjas claras y oscuras.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[Ink,very thick] (0,-1.4)--(0,-.45) (0,-.35)--(0,.35) (0,.45)--(0,1.4); \draw[Ink,very thick] (7,-1.4)--(7,1.5);
+\draw[vectorred] (0,.4)--(7,1.2); \draw[vectorred] (0,-.4)--(7,1.2);
+\draw[guide] (0,0)--(7,0); \draw[<->,color=Muted] (7.25,0)--(7.25,1.2) node[midway,right] {$y$};
+\draw[<->,color=Muted] (-.3,-.4)--(-.3,.4) node[midway,left] {$d$}; \draw[<->,color=Muted] (0,-1.65)--(7,-1.65) node[midway,below] {$D$};
+\node[above] at (3.2,.8) {$r_1$}; \node[below] at (4.6,.6) {$r_2$};
+\foreach \y in {-1.2,-.6,0,.6,1.2} \fill[GreenLine] (7,\y) circle (.07);
+\end{tikzpicture}
+\end{center}
+\step{Diferencia de caminos} Con Pit\'agoras, $r_2^2-r_1^2=\left(y+\tfrac d2\right)^2-\left(y-\tfrac d2\right)^2=2yd$. Tambi\'en es $(r_2-r_1)(r_2+r_1)$, y como $D$ es muy grande,
+$r_2+r_1\approx2D$. Por tanto $r_2-r_1\approx\dfrac{yd}D$.\par\smallskip
+\step{Franjas claras} Refuerzo (T8) cuando $r_2-r_1=n\lambda$:
+\[
+y_n=n\,\frac{\lambda D}d\quad\Longrightarrow\quad\text{separaci\'on entre franjas:}\quad\boxed{\,\Delta y=\frac{\lambda D}d\,}
+\]
+\step{Qu\'e significa} Con una regla se mide una longitud de onda de medio micr\'ometro. Young demostr\'o as\'i, hacia 1801, que la luz es una onda.
+\end{demobox}
+
+\begin{exercisebox}{prisma y rendijas}
+a) Luz blanca entra en un vidrio con $i=50{,}0^\circ$. $n_{\text{rojo}}=1{,}51$ y $n_{\text{violeta}}=1{,}53$. \textquestiondown Qu\'e \'angulo separa los dos colores dentro? b) Un l\'aser de $633\units{nm}$ ilumina dos rendijas
+separadas $0{,}200\units{mm}$. \textquestiondown Qu\'e separaci\'on tienen las franjas a $1{,}50\units{m}$?
+\solutionblock
+a) $\mathrm{sen}\,r=\mathrm{sen}\,50^\circ/n$: $30{,}49^\circ$ el rojo y $30{,}05^\circ$ el violeta. Los separan $0{,}44^\circ$.\par\smallskip
+b) $\Delta y=\dfrac{6{,}33\times10^{-7}\cdot1{,}5}{2\times10^{-4}}=4{,}75\times10^{-3}\units{m}=4{,}75\units{mm}$.
+\end{exercisebox}
+
+\Needspace{17\baselineskip}
+\block{4}{Lentes}{sec:b4}
+Una lente \textbf{convergente} es m\'as gruesa en el centro y junta los rayos paralelos en el foco imagen $F'$. Una \textbf{divergente} es m\'as fina en el centro y los separa como si vinieran de $F'$.
+\begin{keybox}
+\textbf{Signos (normas DIN).} La luz va hacia la derecha y el origen est\'a en la lente. A la derecha, distancias positivas; a la izquierda, negativas. Hacia arriba, alturas positivas.
+Un objeto real tiene $s<0$. Convergente: $f'>0$. Divergente: $f'<0$.
+\end{keybox}
+\begin{toolbox}{dibujar la imagen con tres rayos}
+\toolpart{1} El que llega paralelo al eje sale por $F'$.
+\toolpart{2} El que pasa por el centro no se desv\'ia.
+\toolpart{3} El que pasa por $F$ sale paralelo al eje. Donde se cortan est\'a la imagen; con dos basta.
+\end{toolbox}
+
+\begin{demobox}{la ecuaci\'on de las lentes delgadas}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.235cm,y=.42cm]
+\draw[axis] (-20,0)--(35,0); \draw[BrandBlue,thick,<->] (0,-4.9)--(0,3.6);
+\foreach \x in {-10,10} {\fill (\x,0) circle[x radius=.35,y radius=.196];}
+\node[below left=1pt] at (-10,0) {$F$}; \node[above right=1pt] at (10,0) {$F'$};
+\draw[vectorgreen] (-15,0)--(-15,2) node[left,pos=.6] {$y$}; \draw[vectorgreen] (30,0)--(30,-4) node[right,pos=.5] {$y'$};
+\draw[RedLine] (-15,2)--(0,2)--(30,-4); \draw[AmberLine,thick] (-15,2)--(30,-4); \draw[BrandBlueDark] (-15,2)--(0,-4)--(30,-4);
+\draw[<->,color=Muted] (-15,3)--(-.3,3) node[midway,above] {$s$ (negativa)}; \draw[<->,color=Muted] (.3,3)--(30,3) node[midway,above] {$s'$};
+\draw[<->,color=Muted] (.3,-5)--(10,-5) node[midway,below] {$f'$};
+\end{tikzpicture}
+\end{center}
+\step{Rayo por el centro} Los tri\'angulos a los dos lados de la lente son semejantes. Con signos, $\dfrac{y'}y=\dfrac{s'}s$. Es el \textbf{aumento} $A$.\par\smallskip
+\step{Rayo paralelo} Sale de la lente a altura $y$ y corta el eje en $F'$. Por semejanza, $\dfrac{y'}y=-\dfrac{s'-f'}{f'}=1-\dfrac{s'}{f'}$.\par\smallskip
+\step{Igualamos y dividimos entre $s'$}
+\[
+\frac{s'}s=1-\frac{s'}{f'}\quad\Longrightarrow\quad\frac1s=\frac1{s'}-\frac1{f'}
+\quad\Longrightarrow\quad\boxed{\,\frac1{s'}-\frac1s=\frac1{f'}\,}\qquad\boxed{\,A=\frac{y'}y=\frac{s'}s\,}
+\]
+\end{demobox}
+\textbf{C\'omo leer el resultado.} $s'>0$: imagen \textbf{real}, se puede recoger en una pantalla. $s'<0$: \textbf{virtual}, solo se ve mirando a trav\'es de la lente. $A<0$: invertida.
+$|A|>1$: m\'as grande.
+
+\Needspace{14\baselineskip}
+\begin{examplebox}{la misma lente, dos usos}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Una lente tiene $f'=10{,}0\units{cm}$. Halla la imagen de un objeto situado a $15{,}0\units{cm}$ y a $6{,}00\units{cm}$. Repite el primer caso con una divergente de $f'=-10{,}0\units{cm}$.
+\solutionblock
+\step{A 15 cm} $\dfrac1{s'}=\dfrac1{10}+\dfrac1{-15}=\dfrac1{30}$: $s'=30{,}0\units{cm}$ y $A=\dfrac{30}{-15}=-2{,}00$. Real, invertida y el doble de grande: un proyector.\par\smallskip
+\step{A 6 cm} $\dfrac1{s'}=\dfrac1{10}+\dfrac1{-6}=-\dfrac1{15}$: $s'=-15{,}0\units{cm}$ y $A=\dfrac{-15}{-6}=2{,}50$. Virtual, derecha y mayor: una lupa.\par\smallskip
+\step{Divergente} $\dfrac1{s'}=-\dfrac1{10}-\dfrac1{15}=-\dfrac16$: $s'=-6{,}00\units{cm}$ y $A=0{,}400$. Virtual, derecha y menor.\par\smallskip
+\step{Interpretaci\'on} En una convergente todo depende de si el objeto est\'a m\'as lejos o m\'as cerca que el foco. Una divergente, con un objeto real, da siempre lo mismo.
+\end{examplebox}
+
+\Needspace{17\baselineskip}
+\block{5}{Espejos}{sec:b5}
+En un espejo \textbf{plano} la imagen est\'a detr\'as, a la misma distancia que el objeto, derecha y del mismo tama\~no. Es virtual. Los espejos \textbf{esf\'ericos} concentran la luz (c\'oncavos) o la dispersan
+(convexos).
+\begin{demobox}{el foco est\'a a medio radio}
+\begin{minipage}{.58\linewidth}
+\step{Rayo paralelo} Llega a un punto $P$ del espejo. La normal en $P$ es el radio $CP$. El rayo forma un \'angulo $\alpha$ con ella y se refleja con el mismo \'angulo.
+\step{Tri\'angulo $CFP$} El \'angulo en $C$ tambi\'en es $\alpha$, por ser paralelos el rayo y el eje. Dos \'angulos iguales: $CF=FP$.
+\step{Rayos cercanos al eje} Entonces $FP\approx FV$, as\'i que $F$ est\'a en la mitad de $CV$: $\boxed{\,f=\dfrac R2\,}$
+\end{minipage}\hfill
+\begin{minipage}{.38\linewidth}\centering
+\begin{tikzpicture}[font=\small,scale=1.25]
+\draw[Ink,very thick] (28:3) arc (28:-28:3); \draw[axis] (-.4,0)--(3.5,0);
+\coordinate (P) at (20:3); \coordinate (F) at (1.596,0);
+\draw[vectorred] (.6,1.026)--(P); \draw[vectorred] (P)--(F); \draw[guide] (0,0)--(P);
+\fill (0,0) circle (.04) node[below] {$C$}; \fill (F) circle (.04) node[below] {$F$}; \node[below right] at (3,0) {$V$}; \node[above right=-1pt] at (P) {$P$};
+\draw[Muted] (.7,0) arc (0:20:.7); \node at (10:.92) {$\alpha$};
+\end{tikzpicture}
+\end{minipage}
+\end{demobox}
+\begin{formulabox}
+\textbf{Espejos esf\'ericos.}\quad $\displaystyle \frac1{s'}+\frac1s=\frac1f,\qquad f=\frac R2,\qquad A=\frac{y'}y=-\frac{s'}s$
+\end{formulabox}
+Con las normas DIN, el c\'oncavo tiene $R<0$ y $f<0$; el convexo, $R>0$ y $f>0$. La imagen es real si $s'<0$, porque la luz reflejada vuelve a la izquierda. Se deduce igual que en las lentes, con tri\'angulos semejantes.
+
+\begin{exercisebox}{un espejo de aumento y uno de garaje}
+Un objeto est\'a a $30{,}0\units{cm}$ de un espejo de radio $40{,}0\units{cm}$. Halla la imagen si es c\'oncavo y si es convexo.
+\solutionblock
+\textbf{C\'oncavo}, $f=-20\units{cm}$: $\dfrac1{s'}=-\dfrac1{20}+\dfrac1{30}=-\dfrac1{60}$. $s'=-60{,}0\units{cm}$ y $A=-\dfrac{-60}{-30}=-2{,}00$: real, invertida, doble.\par\smallskip
+\textbf{Convexo}, $f=20\units{cm}$: $\dfrac1{s'}=\dfrac1{20}+\dfrac1{30}=\dfrac1{12}$. $s'=12{,}0\units{cm}$ y $A=-\dfrac{12}{-30}=0{,}400$: virtual, derecha y peque\~na. Por eso abarca m\'as campo.
+\end{exercisebox}
+
+\Needspace{17\baselineskip}
+\block{6}{El ojo y la lupa}{sec:b6}
+El ojo es una lente convergente que forma una imagen real en la retina. Para enfocar a distintas distancias cambia su curvatura: es la \textbf{acomodaci\'on}. Un ojo normal ve bien desde unos $25\units{cm}$ hasta el
+infinito.
+\begin{defbox}{potencia de una lente}
+$P=\dfrac1{f'}$, con $f'$ en metros. Se mide en dioptr\'ias (D). Positiva si converge, negativa si diverge.
+\end{defbox}
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}p{2.8cm}p{5.4cm}p{4.2cm}Y@{}}
+\toprule
+Defecto & Qu\'e pasa & D\'onde se forma & Se corrige con\\
+\midrule
+Miop\'ia & No ve bien de lejos & Delante de la retina & Divergente\\
+Hipermetrop\'ia & No ve bien de cerca & Detr\'as de la retina & Convergente\\
+Presbicia & Con la edad, acomoda menos & Detr\'as, al mirar de cerca & Convergente\\
+Astigmatismo & Enfoca distinto seg\'un la direcci\'on & En dos sitios & Cil\'indrica\\
+\bottomrule
+\end{tabularx}
+
+\begin{examplebox}{graduar unas gafas}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Una persona miope no ve n\'itido m\'as all\'a de $50{,}0\units{cm}$. Otra, hiperm\'etrope, no enfoca a menos de $1{,}00\units{m}$ y quiere leer a $25{,}0\units{cm}$. \textquestiondown Qu\'e potencia necesita cada una?
+\solutionblock
+\step{Idea} La lente debe llevar el objeto a un punto que ese ojo s\'i ve. Es una imagen virtual: $s'<0$.
+\step{Miope} Un objeto en el infinito debe verse a $50\units{cm}$: $\dfrac1{f'}=\dfrac1{-0{,}5}-0=-2{,}00\units{D}$.\par\smallskip
+\step{Hiperm\'etrope} Un objeto a $25\units{cm}$ debe verse a $1\units{m}$: $\dfrac1{f'}=\dfrac1{-1}-\dfrac1{-0{,}25}=-1+4=+3{,}00\units{D}$.\par\smallskip
+\step{Interpretaci\'on} Los signos coinciden con la tabla: divergente para la miop\'ia, convergente para la hipermetrop\'ia.
+\end{examplebox}
+\textbf{La lupa.} Con el objeto en el foco, la imagen se va al infinito y se mira sin esfuerzo. Se ve $25\units{cm}/f'$ veces mayor que a simple vista: con $f'=5{,}00\units{cm}$, cinco veces.
+
+\Needspace{12\baselineskip}
+\heading{Lo que debes saber deducir}
+\begin{tabularx}{\linewidth}{@{}p{5cm}p{5.2cm}Y@{}}
+\toprule
+Resultado & Se parte de & Paso clave\\
+\midrule
+$n_1\,\mathrm{sen}\,i=n_2\,\mathrm{sen}\,r$ & Principio de Huygens & Dos tri\'angulos con la misma hipotenusa\\
+$\mathrm{sen}\,i_c=n_2/n_1$ & Snell & $r=90^\circ$\\
+$\Delta y=\lambda D/d$ & $r_2-r_1=n\lambda$ & $r_2-r_1\approx yd/D$\\
+$1/s'-1/s=1/f'$ & Rayo central y rayo paralelo & Dos parejas de tri\'angulos semejantes\\
+$f=R/2$ & Ley de la reflexi\'on & Tri\'angulo is\'osceles\\
+\bottomrule
+\end{tabularx}
+
+\Needspace{9\baselineskip}
+\heading{Fuentes y procedencia}
+Redacci\'on, demostraciones, ejemplos y dibujos propios. Se han consultado la selecci\'on de
+contenidos de FisQuiWeb y los ex\'amenes de la PAU de Catalunya de 2025 y 2026.
+\source{https://fisquiweb.es/Apuntes/apun2BFis.htm}{FisQuiWeb / IES La Magdalena: apuntes de F\'isica de 2.\textordmasculine\ (CC BY-NC-SA).}
+\source{https://openstax.org/books/university-physics-volume-3/pages/1-introduction}{OpenStax, University Physics 3, cap\'itulo 1: The Nature of Light.}
+\source{https://openstax.org/books/university-physics-volume-3/pages/2-introduction}{OpenStax, University Physics 3, cap\'itulo 2: Geometric Optics and Image Formation.}
+\end{document}

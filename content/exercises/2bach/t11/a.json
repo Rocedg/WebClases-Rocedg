@@ -1,0 +1,186 @@
+{
+  "exercises": [
+    {
+      "id": "t11_a_001",
+      "number": 9,
+      "version": 1,
+      "title": "El cargador de una consola",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Alternadores y transformadores",
+      "family": "a",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "n",
+          "label": "Espiras del secundario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 50,
+          "unit": "",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "I",
+          "label": "Corriente en el primario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1,
+          "unit": "A",
+          "tolerance": 0.001,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "La tensión del secundario es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "cero"
+            },
+            {
+              "id": "b",
+              "label": "\\(11{,}5\\,\\mathrm{V}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(230\\,\\mathrm{V}\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "a",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar las relaciones de un transformador ideal.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Cuestión PAU: relación de espiras y conservación de la potencia.",
+      "common_mistakes": [
+        "Aplicar la relación de espiras a la corriente sin invertirla",
+        "Creer que un transformador funciona con corriente continua"
+      ],
+      "parts_count": 3,
+      "statement_source": "El transformador ideal de un cargador se conecta a \\(230\\,\\mathrm{V}\\) y da \\(11{,}5\\,\\mathrm{V}\\). El primario tiene 1000 espiras. La consola consume \\(2{,}00\\,\\mathrm{A}\\).\n\n(a) Calcula el número de espiras del secundario.\n(b) Calcula la corriente en el primario.\n(c) Se conecta por error a una batería de \\(230\\,\\mathrm{V}\\) de corriente continua. Indica la tensión del secundario una vez estable la corriente.",
+      "solution_source": "(a) \\(\\dfrac{V_1}{V_2}=\\dfrac{N_1}{N_2}\\), y \\(N_2=1000\\cdot\\dfrac{11{,}5}{230}=50\\).\n(b) La potencia se conserva: \\(I_1=\\dfrac{11{,}5\\cdot2{,}00}{230}=0{,}100\\,\\mathrm{A}\\).\n(c) Con corriente continua el flujo no cambia y no hay inducción: cero. Además, el primario se quemaría, porque su resistencia es pequeña.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_a_002",
+      "number": 10,
+      "version": 1,
+      "title": "La línea de un parque eólico",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Alternadores y transformadores",
+      "family": "a",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "I",
+          "label": "Corriente máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 173.21,
+          "unit": "A",
+          "tolerance": 1.73,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "V",
+          "label": "Tensión mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 34641.0,
+          "unit": "V",
+          "tolerance": 346.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "r",
+          "label": "Relación de espiras",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 50.204,
+          "unit": "",
+          "tolerance": 0.502,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Porcentaje perdido",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.5,
+          "unit": "%",
+          "tolerance": 0.005,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "a",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Diseñar una línea de transporte a partir de las pérdidas admitidas.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: problema inverso: de la pérdida a la tensión y al transformador.",
+      "common_mistakes": [
+        "Calcular la pérdida con la tensión total de la línea",
+        "Suponer que la pérdida es inversamente proporcional a la tensión"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un parque eólico produce \\(6{,}00\\,\\mathrm{MW}\\). Sus alternadores dan \\(690\\,\\mathrm{V}\\) y la línea hasta la ciudad tiene una resistencia total de \\(4{,}00\\,\\mathrm{\\Omega}\\). Se admite perder en la línea un 2,00 % de la potencia producida. Supón transformadores ideales y valores eficaces.\n\n(a) Calcula la corriente máxima que puede llevar la línea.\n(b) Calcula la tensión mínima a la que hay que transportar.\n(c) Calcula la relación de espiras \\(N_2/N_1\\) del transformador elevador.\n(d) Se transporta al doble de esa tensión. Calcula qué porcentaje se pierde.",
+      "solution_source": "(a) La pérdida admitida es \\(0{,}0200\\cdot6{,}00\\times10^{6}=1{,}20\\times10^{5}\\,\\mathrm{W}\\). \\(P=I^2R\\): \\(I=\\sqrt{\\dfrac{1{,}20\\times10^{5}}{4{,}00}}=173\\,\\mathrm{A}\\).\n(b) \\(V=\\dfrac PI=\\dfrac{6{,}00\\times10^{6}}{173}=3{,}46\\times10^{4}\\,\\mathrm{V}\\).\n(c) \\(\\dfrac{N_2}{N_1}=\\dfrac{3{,}46\\times10^{4}}{690}=50{,}2\\).\n(d) El doble de tensión es la mitad de corriente, y la pérdida va con \\(I^2\\): la cuarta parte, 0,500 %.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

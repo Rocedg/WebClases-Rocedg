@@ -1,0 +1,196 @@
+{
+  "exercises": [
+    {
+      "id": "t9_d_001",
+      "number": 9,
+      "version": 1,
+      "title": "La sirena de una ambulancia",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Efecto Doppler",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 21.935,
+          "unit": "m/s",
+          "tolerance": 0.219,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia al alejarse",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 544.85,
+          "unit": "Hz",
+          "tolerance": 5.45,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "El conductor oye…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(620\\,\\mathrm{Hz}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(580\\,\\mathrm{Hz}\\)"
+            },
+            {
+              "id": "c",
+              "label": "una frecuencia que va cambiando"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar el efecto Doppler con el foco en movimiento.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Cuestión PAU: fórmula del Doppler en los dos sentidos.",
+      "common_mistakes": [
+        "Poner el signo al revés",
+        "Usar la fórmula del observador en movimiento"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una ambulancia se acerca a un peatón parado con la sirena a \\(580\\,\\mathrm{Hz}\\). El peatón oye \\(620\\,\\mathrm{Hz}\\). El sonido va a \\(340\\,\\mathrm{m/s}\\).\n\n(a) Calcula la velocidad de la ambulancia.\n(b) Calcula la frecuencia que oye el peatón cuando se aleja a esa misma velocidad.\n(c) Indica qué frecuencia oye el conductor.",
+      "solution_source": "(a) El foco se acerca: \\(f'=f\\dfrac v{v-v_F}\\). Entonces \\(v-v_F=340\\cdot\\dfrac{580}{620}\\) y \\(v_F=21{,}9\\,\\mathrm{m/s}\\), unos \\(79{,}0\\,\\mathrm{km/h}\\).\n(b) \\(f'=580\\cdot\\dfrac{340}{340+21{,}9}=545\\,\\mathrm{Hz}\\).\n(c) El conductor se mueve con la sirena: la distancia no cambia y oye \\(580\\,\\mathrm{Hz}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t9_d_002",
+      "number": 10,
+      "version": 1,
+      "title": "Cómo caza un murciélago",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Efecto Doppler",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f1",
+          "label": "Frecuencia en la pared",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 40.964,
+          "unit": "kHz",
+          "tolerance": 0.05,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f2",
+          "label": "Frecuencia del eco",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 41.928,
+          "unit": "kHz",
+          "tolerance": 0.05,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad del insecto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.8036,
+          "unit": "m/s",
+          "tolerance": 0.15,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "El insecto…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "está parado"
+            },
+            {
+              "id": "b",
+              "label": "se acerca a él"
+            },
+            {
+              "id": "c",
+              "label": "huye a la misma velocidad que él"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Encadenar dos efectos Doppler y resolver el problema inverso.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Muy difícil, más allá de la lección: el foco y el observador se mueven y el efecto aparece dos veces.",
+      "common_mistakes": [
+        "Aplicar el efecto Doppler una sola vez",
+        "Pensar que un eco sin cambio de frecuencia indica un insecto parado"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un murciélago vuela a \\(8{,}00\\,\\mathrm{m/s}\\) y emite un ultrasonido de \\(40{,}0\\,\\mathrm{kHz}\\). Escucha el eco para saber qué tiene delante. El sonido va a \\(340\\,\\mathrm{m/s}\\).\n\n(a) Vuela hacia una pared. Calcula la frecuencia que llega a la pared.\n(b) La pared devuelve esa misma frecuencia, como un foco en reposo. Calcula la que oye el murciélago.\n(c) Ahora persigue a un insecto que huye en la misma dirección. El eco del insecto le llega a \\(41{,}0\\,\\mathrm{kHz}\\). Calcula la velocidad del insecto.\n(d) Indica qué puede deducir el murciélago si el eco le llega a \\(40{,}0\\,\\mathrm{kHz}\\).",
+      "solution_source": "(a) El foco se acerca a un observador en reposo: \\(f_1=40{,}0\\cdot\\dfrac{340}{340-8}=40{,}96\\,\\mathrm{kHz}\\).\n(b) El murciélago es ahora un observador que se acerca a un foco quieto: \\(f_2=f_1\\cdot\\dfrac{340+8}{340}=40{,}0\\cdot\\dfrac{348}{332}=41{,}93\\,\\mathrm{kHz}\\). El efecto se produce dos veces.\n(c) El insecto huye a \\(u\\). Recibe \\(f_1=40{,}0\\cdot\\dfrac{340-u}{340-8}\\) y devuelve el sonido como un foco que se aleja: \\(f_2=f_1\\cdot\\dfrac{340+8}{340+u}\\). Juntando las dos: \\(41{,}0=41{,}93\\cdot\\dfrac{340-u}{340+u}\\).\nCon \\(q=\\dfrac{41{,}0}{41{,}93}=0{,}9779\\), \\(u=340\\,\\dfrac{1-q}{1+q}=3{,}80\\,\\mathrm{m/s}\\).\n(d) Si \\(u=8\\,\\mathrm{m/s}\\) los factores se cancelan y el eco vuelve a \\(40{,}0\\,\\mathrm{kHz}\\): la distancia entre los dos no cambia.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

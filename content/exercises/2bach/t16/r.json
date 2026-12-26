@@ -1,0 +1,440 @@
+{
+  "exercises": [
+    {
+      "id": "t16_r_001",
+      "number": 1,
+      "version": 1,
+      "title": "Un rayo que entra en el agua",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Reflexión y refracción",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Ángulo de reflexión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 45.0,
+          "unit": "°",
+          "tolerance": 0.45,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Seno de \\(r\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.53166,
+          "unit": "",
+          "tolerance": 0.00532,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "r1",
+          "label": "Ángulo de refracción",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 32.118,
+          "unit": "°",
+          "tolerance": 0.321,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "El rayo refractado…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se acerca a la normal"
+            },
+            {
+              "id": "b",
+              "label": "se aleja de la normal"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t16/assets/t16_r_001.svg",
+          "alt": "Superficie horizontal del agua con la normal discontinua. Un rayo llega desde arriba a la izquierda a 45 grados."
+        }
+      ],
+      "tags": [
+        "t16",
+        "r",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar las leyes de la reflexión y de la refracción.",
+      "prerequisites": [
+        "Lección T16"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "Medir los ángulos desde la superficie",
+        "Tener la calculadora en radianes"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un rayo de luz pasa del aire (\\(n_1=1{,}00\\)) al agua (\\(n_2=1{,}33\\)) con un ángulo de incidencia de \\(45{,}0\\,\\mathrm{^\\circ}\\). Los ángulos se miden desde la normal, la recta perpendicular a la superficie.\n\nLa ley de Snell es \\(n_1\\,\\mathrm{sen}\\,i=n_2\\,\\mathrm{sen}\\,r\\).\n\n(a) Escribe el ángulo de reflexión. Es igual al de incidencia.\n(b) Despeja \\(\\mathrm{sen}\\,r\\) y calcúlalo.\n(c) Usa la función inversa del seno para hallar \\(r\\).\n(d) Compara \\(r\\) con \\(i\\). Indica si el rayo se acerca a la normal.",
+      "solution_source": "(a) \\(45{,}0\\,\\mathrm{^\\circ}\\).\n(b) \\(\\mathrm{sen}\\,r=\\dfrac{1{,}00\\cdot\\mathrm{sen}\\,45^\\circ}{1{,}33}=0{,}532\\).\n(c) \\(r=32{,}1^\\circ\\).\n(d) \\(r\\) es menor que \\(i\\): se acerca a la normal. Ocurre siempre que la luz entra en un medio de mayor índice.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t16_r_002",
+      "number": 2,
+      "version": 1,
+      "title": "La luz de una piscina",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Reflexión y refracción",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "L",
+          "label": "Ángulo crítico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 48.753,
+          "unit": "°",
+          "tolerance": 0.488,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "R",
+          "label": "Radio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.2808,
+          "unit": "m",
+          "tolerance": 0.0228,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "El rayo…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "sale rozando el agua"
+            },
+            {
+              "id": "b",
+              "label": "se refleja por completo"
+            },
+            {
+              "id": "c",
+              "label": "sale sin desviarse"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "El círculo…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "crece"
+            },
+            {
+              "id": "b",
+              "label": "no cambia"
+            },
+            {
+              "id": "c",
+              "label": "se hace más pequeño"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t16/assets/t16_r_002.svg",
+          "alt": "Piscina con un foco en el fondo. Dos rayos llegan a la superficie con el ángulo crítico L y delimitan un círculo de radio R."
+        }
+      ],
+      "tags": [
+        "t16",
+        "r",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la reflexión total a una situación geométrica.",
+      "prerequisites": [
+        "Lección T16"
+      ],
+      "difficulty_reason": "Cuestión PAU: ángulo crítico y un triángulo.",
+      "common_mistakes": [
+        "Usar el seno en lugar de la tangente en el triángulo",
+        "Buscar reflexión total al pasar del aire al agua"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un foco está en el fondo de una piscina de \\(2{,}00\\,\\mathrm{m}\\) de profundidad. El índice del agua es \\(1{,}33\\) y el del aire, \\(1{,}00\\).\n\n(a) Calcula el ángulo crítico.\n(b) Desde fuera se ve en la superficie un círculo iluminado por el que sale la luz. Calcula su radio.\n(c) Un rayo llega a la superficie con un ángulo de incidencia de \\(60{,}0\\,\\mathrm{^\\circ}\\). Indica qué le ocurre.\n(d) Se llena más la piscina. Indica qué ocurre con el círculo.",
+      "solution_source": "(a) \\(\\mathrm{sen}\\,L=\\dfrac{1{,}00}{1{,}33}\\), y \\(L=48{,}8^\\circ\\).\n(b) \\(R=h\\tan L=2{,}00\\cdot\\tan48{,}8^\\circ=2{,}28\\,\\mathrm{m}\\).\n(c) \\(60{,}0\\,\\mathrm{^\\circ}\\) supera el ángulo crítico: reflexión total.\n(d) \\(R\\) es proporcional a la profundidad: crece.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t16_r_003",
+      "number": 3,
+      "version": 1,
+      "title": "Atravesar un cristal grueso",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Reflexión y refracción",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "q",
+          "label": "Ángulo de refracción",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 30.263,
+          "unit": "°",
+          "tolerance": 0.303,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "Ángulo de salida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 50.0,
+          "unit": "°",
+          "tolerance": 0.5,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Recorrido",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.7889,
+          "unit": "cm",
+          "tolerance": 0.0579,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Tiempo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.9331e-10,
+          "unit": "s",
+          "tolerance": 2.93e-12,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "x",
+          "label": "Separación",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.9549,
+          "unit": "cm",
+          "tolerance": 0.0195,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t16/assets/t16_r_003.svg",
+          "alt": "Lámina de vidrio horizontal de 5 centímetros. El rayo entra por arriba a 50 grados, se dobla y sale paralelo por abajo. La prolongación del rayo inicial va discontinua."
+        }
+      ],
+      "tags": [
+        "t16",
+        "r",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Seguir un rayo a través de una lámina de caras paralelas.",
+      "prerequisites": [
+        "Lección T16"
+      ],
+      "difficulty_reason": "Problema PAU: dos refracciones y geometría.",
+      "common_mistakes": [
+        "Creer que el rayo sale desviado",
+        "Usar la velocidad de la luz en el vacío dentro del vidrio"
+      ],
+      "parts_count": 5,
+      "statement_source": "Un rayo llega a una lámina de vidrio de caras paralelas, de \\(5{,}00\\,\\mathrm{cm}\\) de espesor e índice \\(1{,}52\\), con un ángulo de incidencia de \\(50{,}0\\,\\mathrm{^\\circ}\\). Está rodeada de aire. \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\n(a) Calcula el ángulo de refracción dentro del vidrio.\n(b) Calcula el ángulo con que sale por la otra cara.\n(c) Calcula lo que recorre dentro del vidrio.\n(d) Calcula cuánto tarda en atravesarlo.\n(e) Calcula la separación entre el rayo que sale y la prolongación del que entra.",
+      "solution_source": "(a) \\(\\mathrm{sen}\\,r=\\dfrac{\\mathrm{sen}\\,50{,}0^\\circ}{1{,}52}=0{,}504\\), y \\(r=30{,}3^\\circ\\).\n(b) En la segunda cara la incidencia es \\(r\\) y Snell se aplica al revés: sale a \\(50{,}0\\,\\mathrm{^\\circ}\\), paralelo al rayo inicial.\n(c) \\(d=\\dfrac{5{,}00}{\\cos30{,}3^\\circ}=5{,}79\\,\\mathrm{cm}\\).\n(d) \\(v=\\dfrac c{1{,}52}=1{,}97\\times10^{8}\\,\\mathrm{m/s}\\), y \\(t=\\dfrac dv=2{,}93\\times10^{-10}\\,\\mathrm{s}\\).\n(e) El rayo se ha girado \\(50{,}0^\\circ-30{,}3^\\circ=19{,}7^\\circ\\) dentro del vidrio: \\(x=d\\,\\mathrm{sen}\\,19{,}7^\\circ=1{,}95\\,\\mathrm{cm}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t16_r_004",
+      "number": 4,
+      "version": 1,
+      "title": "Contar las rayas de un disco",
+      "course": "2bach",
+      "topic": "t16",
+      "concept": "Óptica",
+      "block": "Reflexión y refracción",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "d",
+          "label": "Distancia entre líneas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2e-06,
+          "unit": "m",
+          "tolerance": 2e-08,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "q",
+          "label": "Primer ángulo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 18.966,
+          "unit": "°",
+          "tolerance": 0.19,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "y",
+          "label": "Distancia al segundo máximo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 68.427,
+          "unit": "cm",
+          "tolerance": 0.684,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Número de máximos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7,
+          "unit": "",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Distancia entre pistas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5981e-06,
+          "unit": "m",
+          "tolerance": 1.6e-08,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t16",
+        "r",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la condición de máximos a una red con ángulos grandes.",
+      "prerequisites": [
+        "Lección T16"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: no vale la aproximación de ángulos pequeños y hay que contar órdenes.",
+      "common_mistakes": [
+        "Usar la aproximación de ángulo pequeño",
+        "Olvidar el máximo central o uno de los lados"
+      ],
+      "parts_count": 5,
+      "statement_source": "Un láser de \\(650\\,\\mathrm{nm}\\) incide perpendicularmente sobre una red de difracción de 500 líneas por milímetro. Los máximos cumplen \\(d\\,\\mathrm{sen}\\,\\theta=m\\lambda\\), donde \\(d\\) es la distancia entre líneas. La pantalla está a \\(80{,}0\\,\\mathrm{cm}\\).\n\n(a) Calcula la distancia entre líneas.\n(b) Calcula el ángulo del primer máximo.\n(c) Calcula en la pantalla la distancia del centro al segundo máximo.\n(d) Calcula cuántos máximos hay en total, contando los dos lados y el central.\n(e) Un disco refleja el mismo láser y da el primer máximo a \\(24{,}0\\,\\mathrm{^\\circ}\\). Sus pistas actúan como las líneas de la red. Calcula la distancia entre pistas.",
+      "solution_source": "(a) \\(d=\\dfrac{10^{-3}}{500}=2{,}00\\times10^{-6}\\,\\mathrm{m}\\).\n(b) \\(\\mathrm{sen}\\,\\theta_1=\\dfrac{650\\times10^{-9}}{2{,}00\\times10^{-6}}=0{,}325\\): \\(\\theta_1=19{,}0^\\circ\\).\n(c) \\(\\mathrm{sen}\\,\\theta_2=0{,}650\\) y \\(\\theta_2=40{,}5^\\circ\\). \\(y=80{,}0\\tan\\theta_2=68{,}4\\,\\mathrm{cm}\\). Con ángulos tan grandes no se puede usar \\(\\mathrm{sen}\\,\\theta\\approx\\tan\\theta\\).\n(d) El seno no pasa de 1: \\(m\\le\\dfrac d\\lambda=3{,}08\\). Hay tres a cada lado y el central: 7.\n(e) \\(d=\\dfrac{\\lambda}{\\mathrm{sen}\\,24{,}0^\\circ}=1{,}60\\times10^{-6}\\,\\mathrm{m}\\). Es la separación de un CD, de unas 1,6 micras.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

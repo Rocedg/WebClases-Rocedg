@@ -1,0 +1,622 @@
+{
+  "exercises": [
+    {
+      "id": "t8_m_001",
+      "number": 1,
+      "version": 1,
+      "title": "Una masa que cuelga de un muelle",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Movimiento armónico simple",
+      "family": "m",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "w",
+          "label": "Pulsación",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12.566,
+          "unit": "rad/s",
+          "tolerance": 0.126,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "kk",
+          "label": "Constante del muelle",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 31.583,
+          "unit": "N/m",
+          "tolerance": 0.316,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.62832,
+          "unit": "m/s",
+          "tolerance": 0.00628,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Va más rápido…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "al pasar por el equilibrio"
+            },
+            {
+              "id": "b",
+              "label": "en los extremos"
+            },
+            {
+              "id": "c",
+              "label": "a mitad de camino entre el equilibrio y un extremo"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "m",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar periodo, pulsación, constante elástica y velocidad máxima.",
+      "prerequisites": [
+        "Lección T8"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "Dejar la amplitud en centímetros",
+        "Situar la velocidad máxima en los extremos"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una masa de \\(0{,}200\\,\\mathrm{kg}\\) unida a un muelle oscila con una amplitud de \\(5{,}00\\,\\mathrm{cm}\\) y tarda \\(0{,}500\\,\\mathrm{s}\\) en cada oscilación completa.\n\nLa pulsación \\(\\omega\\) dice lo rápido que oscila: \\(\\omega=\\dfrac{2\\pi}T\\). En un muelle, además, \\(\\omega=\\sqrt{\\dfrac km}\\).\n\n(a) Calcula \\(\\omega\\) a partir del periodo.\n(b) Eleva al cuadrado la segunda fórmula y despeja \\(k=m\\omega^2\\). Calcula la constante del muelle.\n(c) La velocidad máxima es \\(v_{\\text{máx}}=A\\omega\\), con la amplitud en metros. Calcúlala.\n(d) Indica en qué punto alcanza esa velocidad.",
+      "solution_source": "(a) \\(\\omega=\\dfrac{2\\pi}{0{,}500}=12{,}6\\,\\mathrm{rad/s}\\).\n(b) \\(k=m\\omega^2=0{,}200\\cdot12{,}6^2=31{,}6\\,\\mathrm{N/m}\\).\n(c) \\(v_{\\text{máx}}=0{,}0500\\cdot12{,}6=0{,}628\\,\\mathrm{m/s}\\).\n(d) En los extremos se para para dar la vuelta. En el equilibrio toda la energía es cinética y la velocidad es máxima.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t8_m_002",
+      "number": 2,
+      "version": 1,
+      "title": "Leer una gráfica de oscilación",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Movimiento armónico simple",
+      "family": "m",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "A",
+          "label": "Amplitud",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.0,
+          "unit": "cm",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "T",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.8,
+          "unit": "s",
+          "tolerance": 0.008,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a",
+          "label": "Aceleración máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4674,
+          "unit": "m/s²",
+          "tolerance": 0.0247,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Ecuación",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(x=4\\,\\mathrm{sen}(2{,}5\\pi t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(x=8\\cos(2{,}5\\pi t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(x=4\\cos(2{,}5\\pi t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(x=4\\cos(0{,}8\\pi t)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t8/assets/t8_m_002.svg",
+          "alt": "Gráfica de la posición en centímetros frente al tiempo en segundos. Empieza en 4, baja a -4 a los 0,4 s y vuelve a 4 a los 0,8 s y a los 1,6 s."
+        }
+      ],
+      "tags": [
+        "t8",
+        "m",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Extraer amplitud, periodo y fase inicial de una gráfica.",
+      "prerequisites": [
+        "Lección T8"
+      ],
+      "difficulty_reason": "Cuestión PAU: lectura de gráfica y elección de la ecuación.",
+      "common_mistakes": [
+        "Tomar la distancia de máximo a mínimo como amplitud",
+        "Usar el seno cuando la gráfica empieza en el máximo"
+      ],
+      "parts_count": 4,
+      "statement_source": "La gráfica muestra la posición de un cuerpo que hace un movimiento armónico simple.\n\n(a) Escribe la amplitud, en centímetros.\n(b) Escribe el periodo.\n(c) Calcula la aceleración máxima.\n(d) Elige la ecuación del movimiento, con \\(x\\) en centímetros y \\(t\\) en segundos.",
+      "solution_source": "(a) La distancia máxima al equilibrio es \\(4\\,\\mathrm{cm}\\). De arriba abajo hay \\(8\\,\\mathrm{cm}\\), que es el doble de la amplitud.\n(b) Entre dos máximos seguidos pasan \\(0{,}8\\,\\mathrm{s}\\).\n(c) \\(\\omega=\\dfrac{2\\pi}{0{,}8}=2{,}5\\pi=7{,}85\\,\\mathrm{rad/s}\\) y \\(a_{\\text{máx}}=A\\omega^2=0{,}04\\cdot7{,}85^2=2{,}47\\,\\mathrm{m/s^2}\\).\n(d) En \\(t=0\\) está en el máximo, como el coseno: \\(x=4\\cos(2{,}5\\pi t)\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t8_m_003",
+      "number": 3,
+      "version": 1,
+      "title": "Un reloj de péndulo en la Luna",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Movimiento armónico simple",
+      "family": "m",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "L",
+          "label": "Longitud",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.99396,
+          "unit": "m",
+          "tolerance": 0.00994,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "T",
+          "label": "Periodo en la Luna",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.9216,
+          "unit": "s",
+          "tolerance": 0.0492,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "El reloj de muelle…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "iría más lento en la Luna"
+            },
+            {
+              "id": "b",
+              "label": "iría más rápido en la Luna"
+            },
+            {
+              "id": "c",
+              "label": "mantendría su periodo"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "m",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Comparar cómo depende el periodo de g en un péndulo y en un muelle.",
+      "prerequisites": [
+        "Lección T8"
+      ],
+      "difficulty_reason": "Cuestión PAU: proporcionalidad y dos osciladores.",
+      "common_mistakes": [
+        "Invertir el cociente de gravedades",
+        "Pensar que la gravedad cambia el periodo de un muelle"
+      ],
+      "parts_count": 3,
+      "statement_source": "El péndulo de un reloj tiene un periodo de \\(2{,}00\\,\\mathrm{s}\\) en la Tierra. Se lleva a la Luna, donde \\(g_L=1{,}62\\,\\mathrm{m/s^2}\\). En la Tierra \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la longitud del péndulo.\n(b) Calcula su periodo en la Luna.\n(c) Indica qué habría pasado con un reloj basado en una masa y un muelle.",
+      "solution_source": "(a) \\(T=2\\pi\\sqrt{\\dfrac Lg}\\), y \\(L=g\\left(\\dfrac T{2\\pi}\\right)^2=0{,}994\\,\\mathrm{m}\\).\n(b) La longitud no cambia: \\(\\dfrac{T_L}T=\\sqrt{\\dfrac g{g_L}}\\), y \\(T_L=2{,}00\\sqrt{\\dfrac{9{,}81}{1{,}62}}=4{,}92\\,\\mathrm{s}\\).\n(c) En el muelle \\(T=2\\pi\\sqrt{m/k}\\): no aparece \\(g\\) y el periodo no cambia.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t8_m_004",
+      "number": 4,
+      "version": 1,
+      "title": "Energía de un bloque que oscila",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Movimiento armónico simple",
+      "family": "m",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "E",
+          "label": "Energía mecánica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.44,
+          "unit": "J",
+          "tolerance": 0.0144,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.7889,
+          "unit": "m/s",
+          "tolerance": 0.0179,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "x",
+          "label": "Distancia al equilibrio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.0,
+          "unit": "cm",
+          "tolerance": 0.06,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "m",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Repartir la energía de un oscilador entre cinética y potencial.",
+      "prerequisites": [
+        "Lección T8"
+      ],
+      "difficulty_reason": "Problema PAU: conservación de la energía en tres posiciones.",
+      "common_mistakes": [
+        "Suponer que la energía cambia de forma lineal con la posición",
+        "No pasar los centímetros a metros"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un bloque de \\(0{,}500\\,\\mathrm{kg}\\) sobre una mesa lisa está unido a un muelle de \\(k=200\\,\\mathrm{N/m}\\). Se separa \\(12{,}0\\,\\mathrm{cm}\\) del equilibrio y se suelta.\n\n(a) Calcula la energía mecánica.\n(b) Calcula la velocidad al pasar por \\(x=8{,}00\\,\\mathrm{cm}\\).\n(c) Calcula la distancia al equilibrio en la que la energía cinética es el triple de la potencial.",
+      "solution_source": "(a) Al soltarlo toda la energía es potencial: \\(E=\\tfrac12kA^2=\\tfrac12\\cdot200\\cdot0{,}12^2=1{,}44\\,\\mathrm{J}\\).\n(b) \\(\\tfrac12mv^2=\\tfrac12k(A^2-x^2)\\), y \\(v=\\sqrt{\\dfrac{200}{0{,}5}(0{,}12^2-0{,}08^2)}=1{,}79\\,\\mathrm{m/s}\\).\n(c) Si \\(E_c=3E_p\\), entonces \\(E=4E_p\\): \\(\\tfrac12kA^2=4\\cdot\\tfrac12kx^2\\). Queda \\(x=\\dfrac A2=6{,}00\\,\\mathrm{cm}\\), a los dos lados.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t8_m_005",
+      "number": 5,
+      "version": 1,
+      "title": "Una moneda sobre una plataforma",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Movimiento armónico simple",
+      "family": "m",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "n1",
+          "label": "Fuerza en el punto más bajo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.16127,
+          "unit": "N",
+          "tolerance": 0.00161,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n2",
+          "label": "Fuerza en el punto más alto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.034935,
+          "unit": "N",
+          "tolerance": 0.000349,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia límite",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4924,
+          "unit": "Hz",
+          "tolerance": 0.0249,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Se despega…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "en el punto más alto"
+            },
+            {
+              "id": "b",
+              "label": "en el punto más bajo"
+            },
+            {
+              "id": "c",
+              "label": "al pasar por el centro"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t8",
+        "m",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar la segunda ley de Newton con la aceleración de un movimiento armónico.",
+      "prerequisites": [
+        "Lección T8"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: exige una condición de contacto que no se da en el enunciado.",
+      "common_mistakes": [
+        "Tomar N = mg en todo momento",
+        "Situar el despegue donde la velocidad es máxima"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una moneda de \\(10{,}0\\,\\mathrm{g}\\) está apoyada en una plataforma horizontal que oscila en vertical con un movimiento armónico simple de amplitud \\(4{,}00\\,\\mathrm{cm}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) La plataforma oscila a \\(2{,}00\\,\\mathrm{Hz}\\). Calcula la fuerza de la plataforma sobre la moneda en el punto más bajo.\n(b) Calcula esa fuerza en el punto más alto.\n(c) Se aumenta la frecuencia sin cambiar la amplitud. Calcula la frecuencia a partir de la cual la moneda se despega.\n(d) Indica en qué punto se despega.",
+      "solution_source": "La aceleración máxima es \\(a=A\\omega^2=0{,}04\\,(2\\pi\\cdot2)^2=6{,}32\\,\\mathrm{m/s^2}\\) y siempre apunta al centro de la oscilación.\n\n(a) Abajo la aceleración va hacia arriba: \\(N-mg=ma\\) y \\(N=m(g+a)=0{,}161\\,\\mathrm{N}\\).\n(b) Arriba va hacia abajo: \\(mg-N=ma\\) y \\(N=m(g-a)=0{,}0349\\,\\mathrm{N}\\).\n(c) La plataforma solo puede empujar, no tirar. El límite es \\(N=0\\), es decir, \\(A\\omega^2=g\\). \\(f=\\dfrac1{2\\pi}\\sqrt{\\dfrac gA}=2{,}49\\,\\mathrm{Hz}\\). No depende de la masa.\n(d) En el punto más alto: es donde la plataforma baja con más aceleración y \\(N\\) es mínima.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t8_m_006",
+      "number": 6,
+      "version": 1,
+      "title": "Un tubo que flota y oscila",
+      "course": "2bach",
+      "topic": "t8",
+      "concept": "Movimiento armónico y ondas",
+      "block": "Movimiento armónico simple",
+      "family": "m",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "F",
+          "label": "Fuerza total",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(-\\rho Sg\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(-\\rho Shg\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(-\\rho Sgx\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(-\\rho Sg(h+x)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "m",
+          "label": "Masa",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(\\rho Sh\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(\\rho Shg\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(\\rho Sx\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "T",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.69492,
+          "unit": "s",
+          "tolerance": 0.00695,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "El periodo…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "aumenta"
+            },
+            {
+              "id": "b",
+              "label": "disminuye"
+            },
+            {
+              "id": "c",
+              "label": "no cambia"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t8/assets/t8_m_006.svg",
+          "alt": "Dos dibujos de un tubo vertical en agua. A la izquierda, en equilibrio, con una longitud h sumergida. A la derecha, hundido una distancia x de más, con la fuerza resultante hacia arriba."
+        }
+      ],
+      "tags": [
+        "t8",
+        "m",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Identificar un movimiento armónico a partir de las fuerzas en un sistema nuevo.",
+      "prerequisites": [
+        "Lección T8"
+      ],
+      "difficulty_reason": "Muy difícil, más allá de la lección: hay que demostrar que la fuerza es proporcional al desplazamiento en un sistema que no es ni un muelle ni un péndulo.",
+      "common_mistakes": [
+        "Usar el empuje total en lugar de la fuerza resultante",
+        "Creer que el periodo depende de la sección"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un tubo cilíndrico lastrado flota en vertical en agua. En equilibrio tiene sumergida una longitud \\(h=12{,}0\\,\\mathrm{cm}\\). Se hunde un poco más, una distancia \\(x\\), y se suelta. El empuje es igual al peso del agua desalojada. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\) y desprecia el rozamiento.\n\n(a) Llama \\(S\\) a la sección y \\(\\rho\\) a la densidad del agua. Elige la fuerza total sobre el tubo cuando está hundido \\(x\\) de más.\n(b) Elige la masa del tubo en función de \\(h\\).\n(c) Calcula el periodo de la oscilación.\n(d) Indica qué pasa con el periodo si el mismo tubo flota en un líquido más denso.",
+      "solution_source": "(a) Hundido \\(h+x\\), el empuje es \\(\\rho S(h+x)g\\) y el peso, \\(\\rho Shg\\). La diferencia es \\(\\rho Sgx\\), dirigida hacia el equilibrio: \\(F=-\\rho Sg\\,x\\).\n(b) En equilibrio el peso iguala al empuje: \\(mg=\\rho Shg\\), y \\(m=\\rho Sh\\).\n(c) La fuerza es de tipo muelle, con \\(k=\\rho Sg\\). \\(T=2\\pi\\sqrt{\\dfrac mk}=2\\pi\\sqrt{\\dfrac{\\rho Sh}{\\rho Sg}}=2\\pi\\sqrt{\\dfrac hg}=0{,}695\\,\\mathrm{s}\\). Es el periodo de un péndulo de longitud \\(h\\).\n(d) En un líquido más denso se hunde menos: \\(h\\) es menor y el periodo, también.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}
