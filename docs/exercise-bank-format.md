@@ -150,6 +150,7 @@ comprueba así:
 | --- | --- | --- |
 | `kind` | sí | `original_teacher_bank` (propio), `adapted_from_pau` (adaptado de un examen PAU) u `official_pau` (enunciado oficial PAU). |
 | `reference` | sí, la clave siempre presente | `null` en los propios. En `adapted_from_pau` y `official_pau` es obligatoria: la fuente externa (convocatoria, año, número de ejercicio). |
+| `exam` | solo en PAU | Los mismos datos de `reference` en campos separados (ver "Examen de origen"). Lo rellena un script; no se escribe a mano. |
 | `source` | sí | El documento interno del que sale el ejercicio: la especificación, el prompt o la revisión. Puede ser una ruta del repo o una descripción si el documento ya no existe. |
 | `batch` | no | Lote de trabajo que lo produjo. Lo usa T0 (`exercise_bank_t0_v4_spec`, `t0_unit_vector_extension`...). |
 | `adaptation_note` | no | Qué se ha cambiado respecto a la fuente, o "propio". Lo usan T1-T6. |
@@ -184,6 +185,33 @@ de cada tema, después de los bloques propios:
   se suben a Git).
 - `tests/test_pau_exercises.py` comprueba estos bloques; los recuentos de los
   tests de cada tema cuentan solo los ejercicios propios.
+
+### Examen de origen (`origin.exam`)
+
+Sirve para filtrar, ordenar y juntar los ejercicios de un mismo examen. La web
+todavía no lo usa.
+
+```json
+"reference": "PAU Catalunya, Física, juny 2025 (tribunal especial), sèrie 4, exercici 1 (opció A)",
+"exam": {"region": "catalunya", "year": 2025, "sitting": "juny", "special": true, "series": 4, "exercise": "E1", "option": "A", "part": null}
+```
+
+| Clave | Valores |
+| --- | --- |
+| `region` | `catalunya`. |
+| `year` | Año, número entero. |
+| `sitting` | `juny` o `setembre`. |
+| `special` | `true` si es del tribunal especial. |
+| `series` | Número de la sèrie, entero. |
+| `exercise` | `P1` (problema), `Q3` (qüestió) o `E1` (exercici, desde 2025), como en el índice de la biblioteca PAU. |
+| `option` | `A`, `B` o `null` si no hay opciones. |
+| `part` | Letra del apartado si solo se usa uno; si no, `null`. |
+
+- Un examen es la combinación de `region`, `year`, `sitting`, `special` y `series`.
+- Al añadir un ejercicio PAU, escribe solo `reference` y ejecuta
+  `python scripts/add_pau_exam_fields.py --write`. Se puede repetir sin problema
+  y avisa de las referencias que no entiende (por ejemplo, si falta la sèrie).
+- `validate_exercises.py` da error si `exam` y `reference` no coinciden.
 
 ## `status`
 
