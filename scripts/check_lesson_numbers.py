@@ -341,6 +341,25 @@ for name,value,shown,tol in [
     ('sun mass loss',3.83e26/9e16,4.26e9,.005e9), ('kinetic equals rest',sqrt(3)/2,.866,.0005),
 ]: check('T13',name,value,shown,tol)
 
+HP = 6.63e-34
+HC = HP*3e8
+photon = HC/4e-7
+kin = photon/QE-2.28
+planck = QE*1.66/4e14
+bohr_r = HP**2/(4*math.pi**2*KE*ME*QE**2)
+pe = sqrt(2*ME*QE*100)
+for name,value,shown,tol in [
+    ('laser photon J',HC/650e-9,3.06e-19,.005e-19), ('laser photon eV',HC/650e-9/QE,1.91,.005), ('laser photons',5e-3/(HC/650e-9),1.63e16,.005e16),
+    ('sodium threshold',HC/(2.28*QE),545e-9,.5e-9), ('sodium photon J',photon,4.97e-19,.005e-19), ('sodium photon eV',photon/QE,3.10,.005),
+    ('sodium kinetic eV',kin,.824,.0005), ('sodium kinetic J',kin*QE,1.32e-19,.005e-19), ('sodium speed',sqrt(2*kin*QE/ME),5.38e5,.005e5),
+    ('planck slope',planck,6.65e-34,.005e-34), ('planck work',planck*6e14/QE-.2,2.29,.005),
+    ('electron momentum',pe,5.4e-24,.005e-24), ('electron wavelength',HP/pe,1.23e-10,.005e-10), ('ball wavelength',HP/(.0577*50),2.3e-34,.005e-34),
+    ('bohr radius nm',bohr_r*1e9,.0529,.00005), ('ground level',KE*QE**2/(2*bohr_r)/QE,13.6,.05), ('level 2',13.6/4,3.4,1e-9), ('level 3',13.6/9,1.51,.005),
+    ('red line eV',13.6*5/36,1.89,.005), ('red line J',13.6*5/36*QE,3.03e-19,.005e-19), ('red line nm',HC/(13.6*5/36*QE)*1e9,657,.5),
+    ('lyman nm',HC/(13.6*.75*QE)*1e9,122,.5), ('ionisation nm',HC/(13.6*QE)*1e9,91.3,.05),
+    ('electron uncertainty',HP/(4*math.pi*ME*1e-10),5.79e5,.005e5), ('ball uncertainty',HP/(4*math.pi*.0577*1e-6),9.14e-28,.005e-28),
+]: check('T14',name,value,shown,tol)
+
 OUTPUT.write_text(json.dumps(checks,indent=2),encoding='utf8')
 failed=[c for c in checks if not c['passed']]
 print(f'{len(checks)} numerical checks; {len(failed)} failures')

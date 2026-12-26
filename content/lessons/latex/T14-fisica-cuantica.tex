@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{webclases-lesson}
+\renewcommand{\LessonCourse}{2.\textordmasculine}
+\lessonSetup{T14}{v0.1}{T14 - Fisica cuantica}
+\begin{document}
+\shorthandoff{<>}
+\color{Ink}
+\coverHeader{T14 --- F\'isica cu\'antica}{La luz llega en paquetes y los electrones se comportan como ondas.}
+En T12 la luz era una onda. En T8 una onda repart\'ia su energ\'ia de forma continua. Hacia 1900 varios experimentos no encajaban con eso.
+Aqu\'i veremos qu\'e hubo que cambiar, y c\'omo la misma idea explica los colores de los \'atomos.
+\begin{lessonindex}
+\indexentry{sec:b1}{1. El fot\'on}
+\indexentry{sec:b2}{2. El efecto fotoel\'ectrico}
+\indexentry{sec:b3}{3. Ondas de materia}
+\indexentry{sec:b4}{4. El \'atomo de hidr\'ogeno}
+\indexentry{sec:b5}{5. El principio de incertidumbre}
+\end{lessonindex}
+\precisionnote
+\textcolor{Muted}{Datos de toda la lecci\'on: $h=6{,}63\times10^{-34}\units{J\,s}$; $c=3{,}00\times10^8\mps$; $e=1{,}602\times10^{-19}\units{C}$;
+$m_e=9{,}11\times10^{-31}\kg$; $K=9{,}00\times10^9\units{N\,m^2/C^2}$; $1\units{eV}=1{,}602\times10^{-19}\J$.}
+
+\block{1}{El fot\'on}{sec:b1}
+Un cuerpo caliente emite luz. La f\'isica cl\'asica predec\'ia que emitir\'ia energ\'ia infinita en el ultravioleta, algo que no
+ocurre. En 1900 Planck obtuvo la curva correcta con una hip\'otesis: la energ\'ia se intercambia en \textbf{paquetes}. Einstein fue m\'as lejos en 1905: la propia luz
+est\'a hecha de esos paquetes, los \textbf{fotones}.
+\begin{formulabox}
+\textbf{Energ\'ia de un fot\'on.}\quad $\displaystyle E=h\,f=\frac{h\,c}\lambda$\qquad\qquad
+\textbf{Cantidad de movimiento.}\quad $\displaystyle p=\frac Ec=\frac h\lambda$
+\end{formulabox}
+La segunda sale de $E=pc$, que dedujimos en T13 para una part\'icula sin masa.
+\begin{keybox}
+La \textbf{frecuencia} decide la energ\'ia de cada fot\'on. La \textbf{intensidad} decide cu\'antos fotones llegan. No son lo mismo, y de esa
+diferencia sale todo el bloque siguiente.
+\end{keybox}
+
+\begin{exercisebox}{contar los fotones de un l\'aser}
+Un puntero l\'aser emite $5{,}00\units{mW}$ de luz de $650\units{nm}$. Halla la energ\'ia de un fot\'on, en J y en eV, y cu\'antos salen cada segundo.
+\solutionblock
+$E=\dfrac{hc}\lambda=\dfrac{6{,}63\times10^{-34}\cdot3\times10^8}{6{,}5\times10^{-7}}=3{,}06\times10^{-19}\J=1{,}91\units{eV}$. En un segundo salen
+$5\times10^{-3}\J$: $\dfrac{5\times10^{-3}}{3{,}06\times10^{-19}}=1{,}63\times10^{16}$ fotones. Son tantos que la luz parece continua.
+\end{exercisebox}
+
+\Needspace{17\baselineskip}
+\block{2}{El efecto fotoel\'ectrico}{sec:b2}
+Al iluminar algunos metales salen electrones. Si la luz fuera solo una onda, bastar\'ia con esperar o con aumentar la intensidad. No es lo que se observa:
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}p{5.6cm}p{4.9cm}Y@{}}
+\toprule
+Lo que se observa & Con una onda & Con fotones\\
+\midrule
+Con $f<f_0$ no sale ninguno & Bastar\'ia m\'as intensidad & A cada fot\'on le falta energ\'ia\\
+Salen al instante & Tardar\'ian en salir & Un fot\'on, un electr\'on\\
+M\'as intensidad: m\'as electrones & Saldr\'ian m\'as r\'apidos & M\'as fotones, todos iguales\\
+\bottomrule
+\end{tabularx}
+\par\medskip
+
+\begin{demobox}{la ecuaci\'on de Einstein}
+\step{Idea} Un electr\'on absorbe \textbf{un} fot\'on entero. Parte de la energ\'ia se gasta en salir del metal. Lo m\'inimo que cuesta salir es el
+\textbf{trabajo de extracci\'on} $W_0$, propio de cada metal. Lo que sobra es energ\'ia cin\'etica:
+\[
+\boxed{\,h\,f=W_0+E_{c,\text{m\'ax}}\,}\qquad\qquad E_{c,\text{m\'ax}}=\tfrac12m_ev_{\text{m\'ax}}^2
+\]
+\step{Frecuencia umbral} En el l\'imite el electr\'on sale sin velocidad, $E_c=0$:\quad
+$\boxed{\,f_0=\dfrac{W_0}h\,}$\quad y\quad $\lambda_0=\dfrac{hc}{W_0}$.\par\smallskip
+\step{Potencial de frenado} Para medir $E_{c,\text{m\'ax}}$ se frenan los electrones con una tensi\'on. La que detiene a los m\'as r\'apidos cumple
+$\boxed{\,e\,V_0=E_{c,\text{m\'ax}}\,}$. Si $E_c$ est\'a en eV, $V_0$ tiene el mismo n\'umero en voltios.
+\end{demobox}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.0cm,y=.62cm]
+\draw[axis] (0,0)--(9,0) node[right] {$f$}; \draw[axis] (0,-3)--(0,3.6) node[left] {$E_{c,\text{m\'ax}}$};
+\draw[BrandBlue,very thick] (2.5,0)--(7,3.375); \draw[BrandBlue,dashed] (2.5,0)--(0,-1.875) node[left] {$-W_0$};
+\draw[RedLine,very thick] (3.8,0)--(8.2,3.3); \draw[RedLine,dashed] (3.8,0)--(0,-2.85) node[left] {$-W_0'$};
+\fill[BrandBlue] (2.5,0) circle[x radius=.06,y radius=.097] node[below right] {$f_0$}; \fill[RedLine] (3.8,0) circle[x radius=.06,y radius=.097] node[below right] {$f_0'$};
+\node[text=BrandBlue,left] at (5.8,2.7) {metal A}; \node[text=RedLine,right] at (7.4,2.4) {metal B};
+\node[right,align=left] at (5.6,-1.6) {Rectas paralelas: la pendiente\\es $h$ para todos los metales.};
+\end{tikzpicture}
+\end{center}
+
+\Needspace{14\baselineskip}
+\begin{examplebox}{iluminar sodio}
+\origin{Elaboraci\'on propia, con el tipo de pregunta habitual en la PAU.}
+\step{Planteamiento} El trabajo de extracci\'on del sodio es $2{,}28\units{eV}$. Se ilumina con luz de $400\units{nm}$. Halla la longitud de onda umbral, la velocidad m\'axima de los
+electrones y el potencial de frenado. \textquestiondown Qu\'e cambia si se duplica la intensidad?
+\solutionblock
+\step{Umbral} $\lambda_0=\dfrac{hc}{W_0}=\dfrac{1{,}989\times10^{-25}}{2{,}28\cdot1{,}602\times10^{-19}}=5{,}45\times10^{-7}\units{m}=545\units{nm}$. Como $400<545$, hay efecto.\par\smallskip
+\step{Energ\'ia del fot\'on} $\dfrac{hc}\lambda=4{,}97\times10^{-19}\J=3{,}10\units{eV}$.\par\smallskip
+\step{Energ\'ia cin\'etica} $E_c=3{,}10-2{,}28=0{,}824\units{eV}=1{,}32\times10^{-19}\J$ (con todas las cifras). Entonces
+$v=\sqrt{\dfrac{2E_c}{m_e}}=5{,}38\times10^5\mps$.\par\smallskip
+\step{Frenado} $V_0=0{,}824\units{V}$.
+\step{Doble intensidad} Salen el doble de electrones, con la misma velocidad m\'axima y el mismo $V_0$.
+\end{examplebox}
+\begin{warnbox}
+La condici\'on es $f>f_0$, que equivale a $\lambda<\lambda_0$. Con longitudes de onda la desigualdad se invierte.
+\end{warnbox}
+
+\begin{exercisebox}{medir la constante de Planck}
+En un metal se mide $V_0=0{,}200\units{V}$ con luz de $6{,}00\times10^{14}\units{Hz}$ y $V_0=1{,}86\units{V}$ con luz de $1{,}00\times10^{15}\units{Hz}$. Halla $h$ y $W_0$.
+\solutionblock
+$eV_0=hf-W_0$. Restamos las dos medidas: $e\,\Delta V_0=h\,\Delta f$, y
+$h=\dfrac{1{,}602\times10^{-19}\cdot1{,}66}{4\times10^{14}}=6{,}65\times10^{-34}\units{J\,s}$. Con la primera,
+$W_0=\dfrac{hf}e-0{,}2=2{,}29\units{eV}$. Millikan lo hizo as\'i, para comprobar a Einstein.
+\end{exercisebox}
+
+\Needspace{17\baselineskip}
+\block{3}{Ondas de materia}{sec:b3}
+La luz, que era una onda, tambi\'en act\'ua como part\'icula. En 1924 De Broglie propuso lo inverso: toda part\'icula tiene una onda asociada.
+\begin{formulabox}
+\textbf{Longitud de onda de De Broglie.}\quad $\displaystyle \lambda=\frac hp=\frac h{m\,v}$
+\end{formulabox}
+Es la relaci\'on $p=h/\lambda$ del fot\'on, le\'ida para cualquier part\'icula. Es una hip\'otesis: no se deduce, se comprueba. En 1927 se vio que un cristal
+desv\'ia los electrones formando m\'aximos y m\'inimos, como si fueran ondas.
+
+\begin{demobox}{longitud de onda de un electr\'on acelerado}
+\step{Dos piezas} De T10, $\tfrac12mv^2=e\,\Delta V$. Adem\'as $p=mv$, y por tanto $E_c=\dfrac{p^2}{2m}$. Despejamos:
+\[
+p=\sqrt{2m\,e\,\Delta V}\quad\Longrightarrow\quad\boxed{\,\lambda=\frac h{\sqrt{2m\,e\,\Delta V}}\,}
+\]
+\step{Qu\'e significa} A m\'as tensi\'on, menos longitud de onda. Un microscopio electr\'onico ve detalles que la luz no puede, porque $\lambda$
+es miles de veces menor. La f\'ormula vale mientras $e\Delta V\ll mc^2$ (T13).
+\end{demobox}
+
+\begin{examplebox}{un electr\'on y una pelota}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Compara la longitud de onda de un electr\'on acelerado con $100\units{V}$ y la de una pelota de tenis de $57{,}7\units{g}$ a $50{,}0\mps$.
+\solutionblock
+\step{Electr\'on} $p=\sqrt{2\cdot9{,}11\times10^{-31}\cdot1{,}602\times10^{-17}}=5{,}40\times10^{-24}\units{kg\,m/s}$ y $\lambda=h/p=1{,}23\times10^{-10}\units{m}$.
+\step{Pelota} $\lambda=\dfrac{6{,}63\times10^{-34}}{0{,}0577\cdot50}=2{,}30\times10^{-34}\units{m}$.\par\smallskip
+\step{Interpretaci\'on} La del electr\'on es como la separaci\'on entre \'atomos: un cristal la revela. La de la pelota es much\'isimo menor que un n\'ucleo, y no hay
+nada con que ponerla de manifiesto.
+\end{examplebox}
+
+\heading{Qu\'e ondula}
+Si los electrones pasan \textbf{de uno en uno} por dos rendijas, cada uno deja un solo punto en la pantalla. Al acumular miles aparecen las franjas de
+interferencia de T8. La onda no dice d\'onde caer\'a el siguiente electr\'on: dice la \textbf{probabilidad} de que caiga en cada sitio.
+
+\Needspace{17\baselineskip}
+\block{4}{El \'atomo de hidr\'ogeno}{sec:b4}
+Un gas a baja presi\'on no emite todos los colores, sino unas pocas l\'ineas, siempre las mismas para cada elemento. Adem\'as, un electr\'on que gira est\'a
+acelerado: seg\'un T12 deber\'ia emitir ondas, perder energ\'ia y caer al n\'ucleo. Bohr evit\'o ambos problemas con un modelo de \'orbitas permitidas.
+\begin{demobox}{los niveles de energ\'ia}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[Muted,dashed] (0,0) circle (1.05); \fill[RedLine] (0,0) circle (.09);
+\draw[BrandBlue,very thick,domain=0:360,samples=200,variable=\t] plot({(1.05+.17*sin(4*\t))*cos(\t)},{(1.05+.17*sin(4*\t))*sin(\t)});
+\draw[guide] (0,0)--(-60:1.05) node[midway,right] {$r$};
+\node[right,align=left] at (1.9,0) {La onda del electr\'on debe encajar consigo misma al\\dar la vuelta. Aqu\'i caben $n=4$ longitudes de onda.};
+\end{tikzpicture}
+\end{center}
+\step{Condici\'on de onda} En la \'orbita cabe un n\'umero entero de longitudes de onda, como en una cuerda:
+\[
+2\pi r=n\lambda=n\,\frac h{mv}\quad\Longrightarrow\quad m\,v\,r=n\,\frac h{2\pi}\qquad n=1,\,2,\,3\dots
+\]
+\step{Condici\'on de fuerza} La atracci\'on el\'ectrica es la fuerza centr\'ipeta: $\dfrac{Ke^2}{r^2}=\dfrac{mv^2}r$, de donde $mv^2=\dfrac{Ke^2}r$.\par\smallskip
+\step{Radio} Despejamos $v$ de la primera, $v=\dfrac{nh}{2\pi mr}$, y sustituimos en la segunda:
+\[
+m\,\frac{n^2h^2}{4\pi^2m^2r^2}=\frac{Ke^2}r
+\quad\Longrightarrow\quad\boxed{\,r_n=\frac{h^2}{4\pi^2Kme^2}\,n^2\,}=0{,}0529\,n^2\units{nm}.
+\]
+\step{Energ\'ia} Igual que en un sat\'elite (T7), la total es la mitad de la potencial:
+\[
+E=\tfrac12mv^2-\frac{Ke^2}r=-\frac{Ke^2}{2r}
+\quad\Longrightarrow\quad\boxed{\,E_n=-\frac{13{,}6}{n^2}\units{eV}\,}
+\]
+\end{demobox}
+
+\begin{minipage}{.60\linewidth}
+El electr\'on solo puede estar en esos niveles. Para saltar de uno a otro absorbe o emite \textbf{un fot\'on} con la diferencia exacta de energ\'ia:
+\begin{formulabox}
+$\displaystyle h\,f=\frac{h\,c}\lambda=|E_i-E_f|$
+\end{formulabox}
+Por eso el espectro es de l\'ineas, y cada elemento tiene las suyas. El signo menos indica que el electr\'on est\'a ligado; con $E=0$ queda libre.\par
+El modelo de Bohr acierta en el hidr\'ogeno y falla en \'atomos con m\'as electrones. Hoy no hablamos de \'orbitas sino de \textbf{orbitales}: zonas donde es probable encontrarlo.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[font=\small,y=.27cm]
+\foreach \n/\e/\l in {1/-13.6/{$-13{,}6$},2/-3.4/{$-3{,}40$},3/-1.51/{$-1{,}51$}} {\draw[Ink,thick] (0,\e)--(3,\e) node[right] {\l}; \node[left] at (0,\e) {$n=\n$};}
+\draw[Ink,thick,dashed] (0,.7)--(3,.7) node[right] {$0$ (eV)};
+\draw[vectorred] (.7,-1.51)--(.7,-3.4); \node[text=RedLine,right] at (.75,-2.45) {$657\units{nm}$};
+\draw[vector] (1.9,-3.4)--(1.9,-13.6) node[midway,right] {$122\units{nm}$};
+\end{tikzpicture}
+\end{minipage}\par\medskip
+
+\begin{exercisebox}{la l\'inea roja del hidr\'ogeno}
+Halla la longitud de onda del fot\'on emitido en el salto de $n=3$ a $n=2$. \textquestiondown Qu\'e longitud de onda puede ionizar un \'atomo que est\'a en el nivel fundamental?
+\solutionblock
+$\Delta E=13{,}6\left(\dfrac14-\dfrac19\right)=1{,}89\units{eV}=3{,}03\times10^{-19}\J$, y $\lambda=\dfrac{hc}{\Delta E}=657\units{nm}$: roja.\par\smallskip
+Para ionizar desde $n=1$ hacen falta $13{,}6\units{eV}$: $\lambda\le\dfrac{hc}{13{,}6\units{eV}}=91{,}3\units{nm}$, ultravioleta.
+\end{exercisebox}
+
+\Needspace{17\baselineskip}
+\block{5}{El principio de incertidumbre}{sec:b5}
+Una onda con una sola $\lambda$ tiene $p$ exacta, pero se extiende por todas partes: no est\'a en ning\'un sitio concreto. Para localizarla hay que mezclar muchas $\lambda$, y entonces
+$p$ deja de ser exacta.
+\begin{formulabox}
+\textbf{Heisenberg.}\quad $\displaystyle \Delta x\,\Delta p\ge\frac h{4\pi}$\qquad\quad
+$\Delta x$, $\Delta p$: incertidumbres en la posici\'on y en la cantidad de movimiento.
+\end{formulabox}
+No es un defecto de los aparatos. Es una propiedad de la naturaleza: posici\'on y velocidad exactas \textbf{no existen a la vez}.
+
+\begin{exercisebox}{incertidumbre en un \'atomo y en una pelota}
+Un electr\'on est\'a dentro de un \'atomo, $\Delta x=1{,}00\times10^{-10}\units{m}$. Halla la incertidumbre m\'inima en su velocidad. Repite con una pelota de $57{,}7\units{g}$ localizada
+con $\Delta x=1{,}00\units{\mu m}$.
+\solutionblock
+$\Delta v\ge\dfrac h{4\pi\,m\,\Delta x}$. Electr\'on: $5{,}79\times10^5\mps$, comparable a su propia velocidad, as\'i que hablar de una \'orbita no tiene sentido.
+Pelota: $9{,}14\times10^{-28}\mps$, imposible de notar.
+\end{exercisebox}
+
+\Needspace{12\baselineskip}
+\heading{Lo que debes saber deducir}
+\begin{tabularx}{\linewidth}{@{}p{4.8cm}p{5.2cm}Y@{}}
+\toprule
+Resultado & Se parte de & Paso clave\\
+\midrule
+$hf=W_0+E_c$ & Conservaci\'on de la energ\'ia & Un fot\'on para cada electr\'on\\
+$f_0=W_0/h$ & Ecuaci\'on de Einstein & $E_c=0$\\
+$\lambda=h/\sqrt{2me\Delta V}$ & $\lambda=h/p$ y $e\Delta V=p^2/(2m)$ & Despejar $p$\\
+$r_n\propto n^2$ & $2\pi r=n\lambda$ y Coulomb & Eliminar $v$\\
+$E_n\propto-1/n^2$ & $E=-Ke^2/(2r)$ & Sustituir $r_n$\\
+\bottomrule
+\end{tabularx}
+
+\Needspace{8\baselineskip}
+\heading{Fuentes y procedencia}
+Redacci\'on, demostraciones, ejemplos y dibujos propios. Se han consultado la selecci\'on de
+contenidos de FisQuiWeb y los ex\'amenes de la PAU de Catalunya de 2025 y 2026.
+\source{https://fisquiweb.es/Apuntes/apun2BFis.htm}{FisQuiWeb / IES La Magdalena: apuntes de F\'isica de 2.\textordmasculine\ (CC BY-NC-SA).}
+\source{https://openstax.org/books/university-physics-volume-3/pages/6-introduction}{OpenStax, University Physics 3, cap\'itulo 6: Photons and Matter Waves.}
+\end{document}
