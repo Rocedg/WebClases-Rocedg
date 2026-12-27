@@ -96,6 +96,21 @@ def test_draft_keeps_the_answers(student_page):
     assert student_page.locator(f'[name="response_{field["id"]}"]').input_value() == "12,5"
 
 
+def test_help_floats_while_the_mouse_is_on_the_icon(student_page):
+    exercise, _ = numeric_exercise()
+    start_exercise(student_page, exercise)
+    icon = student_page.get_by_role("button", name="Cómo se escribe").first
+    text = student_page.get_by_role("tooltip").first
+    height = "document.documentElement.scrollHeight"
+    before = student_page.evaluate(height)
+    assert not text.is_visible()
+    icon.hover()
+    assert text.is_visible()
+    assert student_page.evaluate(height) == before  # Nothing moves: it floats.
+    student_page.mouse.move(0, 0)
+    assert not text.is_visible()
+
+
 def exercise_with_unit_choice():
     exercise, field = find_field(
         lambda exercise, field: field["type"] == "numeric"
