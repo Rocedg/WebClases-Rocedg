@@ -101,7 +101,7 @@ Ejemplo recortado (`t1_u_001`):
 | `number` | no | Número visible en el catálogo. Si falta, se usa el sufijo del `id`. T1 lo usa para numerar de 1 a 60 en orden de bloque. |
 | `title`, `course`, `topic`, `block`, `concept` | sí | `course` es `1bach` o `2bach`. Los de `2bach` salen en la web si tienen `response_mode` (el piloto antiguo no lo tiene). |
 | `family`, `subtype` | sí | Agrupación y tipo de ejercicio para filtros (`services/exercise_taxonomy.py`). |
-| `difficulty` | sí | Entero de 1 a 5. Dentro de cada bloque de T1 va de menor a mayor (lo comprueba un test). |
+| `difficulty` | sí | Entero de 1 a 5, según lo que hay que pensar y no según el formato: 1 una sola idea o fórmula, 2 pasos cortos y directos, 3 varios pasos encadenados habituales en la PAU, 4 exige una decisión propia (unir temas, resolver hacia atrás, visión espacial), 5 va más allá de la lección. Dentro de cada bloque de T1 va de menor a mayor (lo comprueba un test). |
 | `estimated_minutes` | recomendado | Entero. |
 | `response_mode` | sí | Siempre `structured` en 1.º. |
 | `response_prompt` | recomendado | Texto general encima de los campos. |
