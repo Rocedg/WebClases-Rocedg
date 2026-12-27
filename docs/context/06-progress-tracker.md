@@ -12,6 +12,15 @@
 - T3 audit: 8 sample exercises rewritten (`t3_f_001`, `t3_f_007`, `t3_p_007`, `t3_p_011`, `t3_p_012`, `t3_c_006`, `t3_i_006`, `t3_i_012`) with new statements, worked solutions and diagrams, all at version 2.
 - `tests/test_t3_rewritten_exercises.py` recomputes every answer of the rewritten exercises.
 - Difficulty scale for T2-T6: 1 easy (guided), 2 PAU question, 3 PAU problem, 4 hard, 5 very hard (beyond the lesson).
+## 2026-12-26
+
+- Remaining 48 T6 exercises (`t6_s_*`, `t6_x_*`, `t6_c_*`, `t6_a_*`) rewritten in the style of the impulse block: full statements, step-by-step solutions, one different diagram each, `version: 2`. IDs, numbers and `draft` status unchanged.
+- `scripts/validate_t6_math.py` now covers the five blocks (217 fields, vectors included).
+
+## 2026-12-25
+
+- T6 impulse block (`t6_i_001`–`t6_i_012`) rewritten after the T6 audit: full statements, step-by-step solutions, 12 different diagrams, `version: 2`. Difficulty scale (Edgar, 2026-12-25): 1 guided, 2 PAU short question, 3 PAU problem, 4 beyond PAU, 5 beyond the lesson.
+- Added `scripts/validate_t6_math.py`; add each block to `REWRITTEN_BLOCKS` when it is rewritten.
 
 ## 2026-10-12
 
