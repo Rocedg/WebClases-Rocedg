@@ -946,13 +946,15 @@
     cursor: help;
 }
 
-/* It floats over what is below while the mouse is on the (i). A tap or the keyboard also open it. */
+/* It floats over what is below while the mouse is on the (i). It waits a moment, so that it
+   does not flash when the mouse just passes by. A tap or the keyboard open it at once. */
 .exercise-help {
     position: absolute;
     top: calc(100% + 0.35rem);
     left: 0;
     z-index: 20;
-    display: none;
+    visibility: hidden;
+    opacity: 0;
     width: max-content;
     max-width: 100%;
     margin: 0;
@@ -966,7 +968,18 @@
 
 .exercise-answer:has(.exercise-help-button:hover) .exercise-help,
 .exercise-answer:has(.exercise-help-button:focus-visible) .exercise-help {
-    display: block;
+    visibility: visible;
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .exercise-answer:has(.exercise-help-button:hover) .exercise-help {
+        transition: opacity 0.12s 0.4s, visibility 0s 0.4s;
+    }
+
+    .exercise-answer:has(.exercise-help-button:focus-visible) .exercise-help {
+        transition: none;
+    }
 }
 
 .exercise-unit {

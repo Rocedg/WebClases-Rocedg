@@ -105,7 +105,12 @@ def test_help_floats_while_the_mouse_is_on_the_icon(student_page):
     before = student_page.evaluate(height)
     assert not text.is_visible()
     icon.hover()
-    assert text.is_visible()
+    assert not text.is_visible()  # A mouse that just passes by does not open it.
+    student_page.mouse.move(0, 0)
+    student_page.wait_for_timeout(600)
+    assert not text.is_visible()
+    icon.hover()
+    text.wait_for()
     assert student_page.evaluate(height) == before  # Nothing moves: it floats.
     student_page.mouse.move(0, 0)
     assert not text.is_visible()
