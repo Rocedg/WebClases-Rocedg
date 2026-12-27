@@ -388,7 +388,7 @@ def test_submitted_retry_creates_new_attempt_and_guided_solution_is_submission_o
         attempt_id = ExerciseAttempt.query.one().id
 
     active = client.get(f"/exercise/{EXERCISE_ID}/attempt/{attempt_id}")
-    assert b"Ver solucion guiada" not in active.data
+    assert "Ver solución guiada" not in active.get_data(as_text=True)
 
     submitted = client.post(
         f"/exercise/{EXERCISE_ID}/attempt/{attempt_id}/submit",
@@ -396,7 +396,7 @@ def test_submitted_retry_creates_new_attempt_and_guided_solution_is_submission_o
         follow_redirects=True,
     )
     assert submitted.status_code == 200
-    assert b"Ver solucion guiada" in submitted.data
+    assert "Ver solución guiada" in submitted.get_data(as_text=True)
     assert "A está al oeste del origen".encode("utf-8") in submitted.data
 
     client.post(f"/exercise/{EXERCISE_ID}/start")

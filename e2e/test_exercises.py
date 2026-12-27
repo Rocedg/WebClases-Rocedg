@@ -27,7 +27,7 @@ def test_right_and_wrong_answers(student_page, screenshot, exercise):
     answer_exercise(page, exercise, correct_answer)
     submit(page)
     assert results(page) == [RIGHT if automatic else PENDING for automatic in graded]
-    page.get_by_text("Ver solucion guiada").click()
+    page.get_by_text("Ver solución guiada").click()
     problems = layout_problems(page)
     screenshot(page, f"ejercicios/{exercise['id']}-bien-ordenador")
     assert not problems
