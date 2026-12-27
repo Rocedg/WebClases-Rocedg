@@ -1,0 +1,520 @@
+{
+  "exercises": [
+    {
+      "id": "t13_pau_p_001",
+      "number": 11,
+      "version": 1,
+      "title": "El experimento de Pound y Rebka",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.479e+18,
+          "unit": "Hz",
+          "tolerance": 3.48e+16,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "m",
+          "label": "Masa efectiva",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.563e-32,
+          "unit": "kg",
+          "tolerance": 2.56e-34,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Cantidad de movimiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.69e-24,
+          "unit": "kg·m/s",
+          "tolerance": 7.69e-26,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "de",
+          "label": "Variación de la energía",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.683e-30,
+          "unit": "J",
+          "tolerance": 5.68e-32,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "df",
+          "label": "Variación de la frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8571.0,
+          "unit": "Hz",
+          "tolerance": 85.7,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "La frecuencia es mayor...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "a 22,6 m de altura."
+            },
+            {
+              "id": "b",
+              "label": "es la misma en los dos puntos."
+            },
+            {
+              "id": "c",
+              "label": "en el suelo."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "relatividad",
+        "fotones",
+        "gravitacion"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2022, sèrie 3, problema P8",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la equivalencia masa-energía a un fotón en un campo gravitatorio.",
+      "prerequisites": [
+        "T13: Relatividad"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar la masa del electrón para el fotón",
+        "pensar que la frecuencia aumenta con la altura"
+      ],
+      "parts_count": 2,
+      "statement_source": "A principios de los años sesenta del siglo XX, los físicos Robert Pound, Glen Anderson Rebka y Joseph Snider verificaron en el Jefferson Physical Laboratory de Harvard la predicción de Einstein de que la gravedad cambia la frecuencia de la luz. Entender este efecto es esencial para la navegación moderna, como por ejemplo para el funcionamiento del GPS. El experimento consistía en medir la variación de frecuencia de unos fotones entre dos puntos a diferente altura.\nAunque la masa en reposo de un fotón es cero, su masa efectiva cuando es atraído por otras masas es \\(m=\\dfrac{E_{fotón}}{c^2}\\). Datos: \\(1\\ \\mathrm{eV}\\) \\(=1{,}602\\cdot10^{-19}\\ \\mathrm{J}\\); \\(c=3{,}00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=6{,}63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\); \\(g=9{,}81\\ \\mathrm{m/s^{2}}\\).\n\n(a) Calcula la frecuencia, la masa y la cantidad de movimiento de los fotones en el suelo del laboratorio del experimento si tienen una energía de \\(14{,}4\\ \\mathrm{keV}\\).\n\n(b) La energía mecánica de los fotones es la suma de la energía de los fotones y de la energía potencial gravitatoria. A partir del principio de conservación de la energía mecánica, calcula la variación (en valor absoluto) de la energía y de la frecuencia de los fotones entre dos puntos separados verticalmente \\(22{,}6\\ \\mathrm{m}\\), es decir, entre el suelo del laboratorio y otro punto en la misma vertical, \\(22{,}6\\ \\mathrm{m}\\) más arriba. ¿En qué punto el fotón tiene una frecuencia mayor, cuando se encuentra en el suelo o cuando está \\(22{,}6\\ \\mathrm{m}\\) por encima del suelo?",
+      "solution_source": "(a) Primero pasamos la energía a julios: \\(E=14{,}4\\cdot10^3\\cdot1{,}602\\cdot10^{-19}\\) \\(=2{,}31\\cdot10^{-15}\\ \\mathrm{J}\\).\n• Frecuencia (Planck): \\(E=hf\\) \\(\\Leftrightarrow  f=\\dfrac Eh\\) \\(=3{,}48\\cdot10^{18}\\ \\mathrm{Hz}\\).\n• Masa efectiva, con la expresión del enunciado: \\(m=\\dfrac E{c^2}=2{,}56\\cdot10^{-32}\\ \\mathrm{kg}\\).\n• Cantidad de movimiento: \\(p=mc\\) \\(=\\dfrac Ec\\) \\(=7{,}69\\cdot10^{-24}\\ \\mathrm{kg\\,m/s}\\).\n\n(b) Se conserva la energía mecánica, \\(E_m=E+mgh\\), con el origen de alturas en el suelo:\n• ini (suelo): \\(E_m=E_{\\text{suelo}}\\).\n• fin (arriba): \\(E_m=E_{\\text{arriba}}+mgh\\).\nCon esto: \\(E_{\\text{suelo}}=E_{\\text{arriba}}+mgh\\) \\(\\Leftrightarrow |\\Delta E|=mgh\\).\nCon números: \\(|\\Delta E|=2{,}56\\cdot10^{-32}\\cdot9{,}81\\cdot22{,}6\\) \\(=5{,}68\\cdot10^{-30}\\ \\mathrm{J}\\).\nAdemás, \\(\\Delta E=h\\,\\Delta f\\), donde ⚠ esta \\(h\\) es la constante de Planck. Entonces \\(|\\Delta f|=\\dfrac{|\\Delta E|}h\\) \\(=8570\\ \\mathrm{Hz}\\).\nAl subir, el fotón gana energía potencial y pierde energía propia: la frecuencia es mayor en el suelo.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t13_pau_p_002",
+      "number": 12,
+      "version": 1,
+      "title": "La ecuación de Dirac y la antimateria",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía mínima del fotón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.024,
+          "unit": "MeV",
+          "tolerance": 0.0102,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.473e+20,
+          "unit": "Hz",
+          "tolerance": 2.47e+18,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.213e-12,
+          "unit": "m",
+          "tolerance": 1.21e-14,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Cantidad de movimiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.466e-22,
+          "unit": "kg·m/s",
+          "tolerance": 5.47e-24,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "bp",
+          "label": "Antimateria en la desintegración β⁺",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "El antineutrino"
+            },
+            {
+              "id": "b",
+              "label": "El neutrino"
+            },
+            {
+              "id": "c",
+              "label": "El positrón"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "bm",
+          "label": "Antimateria en la desintegración β⁻",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "El positrón"
+            },
+            {
+              "id": "b",
+              "label": "El antineutrino"
+            },
+            {
+              "id": "c",
+              "label": "El electrón"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "d",
+          "label": "Se crean dos fotones en sentidos opuestos para...",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "conservar el número de partículas."
+            },
+            {
+              "id": "b",
+              "label": "conservar la carga eléctrica."
+            },
+            {
+              "id": "c",
+              "label": "conservar la cantidad de movimiento."
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "q",
+          "label": "Carga total antes y después",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Cero antes y −2e después"
+            },
+            {
+              "id": "b",
+              "label": "Cero antes y cero después"
+            },
+            {
+              "id": "c",
+              "label": "2e antes y cero después"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "relatividad",
+        "antimateria",
+        "fotones"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2022, sèrie 5, problema P8",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia. Fuente oficial con licencia CC BY-NC-SA 4.0 (Generalitat de Catalunya, Consell Interuniversitari de Catalunya)."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la energía de creación de un par y aplicar las leyes de conservación.",
+      "prerequisites": [
+        "T13: Relatividad"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "contar la energía de una sola partícula"
+      ],
+      "parts_count": 2,
+      "statement_source": "En la abadía de Westminster, en Inglaterra, se coronan las reinas y los reyes británicos y se entierran u honran los personajes más distinguidos. También se rinde homenaje a una ecuación, la ecuación de Dirac, que data del año 1928 y es la única que hay por ahora. La ecuación de Dirac es un ejemplo de ecuación con consecuencias inesperadas. Con esta ecuación se predijo la antimateria a partir de la deducción de la existencia del antielectrón, que después pasó a llamarse positrón. El positrón fue descubierto experimentalmente en 1932, un año después de haber sido predicho.\nDatos: masa del electrón \\(=\\) masa del positrón \\(=9{,}11\\cdot10^{-31}\\ \\mathrm{kg}\\); \\(1\\ \\mathrm{eV}\\) \\(=1{,}602\\cdot10^{-19}\\ \\mathrm{J}\\); \\(c=3{,}00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(h=6{,}63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) ¿Cuál es la energía mínima necesaria de un fotón, en MeV, para que se materialice en un par electrón-positrón? Calcula la frecuencia, la longitud de onda y la cantidad de movimiento de este fotón.\n\n(b) En la desintegración \\(\\beta^+\\), se crea una partícula que es antimateria. ¿De qué partícula se trata? En la desintegración \\(\\beta^-\\), ¿qué partícula que también es antimateria se crea? En el proceso de aniquilación positrón-electrón, ¿por qué motivo se debe crear un par de fotones que tienen la misma energía que el sistema y que viajan en sentidos opuestos? ¿Cuánto vale la carga inicial, antes de la aniquilación positrón-electrón? ¿Y la carga final?",
+      "solution_source": "(a) La energía del fotón se convierte en la masa de las dos partículas. La mínima es la que las crea en reposo.\nEquivalencia entre masa y energía: \\(E=2m_ec^2=1{,}64\\cdot10^{-13}\\ \\mathrm{J}\\). ⚠ Son dos partículas.\nEn megaelectronvoltios: \\(E=1{,}02\\ \\mathrm{MeV}\\).\nEntonces:\n• Frecuencia: \\(E=hf\\) \\(\\Leftrightarrow  f=\\dfrac Eh\\) \\(=2{,}47\\cdot10^{20}\\ \\mathrm{Hz}\\).\n• Longitud de onda: \\(\\lambda=\\dfrac cf\\) \\(=1{,}21\\cdot10^{-12}\\ \\mathrm{m}\\).\n• Cantidad de movimiento: \\(p=\\dfrac Ec=5{,}47\\cdot10^{-22}\\ \\mathrm{kg\\,m/s}\\).\n\n(b) Partículas de antimateria:\n• En la desintegración \\(\\beta^+\\): \\(p\\to n+e^++\\nu\\). Se crea un positrón.\n• En la desintegración \\(\\beta^-\\): \\(n\\to p+e^-+\\bar\\nu\\). Se crea un antineutrino.\nEn la aniquilación se conserva la cantidad de movimiento. Si el electrón y el positrón están en reposo, al principio es cero. Un solo fotón siempre tiene \\(p=\\dfrac Ec\\neq0\\). Dos fotones con la misma energía y sentidos opuestos sí suman cero.\nCarga:\n• ini: \\(+e-e=0\\).\n• fin: los fotones no tienen carga, \\(0\\). Se conserva.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t13_pau_p_003",
+      "number": 13,
+      "version": 1,
+      "title": "El telescopio MAGIC",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.413e+24,
+          "unit": "Hz",
+          "tolerance": 2.41e+22,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.243e-16,
+          "unit": "m",
+          "tolerance": 1.24e-18,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "m",
+          "label": "Masa equivalente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.778e-26,
+          "unit": "kg",
+          "tolerance": 1.78e-28,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "relatividad",
+        "fotones"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2019, sèrie 5, problema P5 (opció A)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la frecuencia y la masa equivalente de un fotón gamma.",
+      "prerequisites": [
+        "T13: Relatividad"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "confundir el prefijo giga con mega"
+      ],
+      "parts_count": 2,
+      "statement_source": "El telescopio MAGIC (del inglés Major Atmospheric Gamma-ray Imaging Cherenkov Telescope, es decir, “telescopio de rayos gamma por emisión de radiación de Cherenkov en la atmósfera”) está en el Observatorio del Roque de los Muchachos en La Palma, Islas Canarias. El objetivo del telescopio es estudiar los rayos cósmicos de muy alta energía, los cuales, al interaccionar con los gases atmosféricos, provocan una cascada de rayos gamma de \\(10\\ \\mathrm{GeV}\\).\nDatos: \\(c=3{,}00\\cdot10^{8}\\ \\mathrm{m\\,s^{-1}}\\); \\(1\\ \\mathrm{eV}\\) \\(=1{,}60\\cdot10^{-19}\\ \\mathrm{J}\\); \\(h=6{,}63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\).\n\n(a) Calcula la frecuencia y la longitud de onda de estos rayos.\n\n(b) Encuentra la masa equivalente de estos fotones.",
+      "solution_source": "(a) Pasamos la energía a julios. ⚠ Giga es \\(10^9\\): \\(E=10\\cdot10^9\\cdot1{,}60\\cdot10^{-19}\\) \\(=1{,}60\\cdot10^{-9}\\ \\mathrm{J}\\).\nFrecuencia (Planck): \\(E=hf\\) \\(\\Leftrightarrow  f=\\dfrac Eh\\) \\(=2{,}41\\cdot10^{24}\\ \\mathrm{Hz}\\).\nLongitud de onda: \\(c=\\lambda f\\) \\(\\Leftrightarrow \\lambda=\\dfrac cf\\) \\(=1{,}24\\cdot10^{-16}\\ \\mathrm{m}\\).\n\n(b) Equivalencia entre masa y energía: \\(E=mc^2\\) \\(\\Leftrightarrow  m=\\dfrac E{c^2}\\) \\(=\\dfrac{1{,}60\\cdot10^{-9}}{(3{,}00\\cdot10^8)^2}\\) \\(=1{,}78\\cdot10^{-26}\\ \\mathrm{kg}\\).\nObservación: es unas diez veces la masa de un protón.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t13_pau_p_004",
+      "number": 14,
+      "version": 1,
+      "title": "Un electrón diez veces más masivo",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía cinética en J",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.379e-13,
+          "unit": "J",
+          "tolerance": 7.38e-15,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "m",
+          "label": "Energía cinética en MeV",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.612,
+          "unit": "MeV",
+          "tolerance": 0.0461,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "q",
+          "label": "Ecuación del proceso",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(e^-+e^+\\to2\\gamma\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(e^-+e^+\\to2e^-\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(e^-+e^+\\to\\gamma\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "ef",
+          "label": "Energía de cada fotón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.199e-13,
+          "unit": "J",
+          "tolerance": 8.2e-15,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia de cada fotón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.239e+21,
+          "unit": "Hz",
+          "tolerance": 1.24e+19,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "relatividad",
+        "antimateria"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2011, sèrie 1, problema P5 (opció B)",
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la energía cinética relativista y la de los fotones de una aniquilación.",
+      "prerequisites": [
+        "T13: Relatividad"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar ½mv²",
+        "olvidar la energía en reposo al calcular la de los fotones"
+      ],
+      "parts_count": 2,
+      "statement_source": "La masa de un electrón en reposo es \\(9{,}11\\cdot10^{-31}\\ \\mathrm{kg}\\). Un acelerador lineal incrementa su velocidad hasta que la masa del electrón es diez veces más grande.\nDatos: \\(1\\ \\mathrm{eV}\\) \\(=1{,}60\\cdot10^{-19}\\ \\mathrm{J}\\); \\(h=6{,}62\\cdot10^{-34}\\ \\mathrm{J\\,s}\\); \\(c=3\\cdot10^{8}\\ \\mathrm{m/s}\\).\n\n(a) Calcula la energía cinética que ha ganado el electrón, expresada en J y en MeV.\n\n(b) Hacemos chocar el electrón con un positrón que circula en sentido contrario y que tiene la misma energía. El electrón y el positrón se aniquilan mutuamente y producen dos fotones que tienen, cada uno, la misma energía. Escribe la ecuación de este proceso y determina la energía y la frecuencia de los fotones.",
+      "solution_source": "(a) La energía total es \\(E=mc^2\\), y en reposo es \\(E_0=m_0c^2\\). La energía cinética es la diferencia: \\(E_c=mc^2-m_0c^2\\).\n⚠ A estas velocidades no se puede usar \\(\\tfrac12mv^2\\).\nCon \\(m=10m_0\\): \\(E_c=10m_0c^2-m_0c^2\\) \\(=9m_0c^2\\) \\(=7{,}38\\cdot10^{-13}\\ \\mathrm{J}\\).\nEn megaelectronvoltios: \\(E_c=4{,}61\\ \\mathrm{MeV}\\).\n\n(b) Ecuación del proceso: \\(e^-+e^+\\to\\gamma+\\gamma\\).\nSe conserva la energía:\n• ini: el electrón y el positrón tienen \\(10m_0c^2\\) cada uno. Total: \\(20m_0c^2\\). ⚠ Cuenta la energía total, no solo la cinética.\n• fin: dos fotones iguales, \\(2E_f\\).\nCon esto: \\(2E_f=20m_0c^2\\) \\(\\Leftrightarrow  E_f=10m_0c^2\\) \\(=8{,}20\\cdot10^{-13}\\ \\mathrm{J}\\).\nEntonces \\(f=\\dfrac{E_f}h=1{,}24\\cdot10^{21}\\ \\mathrm{Hz}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}
