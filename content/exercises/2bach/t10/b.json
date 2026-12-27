@@ -1,8 +1,111 @@
 {
   "exercises": [
     {
+      "id": "t10_b_005",
+      "number": 19,
+      "version": 1,
+      "title": "El campo de un cable de casa",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo magnético",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "b",
+          "label": "Campo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4e-05,
+          "unit": "T",
+          "tolerance": 4e-07,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "Campo al doble",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2e-05,
+          "unit": "T",
+          "tolerance": 2e-07,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Distancia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.2,
+          "unit": "cm",
+          "tolerance": 0.032,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "l",
+          "label": "Son…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "rectas paralelas al cable"
+            },
+            {
+              "id": "b",
+              "label": "rectas que salen del cable"
+            },
+            {
+              "id": "c",
+              "label": "circunferencias alrededor del cable"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "b",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el campo de un hilo recto y compararlo con el terrestre.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Fácil: la fórmula se da simplificada.",
+      "common_mistakes": [
+        "Usar la distancia en centímetros",
+        "Creer que el campo apunta hacia el cable"
+      ],
+      "parts_count": 4,
+      "statement_source": "Por un cable recto circulan \\(8{,}00\\,\\mathrm{A}\\). El campo magnético a una distancia \\(r\\) es \\(B=\\dfrac{\\mu_0I}{2\\pi r}\\), que con los valores numéricos queda \\(B=2{,}00\\times10^{-7}\\,\\dfrac Ir\\), en teslas.\n\n(a) Calcula el campo a \\(4{,}00\\,\\mathrm{cm}\\) del cable. Pasa la distancia a metros.\n(b) Calcula el campo al doble de distancia.\n(c) El campo de la Tierra es de unos \\(5{,}00\\times10^{-5}\\,\\mathrm{T}\\). Calcula a qué distancia del cable los dos son iguales, en centímetros.\n(d) Indica qué forma tienen las líneas de campo del cable.",
+      "solution_source": "(a) \\(B=2{,}00\\times10^{-7}\\cdot\\dfrac{8{,}00}{0{,}0400}=4{,}00\\times10^{-5}\\,\\mathrm{T}\\).\n(b) La distancia no va al cuadrado: el campo es la mitad, \\(2{,}00\\times10^{-5}\\,\\mathrm{T}\\).\n(c) \\(r=\\dfrac{2{,}00\\times10^{-7}\\cdot8{,}00}{5{,}00\\times10^{-5}}=0{,}0320\\,\\mathrm{m}=3{,}20\\,\\mathrm{cm}\\). Una brújula sobre un cable con corriente se desvía.\n(d) Son circunferencias alrededor del cable.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t10_b_001",
-      "number": 7,
+      "number": 20,
       "version": 1,
       "title": "Un protón en un campo magnético",
       "course": "2bach",
@@ -137,8 +240,385 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t10_b_006",
+      "number": 21,
+      "version": 1,
+      "title": "Tres huellas en un detector",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo magnético",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "La carga de A es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "positiva"
+            },
+            {
+              "id": "b",
+              "label": "cero"
+            },
+            {
+              "id": "c",
+              "label": "negativa"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "La carga de B es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "cero"
+            },
+            {
+              "id": "b",
+              "label": "positiva"
+            },
+            {
+              "id": "c",
+              "label": "negativa"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "C…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no tiene carga"
+            },
+            {
+              "id": "b",
+              "label": "tiene mucha carga"
+            },
+            {
+              "id": "c",
+              "label": "va demasiado despacio para desviarse"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "v",
+          "label": "Cociente de velocidades",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Cociente de periodos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.0,
+          "unit": "",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t10/assets/t10_b_006.svg",
+          "alt": "Zona con campo magnético que entra en el papel. A gira hacia arriba con un radio grande, B gira hacia abajo con un radio que es la mitad y C sigue recta."
+        }
+      ],
+      "tags": [
+        "t10",
+        "b",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir el signo y la rapidez de partículas por su trayectoria en un campo.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Cuestión PAU: cuestión clásica de lectura de trayectorias.",
+      "common_mistakes": [
+        "Asignar el radio mayor a la partícula más lenta",
+        "Aplicar la regla de la mano sin cambiar el sentido para la carga negativa"
+      ],
+      "parts_count": 5,
+      "statement_source": "Tres partículas entran con velocidad hacia la derecha en una zona con un campo magnético que entra en el papel. Las tres tienen la misma masa y sus cargas tienen el mismo módulo o son cero.\n\n(a) Indica el signo de la carga de A.\n(b) Indica el signo de la carga de B.\n(c) Indica qué ocurre con C.\n(d) El radio de A es el doble que el de B. Calcula el cociente \\(v_A/v_B\\).\n(e) Calcula el cociente entre los periodos de giro, \\(T_A/T_B\\).",
+      "solution_source": "(a) Con \\(\\vec v\\) hacia la derecha y \\(\\vec B\\) hacia dentro, \\(\\vec v\\times\\vec B\\) va hacia arriba. A se desvía hacia arriba: positiva.\n(b) B se desvía hacia abajo: negativa.\n(c) No se desvía: no tiene carga.\n(d) \\(r=\\dfrac{mv}{|q|B}\\): con la misma masa y carga, el radio es proporcional a la velocidad. El cociente es 2.\n(e) \\(T=\\dfrac{2\\pi m}{|q|B}\\) no depende de la velocidad: 1. A recorre el doble de camino al doble de velocidad.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_b_007",
+      "number": 22,
+      "version": 1,
+      "title": "Un electroimán con una bobina",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo magnético",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "b",
+          "label": "Campo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0037699,
+          "unit": "T",
+          "tolerance": 3.77e-05,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "Campo con la bobina estirada",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.001885,
+          "unit": "T",
+          "tolerance": 1.88e-05,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "El campo es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el doble"
+            },
+            {
+              "id": "b",
+              "label": "cero"
+            },
+            {
+              "id": "c",
+              "label": "el mismo"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "f",
+          "label": "La fuerza es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "máxima, hacia el eje"
+            },
+            {
+              "id": "b",
+              "label": "máxima, hacia fuera"
+            },
+            {
+              "id": "c",
+              "label": "nula"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "b",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar el campo de un solenoide y razonar sobre sus parámetros.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Cuestión PAU: aplicación directa con preguntas de proporcionalidad.",
+      "common_mistakes": [
+        "Creer que el campo depende del radio",
+        "Alargar la bobina y mantener el campo"
+      ],
+      "parts_count": 4,
+      "statement_source": "Con un hilo de cobre se hace una bobina larga de 600 vueltas y \\(30{,}0\\,\\mathrm{cm}\\) de longitud. Circulan \\(1{,}50\\,\\mathrm{A}\\). \\(\\mu_0=4\\pi\\cdot10^{-7}\\,\\mathrm{T\\,m/A}\\).\n\n(a) Calcula el campo en su interior.\n(b) Se estira la bobina hasta \\(60{,}0\\,\\mathrm{cm}\\) sin cambiar las vueltas ni la corriente. Calcula el nuevo campo.\n(c) Se añade encima otra capa de 600 vueltas a la bobina original, con la corriente en sentido contrario. Indica el campo en el interior.\n(d) Un electrón se mueve por el eje de la bobina. Indica qué fuerza magnética sufre.",
+      "solution_source": "(a) \\(B=\\mu_0\\dfrac NLI=4\\pi\\cdot10^{-7}\\cdot\\dfrac{600}{0{,}300}\\cdot1{,}50=3{,}77\\times10^{-3}\\,\\mathrm{T}\\).\n(b) La mitad de vueltas por metro, la mitad de campo: \\(1{,}88\\times10^{-3}\\,\\mathrm{T}\\).\n(c) Las dos capas crean campos iguales y opuestos: cero.\n(d) La velocidad es paralela al campo: \\(F=qvB\\,\\mathrm{sen}\\,0=0\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_b_008",
+      "number": 23,
+      "version": 1,
+      "title": "Dos cables que se atraen o se repelen",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo magnético",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Fuerza por metro",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.00012,
+          "unit": "N/m",
+          "tolerance": 1.2e-06,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "Los cables…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se repelen"
+            },
+            {
+              "id": "b",
+              "label": "se atraen"
+            },
+            {
+              "id": "c",
+              "label": "no interactúan"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "La fuerza es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "cuatro veces mayor sobre el de 3 A"
+            },
+            {
+              "id": "b",
+              "label": "igual sobre los dos"
+            },
+            {
+              "id": "c",
+              "label": "cuatro veces mayor sobre el de 12 A"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "i",
+          "label": "Los cables…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se repelen con la misma fuerza"
+            },
+            {
+              "id": "b",
+              "label": "dejan de interactuar"
+            },
+            {
+              "id": "c",
+              "label": "se atraen con la misma fuerza"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "b",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Determinar la fuerza entre hilos paralelos y su sentido.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Cuestión PAU: una fórmula y razonamiento sobre el sentido.",
+      "common_mistakes": [
+        "Aplicar la regla de las cargas: iguales se repelen",
+        "Pensar que la fuerza es mayor sobre el cable con menos corriente"
+      ],
+      "parts_count": 4,
+      "statement_source": "Dos cables largos y paralelos, separados \\(6{,}00\\,\\mathrm{cm}\\), llevan \\(I_1=12{,}0\\,\\mathrm{A}\\) e \\(I_2=3{,}00\\,\\mathrm{A}\\) en el mismo sentido. \\(\\mu_0=4\\pi\\cdot10^{-7}\\,\\mathrm{T\\,m/A}\\).\n\n(a) Calcula la fuerza por metro de cable.\n(b) Indica si se atraen o se repelen.\n(c) Compara la fuerza por metro sobre cada cable.\n(d) Se invierten las dos corrientes a la vez. Indica qué ocurre.",
+      "solution_source": "(a) \\(\\dfrac FL=\\dfrac{\\mu_0I_1I_2}{2\\pi d}=1{,}20\\times10^{-4}\\,\\mathrm{N/m}\\).\n(b) El campo del primero, sobre el segundo, da una fuerza hacia el primero: se atraen. Con corrientes es al revés que con cargas.\n(c) Son acción y reacción: iguales, aunque las corrientes sean distintas.\n(d) Siguen teniendo el mismo sentido: se atraen igual.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t10_b_002",
-      "number": 8,
+      "number": 24,
       "version": 1,
       "title": "Medir un campo con una báscula",
       "course": "2bach",
@@ -253,8 +733,327 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t10_b_009",
+      "number": 25,
+      "version": 1,
+      "title": "El punto donde una brújula no se entera",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo magnético",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "x",
+          "label": "Distancia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.5,
+          "unit": "cm",
+          "tolerance": 0.075,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "z",
+          "label": "Se anula…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "en ningún punto"
+            },
+            {
+              "id": "b",
+              "label": "a la derecha de los dos"
+            },
+            {
+              "id": "c",
+              "label": "entre los dos"
+            },
+            {
+              "id": "d",
+              "label": "a la izquierda de los dos"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "y",
+          "label": "Distancia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 30.0,
+          "unit": "cm",
+          "tolerance": 0.3,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Campo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.6667e-05,
+          "unit": "T",
+          "tolerance": 2.67e-07,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "b",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Buscar el punto donde se anula el campo de dos hilos.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Problema PAU: hay que decidir la zona y resolver una ecuación, y luego repetirlo con el sentido cambiado.",
+      "common_mistakes": [
+        "Buscar el punto siempre entre los hilos",
+        "Igualar los campos con las distancias intercambiadas"
+      ],
+      "parts_count": 4,
+      "statement_source": "Dos hilos largos, perpendiculares al papel, están separados \\(12{,}0\\,\\mathrm{cm}\\). El de la izquierda lleva \\(I_1=5{,}00\\,\\mathrm{A}\\) y el de la derecha, \\(I_2=3{,}00\\,\\mathrm{A}\\). \\(\\mu_0=4\\pi\\cdot10^{-7}\\,\\mathrm{T\\,m/A}\\).\n\n(a) Las dos corrientes salen del papel. Calcula a qué distancia del hilo izquierdo, entre los dos, se anula el campo, en centímetros.\n(b) Se invierte \\(I_2\\). Indica en qué zona de la recta que pasa por los hilos se anula ahora.\n(c) Calcula la distancia de ese punto al hilo izquierdo, en centímetros.\n(d) Con las corrientes opuestas, calcula el campo en el punto medio entre los hilos.",
+      "solution_source": "(a) Entre los hilos los campos son opuestos. \\(\\dfrac{I_1}x=\\dfrac{I_2}{12{,}0-x}\\): \\(x=\\dfrac{5}{8}\\cdot12{,}0=7{,}50\\,\\mathrm{cm}\\). Está más cerca de la corriente menor.\n(b) Ahora entre los hilos los campos se suman. Se compensan fuera, del lado de la corriente menor: a la derecha.\n(c) \\(\\dfrac{5{,}00}x=\\dfrac{3{,}00}{x-12{,}0}\\): \\(5x-60=3x\\) y \\(x=30{,}0\\,\\mathrm{cm}\\).\n(d) \\(B=\\dfrac{\\mu_0}{2\\pi\\cdot0{,}0600}(5{,}00+3{,}00)=2{,}67\\times10^{-5}\\,\\mathrm{T}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_b_010",
+      "number": 26,
+      "version": 1,
+      "title": "Separar dos isótopos de litio",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo magnético",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 200000.0,
+          "unit": "m/s",
+          "tolerance": 2000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "r",
+          "label": "Radio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.03567,
+          "unit": "m",
+          "tolerance": 0.000357,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Distancia entre marcas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.012128,
+          "unit": "m",
+          "tolerance": 0.000243,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "El ion rápido…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se desvía en el sentido de la fuerza eléctrica"
+            },
+            {
+              "id": "b",
+              "label": "tampoco se desvía"
+            },
+            {
+              "id": "c",
+              "label": "se desvía en el sentido de la fuerza magnética"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "b",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar un selector de velocidades con un espectrómetro de masas.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Problema PAU: encadena equilibrio de fuerzas y movimiento circular.",
+      "common_mistakes": [
+        "Medir la separación como diferencia de radios",
+        "Usar el campo del selector en el cálculo del radio"
+      ],
+      "parts_count": 4,
+      "statement_source": "Iones de litio con una carga \\(+e\\) atraviesan sin desviarse una zona con un campo eléctrico de \\(4{,}00\\times10^{4}\\,\\mathrm{V/m}\\) y otro magnético de \\(0{,}200\\,\\mathrm{T}\\), perpendiculares entre sí. Después entran en otra zona donde solo hay un campo magnético de \\(0{,}350\\,\\mathrm{T}\\), describen media circunferencia y chocan con una placa. Las masas son \\(1{,}00\\times10^{-26}\\,\\mathrm{kg}\\) (litio 6) y \\(1{,}17\\times10^{-26}\\,\\mathrm{kg}\\) (litio 7). \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\).\n\n(a) Calcula la velocidad de los iones que no se desvían.\n(b) Calcula el radio de la trayectoria del litio 6.\n(c) Calcula la distancia entre las marcas de los dos isótopos en la placa.\n(d) Indica qué ocurre en el selector con un ion que va más rápido.",
+      "solution_source": "(a) Las dos fuerzas se compensan: \\(qE=qvB\\) y \\(v=\\dfrac EB=2{,}00\\times10^{5}\\,\\mathrm{m/s}\\). Vale para los dos isótopos.\n(b) \\(r=\\dfrac{mv}{eB'}=\\dfrac{1{,}00\\times10^{-26}\\cdot2{,}00\\times10^{5}}{1{,}602\\times10^{-19}\\cdot0{,}350}=0{,}0357\\,\\mathrm{m}\\).\n(c) Cada ion llega a una distancia \\(2r\\) de la entrada: \\(\\Delta=2(r_7-r_6)=0{,}0121\\,\\mathrm{m}\\), algo más de un centímetro.\n(d) La fuerza magnética crece con \\(v\\) y la eléctrica no: gana la magnética y se desvía hacia su lado.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_b_011",
+      "number": 27,
+      "version": 1,
+      "title": "Un columpio de cobre",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo magnético",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Fuerza magnética",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.1875,
+          "unit": "N",
+          "tolerance": 0.00187,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a",
+          "label": "Ángulo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 43.701,
+          "unit": "°",
+          "tolerance": 0.437,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Tensión de cada hilo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.13569,
+          "unit": "N",
+          "tolerance": 0.00136,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "i",
+          "label": "La varilla…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se inclina hacia el otro lado"
+            },
+            {
+              "id": "b",
+              "label": "vuelve a la vertical"
+            },
+            {
+              "id": "c",
+              "label": "se inclina hacia el mismo lado"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t10/assets/t10_b_011.svg",
+          "alt": "Varilla vista de perfil, colgada de un hilo que forma un ángulo theta con la vertical. El campo magnético es vertical hacia arriba."
+        }
+      ],
+      "tags": [
+        "t10",
+        "b",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Resolver el equilibrio de un conductor con fuerza magnética, peso y tensión.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Problema PAU: une la fuerza sobre un hilo con el equilibrio en dos ejes.",
+      "common_mistakes": [
+        "Dibujar la fuerza magnética en la dirección del campo",
+        "Igualar la tensión al peso"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una varilla de cobre horizontal de \\(20{,}0\\,\\mathrm{g}\\) y \\(25{,}0\\,\\mathrm{cm}\\) cuelga de dos hilos conductores muy ligeros. Hay un campo magnético vertical de \\(0{,}150\\,\\mathrm{T}\\). Al pasar una corriente de \\(5{,}00\\,\\mathrm{A}\\), los hilos se inclinan un ángulo \\(\\theta\\) respecto a la vertical. La figura muestra la varilla de perfil. \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la fuerza magnética sobre la varilla.\n(b) Calcula el ángulo \\(\\theta\\).\n(c) Calcula la tensión de cada hilo.\n(d) Se invierten a la vez la corriente y el campo. Indica qué ocurre.",
+      "solution_source": "(a) La corriente es perpendicular al campo: \\(F=ILB=5{,}00\\cdot0{,}250\\cdot0{,}150=0{,}188\\,\\mathrm{N}\\), horizontal.\n(b) Equilibrio: \\(2T\\,\\mathrm{sen}\\,\\theta=F\\) y \\(2T\\cos\\theta=mg\\). Al dividir, \\(\\tan\\theta=\\dfrac F{mg}\\) y \\(\\theta=43{,}7^\\circ\\).\n(c) \\(2T=\\sqrt{F^2+(mg)^2}\\), y \\(T=0{,}136\\,\\mathrm{N}\\).\n(d) \\(\\vec F=I\\,\\vec L\\times\\vec B\\): los dos cambios de signo se compensan. Se queda igual.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t10_b_003",
-      "number": 9,
+      "number": 28,
       "version": 1,
       "title": "Una espira junto a un hilo",
       "course": "2bach",
@@ -361,8 +1160,153 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t10_b_012",
+      "number": 29,
+      "version": 1,
+      "title": "Por qué gira un motor",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Campo magnético",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Fuerza sobre un lado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4,
+          "unit": "N",
+          "tolerance": 0.024,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "La fuerza total es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "cero"
+            },
+            {
+              "id": "b",
+              "label": "igual que la de un lado"
+            },
+            {
+              "id": "c",
+              "label": "el doble que la de un lado"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "m",
+          "label": "Momento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.144,
+          "unit": "N·m",
+          "tolerance": 0.00144,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Momento",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(2NISB\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(\\dfrac{NIB}S\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(NIS^2B\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(NISB\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "d"
+        },
+        {
+          "id": "z",
+          "label": "El momento es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la mitad del máximo"
+            },
+            {
+              "id": "b",
+              "label": "cero"
+            },
+            {
+              "id": "c",
+              "label": "máximo"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "e"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t10/assets/t10_b_012.svg",
+          "alt": "Bobina rectangular vertical de 8,00 cm de alto y 6,00 cm de ancho, con un eje vertical en el centro. El campo magnético es horizontal y paralelo al plano de la bobina. La corriente sube por un lado y baja por el otro."
+        }
+      ],
+      "tags": [
+        "t10",
+        "b",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir el par de fuerzas sobre una espira con corriente.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: la lección no trata el momento sobre una espira; hay que construirlo a partir de la fuerza sobre cada lado.",
+      "common_mistakes": [
+        "Decir que no gira porque la fuerza total es cero",
+        "Usar la fuerza sobre los lados paralelos al campo"
+      ],
+      "parts_count": 5,
+      "statement_source": "Una bobina rectangular de 50 espiras mide \\(8{,}00\\,\\mathrm{cm}\\) de alto y \\(6{,}00\\,\\mathrm{cm}\\) de ancho. Puede girar alrededor de su eje vertical central. Está en un campo horizontal de \\(0{,}300\\,\\mathrm{T}\\), paralelo al plano de las espiras, y lleva \\(2{,}00\\,\\mathrm{A}\\).\n\nEl momento de una fuerza respecto a un eje es la fuerza por la distancia perpendicular al eje.\n\n(a) Calcula la fuerza sobre cada lado vertical, con las 50 espiras.\n(b) Indica la fuerza total sobre la bobina.\n(c) Calcula el momento total de las fuerzas respecto al eje.\n(d) Elige la expresión del momento en función de la superficie \\(S\\) de la espira.\n(e) La bobina gira \\(90^\\circ\\) y su plano queda perpendicular al campo. Indica el momento en esa posición.",
+      "solution_source": "(a) \\(F=NIhB=50\\cdot2{,}00\\cdot0{,}0800\\cdot0{,}300=2{,}40\\,\\mathrm{N}\\).\n(b) Las corrientes de los dos lados son opuestas y las fuerzas también: la suma es cero. La bobina no se desplaza.\n(c) Las dos fuerzas hacen girar en el mismo sentido, cada una a \\(3{,}00\\,\\mathrm{cm}\\) del eje: \\(M=2\\cdot2{,}40\\cdot0{,}0300=0{,}144\\,\\mathrm{N\\,m}\\).\n(d) \\(M=2\\cdot NIhB\\cdot\\dfrac a2=NI(ha)B=NISB\\).\n(e) Las fuerzas están en el plano de la bobina y su línea pasa por el eje: el momento es cero. Un motor real invierte la corriente en ese instante para seguir girando.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t10_b_004",
-      "number": 10,
+      "number": 30,
       "version": 1,
       "title": "Un electrón en espiral",
       "course": "2bach",
