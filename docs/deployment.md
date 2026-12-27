@@ -84,6 +84,9 @@ en archivos del proyecto.
 - Revertir código no deshace cambios en Neon. Hasta ahora ningún despliegue
   borra datos, porque el arranque solo añade tablas y columnas.
 
+La copia de pruebas (staging) y los tests de navegador están en
+[staging.md](staging.md).
+
 ## Local frente a producción
 
 | | Local | Producción |

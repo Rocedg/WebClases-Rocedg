@@ -1,5 +1,9 @@
 # Progress Tracker
 
+## 2026-12-27
+
+- Staging prepared: `scripts/seed_staging.py` fills a separate database with invented data, `e2e/` holds Playwright browser tests and `.github/workflows/tests.yml` runs them with pytest on every pull request. Steps in `docs/staging.md`. The Render service and the `staging` branch are not created yet.
+
 ## 2026-10-12
 
 - Added T0 unit-vector practice exercises `t0_v_050` through `t0_v_057` in the ordered split bank.

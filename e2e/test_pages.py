@@ -1,0 +1,104 @@
+"""Every page opens, on a computer and on a phone, and nothing sticks out or breaks."""
+
+import re
+
+import pytest
+
+from actions import layout_problems
+from conftest import log_in
+from seed_staging import TEACHER, TEST_STUDENT
+
+SCREENS = ["ordenador", "movil"]
+STUDENT_PAGES = {
+    "inicio": "/",
+    "apuntes": "/topics",
+    "ejercicios": "/homework",
+    "ejercicios-t0": "/homework?topic=t0",
+    "examenes": "/exams",
+    "resumenes": "/miscellaneous",
+    "progreso": "/progress",
+    "historial": "/practice/history",
+    "contrasena": "/account/password",
+}
+TEACHER_PAGES = {
+    "panel": "/teacher",
+    "alumno": "/teacher/student/demo-ana",
+    "cuentas": "/teacher/accounts",
+    "soluciones": "/teacher/exercises",
+}
+
+
+@pytest.mark.parametrize("screen", SCREENS)
+@pytest.mark.parametrize("name", STUDENT_PAGES)
+def test_student_page(open_page, screenshot, name, screen):
+    page = open_page("demo-ana", screen)
+    assert page.goto(STUDENT_PAGES[name]).status == 200
+    problems = layout_problems(page)
+    screenshot(page, f"paginas/{name}-{screen}")
+    assert not problems
+
+
+@pytest.mark.parametrize("screen", SCREENS)
+@pytest.mark.parametrize("name", TEACHER_PAGES)
+def test_teacher_page(open_page, screenshot, name, screen):
+    page = open_page(TEACHER, screen)
+    assert page.goto(TEACHER_PAGES[name]).status == 200
+    problems = layout_problems(page)
+    screenshot(page, f"profesor/{name}-{screen}")
+    assert not problems
+
+
+def test_new_student_sees_empty_pages(open_page, screenshot):
+    page = open_page("demo-nuevo", "movil")
+    for name in ("progreso", "historial"):
+        assert page.goto(STUDENT_PAGES[name]).status == 200
+        assert not layout_problems(page)
+        screenshot(page, f"paginas/{name}-sin-datos-movil")
+
+
+def test_phone_menu_leads_to_exercises(open_page, screenshot):
+    page = open_page(TEST_STUDENT, "movil")
+    page.goto("/")
+    page.get_by_role("button", name="Abrir navegación").click()
+    link = page.locator("#mainNav").get_by_role("link", name="Ejercicios")
+    link.wait_for()
+    page.wait_for_function("!document.querySelector('#mainNav').classList.contains('collapsing')")
+    screenshot(page, "paginas/menu-movil", full_page=False)
+    link.click()
+    page.wait_for_url("**/homework")
+
+
+def test_login(open_page, base_url, screenshot):
+    # A visitor is sent to the login page.
+    page = open_page(None)
+    page.goto("/homework")
+    page.wait_for_url("**/login")
+    screenshot(page, "paginas/login-ordenador")
+
+    log_in(page, base_url, TEST_STUDENT, "una-clave-falsa")
+    assert page.get_by_text("Credenciales incorrectas").is_visible()
+
+    # A disabled account cannot enter, even with the right password.
+    log_in(page, base_url, "demo-david")
+    assert page.get_by_text("Credenciales incorrectas").is_visible()
+
+    log_in(page, base_url, TEST_STUDENT)
+    page.wait_for_url(f"{base_url}/")
+    page.get_by_role("link", name="Salir").click()
+    page.goto("/progress")
+    page.wait_for_url("**/login")
+
+
+def test_student_cannot_open_the_teacher_panel(open_page):
+    page = open_page(TEST_STUDENT, watch=False)
+    for path in TEACHER_PAGES.values():
+        assert page.goto(path).status == 403
+
+
+def test_teacher_sees_the_answers_of_a_student(teacher_page, screenshot):
+    teacher_page.goto("/teacher")
+    teacher_page.get_by_role("link", name=re.compile("demo-bruno")).click()
+    teacher_page.get_by_role("link", name="Ver respuestas").last.click()
+    teacher_page.wait_for_url("**/attempt/*")
+    assert not layout_problems(teacher_page)
+    screenshot(teacher_page, "profesor/respuestas-ordenador")
