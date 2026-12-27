@@ -1,0 +1,835 @@
+{
+  "exercises": [
+    {
+      "id": "t10_p_001",
+      "number": 11,
+      "version": 1,
+      "title": "El campo entre dos placas",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Cargas entre placas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "E",
+          "label": "Campo eléctrico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4000.0,
+          "unit": "V/m",
+          "tolerance": 40.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "F",
+          "label": "Fuerza",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.408e-16,
+          "unit": "N",
+          "tolerance": 6.41e-18,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Se mueve hacia la placa…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "positiva"
+            },
+            {
+              "id": "b",
+              "label": "negativa"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 703400000000000.0,
+          "unit": "m/s²",
+          "tolerance": 7030000000000.0,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "p",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el campo y la fuerza entre placas.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "Mover el electrón en el sentido del campo",
+        "No pasar la distancia a metros"
+      ],
+      "parts_count": 4,
+      "statement_source": "Dos placas metálicas paralelas, separadas \\(3{,}00\\,\\mathrm{cm}\\), se conectan a una pila de \\(120\\,\\mathrm{V}\\). En medio se suelta un electrón. \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\), \\(m_e=9{,}11\\times10^{-31}\\,\\mathrm{kg}\\).\n\nEntre las placas el campo es uniforme y vale \\(E=\\dfrac{\\Delta V}d\\), con \\(d\\) en metros. Va de la placa positiva a la negativa.\n\n(a) Calcula el campo.\n(b) La fuerza es \\(F=eE\\). Calcúlala.\n(c) La carga del electrón es negativa y por eso la fuerza va contra el campo. Indica hacia qué placa se mueve.\n(d) Calcula la aceleración con la segunda ley de Newton.",
+      "solution_source": "(a) \\(E=\\dfrac{120}{0{,}0300}=4{,}00\\times10^{3}\\,\\mathrm{V/m}\\).\n(b) \\(F=1{,}602\\times10^{-19}\\cdot4{,}00\\times10^{3}=6{,}41\\times10^{-16}\\,\\mathrm{N}\\).\n(c) El campo apunta a la placa negativa y la fuerza, al revés: hacia la positiva.\n(d) \\(a=\\dfrac F{m_e}=7{,}03\\times10^{14}\\,\\mathrm{m/s^2}\\). Es tan grande que el peso no cuenta.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_p_004",
+      "number": 12,
+      "version": 1,
+      "title": "Qué es un electronvoltio",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Cargas entre placas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "k",
+          "label": "Energía cinética",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 250.0,
+          "unit": "eV",
+          "tolerance": 2.5,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "j",
+          "label": "Energía cinética",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.005e-17,
+          "unit": "J",
+          "tolerance": 4.01e-19,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9376900.0,
+          "unit": "m/s",
+          "tolerance": 93800.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a",
+          "label": "Energía de la alfa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 500.0,
+          "unit": "eV",
+          "tolerance": 5.0,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "p",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar el electronvoltio como unidad de energía.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Fácil: se define la unidad y se aplica directamente.",
+      "common_mistakes": [
+        "Confundir voltios con electronvoltios",
+        "Multiplicar en lugar de dividir al cambiar de unidad"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un electrón que atraviesa una diferencia de potencial de \\(1\\,\\mathrm{V}\\) gana una energía de \\(1\\,\\mathrm{eV}\\). Con \\(V\\) voltios gana \\(V\\) electronvoltios. \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\), \\(m_e=9{,}11\\times10^{-31}\\,\\mathrm{kg}\\).\n\n(a) Un electrón parte del reposo y atraviesa \\(250\\,\\mathrm{V}\\). Escribe su energía cinética, en electronvoltios.\n(b) Pásala a julios: \\(1\\,\\mathrm{eV}=1{,}602\\times10^{-19}\\,\\mathrm{J}\\).\n(c) Calcula su velocidad con \\(E_c=\\dfrac12mv^2\\).\n(d) Una partícula alfa tiene dos cargas elementales. Escribe la energía que gana con los mismos \\(250\\,\\mathrm{V}\\), en electronvoltios.",
+      "solution_source": "(a) \\(250\\,\\mathrm{eV}\\).\n(b) \\(250\\cdot1{,}602\\times10^{-19}=4{,}00\\times10^{-17}\\,\\mathrm{J}\\).\n(c) \\(v=\\sqrt{\\dfrac{2E_c}m}=9{,}38\\times10^{6}\\,\\mathrm{m/s}\\).\n(d) El doble de carga, el doble de energía: \\(500\\,\\mathrm{eV}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_p_002",
+      "number": 13,
+      "version": 1,
+      "title": "Un protón y una partícula alfa en la misma carrera",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Cargas entre placas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "Ea",
+          "label": "Energía de la alfa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2000.0,
+          "unit": "eV",
+          "tolerance": 20.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad del protón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 438010.0,
+          "unit": "m/s",
+          "tolerance": 4380.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "q",
+          "label": "Cociente de velocidades",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.70711,
+          "unit": "",
+          "tolerance": 0.00707,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "p",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la conservación de la energía y el electronvoltio.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Cuestión PAU: comparación de dos partículas.",
+      "common_mistakes": [
+        "Suponer que más energía implica más velocidad",
+        "Olvidar la carga doble de la alfa"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un protón y una partícula alfa parten del reposo y atraviesan la misma diferencia de potencial, \\(1000\\,\\mathrm{V}\\). La alfa tiene el doble de carga que el protón y cuatro veces su masa. \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\), \\(m_p=1{,}67\\times10^{-27}\\,\\mathrm{kg}\\).\n\n(a) Escribe la energía cinética final de la alfa en electronvoltios.\n(b) Calcula la velocidad final del protón.\n(c) Calcula el cociente \\(v_\\alpha/v_p\\).",
+      "solution_source": "(a) \\(E_c=q\\,\\Delta V=2e\\cdot1000\\,\\mathrm{V}=2000\\,\\mathrm{eV}\\). Con electronvoltios no hace falta el valor de \\(e\\).\n(b) \\(\\tfrac12m_pv^2=e\\,\\Delta V\\), y \\(v=\\sqrt{\\dfrac{2e\\,\\Delta V}{m_p}}=4{,}38\\times10^{5}\\,\\mathrm{m/s}\\).\n(c) \\(v\\propto\\sqrt{q/m}\\): \\(\\dfrac{v_\\alpha}{v_p}=\\sqrt{\\dfrac24}=0{,}707\\). La alfa gana más energía, pero va más despacio.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_p_005",
+      "number": 14,
+      "version": 1,
+      "title": "La pendiente del potencial",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Cargas entre placas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e1",
+          "label": "Campo en el primer tramo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3000.0,
+          "unit": "V/m",
+          "tolerance": 90.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e2",
+          "label": "Campo en el segundo tramo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "V/m",
+          "tolerance": 1,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e3",
+          "label": "Campo en el tercer tramo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6000.0,
+          "unit": "V/m",
+          "tolerance": 180.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "El campo va hacia…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(x\\) negativas"
+            },
+            {
+              "id": "b",
+              "label": "\\(x\\) positivas"
+            },
+            {
+              "id": "c",
+              "label": "arriba"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t10/assets/t10_p_005.svg",
+          "alt": "Gráfica de potencial frente a posición. Sube en línea recta de 0 a 60 voltios entre 0 y 2 cm, se mantiene en 60 hasta 5 cm y baja a 0 en 6 cm."
+        }
+      ],
+      "tags": [
+        "t10",
+        "p",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar el campo con la pendiente de la gráfica del potencial.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Cuestión PAU: lectura de una gráfica por tramos.",
+      "common_mistakes": [
+        "Creer que donde el potencial es grande el campo es grande",
+        "Leer el campo directamente en el eje vertical"
+      ],
+      "parts_count": 4,
+      "statement_source": "La gráfica muestra el potencial a lo largo del eje \\(x\\). En cada tramo el campo es uniforme.\n\n(a) Calcula el módulo del campo entre \\(0\\) y \\(2\\,\\mathrm{cm}\\).\n(b) Calcula el campo entre \\(2\\) y \\(5\\,\\mathrm{cm}\\).\n(c) Calcula el módulo del campo entre \\(5\\) y \\(6\\,\\mathrm{cm}\\).\n(d) Indica el sentido del campo en el primer tramo.",
+      "solution_source": "El campo es la pendiente, cambiada de signo: \\(E=-\\dfrac{\\Delta V}{\\Delta x}\\).\n\n(a) \\(\\dfrac{60-0}{0{,}02}=3000\\,\\mathrm{V/m}\\).\n(b) El potencial es constante: el campo es cero, aunque el potencial valga \\(60\\,\\mathrm{V}\\).\n(c) \\(\\dfrac{60-0}{0{,}01}=6000\\,\\mathrm{V/m}\\).\n(d) El potencial aumenta hacia la derecha y el campo va hacia los potenciales menores: a la izquierda.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_p_006",
+      "number": 15,
+      "version": 1,
+      "title": "Frenar un electrón con un campo",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Cargas entre placas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "m",
+          "label": "El electrón…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "acelera"
+            },
+            {
+              "id": "b",
+              "label": "mantiene su velocidad"
+            },
+            {
+              "id": "c",
+              "label": "se desvía hacia un lado"
+            },
+            {
+              "id": "d",
+              "label": "frena, se para y vuelve"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "a"
+        },
+        {
+          "id": "d",
+          "label": "Distancia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.06824,
+          "unit": "m",
+          "tolerance": 0.000682,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Diferencia de potencial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 102.36,
+          "unit": "V",
+          "tolerance": 1.02,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Tiempo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.5493e-08,
+          "unit": "s",
+          "tolerance": 4.55e-10,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d2",
+          "label": "Distancia con el doble de velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.27296,
+          "unit": "m",
+          "tolerance": 0.00273,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "p",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Estudiar un movimiento de frenado y regreso en un campo uniforme.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Problema PAU: combina energía, cinemática y el signo de la carga.",
+      "common_mistakes": [
+        "Creer que el campo que frena tiene sentido contrario a la velocidad",
+        "Contar una sola vez el tiempo de ida y vuelta"
+      ],
+      "parts_count": 5,
+      "statement_source": "Un electrón entra a \\(6{,}00\\times10^{6}\\,\\mathrm{m/s}\\) en una región con un campo eléctrico uniforme de \\(1500\\,\\mathrm{V/m}\\). El campo tiene la misma dirección y el mismo sentido que su velocidad. \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\), \\(m_e=9{,}11\\times10^{-31}\\,\\mathrm{kg}\\).\n\n(a) Indica qué le ocurre.\n(b) Calcula la distancia que recorre hasta pararse.\n(c) Calcula la diferencia de potencial entre el punto de entrada y el de parada.\n(d) Calcula el tiempo que pasa hasta que vuelve al punto de entrada.\n(e) Calcula, con las mismas condiciones, la distancia que avanzaría un electrón con el doble de velocidad.",
+      "solution_source": "(a) La carga es negativa: la fuerza va contra el campo, es decir, contra la velocidad. Frena, se para y vuelve.\n(b) \\(\\dfrac12mv^2=eEd\\): \\(d=\\dfrac{mv^2}{2eE}=0{,}0682\\,\\mathrm{m}\\), unos \\(6{,}82\\,\\mathrm{cm}\\).\n(c) \\(\\Delta V=Ed=102\\,\\mathrm{V}\\). Coincide con su energía en electronvoltios.\n(d) \\(a=\\dfrac{eE}m=2{,}64\\times10^{14}\\,\\mathrm{m/s^2}\\). A la ida tarda \\(\\dfrac va\\) y a la vuelta, lo mismo: \\(t=\\dfrac{2v}a=4{,}55\\times10^{-8}\\,\\mathrm{s}\\).\n(e) La energía es cuatro veces mayor: \\(4d=0{,}273\\,\\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_p_007",
+      "number": 16,
+      "version": 1,
+      "title": "Limpiar el humo de una chimenea",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Cargas entre placas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Campo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 25000.0,
+          "unit": "V/m",
+          "tolerance": 250.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.0,
+          "unit": "m/s²",
+          "tolerance": 0.05,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Tiempo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2,
+          "unit": "s",
+          "tolerance": 0.002,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "h",
+          "label": "Altura mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.24,
+          "unit": "m",
+          "tolerance": 0.0024,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Se queda en…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la placa negativa"
+            },
+            {
+              "id": "b",
+              "label": "en ninguna"
+            },
+            {
+              "id": "c",
+              "label": "la placa positiva"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "e"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t10/assets/t10_p_007.svg",
+          "alt": "Dos placas verticales paralelas, la izquierda positiva y la derecha negativa, separadas 20,0 cm. Una mota de polvo entra por abajo, en el centro, con velocidad vertical hacia arriba."
+        }
+      ],
+      "tags": [
+        "t10",
+        "p",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Componer dos movimientos perpendiculares de una partícula cargada.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Problema PAU: problema de dos ejes con una condición de llegada.",
+      "common_mistakes": [
+        "Mezclar los datos de los dos ejes",
+        "Usar la anchura completa en lugar de la distancia que recorre"
+      ],
+      "parts_count": 5,
+      "statement_source": "En un filtro, el humo sube a \\(1{,}20\\,\\mathrm{m/s}\\) entre dos placas verticales separadas \\(20{,}0\\,\\mathrm{cm}\\), con una diferencia de potencial de \\(5{,}00\\,\\mathrm{kV}\\). Una mota de \\(3{,}00\\times10^{-12}\\,\\mathrm{kg}\\) y carga \\(-6{,}00\\times10^{-16}\\,\\mathrm{C}\\) entra justo por el centro. Desprecia el rozamiento y supón que el aire sostiene el peso de la mota.\n\n(a) Calcula el campo entre las placas.\n(b) Calcula la aceleración horizontal de la mota.\n(c) Calcula cuánto tarda en llegar a una placa.\n(d) Calcula la altura mínima que deben tener las placas para atraparla.\n(e) Indica en qué placa se queda.",
+      "solution_source": "(a) \\(E=\\dfrac{5000}{0{,}200}=2{,}50\\times10^{4}\\,\\mathrm{V/m}\\).\n(b) \\(a=\\dfrac{|q|E}m=\\dfrac{6{,}00\\times10^{-16}\\cdot2{,}50\\times10^{4}}{3{,}00\\times10^{-12}}\\)\n\\(=5{,}00\\,\\mathrm{m/s^2}\\).\n(c) Recorre la mitad de la separación: \\(0{,}100=\\dfrac12at^2\\) y \\(t=\\sqrt{\\dfrac{0{,}200}{5{,}00}}=0{,}200\\,\\mathrm{s}\\).\n(d) En ese tiempo sube \\(1{,}20\\cdot0{,}200=0{,}240\\,\\mathrm{m}\\).\n(e) La carga es negativa: va hacia la placa positiva.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_p_003",
+      "number": 17,
+      "version": 1,
+      "title": "Salir sin tocar las placas",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Cargas entre placas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t",
+          "label": "Tiempo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3e-09,
+          "unit": "s",
+          "tolerance": 3e-11,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a",
+          "label": "Aceleración máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2222200000000000.0,
+          "unit": "m/s²",
+          "tolerance": 22200000000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "V",
+          "label": "Diferencia de potencial máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 252.74,
+          "unit": "V",
+          "tolerance": 2.53,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "o",
+          "label": "Ángulo de salida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 18.435,
+          "unit": "°",
+          "tolerance": 0.184,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t10/assets/t10_p_003.svg",
+          "alt": "Dos placas horizontales. Un electrón entra por el centro hacia la derecha y se curva hacia arriba hasta rozar el borde de la placa superior."
+        }
+      ],
+      "tags": [
+        "t10",
+        "p",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Imponer una condición límite a un movimiento parabólico entre placas.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: hay que traducir una condición geométrica a una tensión máxima.",
+      "common_mistakes": [
+        "Permitir una desviación de 2,00 cm",
+        "Usar 1,00 cm como separación de las placas"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un electrón entra a \\(2{,}00\\times10^{7}\\,\\mathrm{m/s}\\), en dirección paralela, por el punto medio entre dos placas de \\(6{,}00\\,\\mathrm{cm}\\) de longitud separadas \\(2{,}00\\,\\mathrm{cm}\\). \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\), \\(m_e=9{,}11\\times10^{-31}\\,\\mathrm{kg}\\). Desprecia el peso.\n\n(a) Calcula cuánto tarda en cruzar las placas.\n(b) Calcula la aceleración máxima que puede tener para salir sin chocar.\n(c) Calcula la diferencia de potencial máxima que se puede aplicar.\n(d) Con esa diferencia de potencial, calcula el ángulo con que sale.",
+      "solution_source": "(a) En horizontal no hay fuerza: \\(t=\\dfrac{0{,}0600}{2{,}00\\times10^{7}}=3{,}00\\times10^{-9}\\,\\mathrm{s}\\).\n(b) Entra por el centro, así que puede desviarse como mucho \\(1{,}00\\,\\mathrm{cm}\\): \\(y=\\tfrac12at^2\\) y \\(a=\\dfrac{2y}{t^2}=2{,}22\\times10^{15}\\,\\mathrm{m/s^2}\\).\n(c) \\(a=\\dfrac{eE}{m_e}\\) con \\(E=\\dfrac{\\Delta V}d\\) y \\(d=2{,}00\\,\\mathrm{cm}\\), la separación completa: \\(\\Delta V=\\dfrac{m_ea\\,d}e=253\\,\\mathrm{V}\\).\n(d) \\(v_y=at=6{,}67\\times10^{6}\\,\\mathrm{m/s}\\), y \\(\\tan\\theta=\\dfrac{v_y}{v_x}=0{,}333\\): \\(\\theta=18{,}4^\\circ\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t10_p_008",
+      "number": 18,
+      "version": 1,
+      "title": "Un acelerador hecho de tubos",
+      "course": "2bach",
+      "topic": "t10",
+      "concept": "Campo eléctrico y magnético",
+      "block": "Cargas entre placas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6194500.0,
+          "unit": "m/s",
+          "tolerance": 61900.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "l",
+          "label": "Longitud del primer tubo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.61945,
+          "unit": "m",
+          "tolerance": 0.00619,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "k",
+          "label": "Cociente de longitudes",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Saltos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 25,
+          "unit": "",
+          "tolerance": 0.01,
+          "part": "d"
+        },
+        {
+          "id": "m",
+          "label": "Dentro del tubo lleva…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "un movimiento circular"
+            },
+            {
+              "id": "b",
+              "label": "aceleración constante"
+            },
+            {
+              "id": "c",
+              "label": "velocidad constante"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "e"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t10",
+        "p",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar varias veces la aceleración por diferencia de potencial.",
+      "prerequisites": [
+        "Lección T10"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: hay que encontrar la regla que relaciona etapas sucesivas y sincronizarlas con una tensión alterna.",
+      "common_mistakes": [
+        "Creer que la velocidad aumenta lo mismo en cada etapa",
+        "Buscar un campo dentro de los tubos"
+      ],
+      "parts_count": 5,
+      "statement_source": "En un acelerador lineal, los protones cruzan una fila de tubos metálicos huecos. Entre un tubo y el siguiente hay \\(200\\,\\mathrm{kV}\\); dentro de cada tubo no hay campo. La tensión cambia de signo cada \\(1{,}00\\times10^{-7}\\,\\mathrm{s}\\), justo lo que el protón tarda en recorrer un tubo: así siempre acelera. Parten del reposo y no hace falta la relatividad. \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\), \\(m_p=1{,}67\\times10^{-27}\\,\\mathrm{kg}\\).\n\n(a) Calcula la velocidad después del primer salto.\n(b) Calcula la longitud del tubo que recorre a esa velocidad.\n(c) Calcula el cociente entre la longitud del cuarto tubo y la del primero. El protón entra en el cuarto después de cuatro saltos.\n(d) Calcula cuántos saltos hacen falta para llegar a \\(5{,}00\\,\\mathrm{MeV}\\).\n(e) Indica qué movimiento lleva dentro de un tubo.",
+      "solution_source": "(a) \\(v_1=\\sqrt{\\dfrac{2e\\,\\Delta V}m}=6{,}19\\times10^{6}\\,\\mathrm{m/s}\\).\n(b) \\(L_1=v_1t=0{,}619\\,\\mathrm{m}\\).\n(c) Tras \\(n\\) saltos la energía es \\(n\\,e\\,\\Delta V\\) y la velocidad, \\(\\sqrt n\\,v_1\\). \\(\\dfrac{L_4}{L_1}=\\sqrt4=2\\). Por eso los tubos son cada vez más largos.\n(d) Cada salto da \\(0{,}200\\,\\mathrm{MeV}\\): \\(\\dfrac{5{,}00}{0{,}200}=25\\).\n(e) No hay campo ni fuerza: rectilíneo uniforme. El tubo lo protege mientras la tensión cambia de signo.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

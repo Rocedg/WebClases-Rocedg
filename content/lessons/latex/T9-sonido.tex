@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{webclases-lesson}
+\renewcommand{\LessonCourse}{2.\textordmasculine}
+\lessonSetup{T9}{v0.1}{T9 - Sonido}
+\begin{document}
+\shorthandoff{<>}
+\color{Ink}
+\coverHeader{T9 --- Sonido}{La onda de T8, ahora en el aire: cu\'anto suena, qu\'e nota da y por qu\'e cambia una sirena.}
+El sonido es una onda mec\'anica longitudinal. Casi todo lo que necesitas ya est\'a en T8:
+$v=\lambda f$, interferencias y ondas estacionarias. Aqu\'i se a\~nade c\'omo se reparte la energ\'ia en el
+espacio, c\'omo se mide en decibelios y qu\'e ocurre cuando el foco se mueve.
+\begin{lessonindex}
+\indexentry{sec:b1}{1. Qu\'e vibra en el sonido}
+\indexentry{sec:b2}{2. Intensidad y decibelios}
+\indexentry{sec:b3}{3. Tubos: las notas de una flauta}
+\indexentry{sec:b4}{4. Dos altavoces: puntos de silencio}
+\indexentry{sec:b5}{5. Efecto Doppler}
+\end{lessonindex}
+\precisionnote
+\textcolor{Muted}{Datos de toda la lecci\'on: velocidad del sonido en el aire $340\mps$; intensidad umbral
+$I_0=10^{-12}\units{W/m^2}$.}
+
+\block{1}{Qu\'e vibra en el sonido}{sec:b1}
+Un altavoz empuja el aire y tira de \'el. Las capas de aire oscilan adelante y atr\'as, en la misma direcci\'on en que
+avanza la onda, y se forman zonas de m\'as y de menos presi\'on.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\fill[Muted!30,draw=Muted] (-.55,-.35) rectangle (-.3,.35);
+\fill[Muted!30,draw=Muted] (-.3,-.2)--(0,-.7)--(0,.7)--(-.3,.2)--cycle;
+\foreach \i in {0,...,69} \draw[BrandBlue,line width=.55pt] ({.25+.15*\i+.33*sin(360*.15*\i/3.4)},-.6)--++(0,1.2);
+\draw[<->,color=Muted] (1.95,.85)--(5.35,.85) node[midway,above] {$\lambda$};
+\node[below] at (1.95,-.65) {compresi\'on};
+\node[below] at (7.05,-.65) {enrarecimiento};
+\draw[vector] (8.7,-1)--(10.4,-1) node[right] {$v$};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item Necesita un medio: en el vac\'io no hay sonido.
+\item La velocidad la fija el medio: unos $340\mps$ en el aire, $1480\mps$ en el agua y varios miles en el acero.
+\item El o\'ido humano percibe, aproximadamente, de $20\units{Hz}$ a $20\,000\units{Hz}$. Por debajo est\'an los
+infrasonidos y por encima los ultrasonidos.
+\end{itemize}
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}p{3cm}p{4.6cm}Y@{}}
+\toprule
+Lo que o\'imos & Lo que es en la onda & Ejemplo\\
+\midrule
+Tono & Frecuencia & Grave ($f$ baja) o agudo ($f$ alta)\\
+Volumen & Intensidad (crece con $A^2$) & Susurrar o gritar la misma nota\\
+Timbre & Mezcla de arm\'onicos & La misma nota en piano y en viol\'in\\
+\bottomrule
+\end{tabularx}
+
+\begin{exercisebox}{del aire al agua}
+Un diapas\'on de $440\units{Hz}$ suena junto a una piscina. Halla $\lambda$ en el aire y en el agua. Despu\'es, un
+excursionista grita y oye el eco a los $1{,}50\units{s}$: \textquestiondown a qu\'e distancia est\'a la pared?
+\solutionblock
+Al cambiar de medio, la \textbf{frecuencia no cambia}: la marca el foco. Cambian $v$ y $\lambda=v/f$:
+$340/440=0{,}773\units{m}$ en el aire y $1480/440=3{,}36\units{m}$ en el agua. En el eco el sonido va y vuelve:
+$2d=vt$, y $d=340\cdot1{,}5/2=255\units{m}$.
+\end{exercisebox}
+
+\block{2}{Intensidad y decibelios}{sec:b2}
+\begin{defbox}{intensidad de una onda}
+Energ\'ia que atraviesa cada segundo un metro cuadrado perpendicular al avance: $I=P/S$, en $\mathrm{W/m^2}$.
+\end{defbox}
+
+\begin{demobox}{la intensidad cae con el cuadrado de la distancia}
+\step{Idea} Un foco de potencia $P$ emite igual en todas direcciones. A distancia $r$, toda esa potencia est\'a
+repartida sobre una esfera de superficie $4\pi r^2$. Si el aire no absorbe nada:
+\[
+\boxed{\,I=\frac{P}{4\pi r^2}\,}
+\quad\Longrightarrow\quad
+\frac{I_1}{I_2}=\frac{r_2^2}{r_1^2}.
+\]
+\step{Y la amplitud} Como la energ\'ia de un oscilador es $\tfrac12kA^2$ (T8), $I\propto A^2$. Entonces $A\propto1/r$: la
+amplitud cae m\'as despacio que la intensidad.
+\end{demobox}
+Es el mismo $1/r^2$ de la gravedad, y por el mismo motivo: algo se reparte sobre una esfera cada vez mayor.
+
+\heading{Por qu\'e usamos logaritmos}
+Entre el sonido m\'as d\'ebil que o\'imos y el que duele hay un factor de un bill\'on. El nivel en decibelios convierte esos
+factores en sumas.
+\begin{formulabox}
+\textbf{Nivel de intensidad sonora.}\quad
+$\displaystyle L=10\log\frac{I}{I_0}\ \text{(dB)}\qquad\Longleftrightarrow\qquad I=I_0\cdot10^{L/10}$
+\end{formulabox}
+\begin{toolbox}{logaritmos decimales}
+\toolpart{Qu\'e hace} $\log N$ es el exponente al que hay que elevar 10 para obtener $N$: $\log1000=3$.
+\toolpart{Reglas} $\log(ab)=\log a+\log b$;\quad $\log(a/b)=\log a-\log b$;\quad $\log a^n=n\log a$.
+\toolpart{Traducci\'on} Multiplicar $I$ por 10 suma $10\units{dB}$. Multiplicarla por 100 suma $20\units{dB}$.
+\end{toolbox}
+
+\begin{demobox}{alejarse y a\~nadir focos}
+\step{Diferencia de niveles} Restamos dos niveles. $I_0$ desaparece:
+\[
+L_1-L_2=10\log\frac{I_1}{I_2}=10\log\frac{r_2^2}{r_1^2}
+\quad\Longrightarrow\quad\boxed{\,L_1-L_2=20\log\frac{r_2}{r_1}\,}
+\]
+\step{Doble distancia} $20\log2=6{,}0\units{dB}$ menos.
+\step{Dos focos iguales} Se suman las \textbf{intensidades}, no los decibelios:
+$10\log\dfrac{2I}{I_0}=L+10\log2=L+3{,}0\units{dB}$.
+\end{demobox}
+\begin{warnbox}
+$60\units{dB}+60\units{dB}$ son $63\units{dB}$, no $120$. Para sumar sonidos: pasa a $I$, suma y vuelve a dB.
+\end{warnbox}
+
+\begin{examplebox}{una alarma}
+\origin{Elaboraci\'on propia, con el tipo de pregunta de la PAU de junio de 2026.}
+\step{Planteamiento} Una alarma emite $20{,}0\units{mW}$ de sonido por igual en todas direcciones. Halla el nivel a
+$5{,}00\units{m}$, la distancia a la que se oye a $60{,}0\units{dB}$ y el nivel a $5{,}00\units{m}$ si suenan tres.
+\solutionblock
+\step{Nivel} $I=\dfrac{0{,}02}{4\pi\cdot5^2}=6{,}37\times10^{-5}\units{W/m^2}$, y
+$L=10\log\dfrac{6{,}37\times10^{-5}}{10^{-12}}=78{,}0\units{dB}$.
+\step{Distancia} $60\units{dB}$ son $I=10^{-12}\cdot10^6=10^{-6}\units{W/m^2}$. Despejamos:
+\[
+r=\sqrt{\frac{P}{4\pi I}}=\sqrt{\frac{0{,}02}{4\pi\cdot10^{-6}}}=39{,}9\units{m}.
+\]
+\step{Tres alarmas} La intensidad se triplica: $L=78{,}0+10\log3=82{,}8\units{dB}$.
+\step{Interpretaci\'on} Triplicar la potencia apenas suma $5\units{dB}$. Alejarse es mucho m\'as eficaz que apagar una.
+\end{examplebox}
+
+\begin{examplebox}{hallar la distancia con dos son\'ometros}
+\origin{Elaboraci\'on propia, con el tipo de pregunta de la PAU de septiembre de 2026.}
+\step{Planteamiento} Un son\'ometro marca $70{,}0\units{dB}$ a una distancia $r$ de un foco. Otro, $10{,}0\units{m}$ m\'as
+lejos en la misma recta, marca $64{,}0\units{dB}$. Halla $r$.
+\solutionblock
+\step{Modelo} No conocemos $P$, pero la diferencia de niveles solo depende de las distancias.
+\[
+6=20\log\frac{r+10}{r}\ \Rightarrow\ \frac{r+10}{r}=10^{6/20}=1{,}995\ \Rightarrow\ r=\frac{10}{0{,}995}=10{,}0\units{m}.
+\]
+\step{Interpretaci\'on} Encaja con la regla r\'apida: $6\units{dB}$ menos es el doble de distancia, $10$ y $20\units{m}$.
+\end{examplebox}
+
+\Needspace{16\baselineskip}
+\block{3}{Tubos: las notas de una flauta}{sec:b3}
+Dentro de un tubo el sonido se refleja en los extremos y forma ondas estacionarias, como en la cuerda de T8. Lo que
+cambia son los extremos:
+\begin{itemize}
+\item Extremo \textbf{abierto}: el aire se mueve con libertad. Es un \textbf{vientre}.
+\item Extremo \textbf{cerrado}: la pared no deja moverse al aire. Es un \textbf{nodo}.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=4.2cm,y=.42cm]
+\useasboundingbox (-.62,2.6) rectangle (2.72,-7.6);
+\foreach \n/\y/\t in {1/0/{$n=1$:\ $L=\lambda/2$},2/-3.1/{$n=2$:\ $L=\lambda$},3/-6.2/{$n=3$:\ $L=3\lambda/2$}} {
+\begin{scope}[yshift=\y*.42cm]
+\draw[Ink,thick] (0,1.2)--(1,1.2) (0,-1.2)--(1,-1.2);
+\draw[BrandBlue,thick,domain=0:1,samples=60] plot(\x,{cos(180*\n*\x)});
+\draw[BrandBlue!50,dashed,domain=0:1,samples=60] plot(\x,{-cos(180*\n*\x)});
+\foreach \i in {1,...,\n} \fill[RedLine] ({(2*\i-1)/(2*\n)},0) circle[x radius=.0115,y radius=.12];
+\node[left] at (-.02,0) {\t};
+\end{scope}}
+\foreach \m/\y/\t in {1/0/{$L=\lambda/4$},3/-3.1/{$L=3\lambda/4$},5/-6.2/{$L=5\lambda/4$}} {
+\begin{scope}[xshift=5.4cm,yshift=\y*.42cm]
+\draw[Ink,thick] (0,1.2)--(1,1.2)--(1,-1.2)--(0,-1.2);
+\draw[BrandBlue,thick,domain=0:1,samples=60] plot(\x,{cos(90*\m*\x)});
+\draw[BrandBlue!50,dashed,domain=0:1,samples=60] plot(\x,{-cos(90*\m*\x)});
+\foreach \i in {1,3,...,\m} \fill[RedLine] ({\i/\m},0) circle[x radius=.0115,y radius=.12];
+\node[right] at (1.02,0) {\t};
+\end{scope}}
+\node at (.5,2.1) {\textbf{Abierto por los dos lados}};
+\node at (1.786,2.1) {\textbf{Cerrado por un lado}};
+\end{tikzpicture}
+\end{center}
+La curva representa cu\'anto se mueve el aire en cada punto. Los puntos rojos son nodos.
+
+\begin{demobox}{las frecuencias de un tubo}
+\step{Abierto por los dos lados} Vientre en ambos extremos. Entre dos vientres seguidos hay $\lambda/2$, as\'i que cabe un
+n\'umero entero de medias ondas:
+\[
+L=n\,\frac{\lambda}2\quad\Longrightarrow\quad\boxed{\,f_n=n\,\frac{v}{2L}\,}\qquad n=1,\,2,\,3\dots
+\]
+\step{Cerrado por un lado} Nodo en un extremo y vientre en el otro. De nodo a vientre hay $\lambda/4$, y solo caben
+m\'ultiplos \textbf{impares}:
+\[
+L=(2n-1)\,\frac{\lambda}4\quad\Longrightarrow\quad\boxed{\,f_n=(2n-1)\,\frac{v}{4L}\,}\qquad n=1,\,2,\,3\dots
+\]
+\step{Qu\'e significa} No memorices dos f\'ormulas: dibuja los extremos, cuenta cuartos de onda y usa $f=v/\lambda$.
+\end{demobox}
+
+\begin{examplebox}{tapar un tubo}
+\origin{Elaboraci\'on propia, con el tipo de pregunta de la PAU de junio de 2025.}
+\step{Planteamiento} Un tubo abierto mide $50{,}0\units{cm}$. Halla sus tres primeras frecuencias. Repite el c\'alculo
+si se tapa un extremo.
+\solutionblock
+\step{Abierto} $\lambda_1=2L=1{,}00\units{m}$ y $f_1=340\units{Hz}$. Las siguientes son m\'ultiplos: $680$ y $1020\units{Hz}$.
+\step{Tapado} $\lambda_1=4L=2{,}00\units{m}$ y $f_1=170\units{Hz}$. Las siguientes son m\'ultiplos impares: $510$ y $850\units{Hz}$.
+\step{Interpretaci\'on} Al tapar un extremo, la nota fundamental baja a la mitad: una octava. Adem\'as faltan los
+arm\'onicos pares, y por eso cambia el timbre.
+\end{examplebox}
+
+\begin{exercisebox}{medir la velocidad del sonido con agua}
+Un diapas\'on de $512\units{Hz}$ vibra sobre un tubo con agua. Al bajar el nivel, el sonido se refuerza cuando la columna de
+aire mide $15{,}9\units{cm}$ y, despu\'es, $49{,}1\units{cm}$. Halla la velocidad del sonido.
+\solutionblock
+El agua cierra el tubo. Entre dos refuerzos seguidos hay media onda: $\lambda/2=49{,}1-15{,}9=33{,}2\units{cm}$. Entonces
+$\lambda=0{,}664\units{m}$ y $v=\lambda f=340\mps$. Restar las dos medidas evita el peque\~no error de la boca del tubo.
+\end{exercisebox}
+
+\Needspace{16\baselineskip}
+\block{4}{Dos altavoces: puntos de silencio}{sec:b4}
+Dos altavoces con la misma se\~nal interfieren. Las condiciones son las que demostramos en T8:
+\begin{formulabox}
+\centering
+Refuerzo: $|r_2-r_1|=n\lambda$\qquad\qquad Silencio: $|r_2-r_1|=(n+\tfrac12)\lambda$\qquad\qquad $n=0,\,1,\,2\dots$
+\end{formulabox}
+\begin{examplebox}{caminar entre dos altavoces}
+\origin{Elaboraci\'on propia, con el tipo de pregunta de la PAU de septiembre de 2026.}
+\step{Planteamiento} Dos altavoces separados $3{,}40\units{m}$ emiten en fase un tono de $200\units{Hz}$ con la misma amplitud.
+Halla los puntos del segmento que los une donde no se oye nada.
+\solutionblock
+\step{Modelo} Medimos $x$ desde el punto medio. Las distancias son $1{,}70+x$ y $1{,}70-x$, y su diferencia es $2x$.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=2.6cm]
+\fill[Muted!30,draw=Muted] (-1.85,-.3) rectangle (-1.7,.3) (1.7,-.3) rectangle (1.85,.3);
+\draw[axis] (-1.7,0)--(1.7,0);
+\foreach \x/\l in {-1.275/-1{,}28,-.425/-0{,}425,.425/0{,}425,1.275/1{,}28} {\fill[RedLine] (\x,0) circle[x radius=.03,y radius=.078]; \node[below=3pt] at (\x,0) {$\l$};}
+\foreach \x in {-.85,0,.85} \fill[GreenLine] (\x,0) circle[x radius=.03,y radius=.078];
+\node[above=3pt] at (0,0) {$0$}; \node[above=3pt] at (.85,0) {$0{,}850$}; \node[above=3pt] at (-.85,0) {$-0{,}850$};
+\node[text=RedLine] at (-.9,-.95) {rojo: silencio}; \node[text=GreenLine!80!black] at (.9,-.95) {verde: refuerzo};
+\end{tikzpicture}
+\end{center}
+\step{C\'alculo} $\lambda=v/f=340/200=1{,}70\units{m}$. Silencio:
+$2x=\pm(n+\tfrac12)\cdot1{,}70$, es decir, $x=\pm0{,}425\units{m}$ y $x=\pm1{,}28\units{m}$. El siguiente, $2{,}13\units{m}$, ya cae fuera.
+\step{Interpretaci\'on} En el centro no hay silencio sino refuerzo: los dos caminos son iguales. Entre un silencio y el
+siguiente hay $\lambda/2$.
+\end{examplebox}
+
+\Needspace{16\baselineskip}
+\block{5}{Efecto Doppler}{sec:b5}
+Una sirena suena m\'as aguda cuando se acerca y m\'as grave cuando se aleja. El foco emite siempre la misma frecuencia; lo que
+cambia es la que \textbf{recibimos}.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \i in {1,...,5} \draw[BrandBlue!70] (-.28*\i,0) circle (.46*\i);
+\fill[RedLine] (0,0) circle (.08); \draw[vectorred] (.05,0)--(1.5,0) node[right] {$v_F$};
+\node[align=center] at (4.6,0) {Delante: frentes juntos,\\$\lambda$ menor, m\'as agudo};
+\node[align=center] at (-7,0) {Detr\'as: frentes separados,\\$\lambda$ mayor, m\'as grave};
+\end{tikzpicture}
+\end{center}
+
+\begin{demobox}{la frecuencia que recibe un observador}
+\step{Foco que se acerca, observador quieto} En un periodo $T$ el frente avanza $vT$, pero el foco lo persigue y avanza $v_FT$.
+El siguiente frente sale a una distancia menor:
+\[
+\lambda'=vT-v_FT=\frac{v-v_F}{f}
+\quad\Longrightarrow\quad
+\boxed{\,f'=\frac{v}{\lambda'}=f\,\frac{v}{v-v_F}\,}
+\]
+Si el foco se aleja, cambia el signo: $v+v_F$.
+\step{Observador que se acerca, foco quieto} $\lambda$ no cambia, pero el observador va al encuentro de los frentes a
+velocidad relativa $v+v_O$:
+\[
+\boxed{\,f'=\frac{v+v_O}{\lambda}=f\,\frac{v+v_O}{v}\,}
+\]
+Si se aleja, $v-v_O$.
+\step{C\'omo elegir el signo} Acercarse sube la frecuencia; alejarse la baja. Escribe la f\'ormula y comprueba que va en
+el sentido correcto.
+\end{demobox}
+
+\begin{examplebox}{pasa una ambulancia}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Una sirena de $700\units{Hz}$ pasa a $25{,}0\mps$ junto a un peat\'on parado. \textquestiondown Qu\'e frecuencia oye antes y despu\'es?
+\solutionblock
+\step{Se acerca} $f'=700\cdot\dfrac{340}{340-25}=756\units{Hz}$.\par\smallskip
+\step{Se aleja} $f'=700\cdot\dfrac{340}{340+25}=652\units{Hz}$.\par\smallskip
+\step{Interpretaci\'on} El salto no es sim\'etrico: sube $56$ y baja $48\units{Hz}$. El conductor, que va con la sirena,
+oye siempre $700\units{Hz}$.
+\end{examplebox}
+
+\begin{exercisebox}{la velocidad de un tren por su silbato}
+Desde el and\'en se oye un silbato a $480\units{Hz}$ cuando el tren se acerca y a $420\units{Hz}$ cuando se aleja. Halla su velocidad.
+\solutionblock
+Dividimos las dos expresiones y $f$ se cancela: $\dfrac{480}{420}=\dfrac{v+v_F}{v-v_F}$. Entonces
+$8(v-v_F)=7(v+v_F)$, y $v_F=v/15=22{,}7\mps$, unos $81{,}6\units{km/h}$.
+\end{exercisebox}
+
+\heading{Lo que debes saber deducir}
+\begin{tabularx}{\linewidth}{@{}p{5.4cm}p{4.6cm}Y@{}}
+\toprule
+Resultado & Se parte de & Paso clave\\
+\midrule
+$I=P/(4\pi r^2)$ & $I=P/S$ & Superficie de la esfera\\
+$L_1-L_2=20\log(r_2/r_1)$ & Definici\'on de $L$ & Restar niveles; $I_0$ se cancela\\
+Tubo abierto $f_n=nv/(2L)$ & Vientres en los extremos & $L=n\lambda/2$\\
+Tubo cerrado $f_n=(2n-1)v/(4L)$ & Nodo y vientre & $L=(2n-1)\lambda/4$\\
+Doppler $f'=fv/(v-v_F)$ & Distancia entre frentes & $\lambda'=(v-v_F)T$\\
+\bottomrule
+\end{tabularx}
+
+\heading{Fuentes y procedencia}
+Redacci\'on, demostraciones, ejemplos y dibujos propios. Se han consultado la selecci\'on de
+contenidos de FisQuiWeb y los ex\'amenes de la PAU de Catalunya de 2025 y 2026.
+\source{https://fisquiweb.es/Apuntes/apun2BFis.htm}{FisQuiWeb / IES La Magdalena: apuntes de F\'isica de 2.\textordmasculine\ (CC BY-NC-SA).}
+\source{https://openstax.org/books/university-physics-volume-1/pages/17-introduction}{OpenStax, University Physics 1, cap\'itulo 17: Sound.}
+\end{document}

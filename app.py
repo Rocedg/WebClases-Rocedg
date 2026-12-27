@@ -430,7 +430,7 @@ def teacher_student_summary(username, exercises):
 
 def lesson_topic_key(lesson):
     prefix = str(lesson.get('id') or '').split('-', 1)[0].lower()
-    return prefix if prefix in {'t0', 't1', 't2', 't3', 't4', 't5', 't6'} else None
+    return prefix if prefix in {f't{number}' for number in range(17)} else None
 
 
 def find_by_id(items, item_id):
@@ -1033,6 +1033,7 @@ def logout():
 def topics():
     lessons_data = load_lessons()
     y1_lessons = [lesson for lesson in lessons_data['lessons'] if lesson.get('year') == 'y1']
+    y2_lessons = [lesson for lesson in lessons_data['lessons'] if lesson.get('year') == 'y2']
     record_activity_event(
         current_username(),
         'topics_page_view',
@@ -1042,7 +1043,8 @@ def topics():
     )
     return render_template(
         'user/topics.html',
-        lessons=y1_lessons
+        lessons=y1_lessons,
+        y2_lessons=y2_lessons
     )
 
 
