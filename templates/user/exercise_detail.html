@@ -165,9 +165,8 @@
                                 >{{ response.raw_value if response else '' }}</textarea>
                                 {% endif %}
                                 {% if help %}
-                                <button type="button" class="exercise-help-button" data-bs-toggle="collapse"
-                                        data-bs-target="#help_{{ field.id }}" aria-controls="help_{{ field.id }}"
-                                        aria-expanded="false" aria-label="Cómo se escribe">{{ icon('info', 22, 4) }}</button>
+                                <button type="button" class="exercise-help-button" aria-describedby="help_{{ field.id }}"
+                                        aria-label="Cómo se escribe">{{ icon('info', 22, 4) }}</button>
                                 {% endif %}
                             </div>
                             {% if field.unit_options %}
@@ -177,12 +176,10 @@
                                 {% endfor %}
                             </select>
                             {% elif field.unit %}<span class="exercise-unit" id="unit_{{ field.id }}">{{ field.unit }}</span>{% endif %}
+                            {% if help %}
+                            <p class="exercise-help" role="tooltip" id="help_{{ field.id }}">{% for line in help %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+                            {% endif %}
                         </div>
-                        {% if help %}
-                        <div class="collapse" id="help_{{ field.id }}">
-                            <p class="exercise-help">{% for line in help %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
-                        </div>
-                        {% endif %}
                         {% endif %}
                     </div>
                     {% endfor %}
