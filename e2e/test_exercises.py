@@ -11,7 +11,7 @@ from services.exercise_attempt_service import response_fields
 from services.exercise_units import FIXED_UNIT_TOPICS, conversion_factor
 from site_content import exercises, find_field, practice_sample, topics
 
-RIGHT, WRONG, PENDING = "Correcto", "Incorrecto", "Pendiente de revision"
+RIGHT, WRONG, PENDING = "Correcto", "Incorrecto", "Pendiente de revisión"
 
 
 def exercise_id(exercise):
