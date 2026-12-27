@@ -59,3 +59,27 @@ def test_t2_expected_answers_grade_as_correct():
             submit_attempt("Guest", attempt.id, exercise, values)
             wrong = [r.field_id for r in attempt.responses if r.grading_status != GRADE_CORRECT]
             assert not wrong, (exercise["id"], wrong)
+
+
+def test_t2_answers_rounded_to_three_figures_grade_as_correct():
+    """A correct answer rounded to three significant figures must never be marked wrong."""
+
+    def rounded(value):
+        return f"{float(f'{value:.3g}'):.10g}".replace(".", ",")
+
+    with flask_app.app_context():
+        for exercise in load_topic_bank(BANK_PATH)["exercises"]:
+            values = {}
+            for field in exercise["response_fields"]:
+                if field["type"] == "numeric":
+                    values[field["id"]] = rounded(field["expected_value"])
+                elif field["type"] == "vector":
+                    values[field["id"]] = "(" + "; ".join(rounded(c) for c in field["expected_components"]) + ")"
+            attempt, _ = start_or_resume_attempt("Guest", exercise)
+            submit_attempt("Guest", attempt.id, exercise, values)
+            wrong = [
+                r.field_id
+                for r in attempt.responses
+                if r.field_id in values and r.grading_status != GRADE_CORRECT
+            ]
+            assert not wrong, (exercise["id"], wrong)
