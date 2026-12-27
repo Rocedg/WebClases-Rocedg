@@ -3,8 +3,370 @@
     {
       "id": "t5_b_001",
       "number": 47,
-      "version": 1,
-      "title": "Bloque baja 4 m de altura con rozamiento que hace -30 J",
+      "version": 2,
+      "title": "Bajar con rozamiento",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Balances, disipación e integración",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "k",
+          "label": "Energía cinética final",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 48.48,
+          "unit": "J",
+          "tolerance": 0.485,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez final",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.9627580742,
+          "unit": "m/s",
+          "tolerance": 0.0696,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "perd",
+          "label": "Energía mecánica perdida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 38.2262996942,
+          "unit": "%",
+          "tolerance": 0.382,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_b_001.svg",
+          "alt": "Pista curva con un desnivel de 4 m y un bloque de 2 kg arriba en reposo y abajo en movimiento; el rozamiento quita 30 J."
+        }
+      ],
+      "tags": [
+        "t5",
+        "b",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Plantear un balance de energía con disipación.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Balances, disipación e integración"
+      ],
+      "difficulty_reason": "Un balance con un término de rozamiento, como en una cuestión de PAU.",
+      "common_mistakes": [
+        "Sumar los 30 J en lugar de restarlos",
+        "Contar el trabajo del peso además de la energía potencial"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un bloque de \\(2\\,\\mathrm{kg}\\) se suelta desde el reposo y baja por una pista un desnivel de \\(4\\,\\mathrm{m}\\). El rozamiento hace un trabajo de \\(-30\\,\\mathrm{J}\\) en la bajada. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la energía cinética del bloque al final.\n(b) Calcula su rapidez.\n(c) ¿Qué porcentaje de la energía mecánica inicial se ha perdido? Toma \\(h=0\\) al final de la pista.",
+      "solution_source": "(a) \\(\\Delta(K+U)=W_r\\): \\(K_f-mgh=-30\\), luego \\(K_f=2\\cdot9{,}81\\cdot4-30\\) \\(=78{,}5-30\\) \\(=48{,}5\\,\\mathrm{J}\\).\n(b) \\(v=\\sqrt{\\dfrac{2\\cdot48{,}48}{2}}\\) \\(=6{,}96\\,\\mathrm{m/s}\\).\n(c) \\(\\dfrac{30}{78{,}48}=0{,}382\\), un \\(38{,}2\\,\\mathrm{\\%}\\). Ha pasado a energía interna de la pista y el bloque.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_b_002",
+      "number": 48,
+      "version": 2,
+      "title": "Medir el rozamiento de una rampa",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Balances, disipación e integración",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 14,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía perdida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 24.05,
+          "unit": "J",
+          "tolerance": 0.241,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "f",
+          "label": "Fuerza de rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.81,
+          "unit": "N",
+          "tolerance": 0.0481,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "mu",
+          "label": "Coeficiente de rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2830840769,
+          "unit": "",
+          "tolerance": 0.00283,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_b_002.svg",
+          "alt": "Rampa de 5 m inclinada 30° con un paquete de 2 kg en reposo arriba y a 5 m/s abajo."
+        }
+      ],
+      "tags": [
+        "t5",
+        "b",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir un coeficiente de rozamiento a partir de un balance de energía.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Balances, disipación e integración"
+      ],
+      "difficulty_reason": "Tres apartados encadenados: energía, fuerza y coeficiente.",
+      "common_mistakes": [
+        "Usar 5 m como altura",
+        "Tomar N = mg en la rampa"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un paquete de \\(2\\,\\mathrm{kg}\\) se suelta desde el reposo en lo alto de una rampa de \\(5\\,\\mathrm{m}\\) de longitud, inclinada \\(30^\\circ\\). Llega abajo a \\(5\\,\\mathrm{m/s}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la energía mecánica que se pierde en la bajada.\n(b) Calcula la fuerza de rozamiento, si se supone constante.\n(c) Calcula el coeficiente de rozamiento entre el paquete y la rampa.",
+      "solution_source": "(a) El desnivel es \\(h=5\\sin30^\\circ\\) \\(=2{,}5\\,\\mathrm{m}\\). \\(E_i=2\\cdot9{,}81\\cdot2{,}5\\) \\(=49{,}05\\,\\mathrm{J}\\) y \\(E_f=\\tfrac12\\cdot2\\cdot5^2\\) \\(=25\\,\\mathrm{J}\\). Se pierden \\(24{,}1\\,\\mathrm{J}\\).\n(b) \\(F_r\\cdot5=24{,}05\\), luego \\(F_r=4{,}81\\,\\mathrm{N}\\).\n(c) \\(N=mg\\cos30^\\circ\\) \\(=17{,}0\\,\\mathrm{N}\\) y \\(\\mu=\\dfrac{F_r}{N}\\) \\(=\\dfrac{4{,}81}{17{,}0}\\) \\(=0{,}283\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_b_003",
+      "number": 49,
+      "version": 2,
+      "title": "El muelle y la alfombra",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Balances, disipación e integración",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 14,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "u",
+          "label": "Energía del muelle",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.5,
+          "unit": "J",
+          "tolerance": 0.045,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez al llegar a la alfombra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.2426406871,
+          "unit": "m/s",
+          "tolerance": 0.0424,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "d",
+          "label": "Distancia sobre la alfombra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.0581039755,
+          "unit": "m",
+          "tolerance": 0.0306,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_b_003.svg",
+          "alt": "Muelle comprimido 15 cm con un bloque de 0,5 kg, tramo de mesa liso y alfombra rugosa con μ = 0,3 en la que recorre una distancia d."
+        }
+      ],
+      "tags": [
+        "t5",
+        "b",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Encadenar energía elástica, cinética y trabajo del rozamiento.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Balances, disipación e integración"
+      ],
+      "difficulty_reason": "Tres etapas con tres formas de energía, al nivel de un problema de PAU.",
+      "common_mistakes": [
+        "Aplicar rozamiento en el tramo liso",
+        "Dejar los 15 cm sin pasar a metros"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un muelle de \\(400\\,\\mathrm{N/m}\\) comprimido \\(15\\,\\mathrm{cm}\\) lanza un bloque de \\(0{,}5\\,\\mathrm{kg}\\) por una mesa horizontal lisa. Más adelante hay una alfombra larga con coeficiente de rozamiento \\(\\mu=0{,}3\\), y el bloque se para encima. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la energía almacenada en el muelle.\n(b) Calcula la rapidez con la que el bloque llega a la alfombra.\n(c) Calcula la distancia que recorre sobre la alfombra.",
+      "solution_source": "(a) \\(U=\\tfrac12\\cdot400\\cdot0{,}15^2\\) \\(=4{,}50\\,\\mathrm{J}\\).\n(b) La mesa es lisa, así que toda pasa a cinética: \\(v=\\sqrt{\\dfrac{2\\cdot4{,}50}{0{,}5}}\\) \\(=4{,}24\\,\\mathrm{m/s}\\).\n(c) El rozamiento gasta toda la energía: \\(\\mu mgd=4{,}50\\), luego \\(d=\\dfrac{4{,}50}{0{,}3\\cdot0{,}5\\cdot9{,}81}\\) \\(=3{,}06\\,\\mathrm{m}\\). También sale directamente de la energía del muelle, sin pasar por la rapidez.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_b_006",
+      "number": 50,
+      "version": 2,
+      "title": "El péndulo",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Balances, disipación e integración",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 14,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Rapidez en el punto más bajo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.1320919527,
+          "unit": "m/s",
+          "tolerance": 0.0313,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "dir",
+          "label": "Dirección de la velocidad",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "hor",
+              "label": "Horizontal, tangente al arco"
+            },
+            {
+              "id": "vert",
+              "label": "Vertical, hacia abajo"
+            },
+            {
+              "id": "hilo",
+              "label": "La del hilo, hacia el punto de suspensión"
+            }
+          ],
+          "correct_option_id": "hor",
+          "part": "b"
+        },
+        {
+          "id": "t",
+          "label": "Tensión en el punto más bajo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.81,
+          "unit": "N",
+          "tolerance": 0.0981,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_b_006.svg",
+          "alt": "Péndulo de 1 m que se suelta a 60° de la vertical, con el arco hasta el punto más bajo."
+        }
+      ],
+      "tags": [
+        "t5",
+        "b",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la energía y la dinámica circular a un péndulo.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Balances, disipación e integración"
+      ],
+      "difficulty_reason": "Combina el desnivel con el coseno, la dirección de la velocidad y la tensión, como en la PAU.",
+      "common_mistakes": [
+        "Usar L·cos 60° como desnivel sin restar",
+        "Escribir T = mg en el punto más bajo"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un péndulo está formado por una bola de \\(0{,}5\\,\\mathrm{kg}\\) y un hilo de \\(1\\,\\mathrm{m}\\). Se suelta desde el reposo cuando el hilo forma \\(60^\\circ\\) con la vertical. No hay resistencia del aire. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la rapidez de la bola en el punto más bajo.\n(b) ¿Qué dirección tiene la velocidad en ese punto?\n(c) Calcula la tensión del hilo en ese punto.",
+      "solution_source": "(a) La bola baja \\(h=L(1-\\cos60^\\circ)\\) \\(=0{,}5\\,\\mathrm{m}\\). \\(mgh=\\tfrac12mv^2\\), luego \\(v=\\sqrt{2\\cdot9{,}81\\cdot0{,}5}\\) \\(=3{,}13\\,\\mathrm{m/s}\\).\n(b) Horizontal: la velocidad siempre es tangente al arco y perpendicular al hilo, que en ese punto está vertical.\n(c) La resultante apunta al centro: \\(T-mg=\\dfrac{mv^2}{L}\\), luego \\(T=0{,}5\\cdot9{,}81+0{,}5\\cdot9{,}81\\) \\(=9{,}81\\,\\mathrm{N}\\), el doble del peso.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_b_008",
+      "number": 51,
+      "version": 2,
+      "title": "Una grúa con pérdidas",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
@@ -17,561 +379,58 @@
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "k_f",
-          "label": "K f",
+          "id": "wu",
+          "label": "Trabajo útil",
           "type": "numeric",
           "required": true,
-          "expected_value": 48.5,
-          "unit": "J",
-          "tolerance": 0.2425,
+          "expected_value": 11.772,
+          "unit": "kJ",
+          "tolerance": 0.118,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
         },
         {
-          "id": "rapidez",
-          "label": "Rapidez",
+          "id": "pu",
+          "label": "Potencia útil",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.96,
-          "unit": "m/s",
-          "tolerance": 0.0348,
+          "expected_value": 1.1772,
+          "unit": "kW",
+          "tolerance": 0.0118,
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_b_001.svg",
-          "alt": "Barras U, térmica y K."
-        }
-      ],
-      "tags": [
-        "t5",
-        "b",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Balances, disipación e integración"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
-      ],
-      "parts_count": 2,
-      "statement_source": "Bloque baja \\(4 m\\) de altura con rozamiento que hace \\(-30 J\\), \\(m=2\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: K f.\n(b) Calcula: Rapidez.",
-      "solution_source": "\\(K_f=48,5 J\\); \\(v=6,96 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_b_002",
-      "number": 48,
-      "version": 1,
-      "title": "Rampa rugosa, hallar μ_k desde rapidez final",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Balances, disipación e integración",
-      "family": "b",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Balance cerrado y μ_k numérico"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_b_002.svg",
-          "alt": "Perfil y frontera del sistema."
-        }
-      ],
-      "tags": [
-        "t5",
-        "b",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Balances, disipación e integración"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
-      ],
-      "parts_count": 1,
-      "statement_source": "Rampa rugosa, hallar \\(μ_k\\) desde rapidez final. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Balance cerrado y \\(μ_k\\) numérico.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_b_003",
-      "number": 49,
-      "version": 1,
-      "title": "Muelle impulsa bloque por zona rugosa hasta detenerse",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Balances, disipación e integración",
-      "family": "b",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Distancia d=kx²/(2μmg)"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_b_003.svg",
-          "alt": "Muelle-zona rugosa."
-        }
-      ],
-      "tags": [
-        "t5",
-        "b",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Balances, disipación e integración"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
-      ],
-      "parts_count": 1,
-      "statement_source": "Muelle impulsa bloque por zona rugosa hasta detenerse. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Distancia \\(d=kx²/(2μmg)\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_b_004",
-      "number": 50,
-      "version": 1,
-      "title": "Bloque cae sobre muelle vertical",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Balances, disipación e integración",
-      "family": "b",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Ecuación cuadrática y raíz física seleccionada"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_b_004.svg",
-          "alt": "Tres estados verticales."
-        }
-      ],
-      "tags": [
-        "t5",
-        "b",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Balances, disipación e integración"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
-      ],
-      "parts_count": 1,
-      "statement_source": "Bloque cae sobre muelle vertical: compresión máxima. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Ecuación cuadrática y raíz física seleccionada.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_b_005",
-      "number": 51,
-      "version": 1,
-      "title": "Montaña rusa con bucle",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Balances, disipación e integración",
-      "family": "b",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "v_top=√(gr) y altura inicial 2,5r"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_b_005.svg",
-          "alt": "Bucle y barras por estado."
-        }
-      ],
-      "tags": [
-        "t5",
-        "b",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Balances, disipación e integración"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
-      ],
-      "parts_count": 1,
-      "statement_source": "Montaña rusa con bucle: energía + condición dinámica mínima arriba. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "\\(v_top=√(gr)\\) y altura inicial \\(2,5r\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_b_006",
-      "number": 52,
-      "version": 1,
-      "title": "Péndulo soltado desde ángulo 60°, longitud 1 m",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Balances, disipación e integración",
-      "family": "b",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 14,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "rapidez_abajo",
-          "label": "Rapidez abajo",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 3.13,
-          "unit": "m/s",
-          "tolerance": 0.01565,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "concepto_2",
-          "label": "Sentido",
-          "type": "single_choice",
+          "id": "pc",
+          "label": "Potencia consumida",
+          "type": "numeric",
           "required": true,
-          "options": [
-            {
-              "id": "hacia_arriba",
-              "label": "Hacia arriba"
-            },
-            {
-              "id": "hacia_abajo",
-              "label": "Hacia abajo"
-            },
-            {
-              "id": "sin_direccion_preferente",
-              "label": "Sin dirección preferente"
-            }
-          ],
-          "correct_option_id": "hacia_abajo",
+          "expected_value": 1.4715,
+          "unit": "kW",
+          "tolerance": 0.0147,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "part": "b"
-        }
-      ],
-      "assets": [
+        },
         {
-          "path": "static/exercises/1bach/t5/assets/t5_b_006.svg",
-          "alt": "Arco y niveles."
-        }
-      ],
-      "tags": [
-        "t5",
-        "b",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Balances, disipación e integración"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
-      ],
-      "parts_count": 2,
-      "statement_source": "Péndulo soltado desde ángulo \\(60°\\), longitud \\(1 m\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Rapidez abajo.\n(b) Selecciona: Sentido.",
-      "solution_source": "Rapidez abajo \\(3,13 m/s\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_b_007",
-      "number": 53,
-      "version": 1,
-      "title": "Columpio pierde 15% de energía por oscilación",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Balances, disipación e integración",
-      "family": "b",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "factor_de_altura",
-          "label": "Factor de altura",
+          "id": "ep",
+          "label": "Energía perdida",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.85,
-          "unit": "",
-          "tolerance": 0.01,
+          "expected_value": 2.943,
+          "unit": "kJ",
+          "tolerance": 0.0294,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_b_007.svg",
-          "alt": "Barras decrecientes."
-        }
-      ],
-      "tags": [
-        "t5",
-        "b",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Balances, disipación e integración"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
-      ],
-      "parts_count": 1,
-      "statement_source": "Columpio pierde \\(15%\\) de energía por oscilación.\n\n(a) Calcula: Factor de altura.",
-      "solution_source": "Factor de altura \\(0,85\\); tras 3, \\(0,85³\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_b_008",
-      "number": 54,
-      "version": 1,
-      "title": "Motor sube carga con rendimiento 80%",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Balances, disipación e integración",
-      "family": "b",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Potencia de entrada P_útil/0,8"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_b_008.svg",
-          "alt": "Diagrama de Sankey simple."
+          "alt": "Diagrama de flujo de energía de la grúa: entra la energía consumida, el 80 % pasa a la carga y el 20 % se pierde."
         }
       ],
       "tags": [
@@ -584,31 +443,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Hacer el balance de un motor con rendimiento.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Balances, disipación e integración"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Trabajo, potencia y pérdidas encadenados.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
+        "Calcular el 20 % sobre la energía útil",
+        "Multiplicar la potencia útil por 0,80"
       ],
-      "parts_count": 1,
-      "statement_source": "Motor sube carga con rendimiento \\(80%\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Potencia de entrada \\(P_útil/0,8\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Una grúa sube una carga de \\(200\\,\\mathrm{kg}\\) a una altura de \\(6\\,\\mathrm{m}\\) en \\(10\\,\\mathrm{s}\\), a velocidad constante. Su motor tiene un rendimiento del \\(80\\,\\%\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el trabajo útil que recibe la carga y la potencia útil.\n(b) Calcula la potencia que consume el motor.\n(c) Calcula la energía que se pierde en la subida.",
+      "solution_source": "(a) \\(W_u=mgh\\) \\(=200\\cdot9{,}81\\cdot6\\) \\(=11\\,772\\,\\mathrm{J}\\) \\(=11{,}8\\,\\mathrm{kJ}\\) y \\(P_u=\\dfrac{11{,}772}{10}\\) \\(=1{,}18\\,\\mathrm{kW}\\).\n(b) \\(P_c=\\dfrac{1{,}177}{0{,}80}\\) \\(=1{,}47\\,\\mathrm{kW}\\).\n(c) Consume \\(1{,}4715\\cdot10=14{,}7\\,\\mathrm{kJ}\\) y aprovecha \\(11{,}8\\,\\mathrm{kJ}\\): pierde \\(2{,}94\\,\\mathrm{kJ}\\), el \\(20\\,\\%\\) de lo que consume.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
-      "id": "t5_b_009",
-      "number": 55,
-      "version": 1,
-      "title": "Comparar tres sistemas para el mismo descenso con rozamiento",
+      "id": "t5_b_004",
+      "number": 52,
+      "version": 2,
+      "title": "Caída sobre un muelle",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
@@ -616,252 +474,51 @@
       "family": "b",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Selección de términos internos/externos"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_b_009.svg",
-          "alt": "Fronteras superpuestas."
-        }
-      ],
-      "tags": [
-        "t5",
-        "b",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Balances, disipación e integración"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
-      ],
-      "parts_count": 1,
-      "statement_source": "Comparar tres sistemas para el mismo descenso con rozamiento.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección de términos internos/externos.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_b_010",
-      "number": 56,
-      "version": 1,
-      "title": "Gráfica de energía potencial U(x) con mínimos y máximos",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Balances, disipación e integración",
-      "family": "b",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Equilibrios, estabilidad y fuerza por pendiente seleccionados"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_b_010.svg",
-          "alt": "Paisaje energético."
-        }
-      ],
-      "tags": [
-        "t5",
-        "b",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Balances, disipación e integración"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
-      ],
-      "parts_count": 1,
-      "statement_source": "Gráfica de energía potencial \\(U(x)\\) con mínimos y máximos.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Equilibrios, estabilidad y fuerza por pendiente seleccionados.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_b_011",
-      "number": 57,
-      "version": 1,
-      "title": "Dada energía total horizontal, hallar regiones permitidas",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Balances, disipación e integración",
-      "family": "b",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Intervalo de x donde E≥U(x)"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t5/assets/t5_b_011.svg",
-          "alt": "U(x) y línea E."
-        }
-      ],
-      "tags": [
-        "t5",
-        "b",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Balances, disipación e integración"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
-      ],
-      "parts_count": 1,
-      "statement_source": "Dada energía total horizontal, hallar regiones permitidas.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Intervalo de \\(x\\) donde \\(E≥U(x)\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t5_b_012",
-      "number": 58,
-      "version": 1,
-      "title": "Fuerza conservativa desde",
-      "course": "1bach",
-      "topic": "t5",
-      "concept": "Energía y trabajo",
-      "block": "Balances, disipación e integración",
-      "family": "b",
-      "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 15,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
           "id": "x",
-          "label": "x",
+          "label": "Compresión máxima",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.0,
-          "unit": "",
-          "tolerance": 0.01,
+          "expected_value": 16.1058836251,
+          "unit": "cm",
+          "tolerance": 0.161,
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "xv",
+          "label": "Compresión con rapidez máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.962,
+          "unit": "cm",
+          "tolerance": 0.0196,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.1626685252,
+          "unit": "m/s",
+          "tolerance": 0.0316,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t5/assets/t5_b_012.svg",
-          "alt": "Panel U/F."
+          "path": "static/exercises/1bach/t5/assets/t5_b_004.svg",
+          "alt": "Bloque de 2 kg en tres momentos: 0,5 m por encima del muelle, al tocarlo y en la compresión máxima x."
         }
       ],
       "tags": [
@@ -874,69 +531,424 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Plantear una ecuación de segundo grado con tres formas de energía.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Balances, disipación e integración"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "La PAU da la compresión y pide k; aquí hay que resolver la cuadrática y localizar la rapidez máxima.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
+        "Olvidar que el peso sigue trabajando durante la compresión",
+        "Pensar que la rapidez es máxima al tocar el muelle"
       ],
-      "parts_count": 1,
-      "statement_source": "Fuerza conservativa desde \\(U(x)=2x²-4x\\).\n\n(a) Calcula: x.",
-      "solution_source": "\\(F(x)=-4x+4\\); equilibrio \\(x=1\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un bloque de \\(2\\,\\mathrm{kg}\\) se suelta desde el reposo \\(0{,}5\\,\\mathrm{m}\\) por encima de un muelle vertical de \\(1000\\,\\mathrm{N/m}\\), que está en su longitud natural. No hay rozamiento. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la compresión máxima del muelle. Ten en cuenta que el bloque sigue bajando mientras lo comprime.\n(b) ¿Con qué compresión es máxima la rapidez del bloque?\n(c) Calcula esa rapidez máxima.",
+      "solution_source": "(a) Entre el inicio y el punto más bajo la rapidez es cero en los dos: \\(mg(0{,}5+x)=\\tfrac12kx^2\\). Queda \\(500x^2-19{,}62x-9{,}81=0\\), con soluciones \\(x=0{,}161\\,\\mathrm{m}\\) y \\(x=-0{,}122\\,\\mathrm{m}\\). La negativa no es una compresión: \\(x=16{,}1\\,\\mathrm{cm}\\).\n(b) El bloque acelera hasta que la fuerza del muelle iguala al peso: \\(x=\\dfrac{mg}{k}\\) \\(=0{,}0196\\,\\mathrm{m}\\) \\(=1{,}96\\,\\mathrm{cm}\\).\n(c) \\(\\tfrac12mv^2=mg(0{,}5+x)-\\tfrac12kx^2\\) \\(=10{,}2-0{,}192\\) \\(=10{,}0\\,\\mathrm{J}\\), luego \\(v=3{,}16\\,\\mathrm{m/s}\\). Es un poco más que los \\(3{,}13\\,\\mathrm{m/s}\\) con que toca el muelle.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
-      "id": "t5_b_013",
-      "number": 59,
-      "version": 1,
-      "title": "Auditoría de balance que suma simultáneamente trabajo del peso y ΔU_g",
+      "id": "t5_b_005",
+      "number": 53,
+      "version": 2,
+      "title": "El rizo",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
       "block": "Balances, disipación e integración",
       "family": "b",
       "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 15,
+      "difficulty": 4,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "v",
+          "label": "Rapidez mínima arriba",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.2641839053,
+          "unit": "m/s",
+          "tolerance": 0.0626,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "h",
+          "label": "Altura mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10,
+          "unit": "m",
+          "tolerance": 0.1,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "n",
+          "label": "Fuerza de la pista abajo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 17.658,
+          "unit": "kN",
+          "tolerance": 0.177,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_b_005.svg",
+          "alt": "Pista que baja desde una altura h hasta un rizo circular de 4 m de radio."
+        }
+      ],
+      "tags": [
+        "t5",
+        "b",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Unir la condición de contacto con la conservación de la energía.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Balances, disipación e integración"
+      ],
+      "difficulty_reason": "Hay que encontrar la condición límite, llevarla al balance de energía y volver a la dinámica.",
+      "common_mistakes": [
+        "Suponer que en lo más alto puede tener rapidez cero",
+        "Soltarla desde la misma altura que el rizo"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una vagoneta de \\(300\\,\\mathrm{kg}\\) se suelta desde el reposo en una pista sin rozamiento y entra en un rizo circular de \\(4\\,\\mathrm{m}\\) de radio. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la rapidez mínima en lo más alto del rizo para no perder el contacto con la pista. En el caso límite, la normal vale cero.\n(b) ¿Desde qué altura mínima, medida desde la base del rizo, hay que soltarla?\n(c) Si se suelta desde esa altura, calcula la fuerza que hace la pista en el punto más bajo del rizo.",
+      "solution_source": "(a) Arriba, el peso solo proporciona la fuerza hacia el centro: \\(mg=\\dfrac{mv^2}{R}\\), luego \\(v=\\sqrt{9{,}81\\cdot4}\\) \\(=6{,}26\\,\\mathrm{m/s}\\).\n(b) Lo más alto del rizo está a \\(2R=8\\,\\mathrm{m}\\): \\(mgh=mg\\,2R+\\tfrac12mgR\\), luego \\(h=\\tfrac52R\\) \\(=10\\,\\mathrm{m}\\). Salir a \\(8\\,\\mathrm{m}\\) no basta: tiene que llegar arriba con rapidez.\n(c) Abajo \\(v^2=2gh\\) \\(=5gR\\) y \\(N-mg=\\dfrac{mv^2}{R}\\) \\(=5mg\\). \\(N=6mg\\) \\(=6\\cdot300\\cdot9{,}81\\) \\(=17\\,658\\,\\mathrm{N}\\) \\(=17{,}7\\,\\mathrm{kN}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_b_007",
+      "number": 54,
+      "version": 2,
+      "title": "El columpio que se para",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Balances, disipación e integración",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 16,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "h1",
+          "label": "Altura tras una oscilación",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.68,
+          "unit": "m",
+          "tolerance": 0.0068,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "h3",
+          "label": "Altura tras tres oscilaciones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.4913,
+          "unit": "m",
+          "tolerance": 0.00491,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez en el punto más bajo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.1047231761,
+          "unit": "m/s",
+          "tolerance": 0.031,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "n",
+          "label": "Número de oscilaciones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5,
+          "unit": "",
+          "tolerance": 0.1,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_b_007.svg",
+          "alt": "Columpio que se suelta a 0,80 m sobre el punto más bajo; se dibujan alturas máximas cada vez menores."
+        }
+      ],
+      "tags": [
+        "t5",
+        "b",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Tratar una pérdida porcentual repetida como un producto de factores.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Balances, disipación e integración"
+      ],
+      "difficulty_reason": "La pérdida se acumula de forma exponencial, algo que no aparece en los problemas de PAU.",
+      "common_mistakes": [
+        "Restar el 45 % tras tres oscilaciones",
+        "Redondear 4,27 a 4"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un columpio se suelta desde una altura de \\(0{,}80\\,\\mathrm{m}\\) sobre su punto más bajo. En cada oscilación completa pierde el \\(15\\,\\%\\) de la energía mecánica que tenía al empezarla. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\) y toma \\(h=0\\) en el punto más bajo.\n\n(a) Calcula la altura máxima después de una oscilación y después de tres.\n(b) Calcula la rapidez con que pasa por el punto más bajo si, sin más pérdidas, bajara desde la altura que tiene tras tres oscilaciones.\n(c) ¿Cuántas oscilaciones completas hacen falta para que la altura máxima baje de la mitad de la inicial?",
+      "solution_source": "En los extremos toda la energía es potencial, \\(E=mgh\\): si la energía se multiplica por \\(0{,}85\\), la altura también.\n\n(a) \\(h_1=0{,}80\\cdot0{,}85\\) \\(=0{,}680\\,\\mathrm{m}\\) y \\(h_3=0{,}80\\cdot0{,}85^3\\) \\(=0{,}491\\,\\mathrm{m}\\). No se resta tres veces el \\(15\\,\\%\\) de la inicial.\n(b) \\(v=\\sqrt{2\\cdot9{,}81\\cdot0{,}4913}\\) \\(=3{,}10\\,\\mathrm{m/s}\\).\n(c) Buscamos \\(0{,}85^n\\lt0{,}5\\). \\(0{,}85^4=0{,}522\\) todavía no y \\(0{,}85^5=0{,}444\\) sí: hacen falta \\(5\\) oscilaciones. Con logaritmos, \\(n=\\dfrac{\\ln0{,}5}{\\ln0{,}85}\\) \\(=4{,}27\\), que se redondea hacia arriba.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_b_009",
+      "number": 55,
+      "version": 2,
+      "title": "El mismo descenso con tres sistemas",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Balances, disipación e integración",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 16,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "wp",
+          "label": "Trabajo del peso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 58.86,
+          "unit": "J",
+          "tolerance": 0.589,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "k",
+          "label": "Energía cinética final",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 38.86,
+          "unit": "J",
+          "tolerance": 0.389,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "peso",
+          "label": "El peso aparece como",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Seleccionar doble conteo; ecuación corregida"
+              "id": "w",
+              "label": "Un trabajo externo de 58,9 J"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "u",
+              "label": "Un cambio de energía potencial de −58,9 J"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "los",
+              "label": "Las dos cosas a la vez"
             }
           ],
-          "correct_option_id": "modelo_correcto",
+          "correct_option_id": "u",
+          "part": "b"
+        },
+        {
+          "id": "em",
+          "label": "Variación de \\(K+U_g\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -20,
+          "unit": "J",
+          "tolerance": 0.2,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "int",
+          "label": "Aumento de la energía interna",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20,
+          "unit": "J",
+          "tolerance": 0.2,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_b_009.svg",
+          "alt": "Bloque en una rampa con tres fronteras discontinuas: solo el bloque, bloque y Tierra, y bloque, Tierra y rampa."
+        }
+      ],
+      "tags": [
+        "t5",
+        "b",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Escribir un mismo balance de energía para sistemas distintos.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Balances, disipación e integración"
+      ],
+      "difficulty_reason": "La PAU no pide elegir el sistema; aquí hay que decidir qué es trabajo y qué es energía almacenada.",
+      "common_mistakes": [
+        "Contar el peso como trabajo y como energía potencial a la vez",
+        "Decir que la energía total del último sistema disminuye"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un bloque de \\(3\\,\\mathrm{kg}\\) se suelta desde el reposo y baja un desnivel de \\(2\\,\\mathrm{m}\\) por una rampa fija. El rozamiento hace un trabajo de \\(-20\\,\\mathrm{J}\\) sobre él. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nEl resultado no depende del sistema que elijas, pero cada balance se escribe de una forma.\n\n(a) Sistema formado solo por el bloque: \\(\\Delta K=W_P+W_r\\). Calcula el trabajo del peso y la energía cinética final.\n(b) Sistema bloque y Tierra. ¿Cómo aparece ahora el peso en el balance? ¿Cuánto cambia la energía mecánica \\(K+U_g\\)?\n(c) Sistema bloque, Tierra y rampa: ya no hay trabajo externo. ¿Cuánto aumenta la energía interna?",
+      "solution_source": "(a) \\(W_P=mgh\\) \\(=3\\cdot9{,}81\\cdot2\\) \\(=58{,}9\\,\\mathrm{J}\\). \\(K_f=58{,}9-20\\) \\(=38{,}9\\,\\mathrm{J}\\).\n(b) El peso es ahora una fuerza interna del sistema y se cuenta con \\(\\Delta U_g=-58{,}9\\,\\mathrm{J}\\), no como trabajo. \\(\\Delta(K+U_g)=38{,}9-58{,}9\\) \\(=-20\\,\\mathrm{J}\\), justo el trabajo del rozamiento.\n(c) \\(\\Delta K+\\Delta U_g+\\Delta E_{\\mathrm{int}}=0\\), luego \\(\\Delta E_{\\mathrm{int}}=20\\,\\mathrm{J}\\). La energía total se conserva. En los tres casos \\(K_f=38{,}9\\,\\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_b_013",
+      "number": 56,
+      "version": 2,
+      "title": "El balance que sale negativo",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Balances, disipación e integración",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 16,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "imp",
+          "label": "Es imposible porque",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "unid",
+              "label": "La energía cinética no se mide en julios"
+            },
+            {
+              "id": "neg",
+              "label": "Partiendo del reposo, la energía cinética no puede bajar de cero"
+            },
+            {
+              "id": "sube",
+              "label": "Al subir, la energía cinética siempre aumenta"
+            }
+          ],
+          "correct_option_id": "neg",
           "part": "a"
+        },
+        {
+          "id": "err",
+          "label": "El error es",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "signo",
+              "label": "El trabajo del peso debería ser positivo al subir"
+            },
+            {
+              "id": "cuerda",
+              "label": "El trabajo de la cuerda no cuenta"
+            },
+            {
+              "id": "doble",
+              "label": "El peso está contado dos veces"
+            }
+          ],
+          "correct_option_id": "doble",
+          "part": "b"
+        },
+        {
+          "id": "k",
+          "label": "Energía cinética final",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 31.14,
+          "unit": "J",
+          "tolerance": 0.311,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez final",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.5803225713,
+          "unit": "m/s",
+          "tolerance": 0.0558,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t5/assets/t5_b_013.svg",
-          "alt": "Libro mayor de energía."
+          "alt": "Bloque de 2 kg que sube 3 m tirado por una cuerda con 30 N, junto al balance escrito por el estudiante."
         }
       ],
       "tags": [
@@ -949,31 +961,142 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Detectar un doble conteo en un balance de energía.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Balances, disipación e integración"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Hay que criticar un razonamiento ajeno, no solo aplicar una fórmula.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
+        "Restar el peso como trabajo y como energía potencial",
+        "Dar por bueno un resultado sin comprobar si es posible"
       ],
-      "parts_count": 1,
-      "statement_source": "Auditoría de balance que suma simultáneamente trabajo del peso y \\(\\Delta U_g\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Seleccionar doble conteo; ecuación corregida.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Una cuerda sube en vertical un bloque de \\(2\\,\\mathrm{kg}\\) que parte del reposo. La cuerda tira con \\(30\\,\\mathrm{N}\\) y el bloque sube \\(3\\,\\mathrm{m}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\). Un estudiante escribe este balance:\n\n\\[\\Delta K=W_{\\mathrm{cuerda}}+W_P-\\Delta U_g\\]\n\\[\\Delta K=90-58{,}9-58{,}9=-27{,}7\\,\\mathrm{J}.\\]\n\n(a) ¿Por qué es imposible ese resultado?\n(b) ¿Cuál es el error?\n(c) Calcula la energía cinética final correcta y la rapidez del bloque.",
+      "solution_source": "(a) El bloque parte con \\(K=0\\) y la energía cinética nunca es negativa: \\(\\Delta K\\) no puede valer \\(-27{,}7\\,\\mathrm{J}\\).\n(b) \\(W_P\\) y \\(-\\Delta U_g\\) son la misma cosa. Hay que elegir: o el peso hace trabajo, o cambia la energía potencial.\n(c) \\(\\Delta K=90-58{,}86\\) \\(=31{,}1\\,\\mathrm{J}\\) y \\(v=\\sqrt{\\dfrac{2\\cdot31{,}14}{2}}\\) \\(=5{,}58\\,\\mathrm{m/s}\\). Tiene sentido: la cuerda tira con más fuerza que el peso, \\(19{,}6\\,\\mathrm{N}\\), y el bloque acelera.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t5_b_014",
-      "number": 60,
-      "version": 1,
-      "title": "Investigación cerrada de carrito",
+      "number": 57,
+      "version": 2,
+      "title": "Práctica con un carrito",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Balances, disipación e integración",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 16,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "ei",
+          "label": "Energía mecánica inicial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.962,
+          "unit": "J",
+          "tolerance": 0.0196,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "ef",
+          "label": "Energía mecánica en el sensor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.7005,
+          "unit": "J",
+          "tolerance": 0.017,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "p",
+          "label": "Porcentaje perdido",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 13.3282364934,
+          "unit": "%",
+          "tolerance": 0.6,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "f",
+          "label": "Fuerza de rozamiento media",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2179166667,
+          "unit": "N",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez sin rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4261079943,
+          "unit": "m/s",
+          "tolerance": 0.0243,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_b_014.svg",
+          "alt": "Pista de prácticas: el carrito sale a 40 cm de altura, recorre 1,2 m y pasa por un sensor a 10 cm de altura."
+        }
+      ],
+      "tags": [
+        "t5",
+        "b",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Analizar datos de laboratorio con un balance de energía.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Balances, disipación e integración"
+      ],
+      "difficulty_reason": "Hay que restar dos energías parecidas a partir de medidas y sacar varias conclusiones.",
+      "common_mistakes": [
+        "Olvidar la energía potencial que queda en el sensor",
+        "Redondear antes de restar"
+      ],
+      "parts_count": 4,
+      "statement_source": "En una práctica, un carrito de \\(0{,}5\\,\\mathrm{kg}\\) se suelta desde el reposo a \\(40\\,\\mathrm{cm}\\) de altura. Tras recorrer \\(1{,}2\\,\\mathrm{m}\\) de pista, un sensor situado a \\(10\\,\\mathrm{cm}\\) de altura mide \\(2{,}2\\,\\mathrm{m/s}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la energía mecánica inicial y la energía mecánica en el sensor.\n(b) Calcula el porcentaje de energía mecánica que se ha perdido.\n(c) Calcula el valor medio de la fuerza de rozamiento.\n(d) ¿Qué rapidez mediría el sensor si no hubiera rozamiento?",
+      "solution_source": "(a) \\(E_i=0{,}5\\cdot9{,}81\\cdot0{,}40\\) \\(=1{,}96\\,\\mathrm{J}\\). En el sensor, \\(E_f=0{,}5\\cdot9{,}81\\cdot0{,}10+\\tfrac12\\cdot0{,}5\\cdot2{,}2^2\\) \\(=0{,}49+1{,}21\\) \\(=1{,}70\\,\\mathrm{J}\\).\n(b) Se pierden \\(1{,}962-1{,}701=0{,}262\\,\\mathrm{J}\\): \\(\\dfrac{0{,}2615}{1{,}962}=0{,}133\\), un \\(13{,}3\\,\\mathrm{\\%}\\).\n(c) \\(F_r\\,d=0{,}2615\\), luego \\(F_r=\\dfrac{0{,}2615}{1{,}2}\\) \\(=0{,}218\\,\\mathrm{N}\\).\n(d) \\(v=\\sqrt{2g\\,\\Delta h}\\) \\(=\\sqrt{2\\cdot9{,}81\\cdot0{,}30}\\) \\(=2{,}43\\,\\mathrm{m/s}\\), más que los \\(2{,}2\\,\\mathrm{m/s}\\) medidos.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_b_012",
+      "number": 58,
+      "version": 2,
+      "title": "De la energía a la fuerza",
       "course": "1bach",
       "topic": "t5",
       "concept": "Energía y trabajo",
@@ -981,37 +1104,76 @@
       "family": "b",
       "subtype": "multi_step",
       "difficulty": 5,
-      "estimated_minutes": 15,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "fx",
+          "label": "Fuerza \\(F(x)\\)",
+          "type": "function",
+          "required": true,
+          "canonical_expression": "4-4*x",
+          "accepted_forms": [],
+          "variable": "x",
+          "variable_unit": "m",
+          "domain": "todo x",
+          "unit": "N",
+          "response_kind": "function",
+          "prompt": "Escribe la expresión en función de x usando * para multiplicar y ^ para las potencias; por ejemplo 3*x^2-1.",
+          "part": "a"
+        },
+        {
+          "id": "xeq",
+          "label": "Posición de equilibrio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1,
+          "unit": "m",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "f3",
+          "label": "Fuerza en x = 3 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -8,
+          "unit": "N",
+          "tolerance": 0.08,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        },
+        {
+          "id": "est",
+          "label": "El equilibrio es",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "E_i, E_f, pérdida y porcentaje"
+              "id": "ines",
+              "label": "Inestable: la fuerza la aleja"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "est",
+              "label": "Estable: la fuerza la devuelve"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "ind",
+              "label": "Indiferente: no hay fuerza"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "est",
+          "part": "d"
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t5/assets/t5_b_014.svg",
-          "alt": "Datos, perfil y barras."
+          "path": "static/exercises/1bach/t5/assets/t5_b_012.svg",
+          "alt": "Dos gráficas alineadas en x: arriba U = 2x² − 4x con su mínimo en x = 1 m; abajo, el eje de F vacío para dibujar la fuerza."
         }
       ],
       "tags": [
@@ -1024,24 +1186,270 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T5 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Balances, disipación e integración: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Obtener la fuerza a partir de la energía potencial y estudiar el equilibrio.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Balances, disipación e integración"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Fuera de la lección: la derivada de la energía potencial da la fuerza.",
       "common_mistakes": [
-        "confundir trabajo transferido con energía almacenada",
-        "sumar dos veces una interacción conservativa",
-        "ignorar la representación específica de la familia b"
+        "Olvidar el signo menos",
+        "Pensar que hay equilibrio donde U = 0"
       ],
-      "parts_count": 1,
-      "statement_source": "Investigación cerrada de carrito: datos de altura/rapidez estiman pérdida y eficiencia. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "\\(E_i\\), \\(E_f\\), pérdida y porcentaje.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Una partícula se mueve en una recta con una energía potencial \\(U(x)=2x^2-4x\\), en julios si \\(x\\) está en metros. La fuerza que corresponde a esa energía es la derivada con el signo cambiado: \\(F(x)=-\\dfrac{dU}{dx}\\).\n\n(a) Obtén la fuerza \\(F(x)\\).\n(b) ¿En qué posición está en equilibrio la partícula?\n(c) Calcula la fuerza en \\(x=3\\,\\mathrm{m}\\). ¿Hacia dónde empuja?\n(d) Si se aparta un poco del equilibrio, ¿qué ocurre?",
+      "solution_source": "(a) \\(F(x)=-(4x-4)\\) \\(=4-4x\\).\n(b) \\(F=0\\) en \\(x=1\\,\\mathrm{m}\\), donde \\(U\\) tiene su mínimo.\n(c) \\(F(3)=4-12\\) \\(=-8\\,\\mathrm{N}\\): empuja hacia la izquierda, de vuelta al equilibrio. La fuerza siempre va hacia donde \\(U\\) baja.\n(d) Es estable. A la derecha de \\(x=1\\,\\mathrm{m}\\) la fuerza es negativa y a la izquierda es positiva: siempre la devuelve, como un muelle.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_b_010",
+      "number": 59,
+      "version": 2,
+      "title": "Un valle y una cima",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Balances, disipación e integración",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "fx",
+          "label": "Fuerza \\(F(x)\\)",
+          "type": "function",
+          "required": true,
+          "canonical_expression": "3-3*x^2",
+          "accepted_forms": [],
+          "variable": "x",
+          "variable_unit": "m",
+          "domain": "todo x",
+          "unit": "N",
+          "response_kind": "function",
+          "prompt": "Escribe la expresión en función de x usando * para multiplicar y ^ para las potencias; por ejemplo 2*x^2-1.",
+          "part": "a"
+        },
+        {
+          "id": "x1",
+          "label": "Equilibrio en la cima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -1,
+          "unit": "m",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "x2",
+          "label": "Equilibrio en el valle",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1,
+          "unit": "m",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "est",
+          "label": "Es estable",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "cima",
+              "label": "El de la cima"
+            },
+            {
+              "id": "valle",
+              "label": "El del valle"
+            },
+            {
+              "id": "ambos",
+              "label": "Los dos"
+            }
+          ],
+          "correct_option_id": "valle",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.8284271247,
+          "unit": "m/s",
+          "tolerance": 0.0283,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_b_010.svg",
+          "alt": "Gráfica de U = x³ − 3x con una cima en x = −1 m (2 J) y un valle en x = 1 m (−2 J)."
+        }
+      ],
+      "tags": [
+        "t5",
+        "b",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Interpretar máximos y mínimos de U(x) como equilibrios y barreras.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Balances, disipación e integración"
+      ],
+      "difficulty_reason": "Fuera de la lección: combina derivadas, estabilidad y conservación de la energía.",
+      "common_mistakes": [
+        "Tomar el valor de U en la cima como altura de la barrera",
+        "Llamar estable a cualquier punto con fuerza cero"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una partícula de \\(1\\,\\mathrm{kg}\\) se mueve en una recta sin rozamiento con la energía potencial \\(U(x)=x^3-3x\\), en julios si \\(x\\) está en metros. La gráfica tiene una cima y un valle.\n\nLa fuerza es \\(F(x)=-\\dfrac{dU}{dx}\\) y hay equilibrio donde se anula.\n\n(a) Obtén \\(F(x)\\).\n(b) Halla las dos posiciones de equilibrio y di cuál es estable.\n(c) La partícula está quieta en el fondo del valle. ¿Qué rapidez mínima hay que darle para que pase por encima de la cima?",
+      "solution_source": "(a) \\(F(x)=-(3x^2-3)\\) \\(=3-3x^2\\).\n(b) \\(3-3x^2=0\\) da \\(x=-1\\,\\mathrm{m}\\) y \\(x=1\\,\\mathrm{m}\\). En \\(x=1\\,\\mathrm{m}\\) hay un mínimo de \\(U\\) (el valle): si se aparta, la fuerza la devuelve, así que es estable. En \\(x=-1\\,\\mathrm{m}\\) hay un máximo (la cima): es inestable.\n(c) \\(U(1)=-2\\,\\mathrm{J}\\) y \\(U(-1)=2\\,\\mathrm{J}\\): la barrera mide \\(4\\,\\mathrm{J}\\). \\(\\tfrac12\\cdot1\\cdot v^2=4\\), luego \\(v=2{,}83\\,\\mathrm{m/s}\\). En el caso límite llega a la cima con rapidez cero.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t5_b_011",
+      "number": 60,
+      "version": 2,
+      "title": "Leer un paisaje de energía",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Energía y trabajo",
+      "block": "Balances, disipación e integración",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "x1",
+          "label": "Extremo izquierdo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -1,
+          "unit": "m",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "x2",
+          "label": "Extremo derecho",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3,
+          "unit": "m",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "a"
+        },
+        {
+          "id": "xm",
+          "label": "Posición de rapidez máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1,
+          "unit": "m",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "m/s",
+          "tolerance": 0.04,
+          "significant_figures": 3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "part": "b"
+        },
+        {
+          "id": "ext",
+          "label": "En los extremos",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "vuelve",
+              "label": "Se para un instante y vuelve"
+            },
+            {
+              "id": "sigue",
+              "label": "Los atraviesa y sigue"
+            },
+            {
+              "id": "queda",
+              "label": "Se queda parada allí"
+            }
+          ],
+          "correct_option_id": "vuelve",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t5/assets/t5_b_011.svg",
+          "alt": "Gráfica de U = 2x² − 4x con el mínimo en x = 1 m (−2 J) y la línea horizontal E = 6 J."
+        }
+      ],
+      "tags": [
+        "t5",
+        "b",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Reescritura del banco del T5 (2026-12-26); el JSON es la fuente",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir el movimiento a partir de la gráfica de energía potencial.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Balances, disipación e integración"
+      ],
+      "difficulty_reason": "Fuera de la lección: todo el movimiento sale de comparar E con U(x).",
+      "common_mistakes": [
+        "Pensar que se queda parada en los extremos",
+        "Tomar K = E en el fondo del valle"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una partícula de \\(1\\,\\mathrm{kg}\\) se mueve en una recta sin rozamiento con la energía potencial \\(U(x)=2x^2-4x\\), en julios si \\(x\\) está en metros. Su energía mecánica es \\(E=6\\,\\mathrm{J}\\), la línea horizontal de la gráfica.\n\nComo \\(K=E-U\\) no puede ser negativa, la partícula solo puede estar donde \\(U(x)\\le E\\).\n\n(a) ¿Entre qué dos posiciones se mueve?\n(b) ¿En qué posición es máxima su rapidez y cuánto vale?\n(c) ¿Qué hace al llegar a uno de los extremos?",
+      "solution_source": "(a) \\(2x^2-4x=6\\), es decir, \\(x^2-2x-3=0\\), con soluciones \\(x=-1\\,\\mathrm{m}\\) y \\(x=3\\,\\mathrm{m}\\).\n(b) \\(K\\) es máxima donde \\(U\\) es mínima, en \\(x=1\\,\\mathrm{m}\\): \\(U(1)=-2\\,\\mathrm{J}\\) y \\(K=6-(-2)\\) \\(=8\\,\\mathrm{J}\\). \\(v=\\sqrt{2\\cdot8}\\) \\(=4\\,\\mathrm{m/s}\\).\n(c) En los extremos \\(K=0\\), pero la fuerza no es cero: apunta hacia el valle. Se para un instante y da la vuelta, así que oscila entre \\(-1\\) y \\(3\\,\\mathrm{m}\\).",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]

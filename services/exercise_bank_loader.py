@@ -59,6 +59,12 @@ def load_topic_bank(path: Path) -> dict[str, Any]:
     return data
 
 
+def _topic_path_key(path: Path) -> tuple[str, int, str]:
+    """Sort by course folder and then by topic number, so t7 goes before t10."""
+    number = path.name[1:]
+    return (str(path.parent), int(number) if path.name[:1] == "t" and number.isdigit() else 0, path.name)
+
+
 def topic_bank_sources(content_root: Path) -> list[Path]:
     """Return logical topic sources in the same deterministic order as before."""
     if not content_root.exists():
@@ -66,7 +72,7 @@ def topic_bank_sources(content_root: Path) -> list[Path]:
 
     sources: list[Path] = []
     split_topics = {path.parent for path in content_root.rglob("_topic.json")}
-    sources.extend(sorted(split_topics))
+    sources.extend(sorted(split_topics, key=_topic_path_key))
     for filename in LEGACY_BANK_FILENAMES:
         sources.extend(
             sorted(

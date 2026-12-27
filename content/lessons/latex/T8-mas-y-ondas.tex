@@ -1,0 +1,465 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{webclases-lesson}
+\renewcommand{\LessonCourse}{2.\textordmasculine}
+\lessonSetup{T8}{v0.1}{T8 - Movimiento armonico simple y ondas}
+\begin{document}
+\shorthandoff{<>}
+\color{Ink}
+\coverHeader{T8 --- Movimiento arm\'onico simple y ondas}{Primero oscila un punto; despu\'es, muchos puntos uno detr\'as de otro.}
+Un muelle, un p\'endulo y la membrana de un altavoz repiten el mismo movimiento una y otra vez.
+En la primera mitad de la lecci\'on estudiamos \textbf{un} objeto que oscila. En la segunda,
+una \textbf{onda}: muchos puntos que oscilan igual, pero cada uno con un poco de retraso
+respecto al anterior. Las cajas \textbf{\textcolor{BrandBlueDark}{Demostraci\'on}} son las que
+debes saber repetir.
+\begin{lessonindex}
+\indexentry{sec:b1}{1. Oscilar: posici\'on, velocidad y aceleraci\'on}
+\indexentry{sec:b2}{2. Muelle y p\'endulo: de d\'onde sale el periodo}
+\indexentry{sec:b3}{3. La energ\'ia del oscilador}
+\indexentry{sec:b4}{4. De un punto a una onda}
+\indexentry{sec:b5}{5. Cuando dos ondas se encuentran}
+\end{lessonindex}
+\precisionnote
+\textcolor{Muted}{\textbf{Calculadora en radianes} en toda la lecci\'on: $\omega t$ y $kx$ son \'angulos en radianes.}
+
+\block{1}{Oscilar: posici\'on, velocidad y aceleraci\'on}{sec:b1}
+\begin{defbox}{movimiento arm\'onico simple (MAS)}
+Oscilaci\'on alrededor de una posici\'on de equilibrio en la que la aceleraci\'on es proporcional a
+la distancia al equilibrio y apunta hacia \'el: $a=-\omega^2x$.
+\end{defbox}
+La funci\'on que cumple esa condici\'on es un seno. Aparece al mirar \textbf{de perfil} un
+movimiento circular uniforme de T2: la altura del punto que gira sube y baja como un MAS.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[BrandBlue!45,thick] (0,0) circle (1.3);
+\draw[guide] (-1.5,0)--(11.2,0);
+\draw[vector] (0,0)--(40:1.3);
+\draw[Muted] (.45,0) arc (0:40:.45); \node[text=Muted] at (20:.85) {$\omega t$};
+\fill[BrandBlueDark] (40:1.3) circle (.07);
+\draw[guide] (40:1.3)--(3.267,.8356);
+\begin{scope}[xshift=2.6cm]
+\draw[axis] (0,0)--(8.9,0) node[right] {$t$};
+\draw[axis] (0,-1.7)--(0,1.9) node[above] {$x$};
+\draw[BrandBlue,thick,domain=0:8.4,samples=120] plot(\x,{1.3*sin(60*\x)});
+\fill[BrandBlueDark] (.667,.8356) circle (.07);
+\node[left] at (0,1.35) {$A$}; \node[left] at (0,-1.35) {$-A$};
+\draw[guide] (0,1.3)--(1.5,1.3) (0,-1.3)--(4.5,-1.3);
+\draw[<->,color=Muted] (1.5,1.6)--(7.5,1.6) node[midway,fill=white] {$T$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{formulabox}
+\textbf{Ecuaci\'on del MAS.}\quad
+$\displaystyle x(t)=A\sin(\omega t+\varphi_0),\qquad \omega=\frac{2\pi}{T}=2\pi f$
+\end{formulabox}
+\begin{tabularx}{\linewidth}{@{}p{3.6cm}p{2.1cm}Y@{}}
+\toprule
+Magnitud & Unidad & Qu\'e es\\
+\midrule
+Elongaci\'on $x$ & m & Posici\'on en cada instante, con signo, medida desde el equilibrio\\
+Amplitud $A$ & m & Elongaci\'on m\'axima; siempre positiva\\
+Periodo $T$ & s & Tiempo de una oscilaci\'on completa\\
+Frecuencia $f=1/T$ & Hz & Oscilaciones por segundo\\
+Pulsaci\'on $\omega$ & rad/s & Velocidad angular del giro equivalente\\
+Fase inicial $\varphi_0$ & rad & Dice en qu\'e punto del ciclo empieza el reloj\\
+\bottomrule
+\end{tabularx}
+\par\medskip
+Tambi\'en se puede escribir con coseno: es el mismo movimiento con $\varphi_0$ desplazada $\pi/2$.
+Usa el que prefieras, pero no cambies a mitad del problema.
+
+\begin{demobox}{velocidad y aceleraci\'on del MAS}
+\step{Derivamos una vez} con la regla de la cadena: sale un factor $\omega$.
+\[
+v(t)=\frac{dx}{dt}=A\omega\cos(\omega t+\varphi_0)
+\quad\Longrightarrow\quad \boxed{\,v_{\text{m\'ax}}=A\omega\,}\ \text{(al pasar por }x=0).
+\]
+\step{Derivamos otra vez} y reconocemos la $x$ de partida:
+\[
+a(t)=\frac{dv}{dt}=-A\omega^2\sin(\omega t+\varphi_0)
+\quad\Longrightarrow\quad \boxed{\,a=-\omega^2x\,},\qquad a_{\text{m\'ax}}=A\omega^2\ \text{(en los extremos)}.
+\]
+\step{Velocidad sin el tiempo} De $\sin^2\alpha+\cos^2\alpha=1$, con $\sin\alpha=x/A$ y
+$\cos\alpha=v/(A\omega)$:
+\[
+\frac{x^2}{A^2}+\frac{v^2}{A^2\omega^2}=1
+\quad\Longrightarrow\quad v=\pm\,\omega\sqrt{A^2-x^2}.
+\]
+\end{demobox}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \k/\lab/\amp/\fn in {0/$x$/$A$/sin(90*\x),1/$v$/$A\omega$/cos(90*\x),2/$a$/$A\omega^2$/-sin(90*\x)} {
+\begin{scope}[xshift=\k*5.65cm,x=.92cm,y=.95cm]
+\draw[axis] (0,0)--(4.6,0) node[right] {$t$};
+\draw[axis] (0,-1.3)--(0,1.5) node[above] {\lab};
+\draw[BrandBlue,thick,domain=0:4.2,samples=80] plot(\x,{\fn});
+\draw[guide] (1,-1.2)--(1,1.2) (3,-1.2)--(3,1.2);
+\node[left] at (0,1) {\amp}; \draw (0,1)--(-.06,1);
+\node[below left=1pt] at (4.15,0) {$T$}; \draw (4,.07)--(4,-.07);
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+Las l\'ineas discontinuas marcan los \textbf{extremos}: all\'i $v=0$ y la aceleraci\'on es m\'axima, hacia
+el centro. En el \textbf{centro} es al rev\'es: rapidez m\'axima y aceleraci\'on cero.
+
+\begin{toolbox}{hallar la fase inicial}
+\toolpart{Qu\'e hace} Ajusta la f\'ormula a lo que ocurre en $t=0$.
+\toolpart{C\'omo} Sustituye $t=0$: $\sin\varphi_0=x_0/A$. La calculadora da un \'angulo, pero hay dos
+con el mismo seno: $\varphi_0$ y $\pi-\varphi_0$.
+\toolpart{Elegir} Mira el signo de la velocidad inicial, que es el de $\cos\varphi_0$. Si se mueve
+hacia $+x$, vale el primero; si va hacia $-x$, el segundo.
+\toolpart{Casos r\'apidos} Sale del centro hacia $+x$: $\varphi_0=0$. Se suelta desde $x=+A$:
+$\varphi_0=\pi/2$, y entonces $x=A\cos(\omega t)$.
+\end{toolbox}
+
+\begin{examplebox}{escribir un MAS a partir de sus datos}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Un punto oscila con amplitud $4{,}00\units{cm}$ y periodo $0{,}800\units{s}$. En
+$t=0$ est\'a en $x=+2{,}00\units{cm}$ y se mueve hacia $+x$. Escribe $x(t)$ y halla la velocidad y la
+aceleraci\'on m\'aximas.
+\solutionblock
+\step{Pulsaci\'on} $\omega=2\pi/T=2\pi/0{,}8=2{,}5\pi=7{,}85\units{rad/s}$.
+\step{Fase} $\sin\varphi_0=2/4=0{,}5$: puede ser $\pi/6$ o $5\pi/6$. Va hacia $+x$, as\'i que
+$\cos\varphi_0>0$ y $\varphi_0=\pi/6$.
+\[
+x(t)=0{,}0400\,\sin\!\Big(2{,}5\pi\,t+\frac{\pi}{6}\Big)\ \text{(SI)}.
+\]
+\step{M\'aximos} $v_{\text{m\'ax}}=A\omega=0{,}04\cdot7{,}85=0{,}314\mps$ y
+$a_{\text{m\'ax}}=A\omega^2=0{,}04\cdot7{,}85^2=2{,}47\mpss$.
+\step{Comprobaci\'on} En $t=0$ la f\'ormula da $x=0{,}04\sin(\pi/6)=0{,}0200\units{m}$, como pide el enunciado.
+\variation{Si en $t=0$ fuese hacia $-x$, solo cambiar\'ia la fase: $\varphi_0=5\pi/6$.}
+\end{examplebox}
+
+\block{2}{Muelle y p\'endulo: de d\'onde sale el periodo}{sec:b2}
+La receta es siempre la misma: escribir $F=ma$, dejarlo como $a=-(\text{algo})\,x$ y comparar con
+$a=-\omega^2x$. Ese \guillemotleft algo\guillemotright\ es $\omega^2$.
+
+\begin{demobox}{periodo de una masa unida a un muelle}
+\step{Fuerza} La ley de Hooke de T4 dice $F=-kx$: el muelle tira siempre hacia el equilibrio.
+\[
+-kx=ma\ \Rightarrow\ a=-\frac km\,x
+\ \Rightarrow\ \omega^2=\frac km
+\quad\Longrightarrow\quad\boxed{\,T=2\pi\sqrt{\frac mk}\,}
+\]
+\step{Qu\'e significa} M\'as masa oscila m\'as lento; un muelle m\'as duro, m\'as r\'apido. La amplitud
+\textbf{no aparece}: una oscilaci\'on grande dura lo mismo que una peque\~na.
+\end{demobox}
+Si el muelle cuelga en vertical, el peso solo desplaza el punto de equilibrio: lo baja
+$\Delta y=mg/k$. Midiendo $x$ desde ese nuevo equilibrio, todo lo anterior vale igual.
+
+\begin{demobox}{periodo de un p\'endulo simple}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[line width=1pt] (-1.2,0)--(1.2,0);
+\foreach \x in {-1.1,-.8,...,1.1} \draw[Muted] (\x,0)--(\x+.15,.15);
+\draw[guide] (0,0)--(0,-3.1);
+\draw[Ink] (0,0)--(-62:2.9) node[midway,above right] {$L$};
+\draw[Muted] (0,-.8) arc (-90:-62:.8); \node at (-76:1.08) {$\theta$};
+\draw[guide] (-62:2.9) arc (-62:-105:2.9);
+\fill[AmberLine] (-62:2.9) circle (.13);
+\draw[force] (-62:2.9)--++(0,-1.5) node[below] {$mg$};
+\draw[vectorred] (-62:2.9)--++(208:.704); \node[text=RedLine] at (.55,-3.3) {$mg\sin\theta$};
+\draw[vectorgreen] (-62:2.9)--++(118:1.15) node[right=2pt] {$\vec T$};
+\node[left] at (-105:2.9) {$s=L\theta$};
+\end{tikzpicture}
+\end{center}
+\step{Fuerza que lo devuelve} A lo largo del arco solo act\'ua una componente del peso:
+$-mg\sin\theta=ma$. La tensi\'on es perpendicular al movimiento.
+\step{\'Angulos peque\~nos} Con $\theta$ en radianes y menor que unos $15^\circ$, $\sin\theta\approx\theta$. Como
+$\theta=s/L$, con $s$ la posici\'on sobre el arco:
+\[
+a=-g\,\theta=-\frac gL\,s\ \Rightarrow\ \omega^2=\frac gL
+\quad\Longrightarrow\quad\boxed{\,T=2\pi\sqrt{\frac Lg}\,}
+\]
+\step{Qu\'e significa} La masa se cancela y la amplitud no influye mientras sea peque\~na. Con
+oscilaciones grandes, un p\'endulo ya no es un MAS.
+\end{demobox}
+
+\begin{examplebox}{pesarse sin gravedad}
+\origin{Elaboraci\'on propia, inspirada en las balanzas de oscilaci\'on de las estaciones espaciales.}
+\step{Planteamiento} En \'orbita una b\'ascula no sirve. Una silla de $12{,}0\kg$ unida a un muelle oscila
+con $T_0=0{,}900\units{s}$. Con una astronauta sentada, $T=2{,}20\units{s}$. Halla $k$ y la masa de la astronauta.
+\solutionblock
+\step{Modelo} El periodo depende de la masa, no del peso. Despejamos: $T^2=4\pi^2m/k$.
+\step{C\'alculo} Con la silla vac\'ia, $k=\dfrac{4\pi^2\cdot12}{0{,}9^2}=585\units{N/m}$. Con ella sentada,
+\[
+m_{\text{total}}=\frac{kT^2}{4\pi^2}=12\Big(\frac{2{,}2}{0{,}9}\Big)^2=71{,}7\kg
+\quad\Rightarrow\quad m=71{,}7-12{,}0=59{,}7\kg .
+\]
+\step{Interpretaci\'on} Al dividir los dos periodos, $k$ y $\pi$ se cancelan. El error t\'ipico es olvidar
+restar la silla.
+\end{examplebox}
+
+\begin{examplebox}{medir $g$ con un hilo y un cron\'ometro}
+\origin{Elaboraci\'on propia, con el tipo de pregunta de la PAU de septiembre de 2025.}
+\step{Planteamiento} Se mide el periodo de un p\'endulo para varias longitudes. Halla $g$ con una gr\'afica.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$L$ (m) & $0{,}400$ & $0{,}600$ & $0{,}800$ & $1{,}00$\\
+$T$ (s) & $1{,}27$ & $1{,}55$ & $1{,}79$ & $2{,}01$\\
+\midrule
+$T^2$ (s$^2$) & $1{,}61$ & $2{,}40$ & $3{,}20$ & $4{,}04$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\solutionblock
+\step{Modelo} $T$ frente a $L$ es una curva. En cambio $T^2=\dfrac{4\pi^2}{g}\,L$ es una
+\textbf{recta por el origen} de pendiente $4\pi^2/g$.
+\begin{center}
+\begin{tikzpicture}[x=6.2cm,y=.78cm,font=\small]
+\draw[axis] (0,0)--(1.18,0) node[right] {$L$ (m)};
+\draw[axis] (0,0)--(0,4.7) node[above] {$T^2$ (s$^2$)};
+\foreach \x/\l in {.2/0{,}2,.4/0{,}4,.6/0{,}6,.8/0{,}8,1/1{,}0} \draw (\x,.08)--(\x,-.08) node[below] {$\l$};
+\foreach \y in {1,2,3,4} \draw (.012,\y)--(-.012,\y) node[left] {$\y$};
+\draw[BrandBlue,thick] (0,0)--(1.1,4.42);
+\foreach \x/\y in {.4/1.61,.6/2.40,.8/3.20,1/4.04} \fill[BrandBlueDark] (\x,\y) circle[x radius=.009,y radius=.072];
+\draw[guide] (.4,1.61)--(1,1.61)--(1,4.04);
+\node[below] at (.74,1.61) {$\Delta L$}; \node[right] at (1,2.7) {$\Delta(T^2)$};
+\end{tikzpicture}
+\end{center}
+\step{C\'alculo} Pendiente: $\dfrac{4{,}04-1{,}61}{1{,}00-0{,}400}=4{,}05\units{s^2/m}$. Entonces
+$g=\dfrac{4\pi^2}{4{,}05}=9{,}75\mpss$.
+\step{Interpretaci\'on} Difiere un $0{,}6$\,\% de $9{,}81\mpss$. Usar la pendiente es mejor que una sola
+medida porque aprovecha todos los datos.
+\end{examplebox}
+
+\block{3}{La energ\'ia del oscilador}{sec:b3}
+La fuerza del muelle es conservativa y su energ\'ia potencial es $E_p=\tfrac12kx^2$ (T5).
+
+\begin{demobox}{la energ\'ia total es constante y vale $\tfrac12kA^2$}
+\step{Sumamos} con $\alpha=\omega t+\varphi_0$, y usamos $m\omega^2=k$:
+\[
+E_p=\tfrac12kA^2\sin^2\alpha,\qquad
+E_c=\tfrac12mv^2=\tfrac12m\omega^2A^2\cos^2\alpha=\tfrac12kA^2\cos^2\alpha .
+\]
+\[
+E=E_c+E_p=\tfrac12kA^2(\cos^2\alpha+\sin^2\alpha)
+\quad\Longrightarrow\quad\boxed{\,E=\tfrac12kA^2=\tfrac12mv_{\text{m\'ax}}^2\,}
+\]
+\step{Qu\'e significa} El tiempo ha desaparecido: la energ\'ia va y viene entre cin\'etica y potencial,
+pero la suma no cambia. Al doblar la amplitud, la energ\'ia se multiplica por cuatro.
+\end{demobox}
+
+\begin{center}
+\begin{tikzpicture}[x=2.3cm,y=2.5cm,font=\small]
+\draw[axis] (-1.3,0)--(1.4,0) node[right] {$x$};
+\draw[axis] (0,0)--(0,1.25) node[above] {energ\'ia};
+\draw[AmberLine!90!black,thick] (-1,1)--(1,1) node[right] {$E$};
+\draw[BrandBlue,thick,domain=-1:1,samples=60] plot(\x,{\x*\x});
+\draw[GreenLine!80!black,thick,dashed,domain=-1:1,samples=60] plot(\x,{1-\x*\x});
+\draw[guide] (-1,0)--(-1,1) (1,0)--(1,1);
+\node[below] at (-1,0) {$-A$}; \node[below] at (1,0) {$A$}; \node[below] at (0,0) {$0$};
+\node[left,text=BrandBlueDark] at (.87,.82) {$E_p$}; \node[left,text=GreenLine!70!black] at (.89,.15) {$E_c$};
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}{repartir la energ\'ia}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Una masa de $0{,}500\kg$ unida a un muelle de $k=50{,}0\units{N/m}$ se separa
+$10{,}0\units{cm}$ y se suelta, sin rozamiento. Halla su rapidez m\'axima, su rapidez en $x=6{,}00\units{cm}$ y
+d\'onde coinciden $E_c$ y $E_p$.
+\solutionblock
+\step{Energ\'ia total} $A=0{,}1\units{m}$, porque se suelta parada. $E=\tfrac12\cdot50\cdot0{,}1^2=0{,}250\J$.
+\step{Rapidez m\'axima} En el centro toda es cin\'etica: $v_{\text{m\'ax}}=\sqrt{2\cdot0{,}25/0{,}5}=1{,}00\mps$.
+Coincide con $A\omega=0{,}1\sqrt{50/0{,}5}=1{,}00\mps$.
+\step{En $x=6\units{cm}$} $E_p=\tfrac12\cdot50\cdot0{,}06^2=0{,}0900\J$, as\'i que $E_c=0{,}160\J$ y
+$v=\sqrt{2\cdot0{,}16/0{,}5}=0{,}800\mps$.
+\step{Iguales} $E_p=E/2$ da $x^2=A^2/2$, es decir, $x=\pm A/\sqrt2=\pm7{,}07\units{cm}$.
+\step{Interpretaci\'on} No es a mitad de camino: a $5\units{cm}$ solo hay un cuarto de la energ\'ia en el muelle.
+\end{examplebox}
+
+\Needspace{16\baselineskip}
+\block{4}{De un punto a una onda}{sec:b4}
+Si agitamos el extremo de una cuerda, cada trozo arrastra al siguiente. Ninguno avanza con la onda: todos
+oscilan en su sitio.
+\begin{defbox}{onda mec\'anica}
+Perturbaci\'on que se propaga por un medio material y transporta energ\'ia sin transportar materia.
+\end{defbox}
+\begin{keybox}
+\textbf{\textquestiondown Una onda es un MAS?} No exactamente. En una onda arm\'onica \textbf{cada punto} hace un MAS, pero
+la onda es el conjunto: todos esos MAS, cada uno retrasado respecto al anterior. Por eso $x(t)$ tiene una
+variable y la onda $y(x,t)$ tiene dos: qu\'e punto miramos y cu\'ando.
+\end{keybox}
+\begin{itemize}
+\item \textbf{Transversal:} los puntos oscilan perpendicularmente al avance (cuerda; tambi\'en la luz, que no necesita medio).
+\item \textbf{Longitudinal:} oscilan en la misma direcci\'on del avance (sonido, muelle comprimido).
+\end{itemize}
+
+\begin{demobox}{la ecuaci\'on de una onda arm\'onica}
+\step{El foco} El punto $x=0$ hace un MAS: $y(0,t)=A\sin(\omega t+\varphi_0)$.
+\step{El retraso} La onda avanza hacia $+x$ con velocidad $v$, as\'i que tarda $x/v$ en llegar al punto $x$.
+Ese punto hace ahora lo que hizo el foco un tiempo $x/v$ antes: cambiamos $t$ por $t-x/v$.
+\[
+y(x,t)=A\sin\!\Big[\omega\Big(t-\frac xv\Big)+\varphi_0\Big]
+\quad\Longrightarrow\quad\boxed{\,y(x,t)=A\sin(\omega t-kx+\varphi_0)\,},\qquad k=\frac\omega v .
+\]
+\step{Longitud de onda} En un periodo $T$ la onda avanza una longitud de onda $\lambda$. Por tanto
+\[
+\boxed{\,v=\frac\lambda T=\lambda f\,}\qquad\text{y}\qquad k=\frac{\omega}{v}=\frac{2\pi/T}{\lambda/T}=\frac{2\pi}\lambda .
+\]
+\step{Sentido} Con $\omega t-kx$ avanza hacia $+x$. Con $\omega t+kx$, hacia $-x$.
+\end{demobox}
+Este n\'umero de onda $k$ (en $\mathrm{rad/m}$) no tiene nada que ver con la constante del muelle, aunque usen la misma letra.
+
+\Needspace{14\baselineskip}
+\heading{Una onda, dos gr\'aficas}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=1.15cm,y=1cm]
+\draw[axis] (0,0)--(5.6,0) node[right] {$x$};
+\draw[axis] (0,-1.3)--(0,1.5) node[above] {$y$};
+\draw[BrandBlue,thick,domain=0:5.3,samples=90] plot(\x,{sin(120*\x)});
+\draw[<->,color=Muted] (.75,1.25)--(3.75,1.25) node[midway,fill=white] {$\lambda$};
+\node at (2.6,-1.75) {\textbf{Foto:} todos los puntos, un instante};
+\end{scope}
+\begin{scope}[xshift=8.6cm,x=1.15cm,y=1cm]
+\draw[axis] (0,0)--(5.6,0) node[right] {$t$};
+\draw[axis] (0,-1.3)--(0,1.5) node[above] {$y$};
+\draw[GreenLine!80!black,thick,domain=0:5.3,samples=90] plot(\x,{sin(144*\x)});
+\draw[<->,color=Muted] (.625,1.25)--(3.125,1.25) node[midway,fill=white] {$T$};
+\node at (2.6,-1.75) {\textbf{V\'ideo:} un solo punto, todo el tiempo};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Antes de leer una gr\'afica, mira el eje horizontal: de la foto sale $\lambda$; del v\'ideo, $T$.
+
+\begin{warnbox}
+\textbf{Hay dos velocidades.} La de propagaci\'on, $v=\lambda f$, es constante y la fija el medio.
+La de vibraci\'on de cada punto, $\partial y/\partial t=A\omega\cos(\omega t-kx+\varphi_0)$, cambia todo el rato y su
+m\'aximo es $A\omega$.
+\end{warnbox}
+
+\begin{examplebox}{escribir y usar una onda}
+\origin{Elaboraci\'on propia, con el tipo de pregunta de la PAU de junio de 2026.}
+\step{Planteamiento} El extremo de una cuerda vibra con amplitud $2{,}00\units{cm}$ y frecuencia
+$5{,}00\units{Hz}$. La onda avanza hacia $+x$ a $4{,}00\mps$. En $t=0$ el extremo est\'a en $y=0$ y sube.
+Escribe la onda, halla la velocidad m\'axima de un punto y el desfase entre dos puntos separados $20{,}0\units{cm}$.
+\solutionblock
+\step{Par\'ametros} $\omega=2\pi f=10\pi\units{rad/s}$; $\lambda=v/f=0{,}800\units{m}$;
+$k=2\pi/\lambda=2{,}5\pi\units{rad/m}$. Sale de cero subiendo: $\varphi_0=0$.
+\[
+y(x,t)=0{,}0200\,\sin(10\pi t-2{,}5\pi x)\ \text{(SI)}.
+\]
+\step{Velocidad m\'axima de vibraci\'on} $A\omega=0{,}02\cdot10\pi=0{,}628\mps$, distinta de los $4{,}00\mps$ de la onda.
+\step{Desfase} En el mismo instante, $\Delta\varphi=k\,\Delta x=2{,}5\pi\cdot0{,}2=\pi/2$: un cuarto de ciclo,
+porque $0{,}2\units{m}=\lambda/4$.
+\step{Comprobaci\'on} $\omega/k=10\pi/(2{,}5\pi)=4{,}00\mps$. Este cociente siempre debe dar $v$.
+\end{examplebox}
+
+\begin{exercisebox}{leer una onda}
+Una onda cumple $y=0{,}0300\sin\!\big(4\pi t+\tfrac{\pi}{2}x\big)$ en SI. Halla $f$, $\lambda$, la velocidad y el
+sentido de avance. \textquestiondown A qu\'e distancia m\'inima hay otro punto en oposici\'on de fase?
+\solutionblock
+$f=\omega/(2\pi)=2{,}00\units{Hz}$, $\lambda=2\pi/k=4{,}00\units{m}$ y $v=\lambda f=8{,}00\mps$. El signo $+$ indica que
+avanza hacia $-x$. Oposici\'on es $\Delta\varphi=\pi$: $\Delta x=\pi/k=\lambda/2=2{,}00\units{m}$.
+\end{exercisebox}
+
+\Needspace{16\baselineskip}
+\block{5}{Cuando dos ondas se encuentran}{sec:b5}
+Dos ondas que coinciden no chocan: se atraviesan. Mientras coinciden, las elongaciones \textbf{se suman}. Es el
+\textbf{principio de superposici\'on}. Para sumar dos senos usamos una identidad:
+\[
+\sin a+\sin b=2\sin\frac{a+b}2\,\cos\frac{a-b}2 .
+\]
+
+\Needspace{20\baselineskip}
+\begin{demobox}{interferencia constructiva y destructiva}
+\step{Situaci\'on} Dos focos iguales vibran en fase. Un punto P est\'a a distancias $r_1$ y $r_2$ de ellos.
+Si las amplitudes en P son casi iguales:
+\[
+y=A\sin(\omega t-kr_1)+A\sin(\omega t-kr_2)
+=\underbrace{2A\cos\frac{k(r_2-r_1)}2}_{\text{amplitud en P}}\ \sin\!\Big(\omega t-k\,\frac{r_1+r_2}2\Big).
+\]
+\step{M\'aximo} El coseno vale $\pm1$ cuando $k(r_2-r_1)/2=n\pi$. Con $k=2\pi/\lambda$:
+$\boxed{\,|r_2-r_1|=n\lambda\,}$.
+\step{M\'inimo} El coseno vale $0$ en los m\'ultiplos impares de $\pi/2$:
+$\boxed{\,|r_2-r_1|=(n+\tfrac12)\lambda\,}$, con $n=0,\,1,\,2\dots$
+\step{Qu\'e significa} Si la diferencia de caminos es un n\'umero entero de ondas, llegan cresta con cresta.
+Si sobra media onda, llega cresta con valle y se anulan.
+\end{demobox}
+
+\begin{examplebox}{dos focos en el agua}
+\origin{Elaboraci\'on propia.}
+\step{Planteamiento} Dos punzones golpean el agua en fase a $10{,}0\units{Hz}$. Las ondas avanzan a
+$0{,}500\mps$. Un corcho est\'a a $40{,}0\units{cm}$ de uno y a $47{,}5\units{cm}$ del otro. \textquestiondown Se mueve?
+\solutionblock
+\step{Modelo} Comparamos la diferencia de caminos con $\lambda=v/f=0{,}0500\units{m}$.
+\step{C\'alculo} $|r_2-r_1|=7{,}50\units{cm}$, y $7{,}5/5=1{,}5$ longitudes de onda.
+\step{Interpretaci\'on} Es un n\'umero entero m\'as un medio: interferencia destructiva. El corcho casi no se mueve.
+\variation{A $20{,}0\units{Hz}$, $\lambda=2{,}50\units{cm}$ y la diferencia es $3\lambda$: ahora oscila al m\'aximo.}
+\end{examplebox}
+
+\heading{Ondas estacionarias}
+En una cuerda sujeta por los dos extremos, la onda se refleja y se cruza consigo misma. El resultado
+no parece avanzar.
+
+\begin{demobox}{nodos y arm\'onicos de una cuerda}
+\step{Suma} de dos ondas iguales que avanzan en sentidos opuestos:
+\[
+y=A\sin(kx-\omega t)+A\sin(kx+\omega t)=\underbrace{2A\sin(kx)}_{\text{amplitud en }x}\cos(\omega t).
+\]
+Cada punto oscila con su propia amplitud, que no cambia con el tiempo.
+\step{Nodos} No se mueven nunca los puntos con $\sin(kx)=0$: $kx=n\pi$, es decir, $x=n\lambda/2$. Entre dos nodos
+seguidos hay $\lambda/2$, y en medio hay un \textbf{vientre}, donde la amplitud es $2A$.
+\step{Extremos fijos} Los dos extremos son nodos. En la longitud $L$ solo cabe un n\'umero entero de medias ondas:
+\[
+L=n\,\frac{\lambda_n}2\ \Rightarrow\ \lambda_n=\frac{2L}n
+\quad\Longrightarrow\quad\boxed{\,f_n=\frac v{\lambda_n}=n\,\frac{v}{2L}=n\,f_1\,}\qquad n=1,\,2,\,3\dots
+\]
+\end{demobox}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=4.3cm,y=.55cm]
+\foreach \n/\sh/\lab in {1/0/{$n=1$:\ $L=\lambda/2$},2/1.25/{$n=2$:\ $L=\lambda$},3/2.5/{$n=3$:\ $L=3\lambda/2$}} {
+\begin{scope}[xshift=\sh*4.3cm]
+\draw[guide] (0,0)--(1,0);
+\draw[BrandBlue,thick,domain=0:1,samples=70] plot(\x,{sin(180*\n*\x)});
+\draw[BrandBlue!50,dashed,domain=0:1,samples=70] plot(\x,{-sin(180*\n*\x)});
+\foreach \i in {0,...,\n} \fill[RedLine] ({\i/\n},0) circle[x radius=.014,y radius=.109];
+\node at (.5,-1.75) {\lab};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+Los puntos rojos son nodos. El arm\'onico $n$ tiene $n$ vientres y $n+1$ nodos.
+
+\Needspace{20\baselineskip}
+\begin{examplebox}{la cuerda de un viol\'in}
+\origin{Elaboraci\'on propia; las cuerdas de viol\'in son un cl\'asico de la PAU.}
+\step{Planteamiento} Una cuerda de $33{,}0\units{cm}$ da un la de $440\units{Hz}$ (fundamental). Halla la velocidad
+de la onda en la cuerda, la frecuencia del tercer arm\'onico y d\'onde hay que pisarla para que d\'e un do de $523\units{Hz}$.
+\solutionblock
+\step{Velocidad} $\lambda_1=2L=0{,}660\units{m}$ y $v=\lambda_1f_1=0{,}66\cdot440=290\mps$.
+\step{Tercer arm\'onico} $f_3=3f_1=1320\units{Hz}$, con $\lambda_3=2L/3=0{,}220\units{m}$ y nodos en $0$; $11{,}0$; $22{,}0$
+y $33{,}0\units{cm}$.
+\step{Pisar} La tensi\'on no cambia, as\'i que $v$ es la misma. Cambia la longitud que vibra:
+\[
+L'=\frac{v}{2f'}=\frac{290{,}4}{2\cdot523}=0{,}278\units{m}.
+\]
+Hay que acortarla $5{,}2\units{cm}$.
+\step{Interpretaci\'on} Cuerda m\'as corta, sonido m\'as agudo. Los $290\mps$ son de la onda en la cuerda, no del
+sonido en el aire: eso es T9.
+\end{examplebox}
+
+\heading{Lo que debes saber deducir}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}p{4.4cm}Y@{}}
+\toprule
+Resultado & Se parte de & Paso clave\\
+\midrule
+$v_{\text{m\'ax}}=A\omega$,\quad $a=-\omega^2x$ & $x=A\sin(\omega t+\varphi_0)$ & Derivar dos veces\\
+Muelle $T=2\pi\sqrt{m/k}$ & $-kx=ma$ & Comparar con $a=-\omega^2x$\\
+P\'endulo $T=2\pi\sqrt{L/g}$ & $-mg\sin\theta=ma$ & $\sin\theta\approx\theta=s/L$\\
+Energ\'ia $E=\tfrac12kA^2$ & $E_c+E_p$ & $m\omega^2=k$\\
+Onda $y=A\sin(\omega t-kx+\varphi_0)$ & MAS del foco & Retraso $x/v$\\
+M\'aximo $|r_2-r_1|=n\lambda$ & Suma de dos ondas & Amplitud $2A\cos(k\Delta r/2)$\\
+Arm\'onicos $f_n=nv/(2L)$ & Nodos en los extremos & $L=n\lambda/2$\\
+\bottomrule
+\end{tabularx}
+
+\heading{Fuentes y procedencia}
+Redacci\'on, demostraciones, ejemplos y dibujos propios. Se han consultado la selecci\'on de
+contenidos de FisQuiWeb y los ex\'amenes de la PAU de Catalunya de 2025 y 2026.
+\source{https://fisquiweb.es/Apuntes/apun2BFis.htm}{FisQuiWeb / IES La Magdalena: apuntes de F\'isica de 2.\textordmasculine\ (CC BY-NC-SA).}
+\source{https://openstax.org/books/university-physics-volume-1/pages/15-introduction}{OpenStax, University Physics 1, cap\'itulo 15: Oscillations.}
+\source{https://openstax.org/books/university-physics-volume-1/pages/16-introduction}{OpenStax, University Physics 1, cap\'itulo 16: Waves.}
+\end{document}

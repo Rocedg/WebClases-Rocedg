@@ -1,0 +1,700 @@
+{
+  "exercises": [
+    {
+      "id": "t2_pau_p_001",
+      "number": 61,
+      "version": 1,
+      "title": "Pase largo a un compañero que se aleja",
+      "course": "1bach",
+      "topic": "t2",
+      "concept": "Movimiento en el plano",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "h",
+          "label": "Altura máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.385,
+          "unit": "m",
+          "tolerance": 0.0238,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad del segundo jugador",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.038,
+          "unit": "m/s",
+          "tolerance": 0.0804,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ix",
+          "label": "Componente horizontal del impulso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.518,
+          "unit": "N·s",
+          "tolerance": 0.0752,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "iy",
+          "label": "Componente vertical del impulso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.736,
+          "unit": "N·s",
+          "tolerance": 0.0274,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t2",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "tiro_parabolico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2000, sèrie 2, problema P1",
+        "exam": {
+          "region": "catalunya",
+          "year": 2000,
+          "sitting": "setembre",
+          "special": false,
+          "series": 2,
+          "exercise": "P1",
+          "option": null,
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar tiro parabólico con un movimiento rectilíneo uniforme y con el impulso.",
+      "prerequisites": [
+        "T2: Movimiento en el plano"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar el alcance total como distancia recorrida por el compañero",
+        "olvidar que el impulso es m·Δv"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un jugador de fútbol, que está parado con el balón en los pies, pasa el balón a un compañero que se encuentra \\(15\\ \\mathrm{m}\\) delante de él y que se está alejando con velocidad constante en la dirección de la recta que une a los dos jugadores. El balón tiene una masa de \\(400\\ \\mathrm{g}\\) y sale de los pies del primer jugador con una velocidad de \\(20\\ \\mathrm{m/s}\\), formando un ángulo de \\(20^\\circ\\) con el suelo. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\). Calcula:\n\n(a) La máxima altura alcanzada por el balón en su trayectoria.\n\n(b) La velocidad que ha de llevar el segundo jugador para que el balón caiga a sus pies justo cuando llega al suelo.\n\n(c) Las componentes horizontal y vertical del impulso mecánico que el primer jugador ha comunicado al balón.",
+      "solution_source": "\\(v_x=20\\cos20^\\circ=18,8\\ \\mathrm{m/s}\\), \\(v_y=20\\sin20^\\circ=6,84\\ \\mathrm{m/s}\\).\n\n(a) \\(h_{max}=\\dfrac{v_y^2}{2g}=2,38\\ \\mathrm{m}\\).\n\n(b) Tiempo de vuelo: \\(t=\\dfrac{2v_y}{g}=1,39\\ \\mathrm{s}\\). Alcance: \\(x=v_xt=26,2\\ \\mathrm{m}\\). El compañero recorre \\(26,2-15=11,2\\ \\mathrm{m}\\) en ese tiempo: \\(v=8,04\\ \\mathrm{m/s}\\).\n\n(c) El balón parte del reposo, así que \\(\\vec I=m\\vec v\\): \\(I_x=0,400\\,v_x=7,52\\ \\mathrm{N\\cdot s}\\), \\(I_y=0,400\\,v_y=2,74\\ \\mathrm{N\\cdot s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t2_pau_p_002",
+      "number": 62,
+      "version": 1,
+      "title": "Circular uniformemente acelerado desde el reposo",
+      "course": "1bach",
+      "topic": "t2",
+      "concept": "Movimiento en el plano",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t",
+          "label": "Tiempo de una vuelta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "s",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "Arco en la mitad del tiempo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.712,
+          "unit": "m",
+          "tolerance": 0.0471,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Velocidad angular",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.571,
+          "unit": "rad/s",
+          "tolerance": 0.0157,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "an",
+          "label": "Aceleración normal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.402,
+          "unit": "m/s²",
+          "tolerance": 0.074,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "at",
+          "label": "Aceleración tangencial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.425,
+          "unit": "m/s²",
+          "tolerance": 0.0943,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ang",
+          "label": "Ángulo entre la aceleración tangencial y la total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 38.15,
+          "unit": "°",
+          "tolerance": 0.382,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t2",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "circular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2001, sèrie 2, problema P2 (opció A)",
+        "exam": {
+          "region": "catalunya",
+          "year": 2001,
+          "sitting": "juny",
+          "special": false,
+          "series": 2,
+          "exercise": "P2",
+          "option": "A",
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Usar las ecuaciones del MCUA y las componentes intrínsecas de la aceleración.",
+      "prerequisites": [
+        "T2: Movimiento en el plano"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que en la mitad de tiempo se recorre media vuelta",
+        "olvidar que a_n cambia con el tiempo"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un móvil que sale del reposo sigue una trayectoria circular de \\(3\\ \\mathrm{m}\\) de radio con una aceleración angular constante \\(\\alpha=\\pi\\ \\mathrm{rad/s^2}\\).\n\n(a) ¿Cuánto tiempo tarda en dar una vuelta completa? ¿Cuál es la longitud del arco recorrido durante la mitad de este tiempo?\n\n(b) ¿Cuál es la velocidad angular del móvil en el instante \\(t=0,5\\ \\mathrm{s}\\)? ¿Y la aceleración normal en el mismo instante?\n\n(c) ¿Cuánto vale la aceleración tangencial del móvil en el instante \\(t=0,5\\ \\mathrm{s}\\)? ¿Qué ángulo forman la aceleración tangencial y la aceleración total en este instante?",
+      "solution_source": "(a) \\(2\\pi=\\tfrac12\\alpha t^2\\Rightarrow t=\\sqrt{4\\pi/\\pi}=2,00\\ \\mathrm{s}\\). En la mitad del tiempo, 1 s: \\(\\theta=\\tfrac12\\pi\\cdot1^2=\\pi/2\\ \\mathrm{rad}\\) y \\(s=r\\theta=4,71\\ \\mathrm{m}\\) (un cuarto de vuelta, no media).\n\n(b) \\(\\omega=\\alpha t=1,57\\ \\mathrm{rad/s}\\); \\(a_n=\\omega^2r=7,40\\ \\mathrm{m/s^2}\\).\n\n(c) \\(a_t=\\alpha r=9,42\\ \\mathrm{m/s^2}\\). \\(\\tan\\varphi=\\dfrac{a_n}{a_t}\\Rightarrow\\varphi=38,1^\\circ\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t2_pau_p_003",
+      "number": 63,
+      "version": 1,
+      "title": "Rampa sin rozamiento y salida horizontal",
+      "course": "1bach",
+      "topic": "t2",
+      "concept": "Movimiento en el plano",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "h",
+          "label": "Desnivel h",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.274,
+          "unit": "m",
+          "tolerance": 0.0127,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "Distancia d",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.71,
+          "unit": "m",
+          "tolerance": 0.0371,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad a 1 m del suelo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.639,
+          "unit": "m/s",
+          "tolerance": 0.0764,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "b",
+          "label": "Ángulo con la vertical",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 40.88,
+          "unit": "°",
+          "tolerance": 0.409,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t2/assets/t2_pau_p_003.svg",
+          "alt": "Rampa curva por la que baja un objeto desde una altura h sobre el punto A, donde sale horizontal; A está a 2,7 m del suelo y el objeto cae a una distancia d de la pared vertical."
+        }
+      ],
+      "tags": [
+        "t2",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "tiro_horizontal"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2001, sèrie 5, problema P1",
+        "exam": {
+          "region": "catalunya",
+          "year": 2001,
+          "sitting": "juny",
+          "special": false,
+          "series": 5,
+          "exercise": "P1",
+          "option": null,
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Enlazar conservación de la energía con un tiro horizontal.",
+      "prerequisites": [
+        "T2: Movimiento en el plano"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "medir el ángulo respecto de la horizontal",
+        "sumar h a los 2,7 m de la caída libre"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un objeto puntual baja sin rozamiento por la rampa representada en la figura. Al llegar al punto A tiene una velocidad horizontal \\(v=5\\ \\mathrm{m/s}\\) y después vuela hasta el suelo. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) ¿Cuánto vale h?\n\n(b) ¿A qué distancia d de la pared vertical llega el objeto?\n\n(c) Determina el módulo de la velocidad del objeto cuando está a \\(1\\ \\mathrm{m}\\) del suelo. ¿Qué ángulo forma esta velocidad con la vertical?",
+      "solution_source": "(a) Conservación de la energía en la rampa: \\(mgh=\\tfrac12mv^2\\Rightarrow h=\\dfrac{v^2}{2g}=1,27\\ \\mathrm{m}\\).\n\n(b) Desde A cae \\(2,7\\ \\mathrm{m}\\): \\(t=\\sqrt{\\dfrac{2\\cdot2,7}{g}}=0,742\\ \\mathrm{s}\\); \\(d=vt=3,71\\ \\mathrm{m}\\).\n\n(c) Ha bajado \\(2,7-1=1,7\\ \\mathrm{m}\\) desde A: \\(v_y=\\sqrt{2g\\cdot1,7}=5,78\\ \\mathrm{m/s}\\) y \\(v_x=5\\ \\mathrm{m/s}\\). El módulo es \\(\\sqrt{v_x^2+v_y^2}=7,64\\ \\mathrm{m/s}\\) y \\(\\tan\\beta=\\dfrac{v_x}{v_y}\\Rightarrow\\beta=40,9^\\circ\\) con la vertical.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t2_pau_p_004",
+      "number": 64,
+      "version": 1,
+      "title": "Pelota lanzada hacia arriba con viento",
+      "course": "1bach",
+      "topic": "t2",
+      "concept": "Movimiento en el plano",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "h",
+          "label": "Altura máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.097,
+          "unit": "m",
+          "tolerance": 0.051,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "t",
+          "label": "Tiempo de subida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.019,
+          "unit": "s",
+          "tolerance": 0.0102,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "Distancia al punto de impacto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.495,
+          "unit": "m",
+          "tolerance": 0.0849,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Energía cinética al impactar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 293.4,
+          "unit": "J",
+          "tolerance": 2.93,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t2",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "composicion"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2002, sèrie 2, problema P2 (opció B)",
+        "exam": {
+          "region": "catalunya",
+          "year": 2002,
+          "sitting": "juny",
+          "special": false,
+          "series": 2,
+          "exercise": "P2",
+          "option": "B",
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la independencia de movimientos en un tiro con viento.",
+      "prerequisites": [
+        "T2: Movimiento en el plano"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que el viento cambia la altura máxima",
+        "olvidar la componente horizontal en la energía cinética"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una pelota de \\(5\\ \\mathrm{kg}\\) de masa se lanza desde el suelo verticalmente hacia arriba con una velocidad inicial de \\(10\\ \\mathrm{m/s}\\). Si el viento comunica a la pelota una velocidad horizontal constante de \\(15\\ \\mathrm{km/h}\\), y usando \\(g=9,81\\ \\mathrm{m/s^2}\\), encuentra:\n\n(a) La altura máxima a la que llegará la pelota y el tiempo que tardará en alcanzarla.\n\n(b) La distancia entre el punto de lanzamiento y el punto de impacto con el suelo.\n\n(c) La energía cinética de la pelota en el momento de impactar con el suelo.",
+      "solution_source": "Los dos movimientos son independientes: vertical (MRUA) y horizontal (MRU a \\(15/3,6=4,17\\ \\mathrm{m/s}\\)).\n\n(a) \\(h_{max}=\\dfrac{v_y^2}{2g}=5,10\\ \\mathrm{m}\\); \\(t=\\dfrac{v_y}{g}=1,02\\ \\mathrm{s}\\).\n\n(b) El vuelo dura el doble, \\(2,04\\ \\mathrm{s}\\): \\(d=v_x\\cdot2t=8,49\\ \\mathrm{m}\\).\n\n(c) Llega con \\(v_y=-10\\ \\mathrm{m/s}\\) y la misma \\(v_x\\): \\(E_c=\\tfrac12m(v_x^2+v_y^2)=293\\ \\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t2_pau_p_005",
+      "number": 65,
+      "version": 1,
+      "title": "Velocidad angular que crece linealmente",
+      "course": "1bach",
+      "topic": "t2",
+      "concept": "Movimiento en el plano",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "tipo",
+          "label": "¿Es un MCUA?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "No, porque ω cambia con el tiempo"
+            },
+            {
+              "id": "b",
+              "label": "Sí, porque la aceleración angular es constante"
+            },
+            {
+              "id": "c",
+              "label": "No, porque la aceleración normal no es constante"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "at",
+          "label": "Aceleración tangencial en t = 3 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 19.5,
+          "unit": "m/s²",
+          "tolerance": 0.195,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "an",
+          "label": "Aceleración normal en t = 3 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 786.5,
+          "unit": "m/s²",
+          "tolerance": 7.87,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "s",
+          "label": "Arco en los dos primeros segundos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 65.0,
+          "unit": "m",
+          "tolerance": 0.65,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Velocidad angular al final de la primera vuelta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.457,
+          "unit": "rad/s",
+          "tolerance": 0.0646,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t2",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "circular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2004, sèrie 3, problema P2 (opció B)",
+        "exam": {
+          "region": "catalunya",
+          "year": 2004,
+          "sitting": "juny",
+          "special": false,
+          "series": 3,
+          "exercise": "P2",
+          "option": "B",
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. El «¿por qué?» se responde eligiendo la justificación. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Reconocer un MCUA a partir de ω(t) y calcular sus magnitudes.",
+      "prerequisites": [
+        "T2: Movimiento en el plano"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "usar ω inicial para la aceleración normal",
+        "olvidar el término ω0·t del ángulo"
+      ],
+      "parts_count": 3,
+      "statement_source": "En un movimiento circular de radio \\(r=6,5\\ \\mathrm{m}\\) la velocidad angular viene dada por \\(\\omega=2+3t\\) (en unidades del sistema internacional).\n\n(a) ¿Se trata de un movimiento circular uniformemente acelerado? ¿Por qué?\n\n(b) Calcula la aceleración tangencial y la aceleración normal del punto móvil en el instante \\(t=3\\ \\mathrm{s}\\).\n\n(c) Determina la longitud del arco recorrido en los dos primeros segundos del movimiento y la velocidad angular al final de la primera vuelta.",
+      "solution_source": "(a) Sí. \\(\\alpha=\\dfrac{d\\omega}{dt}=3\\ \\mathrm{rad/s^2}\\) es constante.\n\n(b) \\(a_t=\\alpha r=19,5\\ \\mathrm{m/s^2}\\) (la misma en todo instante). \\(\\omega(3)=11\\ \\mathrm{rad/s}\\), \\(a_n=\\omega^2r=787\\ \\mathrm{m/s^2}\\).\n\n(c) \\(\\theta=2t+\\tfrac32t^2\\). En 2 s: \\(\\theta=4+6=10\\ \\mathrm{rad}\\) y \\(s=r\\theta=65,0\\ \\mathrm{m}\\). Al acabar la primera vuelta, \\(\\omega^2=\\omega_0^2+2\\alpha\\theta=4+2\\cdot3\\cdot2\\pi\\Rightarrow\\omega=6,46\\ \\mathrm{rad/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t2_pau_p_006",
+      "number": 66,
+      "version": 1,
+      "title": "Tambor de una secadora",
+      "course": "1bach",
+      "topic": "t2",
+      "concept": "Movimiento en el plano",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "w",
+          "label": "Ecuación de \\(\\omega(t)\\)",
+          "type": "function",
+          "response_kind": "function",
+          "required": true,
+          "accepted_forms": [],
+          "variable": "t",
+          "variable_unit": "s",
+          "unit": "rad/s",
+          "domain": "0≤t≤10",
+          "canonical_expression": "3*pi*t",
+          "part": "a",
+          "prompt": "Escribe la expresión en función de t usando * para multiplicar y ^ para las potencias; por ejemplo 3+2*t-0.5*t^2. Puedes escribir pi."
+        },
+        {
+          "id": "al",
+          "label": "Valor constante de α(t)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.425,
+          "unit": "rad/s²",
+          "tolerance": 0.0943,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "at",
+          "label": "Aceleración tangencial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.885,
+          "unit": "m/s²",
+          "tolerance": 0.0189,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "ac",
+          "label": "Aceleración centrípeta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 444.1,
+          "unit": "m/s²",
+          "tolerance": 4.44,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "f",
+          "label": "Fuerza máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 893.2,
+          "unit": "N",
+          "tolerance": 8.93,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t2",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "circular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2009, sèrie 1, problema P2 (opció A)",
+        "exam": {
+          "region": "catalunya",
+          "year": 2009,
+          "sitting": "setembre",
+          "special": false,
+          "series": 1,
+          "exercise": "P2",
+          "option": "A",
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Pasar de rpm a rad/s y aplicar MCUA y dinámica circular.",
+      "prerequisites": [
+        "T2: Movimiento en el plano"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "no convertir rpm a rad/s",
+        "olvidar el peso en el punto más bajo"
+      ],
+      "parts_count": 3,
+      "statement_source": "El tambor de una secadora de ropa es un cilindro horizontal de acero inoxidable de radio \\(20\\ \\mathrm{cm}\\). Al poner la secadora en funcionamiento, la velocidad del tambor aumenta regularmente de 0 a \\(900\\ \\mathrm{rpm}\\) en \\(10\\ \\mathrm{s}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\) y expresa todos los resultados en unidades del sistema internacional (SI).\n\n(a) Escribe las ecuaciones de las magnitudes angulares \\(\\omega(t)\\) y \\(\\alpha(t)\\) en los primeros \\(10\\ \\mathrm{s}\\) del movimiento.\n\n(b) Determina la aceleración tangencial y la aceleración centrípeta de un punto del tambor al cabo de \\(5\\ \\mathrm{s}\\) del inicio del movimiento.\n\n(c) Calcula la fuerza máxima que ejerce el tambor sobre un jersey mojado, de \\(0,5\\ \\mathrm{kg}\\) de masa, cuando gira a \\(900\\ \\mathrm{rpm}\\). Supón que, cuando el tambor de la secadora gira, el jersey está siempre en contacto con la pared del cilindro.",
+      "solution_source": "\\(\\omega_f=900\\cdot\\dfrac{2\\pi}{60}=30\\pi=94,2\\ \\mathrm{rad/s}\\).\n\n(a) \\(\\alpha=\\dfrac{\\omega_f}{10}=3\\pi=9,42\\ \\mathrm{rad/s^2}\\), constante, y \\(\\omega(t)=\\alpha t=9,42\\,t\\) (rad/s).\n\n(b) \\(a_t=\\alpha r=1,88\\ \\mathrm{m/s^2}\\). \\(\\omega(5)=47,1\\ \\mathrm{rad/s}\\) y \\(a_c=\\omega^2r=444\\ \\mathrm{m/s^2}\\).\n\n(c) La fuerza es máxima en el punto más bajo, donde la normal apunta al centro y el peso, hacia fuera: \\(N-mg=m\\omega_f^2r\\Rightarrow N=893\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}

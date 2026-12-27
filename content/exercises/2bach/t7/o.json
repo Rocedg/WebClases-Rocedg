@@ -1,0 +1,1136 @@
+{
+  "exercises": [
+    {
+      "id": "t7_o_001",
+      "number": 11,
+      "version": 1,
+      "title": "Un satélite de observación",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Órbitas y leyes de Kepler",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7542.3,
+          "unit": "m/s",
+          "tolerance": 75.4,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 97.191,
+          "unit": "min",
+          "tolerance": 0.972,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "r",
+          "label": "Con un radio mayor, la velocidad es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "mayor"
+            },
+            {
+              "id": "b",
+              "label": "menor"
+            },
+            {
+              "id": "c",
+              "label": "igual"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener la velocidad y el periodo de una órbita circular.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "Usar la altura en lugar del radio",
+        "Creer que un satélite más alto va más rápido"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un satélite da vueltas alrededor de la Tierra en una órbita circular de radio \\(r=7{,}00\\times10^{6}\\,\\mathrm{m}\\), medido desde el centro. Datos: \\(G=6{,}67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\), \\(M_T=5{,}97\\times10^{24}\\,\\mathrm{kg}\\).\n\nLa única fuerza que actúa es la gravedad, y es la que curva la trayectoria. Por eso se iguala a la fuerza centrípeta: \\(\\dfrac{GMm}{r^2}=\\dfrac{mv^2}r\\).\n\n(a) En esa igualdad la masa del satélite se cancela y queda \\(v=\\sqrt{\\dfrac{GM}r}\\). Calcula la velocidad.\n(b) En una vuelta recorre \\(2\\pi r\\). Divide entre la velocidad para hallar el periodo, en minutos.\n(c) Mira la fórmula del apartado (a). Indica qué pasa con la velocidad si el radio de la órbita es mayor.",
+      "solution_source": "(a) \\(v=\\sqrt{\\dfrac{6{,}67\\times10^{-11}\\cdot5{,}97\\times10^{24}}{7{,}00\\times10^{6}}}=7{,}54\\times10^{3}\\,\\mathrm{m/s}\\).\n(b) \\(T=\\dfrac{2\\pi r}v=5{,}83\\times10^{3}\\,\\mathrm{s}=97{,}2\\,\\mathrm{min}\\).\n(c) \\(r\\) está en el denominador: a mayor radio, menor velocidad. Los satélites lejanos van más despacio y además tienen más camino por recorrer.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_o_005",
+      "number": 12,
+      "version": 1,
+      "title": "Días más largos al alejarse",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Órbitas y leyes de Kepler",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "k",
+          "label": "Factor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8,
+          "unit": "",
+          "tolerance": 0.01,
+          "part": "a"
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 80.0,
+          "unit": "h",
+          "tolerance": 0.8,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Su velocidad es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la mitad"
+            },
+            {
+              "id": "b",
+              "label": "la misma"
+            },
+            {
+              "id": "c",
+              "label": "el doble"
+            },
+            {
+              "id": "d",
+              "label": "cuatro veces menor"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la tercera ley de Kepler con cocientes sencillos.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Fácil: el enunciado da la relación y los números son exactos.",
+      "common_mistakes": [
+        "Multiplicar el periodo por el mismo factor que el radio",
+        "Aplicar la ley a cuerpos que giran alrededor de astros distintos"
+      ],
+      "parts_count": 3,
+      "statement_source": "Dos satélites giran alrededor del mismo planeta. El primero está a una distancia \\(r\\) del centro y tarda \\(10{,}0\\,\\mathrm{h}\\) en dar una vuelta. El segundo está cuatro veces más lejos, a \\(4r\\).\n\nLa tercera ley de Kepler dice que \\(T^2\\) es proporcional a \\(r^3\\). Si \\(r\\) se multiplica por 4, \\(T^2\\) se multiplica por \\(4^3=64\\).\n\n(a) Haz la raíz cuadrada de 64 para saber por cuánto se multiplica el periodo.\n(b) Calcula el periodo del segundo satélite.\n(c) El segundo recorre una circunferencia 4 veces más larga y tarda más. Indica cómo es su velocidad respecto a la del primero.",
+      "solution_source": "(a) \\(\\sqrt{64}=8\\).\n(b) \\(T_2=8\\cdot10{,}0=80{,}0\\,\\mathrm{h}\\).\n(c) \\(v=\\dfrac{2\\pi r}T\\): el camino se multiplica por 4 y el tiempo, por 8. La velocidad es la mitad.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_o_002",
+      "number": 13,
+      "version": 1,
+      "title": "Un cometa cerca y lejos del Sol",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Órbitas y leyes de Kepler",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "va",
+          "label": "Velocidad en el afelio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.076,
+          "unit": "km/s",
+          "tolerance": 0.0108,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a",
+          "label": "Semieje mayor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15.3,
+          "unit": "ua",
+          "tolerance": 0.153,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 59.846,
+          "unit": "años",
+          "tolerance": 0.598,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la conservación del momento angular y la tercera ley de Kepler.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Cuestión PAU: dos leyes de Kepler en una órbita elíptica.",
+      "common_mistakes": [
+        "Usar la distancia al perihelio como semieje mayor",
+        "Olvidar que la órbita no es circular"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un cometa tiene el perihelio a \\(0{,}600\\,\\mathrm{ua}\\) del Sol y el afelio a \\(30{,}0\\,\\mathrm{ua}\\). En el perihelio va a \\(53{,}8\\,\\mathrm{km/s}\\).\n\n(a) Calcula su velocidad en el afelio.\n(b) Calcula el semieje mayor de la órbita.\n(c) Calcula su periodo. La Tierra tiene \\(a=1\\,\\mathrm{ua}\\) y \\(T=1\\) año.",
+      "solution_source": "(a) El momento angular se conserva. En los dos extremos la velocidad es perpendicular al radio, así que \\(r_pv_p=r_av_a\\):\n\\(v_a=\\dfrac{0{,}600\\cdot53{,}8}{30{,}0}=1{,}08\\,\\mathrm{km/s}\\).\n(b) El eje mayor es la suma de las dos distancias: \\(a=\\dfrac{0{,}600+30{,}0}2=15{,}3\\,\\mathrm{ua}\\).\n(c) Tercera ley de Kepler, en años y unidades astronómicas: \\(T^2=a^3\\) y \\(T=15{,}3^{3/2}=59{,}8\\) años.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_o_006",
+      "number": 14,
+      "version": 1,
+      "title": "Las lunas de Júpiter",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Órbitas y leyes de Kepler",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "r",
+          "label": "Radio de la órbita",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1070400000.0,
+          "unit": "m",
+          "tolerance": 10700000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad de Ío",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 17338.0,
+          "unit": "m/s",
+          "tolerance": 173.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "No hace falta porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se cancela al dividir las dos ecuaciones"
+            },
+            {
+              "id": "b",
+              "label": "las lunas tienen la misma masa"
+            },
+            {
+              "id": "c",
+              "label": "las órbitas son circulares"
+            },
+            {
+              "id": "d",
+              "label": "Júpiter es mucho mayor que sus lunas"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Comparar dos satélites de un mismo planeta sin conocer su masa.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Cuestión PAU: una sola ley, aplicada como cociente.",
+      "common_mistakes": [
+        "Buscar la masa de Júpiter, que no hace falta",
+        "Equivocar el exponente al despejar el radio"
+      ],
+      "parts_count": 3,
+      "statement_source": "Galileo descubrió cuatro lunas que giran alrededor de Júpiter. Ío está a \\(4{,}22\\times10^{8}\\,\\mathrm{m}\\) del centro de Júpiter y tarda \\(1{,}77\\) días en dar una vuelta. Ganímedes tarda \\(7{,}15\\) días.\n\n(a) Calcula el radio de la órbita de Ganímedes.\n(b) Calcula la velocidad de Ío.\n(c) Indica por qué no hace falta conocer la masa de Júpiter en el apartado (a).",
+      "solution_source": "(a) \\(\\dfrac{T_G^2}{T_I^2}=\\dfrac{r_G^3}{r_I^3}\\). Queda \\(r_G=r_I\\left(\\dfrac{7{,}15}{1{,}77}\\right)^{2/3}=1{,}07\\times10^{9}\\,\\mathrm{m}\\).\n(b) \\(v=\\dfrac{2\\pi r}T=\\dfrac{2\\pi\\cdot4{,}22\\times10^{8}}{1{,}77\\cdot86400}\\)\n\\(=1{,}73\\times10^{4}\\,\\mathrm{m/s}\\).\n(c) Las dos giran alrededor del mismo astro. El factor \\(\\dfrac{4\\pi^2}{GM}\\) es común y se cancela al dividir.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_o_007",
+      "number": 15,
+      "version": 1,
+      "title": "Tres satélites y una pregunta trampa",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Órbitas y leyes de Kepler",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidades",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(v_A\\gt v_B\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(v_A=v_B\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(v_A\\lt v_B\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "f",
+          "label": "Fuerzas",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(F_B=4F_A\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(F_B=F_A\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(F_B=2F_A\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(F_B=\\frac12F_A\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "t",
+          "label": "Periodos",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el de A es mayor"
+            },
+            {
+              "id": "b",
+              "label": "el de C es mayor"
+            },
+            {
+              "id": "c",
+              "label": "son iguales"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "m",
+          "label": "Los satélites…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se paran"
+            },
+            {
+              "id": "b",
+              "label": "siguen en la misma órbita"
+            },
+            {
+              "id": "c",
+              "label": "caen en espiral"
+            },
+            {
+              "id": "d",
+              "label": "se alejan en línea recta"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Reconocer de qué depende y de qué no depende la velocidad orbital.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Cuestión PAU: pregunta conceptual que exige argumentar con la expresión de la velocidad.",
+      "common_mistakes": [
+        "Creer que un satélite más pesado va más rápido",
+        "Creer que hace falta un motor para mantener la órbita"
+      ],
+      "parts_count": 4,
+      "statement_source": "Tres satélites, A, B y C, giran alrededor de la Tierra en órbitas circulares. A y B están a la misma altura, pero B tiene el doble de masa que A. C tiene la misma masa que A y está más alto.\n\n(a) Compara las velocidades de A y B.\n(b) Compara las fuerzas gravitatorias sobre A y B.\n(c) Compara los periodos de A y C.\n(d) Se apaga el motor de los tres. Indica qué ocurre, si no hay rozamiento.",
+      "solution_source": "(a) \\(v=\\sqrt{\\dfrac{GM}r}\\) no depende de la masa del satélite: son iguales.\n(b) \\(F=\\dfrac{GMm}{r^2}\\) sí depende de ella: la fuerza sobre B es el doble. También cuesta el doble acelerarlo, y por eso la órbita es la misma.\n(c) \\(T^2=\\dfrac{4\\pi^2}{GM}r^3\\): a mayor radio, mayor periodo. C tarda más.\n(d) La gravedad basta para curvar la trayectoria y es perpendicular a la velocidad: no los frena. Siguen igual.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_o_003",
+      "number": 16,
+      "version": 1,
+      "title": "Pesar Marte con su luna Fobos",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Órbitas y leyes de Kepler",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "m",
+          "label": "Masa de Marte",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.4236e+23,
+          "unit": "kg",
+          "tolerance": 6.42e+21,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "gm",
+          "label": "Gravedad en la superficie",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.7283,
+          "unit": "m/s²",
+          "tolerance": 0.0373,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "ve",
+          "label": "Velocidad de escape",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5027.7,
+          "unit": "m/s",
+          "tolerance": 50.3,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "La masa de Fobos…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se puede hallar con la tercera ley"
+            },
+            {
+              "id": "b",
+              "label": "no se puede hallar: se cancela en la ecuación"
+            },
+            {
+              "id": "c",
+              "label": "es igual a la de Marte"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Determinar la masa de un planeta a partir de un satélite.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Problema PAU: encadena órbita, campo y escape.",
+      "common_mistakes": [
+        "No pasar las horas a segundos",
+        "Usar el radio de la órbita para la gravedad en la superficie"
+      ],
+      "parts_count": 4,
+      "statement_source": "Fobos gira alrededor de Marte en una órbita casi circular de radio \\(9{,}38\\times10^{6}\\,\\mathrm{m}\\) y tarda \\(7{,}66\\,\\mathrm{h}\\) en dar una vuelta. El radio de Marte es \\(3{,}39\\times10^{6}\\,\\mathrm{m}\\). Datos: \\(G=6{,}67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\).\n\n(a) Calcula la masa de Marte.\n(b) Calcula la gravedad en su superficie.\n(c) Calcula la velocidad de escape desde su superficie.\n(d) Indica si con estos datos se puede hallar también la masa de Fobos.",
+      "solution_source": "(a) \\(\\dfrac{GMm}{r^2}=m\\dfrac{4\\pi^2}{T^2}r\\), con \\(T=7{,}66\\cdot3600=2{,}76\\times10^{4}\\,\\mathrm{s}\\). Queda \\(M=\\dfrac{4\\pi^2r^3}{GT^2}=6{,}42\\times10^{23}\\,\\mathrm{kg}\\).\n(b) \\(g=\\dfrac{GM}{R^2}=3{,}73\\,\\mathrm{m/s^2}\\).\n(c) \\(v_e=\\sqrt{\\dfrac{2GM}R}=5{,}03\\times10^{3}\\,\\mathrm{m/s}\\).\n(d) No. La masa del cuerpo que gira aparece en los dos lados de la ecuación y se cancela. Un satélite informa sobre el astro central.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_o_008",
+      "number": 17,
+      "version": 1,
+      "title": "Un satélite fijo en el cielo de Marte",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Órbitas y leyes de Kepler",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "r",
+          "label": "Radio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20420000.0,
+          "unit": "m",
+          "tolerance": 204000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "h",
+          "label": "Altura",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 17030000.0,
+          "unit": "m",
+          "tolerance": 255000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1448.1,
+          "unit": "m/s",
+          "tolerance": 14.5,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "La órbita de Fobos está…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "más cerca de Marte"
+            },
+            {
+              "id": "b",
+              "label": "a la misma distancia"
+            },
+            {
+              "id": "c",
+              "label": "más lejos de Marte"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener el radio de una órbita sincrónica y sus consecuencias.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Problema PAU: problema completo de órbita circular con tres resultados encadenados.",
+      "common_mistakes": [
+        "Usar 24 h en lugar del día marciano",
+        "Dar el radio como si fuera la altura"
+      ],
+      "parts_count": 4,
+      "statement_source": "Para hablar siempre con un robot situado en el ecuador de Marte se quiere un satélite que gire a la vez que el planeta. Un día marciano dura \\(8{,}86\\times10^{4}\\,\\mathrm{s}\\). Datos: \\(G=6{,}67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\), \\(M=6{,}42\\times10^{23}\\,\\mathrm{kg}\\), \\(R=3{,}39\\times10^{6}\\,\\mathrm{m}\\).\n\n(a) Calcula el radio de la órbita.\n(b) Calcula la altura sobre la superficie.\n(c) Calcula la velocidad del satélite.\n(d) Fobos, una luna de Marte, da una vuelta en \\(7{,}66\\,\\mathrm{h}\\). Indica dónde está su órbita respecto a la del satélite.",
+      "solution_source": "(a) \\(\\dfrac{GMm}{r^2}=m\\dfrac{4\\pi^2}{T^2}r\\). Queda \\(r=\\sqrt[3]{\\dfrac{GMT^2}{4\\pi^2}}=2{,}04\\times10^{7}\\,\\mathrm{m}\\).\n(b) \\(h=r-R=1{,}70\\times10^{7}\\,\\mathrm{m}\\).\n(c) \\(v=\\dfrac{2\\pi r}T=1450\\,\\mathrm{m/s}\\).\n(d) Fobos tarda menos, así que está más cerca de Marte. Visto desde el suelo sale por el oeste, porque adelanta al planeta.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_o_009",
+      "number": 18,
+      "version": 1,
+      "title": "Un asteroide que se acerca a la Tierra",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Órbitas y leyes de Kepler",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "ra",
+          "label": "Distancia al afelio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.3,
+          "unit": "ua",
+          "tolerance": 0.053,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.7243,
+          "unit": "años",
+          "tolerance": 0.0572,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "vp",
+          "label": "Velocidad en el perihelio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 36550.0,
+          "unit": "m/s",
+          "tolerance": 366.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "va",
+          "label": "Velocidad en el afelio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7585.9,
+          "unit": "m/s",
+          "tolerance": 114.0,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t7/assets/t7_o_009.svg",
+          "alt": "Órbita elíptica con el Sol en un foco. El perihelio es el extremo más cercano al Sol y el afelio, el más lejano. Se señalan las distancias al perihelio y al afelio."
+        }
+      ],
+      "tags": [
+        "t7",
+        "o",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar la geometría de la elipse, Kepler y las dos leyes de conservación.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Problema PAU: reúne las tres ecuaciones de una órbita elíptica.",
+      "common_mistakes": [
+        "Usar la velocidad orbital circular en el perihelio",
+        "Mezclar unidades astronómicas y metros"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un asteroide tiene el perihelio a \\(1{,}10\\,\\mathrm{ua}\\) del Sol y un semieje mayor de \\(3{,}20\\,\\mathrm{ua}\\). Datos: \\(G=6{,}67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\), \\(M_S=1{,}99\\times10^{30}\\,\\mathrm{kg}\\), \\(1\\,\\mathrm{ua}=1{,}496\\times10^{11}\\,\\mathrm{m}\\). Para la Tierra, \\(a=1\\,\\mathrm{ua}\\) y \\(T=1\\) año.\n\n(a) Calcula la distancia al afelio, en unidades astronómicas.\n(b) Calcula el periodo, en años.\n(c) Calcula la velocidad en el perihelio.\n(d) Calcula la velocidad en el afelio.",
+      "solution_source": "(a) \\(r_p+r_a=2a\\): \\(r_a=2\\cdot3{,}20-1{,}10=5{,}30\\,\\mathrm{ua}\\).\n(b) \\(T=a^{3/2}=3{,}20^{3/2}=5{,}72\\) años.\n(c) La energía mecánica es \\(-\\dfrac{GMm}{2a}\\). Entonces \\(\\dfrac12v_p^2-\\dfrac{GM}{r_p}=-\\dfrac{GM}{2a}\\) y \\(v_p=\\sqrt{2GM\\left(\\dfrac1{r_p}-\\dfrac1{2a}\\right)}\\)\n\\(=3{,}66\\times10^{4}\\,\\mathrm{m/s}\\), con las distancias en metros.\n(d) El momento angular se conserva: \\(v_a=\\dfrac{r_p}{r_a}v_p=7590\\,\\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_o_004",
+      "number": 19,
+      "version": 1,
+      "title": "Dos estrellas que bailan juntas",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Órbitas y leyes de Kepler",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Fuerza",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.668e+28,
+          "unit": "N",
+          "tolerance": 2.67e+26,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 25826.0,
+          "unit": "m/s",
+          "tolerance": 258.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 140.79,
+          "unit": "días",
+          "tolerance": 1.41,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "Se usa…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(M\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(M/2\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(2M\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(M^2\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t7/assets/t7_o_004.svg",
+          "alt": "Dos estrellas iguales de masa M en extremos opuestos de una circunferencia discontinua. El centro de masas está en el centro. La distancia entre las estrellas es d y sus velocidades son opuestas."
+        }
+      ],
+      "tags": [
+        "t7",
+        "o",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Plantear la dinámica de un sistema doble distinguiendo separación y radio de giro.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: no hay un astro central fijo y la distancia de la fuerza no es el radio de giro.",
+      "common_mistakes": [
+        "Usar d como radio de la circunferencia",
+        "Suponer que una estrella está quieta"
+      ],
+      "parts_count": 4,
+      "statement_source": "Dos estrellas de la misma masa, \\(M=2{,}00\\times10^{30}\\,\\mathrm{kg}\\), giran alrededor de su centro de masas, que está en el punto medio. La distancia entre ellas es \\(d=1{,}00\\times10^{11}\\,\\mathrm{m}\\). Datos: \\(G=6{,}67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\).\n\n(a) Calcula la fuerza con que se atraen.\n(b) Calcula la velocidad de cada estrella.\n(c) Calcula el periodo, en días.\n(d) Un planeta lejano gira alrededor de las dos. Indica qué masa hay que usar para calcular su órbita.",
+      "solution_source": "La distancia que las separa es \\(d\\), pero cada una describe una circunferencia de radio \\(d/2\\). Son dos distancias distintas en la misma ecuación.\n\n(a) \\(F=\\dfrac{GM^2}{d^2}=2{,}67\\times10^{28}\\,\\mathrm{N}\\).\n(b) \\(F=\\dfrac{Mv^2}{d/2}\\), y \\(v=\\sqrt{\\dfrac{Fd}{2M}}=\\sqrt{\\dfrac{GM}{2d}}=2{,}58\\times10^{4}\\,\\mathrm{m/s}\\).\n(c) \\(T=\\dfrac{2\\pi(d/2)}v=1{,}22\\times10^{7}\\,\\mathrm{s}=141\\) días.\n(d) Desde muy lejos las dos actúan casi como una sola masa en el centro: \\(2M\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_o_010",
+      "number": 20,
+      "version": 1,
+      "title": "La masa que no se ve en una galaxia",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Órbitas y leyes de Kepler",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "m",
+          "label": "Masa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 92254000000.0,
+          "unit": "masas solares",
+          "tolerance": 923000000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Periodo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 228.66,
+          "unit": "millones de años",
+          "tolerance": 2.29,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad prevista",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 155560.0,
+          "unit": "m/s",
+          "tolerance": 1560.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "k",
+          "label": "Cociente de masas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "",
+          "tolerance": 0.01,
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t7",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la dinámica orbital para detectar masa y discutir el modelo.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: se aplica la dinámica orbital a un sistema sin astro central y hay que interpretar que los datos no encajan.",
+      "common_mistakes": [
+        "Suponer que la velocidad debe crecer con la distancia",
+        "Creer que la masa calculada es solo la del centro"
+      ],
+      "parts_count": 4,
+      "statement_source": "El Sol gira alrededor del centro de la Vía Láctea a \\(2{,}20\\times10^{5}\\,\\mathrm{m/s}\\), a una distancia de \\(2{,}53\\times10^{20}\\,\\mathrm{m}\\). Supón que la masa interior a su órbita actúa como si estuviera en el centro y que la exterior no influye. Datos: \\(G=6{,}67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\), \\(M_S=1{,}99\\times10^{30}\\,\\mathrm{kg}\\), \\(1\\text{ año}=3{,}16\\times10^{7}\\,\\mathrm{s}\\).\n\n(a) Calcula la masa interior a la órbita del Sol, en masas solares.\n(b) Calcula cuánto tarda en dar una vuelta, en millones de años.\n(c) Más lejos casi no se ven estrellas. Si toda la masa estuviera dentro de la órbita del Sol, calcula la velocidad de una estrella situada al doble de distancia.\n(d) Esa estrella va, en realidad, a \\(2{,}20\\times10^{5}\\,\\mathrm{m/s}\\). Calcula cuántas veces mayor es la masa interior a su órbita que la interior a la del Sol.",
+      "solution_source": "(a) \\(M=\\dfrac{v^2r}G=1{,}84\\times10^{41}\\,\\mathrm{kg}\\). En masas solares, \\(9{,}23\\times10^{10}\\).\n(b) \\(T=\\dfrac{2\\pi r}v=7{,}23\\times10^{15}\\,\\mathrm{s}=229\\) millones de años.\n(c) \\(v=\\sqrt{\\dfrac{GM}r}\\): al doblar \\(r\\) se divide entre \\(\\sqrt2\\). \\(v=1{,}56\\times10^{5}\\,\\mathrm{m/s}\\).\n(d) \\(M=\\dfrac{v^2r}G\\) con la misma \\(v\\) y el doble de \\(r\\): la masa interior es el doble. Hay mucha masa donde no se ve luz. Es uno de los indicios de la materia oscura.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t7_o_011",
+      "number": 21,
+      "version": 1,
+      "title": "Cambiar de órbita con dos empujones",
+      "course": "2bach",
+      "topic": "t7",
+      "concept": "Gravitación",
+      "block": "Órbitas y leyes de Kepler",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Semieje mayor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 24485000.0,
+          "unit": "m",
+          "tolerance": 245000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "dp",
+          "label": "Aumento en P",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2399.1,
+          "unit": "m/s",
+          "tolerance": 48.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "da",
+          "label": "Aumento en A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1456.6,
+          "unit": "m/s",
+          "tolerance": 29.1,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Duración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.2984,
+          "unit": "h",
+          "tolerance": 0.053,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "Los dos son hacia delante porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la velocidad es mayor en la órbita grande"
+            },
+            {
+              "id": "b",
+              "label": "la gravedad empuja hacia fuera en la elipse"
+            },
+            {
+              "id": "c",
+              "label": "la energía mecánica debe crecer y al subir la gravedad lo frena"
+            },
+            {
+              "id": "d",
+              "label": "el satélite pierde masa"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "e"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t7/assets/t7_o_011.svg",
+          "alt": "Tierra en el centro, una órbita circular pequeña de radio r1 y otra grande de radio r2. Una semielipse une el punto P de la pequeña con el punto A de la grande, situado en el lado opuesto."
+        }
+      ],
+      "tags": [
+        "t7",
+        "o",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Diseñar una transferencia elíptica entre dos órbitas circulares.",
+      "prerequisites": [
+        "Lección T7"
+      ],
+      "difficulty_reason": "Muy difícil, más allá de la lección: exige unir órbitas circulares y elípticas en una maniobra que la lección no trata.",
+      "common_mistakes": [
+        "Usar la velocidad circular en los extremos de la elipse",
+        "Pensar que basta un empujón",
+        "Tomar el periodo completo de la elipse"
+      ],
+      "parts_count": 5,
+      "statement_source": "Un satélite está en una órbita circular de radio \\(r_1=6{,}77\\times10^{6}\\,\\mathrm{m}\\) y se quiere llevar a la geoestacionaria, de radio \\(r_2=4{,}22\\times10^{7}\\,\\mathrm{m}\\). En P se le da un empujón y pasa a una elipse que toca las dos órbitas. En A recibe otro empujón y se queda en la órbita grande. Datos: \\(G=6{,}67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\), \\(M_T=5{,}97\\times10^{24}\\,\\mathrm{kg}\\).\n\nPista: en una elipse, \\(E_m=-\\dfrac{GMm}{2a}\\), donde \\(a\\) es el semieje mayor.\n\n(a) Calcula el semieje mayor de la elipse.\n(b) Calcula cuánto hay que aumentar la velocidad en P.\n(c) Calcula cuánto hay que aumentarla en A.\n(d) Calcula cuánto dura el viaje de P a A, en horas.\n(e) La órbita final es más lenta que la inicial. Indica por qué, aun así, los dos empujones son hacia delante.",
+      "solution_source": "(a) El eje mayor va de P a A: \\(a=\\dfrac{r_1+r_2}2=2{,}45\\times10^{7}\\,\\mathrm{m}\\).\n(b) En la órbita pequeña, \\(v_1=\\sqrt{\\dfrac{GM}{r_1}}=7670\\,\\mathrm{m/s}\\). En la elipse, \\(v_P=\\sqrt{2GM\\left(\\dfrac1{r_1}-\\dfrac1{2a}\\right)}\\)\n\\(=1{,}01\\times10^{4}\\,\\mathrm{m/s}\\). Hay que añadir \\(2400\\,\\mathrm{m/s}\\).\n(c) Por el momento angular, llega a A con \\(v_A=v_P\\dfrac{r_1}{r_2}=1620\\,\\mathrm{m/s}\\). La órbita grande pide \\(v_2=\\sqrt{\\dfrac{GM}{r_2}}=3070\\,\\mathrm{m/s}\\). Hay que añadir \\(1460\\,\\mathrm{m/s}\\).\n(d) Es medio periodo de la elipse: \\(t=\\pi\\sqrt{\\dfrac{a^3}{GM}}=1{,}91\\times10^{4}\\,\\mathrm{s}=5{,}30\\,\\mathrm{h}\\).\n(e) Entre los dos empujones el satélite sube y la gravedad lo frena mucho más de lo que se le ha acelerado. Cada empujón aumenta la energía mecánica, y la órbita alta tiene más.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

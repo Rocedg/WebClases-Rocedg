@@ -1,0 +1,1742 @@
+{
+  "exercises": [
+    {
+      "id": "t13_d_001",
+      "number": 1,
+      "version": 1,
+      "title": "Un reloj a bordo de una nave",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "G1",
+          "label": "Factor de Lorentz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.25,
+          "unit": "",
+          "tolerance": 0.0125,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Duración desde la Tierra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12.5,
+          "unit": "min",
+          "tolerance": 0.125,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "L",
+          "label": "Longitud desde la Tierra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 40.0,
+          "unit": "m",
+          "tolerance": 0.4,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el factor de Lorentz y aplicarlo a tiempo y longitud.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "Olvidar la raíz cuadrada",
+        "Dividir el tiempo propio entre el factor de Lorentz"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una nave pasa junto a la Tierra a \\(v=0{,}600c\\). A bordo, un reloj marca que un experimento dura \\(10{,}0\\,\\mathrm{min}\\).\n\nEl factor de Lorentz es \\(\\gamma=\\dfrac1{\\sqrt{1-v^2/c^2}}\\). Como \\(v/c=0{,}600\\), no hace falta el valor de \\(c\\).\n\n(a) Calcula \\(\\gamma\\). Empieza por \\(1-0{,}600^2\\).\n(b) El reloj de la nave está donde ocurre el experimento y mide el tiempo propio. Desde la Tierra se mide \\(\\gamma\\) veces más. Calcula esa duración.\n(c) La nave mide a bordo \\(50{,}0\\,\\mathrm{m}\\). Desde la Tierra se mide \\(\\gamma\\) veces menos. Calcula esa longitud.",
+      "solution_source": "(a) \\(1-0{,}360=0{,}640\\), su raíz es \\(0{,}800\\) y \\(\\gamma=\\dfrac1{0{,}800}=1{,}25\\).\n(b) \\(\\Delta t=\\gamma\\,\\Delta t_0=1{,}25\\cdot10{,}0=12{,}5\\,\\mathrm{min}\\).\n(c) \\(L=\\dfrac{L_0}\\gamma=\\dfrac{50{,}0}{1{,}25}=40{,}0\\,\\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_007",
+      "number": 2,
+      "version": 1,
+      "title": "Ir a una estrella en menos tiempo que la luz",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t",
+          "label": "Duración desde la Tierra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10.0,
+          "unit": "años",
+          "tolerance": 0.1,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "g",
+          "label": "Factor de Lorentz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.6667,
+          "unit": "",
+          "tolerance": 0.0167,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Duración en la nave",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.0,
+          "unit": "años",
+          "tolerance": 0.06,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "Porque para ellos…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la luz va más deprisa"
+            },
+            {
+              "id": "b",
+              "label": "el viaje empieza más tarde"
+            },
+            {
+              "id": "c",
+              "label": "la distancia es más corta"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Distinguir el tiempo de la nave y el de la Tierra en un viaje.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Fácil: el factor de Lorentz sale exacto y se indican los pasos.",
+      "common_mistakes": [
+        "Creer que la nave supera la velocidad de la luz",
+        "Multiplicar en lugar de dividir para el tiempo de la nave"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una nave viaja a \\(0{,}800c\\) hasta una estrella que está a \\(8{,}00\\) años luz de la Tierra. Un año luz es lo que recorre la luz en un año.\n\n(a) Visto desde la Tierra, divide la distancia entre la velocidad para hallar la duración del viaje, en años.\n(b) Calcula \\(\\gamma=\\dfrac1{\\sqrt{1-0{,}800^2}}\\).\n(c) El reloj de la nave está presente en la salida y en la llegada: mide el tiempo propio, que es \\(\\gamma\\) veces menor. Calcúlalo.\n(d) Para la tripulación el viaje dura menos de 8 años. Indica por qué no han superado la velocidad de la luz.",
+      "solution_source": "(a) \\(\\dfrac{8{,}00}{0{,}800}=10{,}0\\) años.\n(b) \\(\\gamma=\\dfrac1{\\sqrt{0{,}360}}=\\dfrac1{0{,}600}=1{,}67\\).\n(c) \\(\\dfrac{10{,}0}{1{,}67}=6{,}00\\) años.\n(d) Para ellos la distancia también es menor: \\(\\dfrac{8{,}00}\\gamma=4{,}80\\) años luz. Entre \\(6{,}00\\) años sale otra vez \\(0{,}800c\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_008",
+      "number": 3,
+      "version": 1,
+      "title": "El reloj de luz",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "h",
+          "label": "Camino desde la Tierra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.0,
+          "unit": "m",
+          "tolerance": 0.05,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Tiempo del piloto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10.0,
+          "unit": "ns",
+          "tolerance": 0.1,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Tiempo de la Tierra",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 16.667,
+          "unit": "ns",
+          "tolerance": 0.167,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "g",
+          "label": "Cociente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.6667,
+          "unit": "",
+          "tolerance": 0.0167,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "v/c",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.8,
+          "unit": "",
+          "tolerance": 0.008,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t13/assets/t13_d_008.svg",
+          "alt": "A la izquierda, el piloto ve subir la luz en vertical 3,00 m. A la derecha, desde la Tierra, la luz sube en diagonal: la nave ha avanzado 4,00 m y la altura sigue siendo 3,00 m."
+        }
+      ],
+      "tags": [
+        "t13",
+        "d",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Ver de dónde sale la dilatación del tiempo.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Fácil: se guía la deducción con un triángulo de lados sencillos.",
+      "common_mistakes": [
+        "Sumar la velocidad de la nave a la de la luz",
+        "Creer que el camino es igual para los dos observadores"
+      ],
+      "parts_count": 5,
+      "statement_source": "En una nave, un destello sube desde el suelo hasta un espejo situado a \\(3{,}00\\,\\mathrm{m}\\). Para el piloto sube en vertical. Desde la Tierra, mientras la luz sube, la nave avanza \\(4{,}00\\,\\mathrm{m}\\), como en la figura. \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\n(a) El camino visto desde la Tierra es la hipotenusa del triángulo. Calcúlala.\n(b) La luz va a \\(c\\) para todos. Calcula, en nanosegundos, cuánto tarda en subir según el piloto.\n(c) Calcula, en nanosegundos, cuánto tarda según la Tierra.\n(d) Divide el segundo tiempo entre el primero. Es \\(\\gamma\\).\n(e) Desde la Tierra, la nave avanza \\(4{,}00\\,\\mathrm{m}\\) mientras la luz recorre la hipotenusa. Calcula el cociente \\(v/c\\).",
+      "solution_source": "(a) \\(\\sqrt{3{,}00^2+4{,}00^2}=5{,}00\\,\\mathrm{m}\\).\n(b) \\(\\dfrac{3{,}00}{3{,}00\\times10^{8}}=1{,}00\\times10^{-8}\\,\\mathrm{s}=10{,}0\\,\\mathrm{ns}\\).\n(c) \\(\\dfrac{5{,}00}{3{,}00\\times10^{8}}\\,\\mathrm{s}=16{,}7\\,\\mathrm{ns}\\).\n(d) \\(\\gamma=\\dfrac{5{,}00}{3{,}00}=1{,}67\\).\n(e) \\(\\dfrac vc=\\dfrac{4{,}00}{5{,}00}=0{,}800\\). Con la fórmula, \\(\\gamma=\\dfrac1{\\sqrt{1-0{,}800^2}}=1{,}67\\): coincide.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_002",
+      "number": 4,
+      "version": 1,
+      "title": "Los faros de una nave",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Según la estación llega a…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(1{,}80c\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(c\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(0{,}200c\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "Según la nave llega a…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(1{,}80c\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(c\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(0{,}200c\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "La estación mide un tiempo…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "mayor"
+            },
+            {
+              "id": "b",
+              "label": "igual"
+            },
+            {
+              "id": "c",
+              "label": "menor"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "Los ve ir…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "más deprisa que el suyo"
+            },
+            {
+              "id": "b",
+              "label": "igual que el suyo"
+            },
+            {
+              "id": "c",
+              "label": "más despacio que el suyo"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar los postulados y la simetría entre observadores.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Cuestión PAU: cuestión conceptual sobre los postulados.",
+      "common_mistakes": [
+        "Sumar velocidades cuando interviene la luz",
+        "Creer que si uno ve ir despacio el reloj del otro, el otro lo verá ir deprisa"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una nave se acerca a una estación espacial a \\(0{,}800c\\) y enciende sus faros. La estación también lanza un rayo de luz hacia la nave.\n\n(a) Indica a qué velocidad llega la luz de los faros según la estación.\n(b) Indica a qué velocidad llega la luz de la estación según la nave.\n(c) La estación mide el tiempo entre dos destellos de los faros. Compáralo con el que mide el piloto, si se corrige el tiempo que tarda la luz en llegar.\n(d) El piloto observa los relojes de la estación y hace la misma corrección. Indica cómo los ve ir.",
+      "solution_source": "(a) La velocidad de la luz en el vacío es \\(c\\) para todos los observadores inerciales, se mueva o no la fuente.\n(b) Por la misma razón, \\(c\\).\n(c) Los dos destellos salen del mismo lugar de la nave: el piloto mide el tiempo propio, que es el menor. La estación mide un tiempo mayor.\n(d) Según el piloto, es la estación la que se mueve. Por el primer postulado la situación es simétrica: también ve sus relojes ir más despacio.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_003",
+      "number": 5,
+      "version": 1,
+      "title": "La huella de una partícula",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t",
+          "label": "Tiempo en el laboratorio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2e-11,
+          "unit": "s",
+          "tolerance": 2e-13,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t0",
+          "label": "Tiempo propio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.7178e-12,
+          "unit": "s",
+          "tolerance": 8.72e-14,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Distancia según la partícula",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.3538,
+          "unit": "mm",
+          "tolerance": 0.0235,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Identificar el tiempo propio en una desintegración.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Cuestión PAU: dilatación y contracción con un solo factor.",
+      "common_mistakes": [
+        "Multiplicar por el factor de Lorentz en lugar de dividir",
+        "Tomar como propio el tiempo del laboratorio"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una partícula se crea en un detector, recorre \\(5{,}40\\,\\mathrm{mm}\\) en línea recta a \\(0{,}900c\\) y se desintegra. \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\n(a) Calcula cuánto vive según el laboratorio.\n(b) Calcula cuánto vive según la propia partícula.\n(c) Calcula la distancia que recorre el laboratorio según la partícula.",
+      "solution_source": "(a) \\(\\Delta t=\\dfrac{5{,}40\\times10^{-3}}{0{,}900\\cdot3{,}00\\times10^{8}}=2{,}00\\times10^{-11}\\,\\mathrm{s}\\).\n(b) \\(\\gamma=\\dfrac1{\\sqrt{1-0{,}810}}=2{,}29\\), y \\(\\Delta t_0=\\dfrac{2{,}00\\times10^{-11}}{2{,}29}=8{,}72\\times10^{-12}\\,\\mathrm{s}\\). Es el tiempo propio: nace y muere en el mismo punto para ella.\n(c) \\(L=\\dfrac{5{,}40}{2{,}29}=2{,}35\\,\\mathrm{mm}\\). También sale de \\(0{,}900c\\cdot\\Delta t_0\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_009",
+      "number": 6,
+      "version": 1,
+      "title": "¿Quién mide el tiempo propio?",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Tiempo propio",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el jefe de estación"
+            },
+            {
+              "id": "b",
+              "label": "la viajera"
+            },
+            {
+              "id": "c",
+              "label": "los dos"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "Longitud propia",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la viajera"
+            },
+            {
+              "id": "b",
+              "label": "el jefe de estación"
+            },
+            {
+              "id": "c",
+              "label": "los dos"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "El jefe mide…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "un año exacto"
+            },
+            {
+              "id": "b",
+              "label": "más de un año"
+            },
+            {
+              "id": "c",
+              "label": "menos de un año"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "Cambia…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "solo el alto"
+            },
+            {
+              "id": "b",
+              "label": "solo el largo"
+            },
+            {
+              "id": "c",
+              "label": "el largo, el ancho y el alto"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Identificar el tiempo propio y la longitud propia.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Cuestión PAU: cuatro situaciones que solo exigen aplicar las definiciones.",
+      "common_mistakes": [
+        "Asignar siempre el tiempo propio a la Tierra",
+        "Creer que se contraen todas las dimensiones"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un tren muy rápido pasa por una estación. Dentro, una viajera enciende una linterna y la apaga. En el andén hay un banco.\n\n(a) Indica quién mide el tiempo propio entre encender y apagar la linterna.\n(b) Indica quién mide la longitud propia del banco.\n(c) El jefe de estación mide lo que tarda la viajera en envejecer un año. Compáralo con un año.\n(d) Indica qué dimensiones del tren mide cambiadas el jefe de estación.",
+      "solution_source": "(a) El tiempo propio lo mide un reloj presente en los dos sucesos. La linterna viaja con la viajera: ella.\n(b) La longitud propia se mide en reposo respecto al objeto: el jefe de estación.\n(c) El tiempo propio de la viajera es un año. El jefe mide más: \\(\\gamma\\) años.\n(d) Solo se contrae la dirección del movimiento: el largo. El ancho y el alto no cambian.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_010",
+      "number": 7,
+      "version": 1,
+      "title": "Cuándo se empieza a notar",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "v/c en la gráfica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.87,
+          "unit": "",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "v/c calculado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.86603,
+          "unit": "",
+          "tolerance": 0.00866,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "Aumento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.50378,
+          "unit": "%",
+          "tolerance": 0.0101,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "El factor…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "tiende a cero"
+            },
+            {
+              "id": "b",
+              "label": "tiende a 2"
+            },
+            {
+              "id": "c",
+              "label": "tiende a 1"
+            },
+            {
+              "id": "d",
+              "label": "crece sin límite"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t13/assets/t13_d_010.svg",
+          "alt": "Gráfica del factor de Lorentz frente a v entre c. Vale 1 para velocidades pequeñas, 2 cerca de 0,87 y crece muy deprisa al acercarse a 1."
+        }
+      ],
+      "tags": [
+        "t13",
+        "d",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Interpretar la gráfica del factor de Lorentz.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Cuestión PAU: lectura de una gráfica y comprobación con la fórmula.",
+      "common_mistakes": [
+        "Suponer que el efecto es proporcional a la velocidad",
+        "Creer que un cuerpo puede llegar a c"
+      ],
+      "parts_count": 4,
+      "statement_source": "La gráfica muestra el factor de Lorentz según la velocidad.\n\n(a) Lee en la gráfica el cociente \\(v/c\\) para el que los tiempos se duplican.\n(b) Compruébalo con la fórmula: calcula \\(v/c\\) para \\(\\gamma=2\\), con tres cifras.\n(c) Calcula \\(\\gamma-1\\), en tanto por ciento, para una sonda a \\(0{,}100c\\).\n(d) Indica qué le ocurre a \\(\\gamma\\) cuando \\(v\\) se acerca a \\(c\\).",
+      "solution_source": "(a) La curva pasa por \\(\\gamma=2\\) cerca de \\(0{,}87\\).\n(b) \\(1-\\dfrac{v^2}{c^2}=\\dfrac1{\\gamma^2}=0{,}25\\), y \\(\\dfrac vc=\\sqrt{0{,}75}=0{,}866\\).\n(c) \\(\\gamma-1=\\dfrac1{\\sqrt{1-0{,}0100}}-1\\), que es un \\(0{,}504\\,\\%\\). Incluso a \\(30\\,000\\,\\mathrm{km/s}\\) apenas se nota.\n(d) El denominador tiende a cero: crece sin límite.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_011",
+      "number": 8,
+      "version": 1,
+      "title": "Un minuto menos de cada 25",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "g",
+          "label": "Factor de Lorentz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.0417,
+          "unit": "",
+          "tolerance": 0.005,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "v/c",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.28,
+          "unit": "",
+          "tolerance": 0.0056,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "l",
+          "label": "Longitud",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 92.16,
+          "unit": "m",
+          "tolerance": 0.922,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "r",
+          "label": "Los ve…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "más lentos"
+            },
+            {
+              "id": "b",
+              "label": "al mismo ritmo"
+            },
+            {
+              "id": "c",
+              "label": "más rápidos"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Despejar la velocidad a partir de la dilatación del tiempo.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Cuestión PAU: hay que despejar la velocidad en el factor de Lorentz.",
+      "common_mistakes": [
+        "Suponer que el retraso es proporcional a la velocidad",
+        "Olvidar elevar al cuadrado al despejar"
+      ],
+      "parts_count": 4,
+      "statement_source": "Desde la Tierra se observa que un reloj de una nave avanza \\(24{,}0\\,\\mathrm{min}\\) mientras en la Tierra pasan \\(25{,}0\\,\\mathrm{min}\\).\n\n(a) Calcula el factor de Lorentz.\n(b) Calcula la velocidad de la nave en función de \\(c\\). Escribe \\(v/c\\).\n(c) La nave mide en reposo \\(96{,}0\\,\\mathrm{m}\\). Calcula lo que mide para la Tierra.\n(d) Indica cómo ve la tripulación el ritmo de los relojes de la Tierra.",
+      "solution_source": "(a) \\(\\gamma=\\dfrac{25{,}0}{24{,}0}=1{,}04\\).\n(b) \\(\\dfrac vc=\\sqrt{1-\\dfrac1{\\gamma^2}}=\\sqrt{1-0{,}960^2}=0{,}280\\).\n(c) \\(L=\\dfrac{L_0}\\gamma=96{,}0\\cdot0{,}960=92{,}2\\,\\mathrm{m}\\).\n(d) Para ella es la Tierra la que se mueve: también los ve más lentos, en la misma proporción.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_004",
+      "number": 9,
+      "version": 1,
+      "title": "Dos hermanas y una estrella",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Edad de la hermana",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 55.0,
+          "unit": "años",
+          "tolerance": 0.55,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Edad de la astronauta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 37.0,
+          "unit": "años",
+          "tolerance": 0.37,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Distancia según la astronauta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.36,
+          "unit": "años luz",
+          "tolerance": 0.0336,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "r",
+          "label": "Porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la Tierra es más grande que la nave"
+            },
+            {
+              "id": "b",
+              "label": "la astronauta mide la distancia mayor"
+            },
+            {
+              "id": "c",
+              "label": "la astronauta cambia de sistema de referencia al dar la vuelta"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Resolver la situación de los gemelos con datos.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Problema PAU: tiempo, longitud y razonamiento.",
+      "common_mistakes": [
+        "Contar solo la ida",
+        "Aplicar la contracción y la dilatación a la vez sobre el mismo tiempo"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una astronauta de 30 años viaja a una estrella situada a 12,0 años luz y vuelve sin parar, siempre a \\(0{,}960c\\). Su hermana gemela se queda en la Tierra. Desprecia el tiempo de girar.\n\n(a) Calcula la edad de la hermana de la Tierra en el reencuentro.\n(b) Calcula la edad de la astronauta.\n(c) Calcula, en años luz, la distancia a la estrella que mide la astronauta en la ida.\n(d) Indica por qué los papeles de las hermanas no son intercambiables.",
+      "solution_source": "(a) El viaje dura \\(\\dfrac{2\\cdot12{,}0}{0{,}960}=25{,}0\\) años en la Tierra. Edad: \\(30+25=55\\) años.\n(b) \\(\\gamma=\\dfrac1{\\sqrt{1-0{,}960^2}}=\\dfrac1{0{,}280}=3{,}57\\). Para ella pasan \\(25{,}0\\cdot0{,}280=7{,}00\\) años. Edad: 37 años.\n(c) \\(L=12{,}0\\cdot0{,}280=3{,}36\\) años luz. A \\(0{,}960c\\) la recorre en 3,50 años, la mitad de los 7.\n(d) Para volver tiene que frenar y girar: cambia de sistema de referencia. La hermana de la Tierra no lo hace.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_012",
+      "number": 10,
+      "version": 1,
+      "title": "Un haz de piones que llega más lejos",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t",
+          "label": "Tiempo en el laboratorio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.7646e-08,
+          "unit": "s",
+          "tolerance": 5.76e-10,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Distancia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 16.429,
+          "unit": "m",
+          "tolerance": 0.164,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Distancia sin relatividad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.13,
+          "unit": "m",
+          "tolerance": 0.0513,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Porcentaje que llega",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 24.956,
+          "unit": "%",
+          "tolerance": 0.499,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "l",
+          "label": "Distancia para los piones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10.273,
+          "unit": "m",
+          "tolerance": 0.103,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar la dilatación del tiempo con la ley de semidesintegración.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Problema PAU: une relatividad con una proporción exponencial.",
+      "common_mistakes": [
+        "Aplicar el periodo sin dilatar en el laboratorio",
+        "Dilatar y contraer a la vez"
+      ],
+      "parts_count": 5,
+      "statement_source": "De un conjunto de piones en reposo se desintegra la mitad en \\(1{,}80\\times10^{-8}\\,\\mathrm{s}\\). En un laboratorio se produce un haz de piones a \\(0{,}950c\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\n(a) Calcula cuánto tarda en desintegrarse la mitad del haz, medido en el laboratorio.\n(b) Calcula la distancia que recorre el haz en ese tiempo.\n(c) Calcula la distancia que habría recorrido sin efectos relativistas.\n(d) Un detector está a \\(32{,}9\\,\\mathrm{m}\\). Calcula qué porcentaje de los piones llega.\n(e) Calcula, para los piones, a qué distancia estaba el detector.",
+      "solution_source": "(a) \\(\\gamma=\\dfrac1{\\sqrt{1-0{,}950^2}}=3{,}20\\) y \\(t=\\gamma\\cdot1{,}80\\times10^{-8}=5{,}76\\times10^{-8}\\,\\mathrm{s}\\).\n(b) \\(d=0{,}950c\\,t=16{,}4\\,\\mathrm{m}\\).\n(c) \\(0{,}950c\\cdot1{,}80\\times10^{-8}=5{,}13\\,\\mathrm{m}\\).\n(d) \\(\\dfrac{32{,}9}{16{,}4}=2{,}00\\): pasa dos veces el tiempo en que se desintegra la mitad. Queda la cuarta parte, el \\(25{,}0\\,\\%\\).\n(e) La distancia se contrae: \\(\\dfrac{32{,}9}\\gamma=10{,}3\\,\\mathrm{m}\\). Los dos puntos de vista dan el mismo número de supervivientes.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_013",
+      "number": 11,
+      "version": 1,
+      "title": "Un cuadrado que pasa volando",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Lado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.8,
+          "unit": "m",
+          "tolerance": 0.008,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "Área",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.8,
+          "unit": "m²",
+          "tolerance": 0.008,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a",
+          "label": "Ángulo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 51.34,
+          "unit": "°",
+          "tolerance": 0.513,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "v/c",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.86603,
+          "unit": "",
+          "tolerance": 0.00866,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la contracción en una sola dimensión y sus consecuencias.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Problema PAU: encadena longitudes, área, ángulo y velocidad.",
+      "common_mistakes": [
+        "Contraer los dos lados",
+        "Aplicar gamma al ángulo directamente"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una placa cuadrada de \\(1{,}00\\,\\mathrm{m}\\) de lado pasa por un laboratorio a \\(0{,}600c\\), con dos de sus lados en la dirección del movimiento.\n\n(a) Calcula lo que miden, en el laboratorio, los lados paralelos al movimiento.\n(b) Calcula el área de la placa en el laboratorio.\n(c) La placa tiene pintada una diagonal. Calcula el ángulo que forma con el movimiento, medido en el laboratorio.\n(d) Calcula a qué velocidad el área sería la mitad. Escribe \\(v/c\\).",
+      "solution_source": "(a) \\(\\gamma=1{,}25\\) y \\(L=\\dfrac{1{,}00}{1{,}25}=0{,}800\\,\\mathrm{m}\\).\n(b) Los otros lados no cambian: \\(0{,}800\\,\\mathrm{m^2}\\).\n(c) \\(\\tan\\alpha=\\dfrac{1{,}00}{0{,}800}\\) y \\(\\alpha=51{,}3^\\circ\\), en lugar de \\(45^\\circ\\).\n(d) Hace falta \\(\\gamma=2\\): \\(\\dfrac vc=\\sqrt{1-\\dfrac14}=0{,}866\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_014",
+      "number": 12,
+      "version": 1,
+      "title": "Dos rayos y un tren",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t",
+          "label": "Tiempo hasta el observador",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.0,
+          "unit": "µs",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Tiempo de la luz de B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.66667,
+          "unit": "µs",
+          "tolerance": 0.00667,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a",
+          "label": "Tiempo de la luz de A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "µs",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "Para la viajera cayó antes…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "ninguno: cayeron a la vez"
+            },
+            {
+              "id": "b",
+              "label": "el de B"
+            },
+            {
+              "id": "c",
+              "label": "el de A"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t13/assets/t13_d_014.svg",
+          "alt": "Andén de 600 m con un rayo en cada extremo, A y B. El observador está en el centro y la viajera pasa por delante en un tren que va hacia B."
+        }
+      ],
+      "tags": [
+        "t13",
+        "d",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Analizar si dos sucesos simultáneos lo son para otro observador.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Problema PAU: razonamiento por pasos apoyado en una figura, con un cálculo de tiempos.",
+      "common_mistakes": [
+        "Creer que la viajera se equivoca",
+        "Sumar la velocidad del tren a la de la luz"
+      ],
+      "parts_count": 4,
+      "statement_source": "Dos rayos caen en los extremos A y B de un andén de \\(600\\,\\mathrm{m}\\). Un observador, en el punto medio del andén, ve los dos destellos a la vez. Según el andén, cuando caen los rayos una viajera pasa justo por delante de él en un tren que va hacia B a \\(0{,}500c\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\n(a) Calcula, para el andén, cuánto tarda la luz de cada rayo en llegar al observador, en microsegundos.\n(b) La viajera va al encuentro de la luz que viene de B. Calcula, medido en el andén, cuánto tarda esa luz en alcanzarla, en microsegundos.\n(c) Calcula cuánto tarda en alcanzarla la luz de A, medido en el andén, en microsegundos.\n(d) Para la viajera la luz también va a \\(c\\), y los dos rayos cayeron a la misma distancia de ella. Indica qué rayo cayó antes para ella.",
+      "solution_source": "(a) \\(\\dfrac{300}{3{,}00\\times10^{8}}=1{,}00\\times10^{-6}\\,\\mathrm{s}=1{,}00\\,\\mathrm{\\mu{}s}\\).\n(b) La luz recorre \\(ct\\) y la viajera, \\(0{,}500ct\\). Entre los dos cubren \\(300\\,\\mathrm{m}\\): \\(1{,}50ct=300\\) y \\(t=0{,}667\\,\\mathrm{\\mu{}s}\\).\n(c) La luz tiene que alcanzarla: \\(ct=300+0{,}500ct\\) y \\(t=2{,}00\\,\\mathrm{\\mu{}s}\\).\n(d) Los dos observadores coinciden en que la luz de B llega antes a la viajera. Como para ella las dos recorren lo mismo a \\(c\\), B cayó antes. La simultaneidad depende del observador.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_005",
+      "number": 13,
+      "version": 1,
+      "title": "Los relojes del GPS",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "x",
+          "label": "\\(\\gamma-1\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.3205e-11,
+          "unit": "",
+          "tolerance": 9e-13,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "r",
+          "label": "Retraso diario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.1889,
+          "unit": "μs",
+          "tolerance": 0.0719,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Adelanto neto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 38.511,
+          "unit": "μs",
+          "tolerance": 0.385,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Error en un día",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 11.553,
+          "unit": "km",
+          "tolerance": 0.116,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "redondea \\(1-v^2/c^2\\) y pierde las últimas cifras"
+            },
+            {
+              "id": "b",
+              "label": "la fórmula no vale a velocidades pequeñas"
+            },
+            {
+              "id": "c",
+              "label": "el satélite no es un sistema inercial"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "e"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Estimar un efecto relativista muy pequeño y sus consecuencias.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: trabaja con una aproximación y combina dos efectos.",
+      "common_mistakes": [
+        "Creer que el efecto es despreciable por ser pequeño",
+        "Sumar los dos efectos sin mirar su sentido"
+      ],
+      "parts_count": 5,
+      "statement_source": "Un satélite de navegación va a \\(3{,}87\\,\\mathrm{km/s}\\). Para velocidades tan pequeñas frente a la luz, \\(\\gamma-1\\approx\\dfrac{v^2}{2c^2}\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\). Un día tiene \\(86400\\,\\mathrm{s}\\).\n\n(a) Calcula \\(\\gamma-1\\).\n(b) Calcula cuánto se retrasa cada día el reloj del satélite por su velocidad.\n(c) La gravedad, que es más débil allí arriba, hace que ese reloj adelante \\(45{,}7\\,\\mathrm{\\mu{}s}\\) al día. Calcula el adelanto neto.\n(d) El receptor calcula distancias multiplicando tiempos por \\(c\\). Calcula el error que se acumularía en un día sin corregir los relojes.\n(e) Indica por qué una calculadora normal puede dar \\(\\gamma-1=0\\) si se usa la fórmula completa.",
+      "solution_source": "(a) \\(\\gamma-1=\\dfrac{(3{,}87\\times10^{3})^2}{2(3{,}00\\times10^{8})^2}=8{,}32\\times10^{-11}\\).\n(b) \\(8{,}32\\times10^{-11}\\cdot86400=7{,}19\\times10^{-6}\\,\\mathrm{s}\\), es decir, \\(7{,}19\\,\\mathrm{\\mu{}s}\\).\n(c) \\(45{,}7-7{,}19=38{,}5\\,\\mathrm{\\mu{}s}\\) de adelanto.\n(d) \\(d=3{,}00\\times10^{8}\\cdot38{,}5\\times10^{-6}=1{,}16\\times10^{4}\\,\\mathrm{m}\\), unos \\(11{,}6\\,\\mathrm{km}\\). Sin relatividad, el GPS sería inútil en pocas horas.\n(e) \\(v^2/c^2\\) vale \\(1{,}66\\times10^{-10}\\). Al restarlo de 1 hacen falta más de diez cifras decimales, y muchas calculadoras las redondean. La aproximación evita esa resta.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_015",
+      "number": 14,
+      "version": 1,
+      "title": "Sumar velocidades cerca de la luz",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "v/c",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.91549,
+          "unit": "",
+          "tolerance": 0.00915,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "v/c",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -0.17241,
+          "unit": "",
+          "tolerance": 0.00259,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "v/c",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.0,
+          "unit": "",
+          "tolerance": 0.005,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el tren no es un sistema inercial"
+            },
+            {
+              "id": "b",
+              "label": "la fórmula solo vale para la luz"
+            },
+            {
+              "id": "c",
+              "label": "la corrección es demasiado pequeña para notarla"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        },
+        {
+          "id": "e",
+          "label": "v/c",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.99448,
+          "unit": "",
+          "tolerance": 0.002,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la composición relativista de velocidades y comprobar sus límites.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: la fórmula es nueva y hay que probarla en casos extremos.",
+      "common_mistakes": [
+        "Sumar las velocidades como en la mecánica clásica",
+        "Equivocar el signo cuando los sentidos son contrarios"
+      ],
+      "parts_count": 5,
+      "statement_source": "Una nave va a \\(u=0{,}600c\\) respecto a la Tierra y lanza hacia delante una sonda a \\(w=0{,}700c\\) respecto a la nave. La velocidad de la sonda respecto a la Tierra no es la suma, sino \\(v=\\dfrac{u+w}{1+\\dfrac{uw}{c^2}}\\).\n\n(a) Calcula \\(v/c\\) para la sonda.\n(b) La nave lanza otra sonda hacia atrás, a \\(0{,}700c\\). Calcula \\(v/c\\) con su signo.\n(c) En lugar de una sonda, enciende un láser hacia delante. Calcula \\(v/c\\) con \\(w=c\\).\n(d) Un tren a \\(50{,}0\\,\\mathrm{m/s}\\) lleva a un viajero que anda a \\(1{,}00\\,\\mathrm{m/s}\\). Indica por qué nadie usa esta fórmula en ese caso.\n(e) Dos naves se acercan a la Tierra desde lados opuestos, cada una a \\(0{,}900c\\). Calcula la velocidad de una respecto a la otra. Escribe \\(v/c\\).",
+      "solution_source": "(a) \\(\\dfrac vc=\\dfrac{0{,}600+0{,}700}{1+0{,}420}=0{,}915\\), no \\(1{,}30\\).\n(b) \\(w=-0{,}700c\\): \\(\\dfrac{0{,}600-0{,}700}{1-0{,}420}=-0{,}172\\). Para la Tierra va hacia atrás.\n(c) \\(\\dfrac{0{,}600+1}{1+0{,}600}=1\\): la luz va a \\(c\\) para los dos. Es el segundo postulado.\n(d) \\(\\dfrac{uw}{c^2}\\) vale unas \\(6\\times10^{-16}\\): la corrección es demasiado pequeña.\n(e) \\(\\dfrac{0{,}900+0{,}900}{1+0{,}810}=0{,}994\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_006",
+      "number": 15,
+      "version": 1,
+      "title": "Un tren más largo que el túnel",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "Lt",
+          "label": "Tren para el guardavía",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 80.0,
+          "unit": "m",
+          "tolerance": 0.8,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "Lu",
+          "label": "Túnel para el maquinista",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 64.0,
+          "unit": "m",
+          "tolerance": 0.64,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "La explicación es que…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el tren se comprime y sufre daños"
+            },
+            {
+              "id": "b",
+              "label": "las puertas no bajan a la vez para el maquinista"
+            },
+            {
+              "id": "c",
+              "label": "el maquinista ve mal porque la luz tarda en llegar"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "Tiempo según el maquinista",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2e-07,
+          "unit": "s",
+          "tolerance": 2e-09,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e0",
+          "label": "Tiempo según el guardavía",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "s",
+          "tolerance": 1e-09,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t13/assets/t13_d_006.svg",
+          "alt": "Arriba, según el guardavía, tren y túnel miden 80 metros. Abajo, según el maquinista, el tren mide 100 metros y el túnel, 64."
+        }
+      ],
+      "tags": [
+        "t13",
+        "d",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Resolver una paradoja con la relatividad de la simultaneidad.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Muy difícil, más allá de la lección: la lección solo menciona la simultaneidad; aquí hay que calcularla.",
+      "common_mistakes": [
+        "Aplicar la contracción al objeto en reposo",
+        "Creer que solo uno de los observadores tiene razón"
+      ],
+      "parts_count": 5,
+      "statement_source": "Un tren mide \\(100\\,\\mathrm{m}\\) cuando está parado y un túnel mide \\(80{,}0\\,\\mathrm{m}\\). El tren cruza el túnel a \\(0{,}600c\\). El guardavía, junto al túnel, baja las dos puertas en el mismo instante, justo cuando el tren está dentro, y las vuelve a subir enseguida. \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\n(a) Calcula lo que mide el tren para el guardavía.\n(b) Calcula lo que mide el túnel para el maquinista.\n(c) Para el maquinista el tren no cabe en el túnel y, aun así, las puertas no lo tocan. Indica cuál es la explicación.\n(d) Cada puerta baja cuando un extremo del tren la alcanza por dentro: la de salida, cuando llega la cabeza; la de entrada, cuando pasa la cola. Calcula el tiempo entre las dos bajadas según el maquinista.\n(e) Calcula ese tiempo según el guardavía.",
+      "solution_source": "\\(\\gamma=1{,}25\\).\n(a) \\(\\dfrac{100}{1{,}25}=80{,}0\\,\\mathrm{m}\\): cabe justo.\n(b) \\(\\dfrac{80{,}0}{1{,}25}=64{,}0\\,\\mathrm{m}\\).\n(c) Dos sucesos simultáneos en lugares distintos para un observador no lo son para otro que se mueve. La simultaneidad es relativa.\n(d) En su sistema, el túnel de \\(64{,}0\\,\\mathrm{m}\\) se mueve hacia el tren de \\(100\\,\\mathrm{m}\\). La puerta de salida llega a la cabeza cuando a la cola le faltan \\(100-64{,}0=36{,}0\\,\\mathrm{m}\\) para entrar. \\(t=\\dfrac{36{,}0}{0{,}600\\cdot3{,}00\\times10^{8}}=2{,}00\\times10^{-7}\\,\\mathrm{s}\\). La puerta de salida baja antes.\n(e) Para él bajan a la vez: cero.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_d_016",
+      "number": 16,
+      "version": 1,
+      "title": "Felicitaciones de una gemela a otra",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Tiempo y longitud",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Intervalo a la ida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.0,
+          "unit": "años",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Intervalo a la vuelta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.33333,
+          "unit": "años",
+          "tolerance": 0.00333,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Mensajes",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12,
+          "unit": "",
+          "tolerance": 0.01,
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "Tiempo hasta la noticia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 18.0,
+          "unit": "años",
+          "tolerance": 0.18,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Edad añadida de Ana",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20.0,
+          "unit": "años",
+          "tolerance": 0.2,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Demuestra que…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "las señales de Ana van más deprisa"
+            },
+            {
+              "id": "b",
+              "label": "el tiempo se para al dar la vuelta"
+            },
+            {
+              "id": "c",
+              "label": "la situación de las dos no es simétrica"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "f"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Resolver la paradoja de los gemelos con señales.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Muy difícil, más allá de la lección: combina dilatación, retraso de la luz y recuento de señales en un argumento completo.",
+      "common_mistakes": [
+        "Olvidar que la distancia crece entre dos señales",
+        "Creer que la situación es simétrica durante todo el viaje"
+      ],
+      "parts_count": 6,
+      "statement_source": "Ana se queda en la Tierra y Berta viaja a \\(0{,}800c\\) hasta una estrella a \\(8{,}00\\) años luz y vuelve igual de rápido. Cada una envía un mensaje de radio a la otra en cada aniversario de la salida, según su propio reloj. Para esa velocidad \\(\\gamma=\\dfrac53\\).\n\nPista: entre dos mensajes de Berta, vistos desde la Tierra, pasan \\(\\gamma\\) años, y en ese tiempo su distancia cambia.\n\n(a) Calcula cada cuánto recibe Ana los mensajes que Berta envía a la ida, en años.\n(b) Calcula cada cuánto recibe los que Berta envía a la vuelta, en años.\n(c) Calcula cuántos mensajes envía Berta en todo el viaje, incluido el del reencuentro.\n(d) Berta da la vuelta a los \\(10{,}0\\) años, según la Tierra. Calcula cuántos años después de la salida recibe Ana la noticia de que ha llegado a la estrella.\n(e) Calcula cuántos años ha envejecido Ana en el reencuentro.\n(f) Berta empieza a recibir mensajes más seguidos en cuanto da la vuelta; Ana, no. Indica qué demuestra esa diferencia.",
+      "solution_source": "(a) Pasan \\(\\dfrac53\\) años y, mientras, Berta se aleja \\(0{,}800\\cdot\\dfrac53=\\dfrac43\\) de año luz. El mensaje tarda \\(\\dfrac43\\) de año más que el anterior: \\(\\dfrac53+\\dfrac43=3{,}00\\) años.\n(b) Ahora se acerca: \\(\\dfrac53-\\dfrac43=\\dfrac13\\) de año.\n(c) Para Berta cada trayecto dura \\(\\dfrac{10{,}0}\\gamma=6{,}00\\) años. En total, 12 mensajes.\n(d) La noticia tarda \\(8{,}00\\) años: llega a los \\(18{,}0\\) años. Hasta entonces Ana ha recibido \\(\\dfrac{18}3=6\\) mensajes. Los otros 6 llegan en \\(6\\cdot\\dfrac13=2\\) años. Cuadra.\n(e) \\(18{,}0+2{,}00=20{,}0\\) años. Berta, \\(12{,}0\\).\n(f) Berta cambia de sistema de referencia al dar la vuelta y lo nota en el acto. Ana no cambia. La situación no es simétrica, y por eso las edades pueden ser distintas.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

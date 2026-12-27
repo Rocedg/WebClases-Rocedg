@@ -1,0 +1,1253 @@
+{
+  "exercises": [
+    {
+      "id": "t11_f_001",
+      "number": 1,
+      "version": 1,
+      "title": "Girar una espira en un campo",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Flujo y fuerza electromotriz",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Flujo a 0°",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.002,
+          "unit": "Wb",
+          "tolerance": 2e-05,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Flujo a 60°",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.001,
+          "unit": "Wb",
+          "tolerance": 1e-05,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "Flujo con el campo paralelo al plano",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "Wb",
+          "tolerance": 2e-05,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "f",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el flujo magnético según la orientación.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Fácil: el enunciado guía cada paso.",
+      "common_mistakes": [
+        "Medir el ángulo desde el plano de la espira",
+        "Pasar centímetros cuadrados a metros cuadrados dividiendo entre 100"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una espira de \\(40{,}0\\,\\mathrm{cm^2}\\) está en un campo uniforme de \\(0{,}500\\,\\mathrm{T}\\).\n\nEl flujo es \\(\\Phi=BS\\cos\\theta\\), donde \\(\\theta\\) es el ángulo entre el campo y la recta perpendicular a la espira. La superficie va en metros cuadrados: \\(1\\,\\mathrm{cm^2}=10^{-4}\\,\\mathrm{m^2}\\).\n\n(a) Calcula el flujo con la espira perpendicular al campo. En ese caso \\(\\theta=0^\\circ\\) y \\(\\cos\\theta=1\\).\n(b) Gira la espira hasta \\(\\theta=60^\\circ\\). Usa \\(\\cos60^\\circ=0{,}5\\) y calcula el flujo.\n(c) Calcula el flujo cuando el campo es paralelo al plano de la espira. Piensa primero cuánto vale \\(\\theta\\).",
+      "solution_source": "La superficie es \\(S=40{,}0\\times10^{-4}=4{,}00\\times10^{-3}\\,\\mathrm{m^2}\\).\n(a) \\(\\Phi=0{,}500\\cdot4{,}00\\times10^{-3}\\cdot1=2{,}00\\times10^{-3}\\,\\mathrm{Wb}\\).\n(b) \\(\\Phi=2{,}00\\times10^{-3}\\cdot0{,}5=1{,}00\\times10^{-3}\\,\\mathrm{Wb}\\).\n(c) Si el campo es paralelo al plano, forma \\(90\\,\\mathrm{^\\circ}\\) con la perpendicular: \\(\\cos90^\\circ=0\\) y el flujo es cero. Ninguna línea atraviesa la espira.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_f_005",
+      "number": 2,
+      "version": 1,
+      "title": "Apagar un imán junto a una bobina",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Flujo y fuerza electromotriz",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "u",
+          "label": "Tensión en una espira",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.03,
+          "unit": "V",
+          "tolerance": 0.0003,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Fuerza electromotriz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4,
+          "unit": "V",
+          "tolerance": 0.024,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "i",
+          "label": "Corriente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.6,
+          "unit": "A",
+          "tolerance": 0.006,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "La tensión…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se duplica"
+            },
+            {
+              "id": "b",
+              "label": "se reduce a la mitad"
+            },
+            {
+              "id": "c",
+              "label": "no cambia"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "f",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la fuerza electromotriz media a partir del cambio de flujo.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Fácil: se dan los tres pasos del cálculo.",
+      "common_mistakes": [
+        "Olvidar el número de espiras",
+        "Dejar los milisegundos sin pasar a segundos"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una bobina de 80 espiras está junto a un electroimán. Por cada espira pasa un flujo de \\(6{,}00\\times10^{-4}\\,\\mathrm{Wb}\\). Al apagarlo, el flujo baja a cero en \\(20{,}0\\,\\mathrm{ms}\\).\n\nLa fuerza electromotriz media es \\(\\varepsilon=N\\,\\dfrac{\\Delta\\Phi}{\\Delta t}\\), donde \\(N\\) es el número de espiras.\n\n(a) Divide el cambio de flujo entre el tiempo, en segundos. Es la tensión en una sola espira.\n(b) Multiplica por el número de espiras.\n(c) La bobina tiene una resistencia de \\(4{,}00\\,\\mathrm{\\Omega}\\). Calcula la corriente media.\n(d) Se apaga el doble de despacio. Indica qué ocurre con la tensión.",
+      "solution_source": "(a) \\(\\dfrac{6{,}00\\times10^{-4}}{0{,}0200}=0{,}0300\\,\\mathrm{V}\\).\n(b) \\(\\varepsilon=80\\cdot0{,}0300=2{,}40\\,\\mathrm{V}\\).\n(c) \\(I=\\dfrac\\varepsilon R=0{,}600\\,\\mathrm{A}\\).\n(d) El mismo cambio en el doble de tiempo: la mitad.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_f_002",
+      "number": 3,
+      "version": 1,
+      "title": "Un imán que cae por un anillo",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Flujo y fuerza electromotriz",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "El flujo…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no cambia"
+            },
+            {
+              "id": "b",
+              "label": "aumenta en valor absoluto"
+            },
+            {
+              "id": "c",
+              "label": "disminuye en valor absoluto"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "La fuerza va…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia arriba"
+            },
+            {
+              "id": "b",
+              "label": "hacia abajo"
+            },
+            {
+              "id": "c",
+              "label": "no hay fuerza"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "La fuerza va…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia arriba"
+            },
+            {
+              "id": "b",
+              "label": "hacia abajo"
+            },
+            {
+              "id": "c",
+              "label": "no hay fuerza"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "Con el anillo cortado, tarda…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "más"
+            },
+            {
+              "id": "b",
+              "label": "lo mismo"
+            },
+            {
+              "id": "c",
+              "label": "menos"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_f_002.svg",
+          "alt": "Un imán vertical, con el polo norte abajo, cae hacia un anillo horizontal de cobre."
+        }
+      ],
+      "tags": [
+        "t11",
+        "f",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la ley de Lenz al sentido de las fuerzas.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Cuestión PAU: razonamiento cualitativo en dos situaciones.",
+      "common_mistakes": [
+        "Pensar que la fuerza cambia de sentido al pasar el imán",
+        "Creer que en un anillo cortado también circula corriente"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un imán cae por el centro de un anillo horizontal de cobre, con el polo norte hacia abajo. Las líneas del campo salen del polo norte.\n\n(a) Indica qué hace el flujo a través del anillo mientras el imán se acerca.\n(b) Indica cómo es la fuerza del anillo sobre el imán mientras se acerca.\n(c) Indica cómo es esa fuerza cuando el imán ya ha pasado y se aleja por debajo.\n(d) Se repite la caída con un anillo que tiene un corte. Compara el tiempo de caída con el del anillo entero.",
+      "solution_source": "(a) El campo es más intenso cerca del imán: el flujo aumenta en valor absoluto.\n(b) La corriente inducida se opone a ese aumento. El anillo repele al imán: la fuerza va hacia arriba.\n(c) Ahora el flujo disminuye y la corriente cambia de sentido para mantenerlo. El anillo atrae al imán, que está debajo: la fuerza vuelve a ir hacia arriba.\n(d) Con el corte hay fuerza electromotriz, pero no corriente, y por tanto no hay fuerza que frene. El imán tarda menos.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_f_003",
+      "number": 4,
+      "version": 1,
+      "title": "Dar la vuelta a una bobina",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Flujo y fuerza electromotriz",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "El cambio de flujo, en valor absoluto, es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(0\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(BS\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(2BS\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "B",
+          "label": "Campo magnético",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.3,
+          "unit": "T",
+          "tolerance": 0.003,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "Fuerza electromotriz media en una vuelta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "V",
+          "tolerance": 0.005,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "f",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la ley de Faraday con un cambio de orientación.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Cuestión PAU: cambio de flujo de signo contrario.",
+      "common_mistakes": [
+        "Tomar un cambio de flujo nulo o de solo un flujo en media vuelta",
+        "Olvidar el número de espiras"
+      ],
+      "parts_count": 3,
+      "statement_source": "Para medir un campo se usa una bobina pequeña de 200 espiras de \\(3{,}00\\,\\mathrm{cm^2}\\). Se coloca perpendicular al campo y se gira media vuelta en \\(0{,}150\\,\\mathrm{s}\\). La fuerza electromotriz media durante el giro es de \\(0{,}240\\,\\mathrm{V}\\).\n\n(a) Expresa el cambio de flujo en una espira en función de \\(B\\) y \\(S\\).\n(b) Calcula el campo magnético.\n(c) Se gira una vuelta entera en lugar de media. Calcula la fuerza electromotriz media.",
+      "solution_source": "(a) El flujo pasa de \\(BS\\) a \\(-BS\\): cambia en \\(2BS\\).\n(b) \\(\\lvert\\varepsilon\\rvert=N\\dfrac{2BS}{\\Delta t}\\), y \\(B=\\dfrac{0{,}240\\cdot0{,}150}{2\\cdot200\\cdot3{,}00\\times10^{-4}}=0{,}300\\,\\mathrm{T}\\).\n(c) El flujo final es igual al inicial: la media es cero. En cada instante sí hay fuerza electromotriz, pero su signo cambia a mitad del giro.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_f_006",
+      "number": 5,
+      "version": 1,
+      "title": "¿Hay corriente o no?",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Flujo y fuerza electromotriz",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Al desplazarse…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no hay corriente"
+            },
+            {
+              "id": "b",
+              "label": "hay corriente"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "Al girar sobre un lado…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no hay corriente"
+            },
+            {
+              "id": "b",
+              "label": "hay corriente"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "Al girar en su plano…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no hay corriente"
+            },
+            {
+              "id": "b",
+              "label": "hay corriente"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "Al aplastarse…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hay corriente mientras cambia la forma"
+            },
+            {
+              "id": "b",
+              "label": "no hay corriente"
+            },
+            {
+              "id": "c",
+              "label": "hay corriente también después"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "f",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Decidir si hay corriente inducida mirando si cambia el flujo.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Cuestión PAU: cuatro situaciones que se resuelven con la misma pregunta.",
+      "common_mistakes": [
+        "Creer que basta con que haya campo",
+        "Creer que basta con que la espira se mueva"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una espira cuadrada está en un campo magnético uniforme y constante, que ocupa una zona muy grande. El campo es perpendicular a la espira. En cada caso, indica qué ocurre.\n\n(a) La espira se desplaza a velocidad constante sin salir del campo.\n(b) La espira gira alrededor de uno de sus lados.\n(c) La espira gira en su propio plano, como una rueda, alrededor de su centro.\n(d) La espira se aplasta hasta convertirse en un rectángulo muy estrecho, con el mismo perímetro.",
+      "solution_source": "El flujo es \\(\\Phi=BS\\cos\\theta\\). Solo hay corriente si cambia \\(B\\), \\(S\\) o \\(\\theta\\).\n\n(a) No cambia nada: no hay corriente.\n(b) Cambia \\(\\theta\\): hay corriente.\n(c) El campo sigue siendo perpendicular y la superficie es la misma: no hay corriente.\n(d) La superficie disminuye: hay corriente mientras se aplasta.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_f_007",
+      "number": 6,
+      "version": 1,
+      "title": "Un flujo que sube, espera y baja",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Flujo y fuerza electromotriz",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e1",
+          "label": "Primer tramo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2,
+          "unit": "V",
+          "tolerance": 0.006,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e2",
+          "label": "Segundo tramo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "V",
+          "tolerance": 0.001,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "i",
+          "label": "Corriente en el tercer tramo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.8,
+          "unit": "A",
+          "tolerance": 0.024,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "Los sentidos son…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "iguales"
+            },
+            {
+              "id": "b",
+              "label": "contrarios"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_f_007.svg",
+          "alt": "Gráfica del flujo frente al tiempo. Sube en línea recta de 0 a 8 miliwebers entre 0 y 40 milisegundos, se mantiene hasta 60 y baja a 0 en 80."
+        }
+      ],
+      "tags": [
+        "t11",
+        "f",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener la fuerza electromotriz como pendiente de la gráfica del flujo.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Cuestión PAU: lectura de pendientes en tres tramos.",
+      "common_mistakes": [
+        "Dar la tensión mayor donde el flujo es mayor",
+        "Olvidar que el sentido se invierte al bajar"
+      ],
+      "parts_count": 4,
+      "statement_source": "La gráfica muestra el flujo a través de una espira de \\(0{,}500\\,\\mathrm{\\Omega}\\) de resistencia.\n\n(a) Calcula el módulo de la fuerza electromotriz entre \\(0\\) y \\(40\\,\\mathrm{ms}\\).\n(b) Calcula la fuerza electromotriz entre \\(40\\) y \\(60\\,\\mathrm{ms}\\).\n(c) Calcula la corriente entre \\(60\\) y \\(80\\,\\mathrm{ms}\\).\n(d) Compara los sentidos de la corriente en el primer tramo y en el último.",
+      "solution_source": "(a) \\(|\\varepsilon|=\\dfrac{8{,}0\\times10^{-3}}{0{,}040}=0{,}200\\,\\mathrm{V}\\).\n(b) El flujo es máximo, pero no cambia: \\(0\\).\n(c) \\(|\\varepsilon|=\\dfrac{8{,}0\\times10^{-3}}{0{,}020}=0{,}400\\,\\mathrm{V}\\) e \\(I=\\dfrac{0{,}400}{0{,}500}=0{,}800\\,\\mathrm{A}\\).\n(d) Primero el flujo sube y luego baja: son contrarios.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_f_008",
+      "number": 7,
+      "version": 1,
+      "title": "Dos bobinas y un interruptor",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Flujo y fuerza electromotriz",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Marca…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "una corriente constante"
+            },
+            {
+              "id": "b",
+              "label": "una corriente que dura un instante"
+            },
+            {
+              "id": "c",
+              "label": "nada"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "El campo inducido es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "perpendicular al de la bobina 1"
+            },
+            {
+              "id": "b",
+              "label": "contrario al de la bobina 1"
+            },
+            {
+              "id": "c",
+              "label": "del mismo sentido que el de la bobina 1"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "Marca…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "un instante de corriente en sentido contrario"
+            },
+            {
+              "id": "b",
+              "label": "un instante de corriente en el mismo sentido"
+            },
+            {
+              "id": "c",
+              "label": "nada"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "El amperímetro marca corriente…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "nunca"
+            },
+            {
+              "id": "b",
+              "label": "mientras se mueve"
+            },
+            {
+              "id": "c",
+              "label": "solo cuando se para"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_f_008.svg",
+          "alt": "Dos bobinas enfrentadas con el mismo eje. La de la izquierda está en un circuito con una pila y un interruptor; la de la derecha, con un amperímetro."
+        }
+      ],
+      "tags": [
+        "t11",
+        "f",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la ley de Lenz a dos circuitos sin contacto.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Cuestión PAU: cuestión cualitativa clásica con tres momentos distintos.",
+      "common_mistakes": [
+        "Creer que hay corriente mientras el interruptor está cerrado",
+        "Pensar que hace falta contacto entre los circuitos"
+      ],
+      "parts_count": 4,
+      "statement_source": "En la figura, la bobina 1 está conectada a una pila y a un interruptor. La bobina 2, enfrente, está conectada a un amperímetro. No hay contacto entre ellas.\n\n(a) Se cierra el interruptor. Indica qué marca el amperímetro.\n(b) Indica el sentido del campo que crea la corriente inducida en la bobina 2 al cerrar.\n(c) Se abre el interruptor. Indica qué marca el amperímetro.\n(d) Con el interruptor cerrado, se acerca la bobina 2 a la 1. Indica qué ocurre.",
+      "solution_source": "(a) La corriente de la bobina 1 crece y su campo también. El flujo en la 2 cambia solo durante un instante: la aguja se mueve y vuelve a cero.\n(b) El flujo aumenta. La corriente inducida crea un campo contrario al de la bobina 1.\n(c) El flujo desaparece: otro golpe de aguja, en sentido contrario.\n(d) El campo es mayor cerca de la bobina 1: el flujo aumenta y hay corriente mientras dura el movimiento.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_f_004",
+      "number": 8,
+      "version": 1,
+      "title": "Cargar un móvil sin cable",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Flujo y fuerza electromotriz",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 127320.0,
+          "unit": "Hz",
+          "tolerance": 1270.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "F",
+          "label": "Flujo máximo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.2832e-07,
+          "unit": "Wb",
+          "tolerance": 6.28e-09,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e0",
+          "label": "Fuerza electromotriz máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.0319,
+          "unit": "V",
+          "tolerance": 0.0603,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "En ese instante vale…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "cero"
+            },
+            {
+              "id": "b",
+              "label": "su valor máximo"
+            },
+            {
+              "id": "c",
+              "label": "la mitad de su valor máximo"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "f",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ejercicios propios de 2.º para las lecciones T7-T16 (2026-12-26)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Derivar un flujo sinusoidal para hallar la fuerza electromotriz.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Problema PAU: flujo variable con derivada.",
+      "common_mistakes": [
+        "Usar el diámetro como radio",
+        "Olvidar el factor de la derivada del seno"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un cargador inalámbrico crea en la bobina de un móvil un campo perpendicular a sus espiras que varía así: \\(B(t)=5{,}00\\times10^{-4}\\,\\mathrm{sen}(8{,}00\\times10^{5}\\,t)\\), en unidades del SI. La bobina tiene 12 espiras de \\(4{,}00\\,\\mathrm{cm}\\) de diámetro.\n\n(a) Calcula la frecuencia del campo.\n(b) Calcula el flujo máximo en una espira.\n(c) Calcula la fuerza electromotriz máxima.\n(d) Indica cuánto vale la fuerza electromotriz en el instante en que el campo es máximo.",
+      "solution_source": "(a) \\(\\omega=8{,}00\\times10^{5}\\,\\mathrm{rad/s}\\), y \\(f=\\dfrac{\\omega}{2\\pi}=1{,}27\\times10^{5}\\,\\mathrm{Hz}\\).\n(b) \\(S=\\pi\\cdot0{,}0200^2=1{,}26\\times10^{-3}\\,\\mathrm{m^2}\\) y \\(\\Phi_0=B_0S=6{,}28\\times10^{-7}\\,\\mathrm{Wb}\\).\n(c) \\(\\varepsilon=-N\\dfrac{d\\Phi}{dt}=-N\\Phi_0\\omega\\cos(\\omega t)\\). El máximo es \\(N\\Phi_0\\omega=12\\cdot6{,}28\\times10^{-7}\\cdot8{,}00\\times10^{5}=6{,}03\\,\\mathrm{V}\\).\n(d) En el máximo del campo, la derivada del flujo es cero: la fuerza electromotriz es cero. Lo que cuenta es la rapidez del cambio, no el valor.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_f_009",
+      "number": 9,
+      "version": 1,
+      "title": "Un campo que sube y después baja",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Flujo y fuerza electromotriz",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Fuerza electromotriz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.18,
+          "unit": "V",
+          "tolerance": 0.0018,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "i",
+          "label": "Corriente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.06,
+          "unit": "A",
+          "tolerance": 0.0006,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Instante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.0,
+          "unit": "s",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Campo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.9,
+          "unit": "T",
+          "tolerance": 0.009,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "La corriente…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "cambia de sentido"
+            },
+            {
+              "id": "b",
+              "label": "sigue siendo cero"
+            },
+            {
+              "id": "c",
+              "label": "sigue en el mismo sentido"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "e"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "f",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Derivar el flujo de un campo que varía con el tiempo.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Problema PAU: hay que derivar un polinomio e interpretar cuándo se anula.",
+      "common_mistakes": [
+        "Sustituir el tiempo antes de derivar",
+        "Creer que la fuerza electromotriz es máxima cuando el campo es máximo"
+      ],
+      "parts_count": 5,
+      "statement_source": "Una bobina de 150 espiras de \\(20{,}0\\,\\mathrm{cm^2}\\) es perpendicular a un campo \\(B(t)=0{,}600\\,t-0{,}100\\,t^2\\), en unidades del SI, entre \\(t=0\\) y \\(t=6{,}00\\,\\mathrm{s}\\). La resistencia de la bobina es de \\(2{,}00\\,\\mathrm{\\Omega}\\).\n\n(a) Calcula el módulo de la fuerza electromotriz en \\(t=0\\).\n(b) Calcula la corriente en \\(t=1{,}00\\,\\mathrm{s}\\).\n(c) Calcula el instante en que la corriente se anula.\n(d) Calcula el campo en ese instante.\n(e) Indica qué ocurre con la corriente a partir de ese momento.",
+      "solution_source": "El flujo total es \\(NBS=150\\cdot2{,}00\\times10^{-3}\\,B=0{,}300\\,B\\). Al derivar, \\(|\\varepsilon|=0{,}300\\,|0{,}600-0{,}200\\,t|\\).\n\n(a) \\(|\\varepsilon|=0{,}300\\cdot0{,}600=0{,}180\\,\\mathrm{V}\\), aunque el campo sea cero.\n(b) \\(|\\varepsilon|=0{,}300\\cdot0{,}400=0{,}120\\,\\mathrm{V}\\) e \\(I=0{,}0600\\,\\mathrm{A}\\).\n(c) \\(0{,}600-0{,}200\\,t=0\\): \\(t=3{,}00\\,\\mathrm{s}\\).\n(d) \\(B=1{,}80-0{,}900=0{,}900\\,\\mathrm{T}\\): es el máximo. Allí el campo deja de cambiar un instante.\n(e) El campo empieza a bajar: la corriente cambia de sentido.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_f_010",
+      "number": 10,
+      "version": 1,
+      "title": "La carga que pasa no depende de la prisa",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Flujo y fuerza electromotriz",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Carga",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(\\dfrac{\\Delta\\Phi}{R\\,\\Delta t}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(\\dfrac{\\Delta\\Phi\\,\\Delta t}R\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(R\\,\\Delta\\Phi\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(\\dfrac{\\Delta\\Phi}R\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "a"
+        },
+        {
+          "id": "q",
+          "label": "Carga",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.008,
+          "unit": "C",
+          "tolerance": 8e-05,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Energía",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.00016,
+          "unit": "J",
+          "tolerance": 1.6e-06,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "En la mitad de tiempo…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la mitad de carga y la misma energía"
+            },
+            {
+              "id": "b",
+              "label": "el doble de carga y el doble de energía"
+            },
+            {
+              "id": "c",
+              "label": "la misma carga y el doble de energía"
+            },
+            {
+              "id": "d",
+              "label": "la misma carga y la misma energía"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "f",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Hallar la carga total que mueve un cambio de flujo.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Problema PAU: hay que combinar Faraday, Ohm y la definición de corriente.",
+      "common_mistakes": [
+        "Creer que tirar más deprisa mueve más carga",
+        "Olvidar que la energía sí depende de la rapidez"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una espira de \\(50{,}0\\,\\mathrm{cm^2}\\) y \\(0{,}250\\,\\mathrm{\\Omega}\\) es perpendicular a un campo de \\(0{,}400\\,\\mathrm{T}\\). Se saca del campo en un tiempo \\(\\Delta t\\). La corriente media es la carga dividida entre el tiempo, \\(I=\\dfrac q{\\Delta t}\\).\n\n(a) Elige la carga total que circula.\n(b) Calcula esa carga.\n(c) Se saca en \\(0{,}100\\,\\mathrm{s}\\) con corriente constante. Calcula la energía disipada.\n(d) Se saca en la mitad de tiempo. Indica qué ocurre con la carga y con la energía.",
+      "solution_source": "(a) \\(q=I\\,\\Delta t=\\dfrac{\\varepsilon}R\\Delta t=\\dfrac{\\Delta\\Phi}{R\\,\\Delta t}\\Delta t=\\dfrac{\\Delta\\Phi}R\\). El tiempo se cancela.\n(b) \\(q=\\dfrac{0{,}400\\cdot5{,}00\\times10^{-3}}{0{,}250}=8{,}00\\times10^{-3}\\,\\mathrm{C}\\).\n(c) \\(I=\\dfrac q{\\Delta t}=0{,}0800\\,\\mathrm{A}\\), y \\(E=I^2R\\,\\Delta t=0{,}0800^2\\cdot0{,}250\\cdot0{,}100\\)\n\\(=1{,}60\\times10^{-4}\\,\\mathrm{J}\\).\n(d) La carga es la misma. La corriente se duplica, y \\(I^2R\\,\\Delta t\\) también se duplica: tirar deprisa cuesta más trabajo.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_f_011",
+      "number": 11,
+      "version": 1,
+      "title": "Un acelerador sin placas",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Flujo y fuerza electromotriz",
+      "family": "f",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Fuerza electromotriz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 14.137,
+          "unit": "V",
+          "tolerance": 0.141,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Campo eléctrico",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(\\dfrac{r^2}2\\,\\dfrac{dB}{dt}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(2r\\,\\dfrac{dB}{dt}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(\\dfrac1{2r}\\,\\dfrac{dB}{dt}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(\\dfrac r2\\,\\dfrac{dB}{dt}\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "Campo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.5,
+          "unit": "V/m",
+          "tolerance": 0.075,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Vueltas",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 70736.0,
+          "unit": "",
+          "tolerance": 707.0,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "z",
+          "label": "El campo eléctrico…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "sigue aumentando"
+            },
+            {
+              "id": "b",
+              "label": "se mantiene constante"
+            },
+            {
+              "id": "c",
+              "label": "desaparece"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "e"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_f_011.svg",
+          "alt": "Zona circular con campo magnético que entra en el papel. Un electrón gira en una circunferencia de radio r. Unas flechas tangentes indican el campo eléctrico inducido."
+        }
+      ],
+      "tags": [
+        "t11",
+        "f",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar el campo eléctrico inducido para acelerar cargas.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Muy difícil, más allá de la lección: aplica la ley de Faraday en el vacío, sin ningún circuito, y la une con el movimiento circular.",
+      "common_mistakes": [
+        "Creer que sin cable no hay campo eléctrico inducido",
+        "Usar el potencial entre dos puntos como en un campo electrostático"
+      ],
+      "parts_count": 5,
+      "statement_source": "En un betatrón, unos electrones giran en el vacío en una circunferencia de radio \\(r=0{,}300\\,\\mathrm{m}\\). El campo magnético, uniforme en todo el círculo, aumenta \\(50{,}0\\,\\mathrm{T}\\) cada segundo. Aunque no haya cable, el campo variable crea un campo eléctrico \\(E\\) tangente a la circunferencia. \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\).\n\nPista: la fuerza electromotriz de una vuelta es el trabajo por unidad de carga, \\(\\varepsilon=E\\cdot2\\pi r\\).\n\n(a) Calcula la fuerza electromotriz en una vuelta.\n(b) Elige el campo eléctrico en función de \\(r\\) y de \\(\\dfrac{dB}{dt}\\).\n(c) Calcula ese campo.\n(d) Calcula cuántas vueltas necesita un electrón para ganar \\(1{,}00\\,\\mathrm{MeV}\\).\n(e) Indica qué ocurre con el campo eléctrico si el campo magnético deja de aumentar y se queda en su valor máximo.",
+      "solution_source": "(a) \\(\\varepsilon=\\pi r^2\\dfrac{dB}{dt}=\\pi\\cdot0{,}300^2\\cdot50{,}0=14{,}1\\,\\mathrm{V}\\).\n(b) \\(E\\cdot2\\pi r=\\pi r^2\\dfrac{dB}{dt}\\): \\(E=\\dfrac r2\\,\\dfrac{dB}{dt}\\).\n(c) \\(E=0{,}150\\cdot50{,}0=7{,}50\\,\\mathrm{V/m}\\).\n(d) En cada vuelta gana \\(14{,}1\\,\\mathrm{eV}\\): \\(\\dfrac{1{,}00\\times10^{6}}{14{,}1}=7{,}07\\times10^{4}\\) vueltas. Va casi a la velocidad de la luz y las da en menos de medio milisegundo.\n(e) Sin cambio de flujo no hay campo eléctrico inducido, por grande que sea el campo magnético. Este campo no viene de cargas: sus líneas son cerradas.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    }
+  ]
+}

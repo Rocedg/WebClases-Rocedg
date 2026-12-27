@@ -7,7 +7,7 @@
 <section class="section-shell">
     {{ page_header(
         'Apuntes',
-        'Biblioteca de apuntes de 1º Bachillerato',
+        'Biblioteca de apuntes de Bachillerato',
         'Lecciones propias de Física organizadas por temas para estudiar y repasar.',
         'fa-book-open'
     ) }}
@@ -44,6 +44,36 @@
         </div>
     </section>
 
+    {% if y2_lessons %}
+    <section class="section-block">
+        <div class="course-heading">
+            <div>
+                <span class="eyebrow mb-1"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Segundo curso</span>
+                <h2>Segundo de Bachillerato</h2>
+            </div>
+            <span class="badge-soft">{{ y2_lessons|length }} apunte{% if y2_lessons|length != 1 %}s{% endif %}</span>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+            {% for lesson in y2_lessons %}
+            <div class="col">
+                {{ pdf_card(
+                    lesson,
+                    'primary',
+                    'fa-book',
+                    'Apunte propio',
+                    'lesson_pdf',
+                    url_for('lesson_viewer', lesson_id=lesson.id),
+                    'Ver apunte',
+                    'fa-book-open',
+                    false,
+                    'Descargar PDF'
+                ) }}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
     <aside class="panel-card mt-5">
         <span class="eyebrow">
             <i class="fas fa-link" aria-hidden="true"></i>
@@ -51,8 +81,9 @@
         </span>
         <p>
             Estos apuntes son creación propia de Web Clases Rocedg. Como referencia de organización
-            y selección de temas de 1º de Bachillerato se ha consultado
-            <a href="https://fisquiweb.es/Apuntes/apun1B.htm" target="_blank" rel="noopener">FisQuiWeb</a>,
+            y selección de temas se ha consultado
+            <a href="https://fisquiweb.es/Apuntes/apun1B.htm" target="_blank" rel="noopener">FisQuiWeb (1º)</a>
+            y <a href="https://fisquiweb.es/Apuntes/apun2BFis.htm" target="_blank" rel="noopener">FisQuiWeb (2º)</a>,
             junto con el material de trabajo revisado durante la creación de las lecciones.
         </p>
         <p class="mb-0">Los PDFs publicados aquí no son una copia de esa página: están redactados, maquetados y ajustados para esta plataforma.</p>
