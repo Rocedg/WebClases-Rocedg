@@ -16,6 +16,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from services.exercise_bank_loader import load_topic_banks
+from services.pau_exam import PAU_KINDS, parse_exam_reference
 
 REQUIRED_EXERCISE_FIELDS = [
     "id",
@@ -196,6 +197,7 @@ def validate_lightweight_origin(exercise: dict[str, Any], exercise_id: str, resu
 
     kind: original_teacher_bank | adapted_from_pau | official_pau.
     reference: external source (PAU), null for own exercises; the key is required.
+    exam: PAU only; the same reference in separate fields (services/pau_exam.py).
     source: the spec, prompt or review that produced the exercise.
     """
     origin = exercise.get("origin")
@@ -209,8 +211,17 @@ def validate_lightweight_origin(exercise: dict[str, Any], exercise_id: str, resu
         result.errors.append(f"{exercise_id}: origin.reference is required (null for own exercises).")
     elif kind == "original_teacher_bank" and origin["reference"] is not None:
         result.errors.append(f"{exercise_id}: origin.reference must be null for original_teacher_bank.")
-    elif kind in {"adapted_from_pau", "official_pau"} and not origin["reference"]:
+    elif kind in PAU_KINDS and not origin["reference"]:
         result.errors.append(f"{exercise_id}: origin.reference is required for {kind}.")
+    elif kind in PAU_KINDS:
+        exam = parse_exam_reference(str(origin["reference"]))
+        if exam is None:
+            result.errors.append(f"{exercise_id}: origin.reference is not a recognised PAU reference.")
+        elif origin.get("exam") != exam:
+            result.errors.append(
+                f"{exercise_id}: origin.exam does not match origin.reference; "
+                "run scripts/add_pau_exam_fields.py --write."
+            )
     if not is_non_empty_string(origin.get("source")):
         result.errors.append(f"{exercise_id}: origin.source is required.")
 

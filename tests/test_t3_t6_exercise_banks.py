@@ -16,14 +16,21 @@ def load_bank(topic: str) -> dict:
     return load_topic_bank(ROOT / "content" / "exercises" / "1bach" / topic)
 
 
+def is_own(exercise: dict) -> bool:
+    """The original 60-per-topic bank; PAU-based exercises are counted apart."""
+    return exercise["origin"]["kind"] == "original_teacher_bank"
+
+
 def test_t3_t6_banks_are_complete_compact_and_structured():
     all_ids: set[str] = set()
     for topic in TOPICS:
         bank = load_bank(topic)
         exercises = bank["exercises"]
-        assert len(exercises) == 60
+        assert sum(is_own(exercise) for exercise in exercises) == 60
         assert bank["topic"] == topic
         for exercise in exercises:
+            if not is_own(exercise):
+                continue
             assert exercise["id"].startswith(f"{topic}_")
             assert exercise["id"] not in all_ids
             all_ids.add(exercise["id"])
@@ -43,6 +50,8 @@ def test_t3_t6_assets_are_responsive_valid_svg_files():
     asset_paths: set[str] = set()
     for topic in TOPICS:
         for exercise in load_bank(topic)["exercises"]:
+            if not is_own(exercise):
+                continue
             assert len(exercise["assets"]) == 1
             asset = exercise["assets"][0]
             assert asset["alt"]
@@ -58,5 +67,5 @@ def test_t3_t6_assets_are_responsive_valid_svg_files():
 
 def test_catalogue_discovers_all_first_year_topic_banks():
     exercises = load_exercise_catalogue()["exercises"]
-    counts = {topic: sum(exercise["topic"] == topic for exercise in exercises) for topic in TOPICS}
+    counts = {topic: sum(exercise["topic"] == topic and is_own(exercise) for exercise in exercises) for topic in TOPICS}
     assert counts == {topic: 60 for topic in TOPICS}

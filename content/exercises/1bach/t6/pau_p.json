@@ -1,0 +1,968 @@
+{
+  "exercises": [
+    {
+      "id": "t6_pau_p_001",
+      "number": 61,
+      "version": 1,
+      "title": "Salto de longitud a partir del impulso",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "vx",
+          "label": "Componente horizontal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.128,
+          "unit": "m/s",
+          "tolerance": 0.0913,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "vy",
+          "label": "Componente vertical",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.322,
+          "unit": "m/s",
+          "tolerance": 0.0332,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "l",
+          "label": "Longitud del salto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.183,
+          "unit": "m",
+          "tolerance": 0.0618,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "c",
+          "label": "Con más gravedad, el salto habría sido",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "mayor"
+            },
+            {
+              "id": "b",
+              "label": "igual"
+            },
+            {
+              "id": "c",
+              "label": "menor"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "impulso",
+        "tiro_parabolico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2001, sèrie 2, problema P2 (opció B)",
+        "exam": {
+          "region": "catalunya",
+          "year": 2001,
+          "sitting": "juny",
+          "special": false,
+          "series": 2,
+          "exercise": "P2",
+          "option": "B",
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar impulso y velocidad y enlazarlo con un tiro parabólico.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "dividir el impulso por g en vez de por la masa",
+        "usar el alcance con un solo tramo de subida"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un atleta de \\(70\\ \\mathrm{kg}\\) participa en una prueba de salto de longitud. Si en el salto el suelo le comunica un impulso de \\(680\\ \\mathrm{N\\cdot s}\\) en una dirección que forma un ángulo de \\(20^\\circ\\) con la horizontal, y usando \\(g=9,81\\ \\mathrm{m/s^2}\\), se pide:\n\n(a) Las componentes horizontal y vertical de la velocidad con que el atleta sale del suelo.\n\n(b) La longitud del salto.\n\n(c) Si el atleta se hubiera dado el mismo impulso en un lugar donde la gravedad fuera mayor, razona si la longitud del salto habría sido mayor, igual o menor.",
+      "solution_source": "(a) El impulso es la variación de la cantidad de movimiento: \\(v=\\dfrac{I}{m}=9,71\\ \\mathrm{m/s}\\). \\(v_x=v\\cos20^\\circ=9,13\\ \\mathrm{m/s}\\), \\(v_y=v\\sin20^\\circ=3,32\\ \\mathrm{m/s}\\).\n\n(b) Tiempo en el aire: \\(t=\\dfrac{2v_y}{g}=0,677\\ \\mathrm{s}\\). Longitud: \\(x=v_xt=6,18\\ \\mathrm{m}\\).\n\n(c) La velocidad de salida sería la misma, pero el tiempo de vuelo, \\(2v_y/g\\), sería menor: el salto habría sido más corto (\\(x=2v_xv_y/g\\)).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_p_002",
+      "number": 62,
+      "version": 1,
+      "title": "Retroceso de un cañón en un acantilado",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Módulo de la velocidad del cañón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4,
+          "unit": "m/s",
+          "tolerance": 0.024,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d",
+          "label": "Espacio recorrido por el cañón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.468,
+          "unit": "m",
+          "tolerance": 0.0147,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Energía cinética del proyectil al llegar al agua",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1824000.0,
+          "unit": "J",
+          "tolerance": 18200.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_pau_p_002.svg",
+          "alt": "Cañón apoyado en una plataforma horizontal al borde de un acantilado; el proyectil sale horizontal hacia el mar, que está más abajo."
+        }
+      ],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "conservacion_momento",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2001, sèrie 4, problema P1",
+        "exam": {
+          "region": "catalunya",
+          "year": 2001,
+          "sitting": "setembre",
+          "special": false,
+          "series": 4,
+          "exercise": "P1",
+          "option": null,
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar la conservación del momento con el trabajo del rozamiento.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar el signo opuesto del retroceso",
+        "ignorar la energía potencial del acantilado"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un cañón de \\(5000\\ \\mathrm{kg}\\) dispara un proyectil de \\(40\\ \\mathrm{kg}\\) con una velocidad inicial horizontal de \\(300\\ \\mathrm{m/s}\\) desde un acantilado a una altura de \\(60\\ \\mathrm{m}\\) sobre el nivel del mar (ver figura). El cañón está inicialmente en reposo sobre una plataforma horizontal fijada al suelo y el coeficiente de rozamiento entre el cañón y la plataforma es \\(\\mu=0,2\\). Supón despreciable el rozamiento con el aire y usa \\(g=9,81\\ \\mathrm{m/s^2}\\). Calcula:\n\n(a) La velocidad del cañón inmediatamente después de que salga el proyectil.\n\n(b) El espacio recorrido por el cañón sobre la plataforma como consecuencia del disparo.\n\n(c) La energía cinética con que llega el proyectil al agua.",
+      "solution_source": "(a) La cantidad de movimiento inicial es nula: \\(0=5000V+40\\cdot300\\Rightarrow V=-2,40\\ \\mathrm{m/s}\\). El cañón retrocede a 2,40 m/s, en sentido contrario al proyectil.\n\n(b) \\(\\tfrac12MV^2=\\mu Mgd\\Rightarrow d=\\dfrac{V^2}{2\\mu g}=1,47\\ \\mathrm{m}\\).\n\n(c) Conservación de la energía: \\(E_c=\\tfrac12\\cdot40\\cdot300^2+40g\\cdot60=1,80\\cdot10^{6}+23500=1,82\\cdot10^{6}\\ \\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_p_009",
+      "number": 63,
+      "version": 1,
+      "title": "Piedra que se rompe en lo más alto",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía mecánica (origen en el punto de lanzamiento)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 400000.0,
+          "unit": "J",
+          "tolerance": 4000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "px",
+          "label": "Variación de la componente horizontal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0,
+          "unit": "kg·m/s",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "py",
+          "label": "Variación de la componente vertical, positiva hacia arriba",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -2000.0,
+          "unit": "kg·m/s",
+          "tolerance": 20.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad de la masa de 5 kg",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 692.8,
+          "unit": "m/s",
+          "tolerance": 6.93,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "explosion",
+        "tiro_parabolico"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2000, sèrie 6, problema P1",
+        "exam": {
+          "region": "catalunya",
+          "year": 2000,
+          "sitting": "setembre",
+          "special": false,
+          "series": 6,
+          "exercise": "P1",
+          "option": null,
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la conservación del momento en una explosión durante un tiro parabólico.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "pensar que en lo más alto la velocidad es cero",
+        "olvidar que la cantidad de movimiento es un vector",
+        "repartir el momento según la masa del otro trozo"
+      ],
+      "parts_count": 3,
+      "statement_source": "Se lanza una piedra de \\(20\\ \\mathrm{kg}\\) de masa con una velocidad inicial de \\(200\\ \\mathrm{m/s}\\) que forma un ángulo de \\(30^\\circ\\) con la horizontal.\n\n(a) ¿Cuánto valdrá su energía mecánica en el punto más alto de su trayectoria?\n\n(b) ¿Cuál ha sido la variación de la cantidad de movimiento de la piedra al ir desde el punto de lanzamiento hasta el de máxima altura en su trayectoria parabólica?\n\n(c) Supón que cuando llega al punto de máxima altura la piedra se rompe en dos trozos de \\(5\\ \\mathrm{kg}\\) y \\(15\\ \\mathrm{kg}\\), de manera que la masa de \\(15\\ \\mathrm{kg}\\) queda parada inmediatamente después de la explosión. ¿Cuál sería la velocidad de la masa de \\(5\\ \\mathrm{kg}\\) en este instante?",
+      "solution_source": "(a) Solo actúa el peso: la energía mecánica se conserva y es la inicial, \\(E=\\tfrac12\\cdot20\\cdot200^2=4,00\\cdot10^{5}\\ \\mathrm{J}\\) (origen de energía potencial en el punto de lanzamiento).\n\n(b) La componente horizontal no cambia. La vertical pasa de \\(20\\cdot200\\sin30^\\circ=2000\\ \\mathrm{kg\\cdot m/s}\\) a 0: \\(\\Delta\\vec p=-2000\\,\\vec j\\ \\mathrm{kg\\cdot m/s}\\), vertical y hacia abajo.\n\n(c) En el punto más alto la velocidad es horizontal, \\(200\\cos30^\\circ=173\\ \\mathrm{m/s}\\). La cantidad de movimiento se conserva en la explosión: \\(20\\cdot173=5v\\Rightarrow v=693\\ \\mathrm{m/s}\\), horizontal y en el mismo sentido.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_p_003",
+      "number": 64,
+      "version": 1,
+      "title": "Muelle, choque elástico y pista semicircular",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad de m₁ antes del choque",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.707,
+          "unit": "m/s",
+          "tolerance": 0.0471,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v1",
+          "label": "Velocidad de m₁ después del choque",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0,
+          "unit": "m/s",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v2",
+          "label": "Velocidad de m₂ después del choque",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.707,
+          "unit": "m/s",
+          "tolerance": 0.0471,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "a",
+          "label": "Aceleración centrípeta de m₂ en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 49.37,
+          "unit": "m/s²",
+          "tolerance": 0.494,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_pau_p_003.svg",
+          "alt": "Un muelle fijo a una pared toca la masa m1. A 2 m, al pie de una pista circular de radio R, está la masa m2. A es el punto de la pista a la altura del centro y B, el más alto."
+        }
+      ],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "choques",
+        "conservacion"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2003, sèrie 2, problema P1",
+        "exam": {
+          "region": "catalunya",
+          "year": 2003,
+          "sitting": "juny",
+          "special": false,
+          "series": 2,
+          "exercise": "P1",
+          "option": null,
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Encadenar energía elástica, rozamiento, choque elástico y movimiento circular.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar la pérdida por rozamiento antes del choque",
+        "subir solo R en vez de 2R en la semicircunferencia"
+      ],
+      "parts_count": 3,
+      "statement_source": "Considera el sistema de la figura. La masa \\(m_1=1,5\\ \\mathrm{kg}\\) se encuentra inicialmente en reposo, en contacto con el extremo de un muelle ideal de constante recuperadora \\(k=500\\ \\mathrm{N/m}\\), comprimido \\(30\\ \\mathrm{cm}\\). La masa \\(m_2=1,5\\ \\mathrm{kg}\\) también se encuentra inicialmente en reposo, a una distancia de \\(2\\ \\mathrm{m}\\) de \\(m_1\\), en la parte inferior de una pista semicircular de radio \\(R=0,25\\ \\mathrm{m}\\). En el tramo horizontal que separa \\(m_1\\) de \\(m_2\\), el coeficiente de rozamiento es \\(\\mu=0,2\\), mientras que en la pista semicircular el rozamiento es despreciable. Cuando el muelle se deja ir, se descomprime e impulsa la masa \\(m_1\\), que se separa del muelle y choca elásticamente con \\(m_2\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\). Calcula:\n\n(a) La velocidad de \\(m_1\\) un instante antes de entrar en contacto con \\(m_2\\).\n\n(b) Las velocidades de las dos masas un instante después de entrar en contacto.\n\n(c) La aceleración centrípeta de \\(m_2\\) cuando llega a la parte más alta de la pista circular (punto B).",
+      "solution_source": "(a) La energía elástica pasa a cinética menos lo que gasta el rozamiento en los 2 m: \\(\\tfrac12kx^2-\\mu m_1gd=\\tfrac12m_1v^2\\). \\(22,5-5,89=16,6\\ \\mathrm{J}\\Rightarrow v=4,71\\ \\mathrm{m/s}\\).\n\n(b) Choque elástico y frontal entre masas iguales: intercambian las velocidades. \\(v_1'=0\\) y \\(v_2'=4,71\\ \\mathrm{m/s}\\).\n\n(c) De abajo a B sube \\(2R=0,5\\ \\mathrm{m}\\): \\(v_B^2=v_2'^2-4gR=12,3\\ \\mathrm{m^2/s^2}\\). \\(a_c=\\dfrac{v_B^2}{R}=49,4\\ \\mathrm{m/s^2}\\). Es mayor que g, así que llega a B sin despegarse de la pista.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_p_004",
+      "number": 65,
+      "version": 1,
+      "title": "Choque en el fondo de una guía semicircular",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad de m₁ al chocar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.264,
+          "unit": "m/s",
+          "tolerance": 0.0626,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "w",
+          "label": "Trabajo del rozamiento en BC",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -4.251,
+          "unit": "J",
+          "tolerance": 0.0425,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n",
+          "label": "Fuerza normal de la guía en C",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10.3,
+          "unit": "N",
+          "tolerance": 0.103,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_pau_p_004.svg",
+          "alt": "Guía semicircular de radio R. La masa m1 está en A, a la altura del centro; m2 está en B, el punto más bajo; C está en la mitad derecha, a una altura h sobre B."
+        }
+      ],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "choques",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, setembre 2004, sèrie 5, problema P2 (opció A)",
+        "exam": {
+          "region": "catalunya",
+          "year": 2004,
+          "sitting": "setembre",
+          "special": false,
+          "series": 5,
+          "exercise": "P2",
+          "option": "A",
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Separar las fases con conservación de energía, conservación del momento y trabajo del rozamiento.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "conservar la energía cinética en el choque inelástico",
+        "añadir una aceleración normal en C, donde v = 0"
+      ],
+      "parts_count": 3,
+      "statement_source": "Dejamos caer un cuerpo \\(m_1\\) de masa \\(1\\ \\mathrm{kg}\\) desde el punto A de una guía semicircular de radio \\(R=2\\ \\mathrm{m}\\). Al llegar al punto B, choca contra otra masa en reposo \\(m_2\\) de \\(500\\ \\mathrm{g}\\), de manera que después del impacto ambas masas quedan unidas y el conjunto sube por la guía hasta una altura h de \\(60\\ \\mathrm{cm}\\) (punto C) (ver figura). Sabiendo que en la mitad AB de la guía no hay rozamiento, pero en la otra mitad sí, y usando \\(g=9,81\\ \\mathrm{m/s^2}\\), calcula:\n\n(a) La velocidad con que \\(m_1\\) choca contra \\(m_2\\).\n\n(b) El trabajo de la fuerza de rozamiento en el tramo BC.\n\n(c) La fuerza que hace la guía sobre el conjunto en el punto C.",
+      "solution_source": "(a) \\(m_1gR=\\tfrac12m_1v^2\\Rightarrow v=\\sqrt{2gR}=6,26\\ \\mathrm{m/s}\\).\n\n(b) En el choque se conserva la cantidad de movimiento: \\(1\\cdot v=1,5V\\Rightarrow V=4,18\\ \\mathrm{m/s}\\). En C el conjunto se para: \\(W_r=\\Delta E_m=1,5g\\cdot0,6-\\tfrac12\\cdot1,5V^2=-4,25\\ \\mathrm{J}\\).\n\n(c) En C la velocidad es nula y no hay aceleración normal: la normal equilibra la componente radial del peso. \\(N=1,5g\\cos\\theta\\), con \\(\\cos\\theta=\\dfrac{R-h}{R}=0,7\\): \\(N=10,3\\ \\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_p_005",
+      "number": 66,
+      "version": 1,
+      "title": "Bola de acero que lanza un bloque",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad del bloque",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.801,
+          "unit": "m/s",
+          "tolerance": 0.028,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "m",
+          "label": "Masa de la bola",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.3892,
+          "unit": "kg",
+          "tolerance": 0.00389,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "Energía cinética perdida por la bola",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.924,
+          "unit": "J",
+          "tolerance": 0.0392,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "choques",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2006, sèrie 1, problema P1",
+        "exam": {
+          "region": "catalunya",
+          "year": 2006,
+          "sitting": "juny",
+          "special": false,
+          "series": 1,
+          "exercise": "P1",
+          "option": null,
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Usar las fórmulas del choque elástico unidimensional y el trabajo del rozamiento.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "suponer que la bola se para tras el choque",
+        "usar solo el momento sin la condición de choque elástico"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una bola de acero choca elásticamente contra un bloque de \\(1\\ \\mathrm{kg}\\) inicialmente en reposo sobre una superficie plana horizontal. En el momento del choque la bola tiene una velocidad horizontal de \\(5\\ \\mathrm{m/s}\\). El coeficiente de rozamiento dinámico entre la superficie y el bloque es de \\(\\mu=0,2\\). Como consecuencia del choque, el bloque recorre \\(2\\ \\mathrm{m}\\) antes de pararse. Usa \\(g=9,81\\ \\mathrm{m/s^2}\\). Calcula:\n\n(a) La velocidad del bloque justo después del choque.\n\n(b) La masa de la bola de acero.\n\n(c) La energía cinética perdida por la bola en el choque elástico.",
+      "solution_source": "(a) El rozamiento gasta la energía cinética del bloque: \\(\\tfrac12Mv_b^2=\\mu Mgd\\Rightarrow v_b=\\sqrt{2\\mu gd}=2,80\\ \\mathrm{m/s}\\).\n\n(b) En un choque elástico, la velocidad relativa solo cambia de signo: \\(v_b-v'=5\\Rightarrow v'=-2,20\\ \\mathrm{m/s}\\) (la bola rebota). Cantidad de movimiento: \\(5m=mv'+Mv_b\\Rightarrow m=\\dfrac{Mv_b}{5-v'}=0,389\\ \\mathrm{kg}\\).\n\n(c) La energía cinética total se conserva: la bola pierde lo que gana el bloque, \\(\\tfrac12Mv_b^2=3,92\\ \\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_p_006",
+      "number": 67,
+      "version": 1,
+      "title": "Choque de dos partículas en un plano",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Módulo de la velocidad de la segunda partícula",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.536,
+          "unit": "m/s",
+          "tolerance": 0.0354,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "e",
+          "label": "¿Es elástico?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Sí, porque se conserva la cantidad de movimiento"
+            },
+            {
+              "id": "b",
+              "label": "Sí, porque la energía cinética total no cambia"
+            },
+            {
+              "id": "c",
+              "label": "No, porque la energía cinética total disminuye"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "d1",
+          "label": "Variación de energía cinética de la primera",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0,
+          "unit": "J",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "d2",
+          "label": "Variación de energía cinética de la segunda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -11.0,
+          "unit": "J",
+          "tolerance": 0.11,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "choques",
+        "vectores"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2008, sèrie 2, problema P2 (opció B)",
+        "exam": {
+          "region": "catalunya",
+          "year": 2008,
+          "sitting": "juny",
+          "special": false,
+          "series": 2,
+          "exercise": "P2",
+          "option": "B",
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la conservación del momento en forma vectorial.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "sumar módulos de velocidades en lugar de vectores",
+        "olvidar el signo de las componentes"
+      ],
+      "parts_count": 3,
+      "statement_source": "Dos partículas puntuales se mueven sobre un plano horizontal sin rozamiento. La velocidad inicial de la primera partícula, de masa \\(2\\ \\mathrm{kg}\\), es \\((2,-3)\\). La velocidad inicial de la segunda partícula, de masa \\(4\\ \\mathrm{kg}\\), es \\((-3,-3)\\). Las partículas chocan entre ellas y después del choque se mueven separadamente. La velocidad de la primera partícula después del choque es \\((-3,-2)\\). Todas las velocidades se dan en coordenadas cartesianas y en m/s.\n\n(a) Calcula el módulo de la velocidad de la segunda partícula después del choque.\n\n(b) Determina si el choque es elástico.\n\n(c) Calcula la variación de energía cinética que experimenta cada partícula en el choque.",
+      "solution_source": "(a) Se conserva la cantidad de movimiento, componente a componente:\n\n\\(x:\\ 2\\cdot2+4(-3)=2(-3)+4v_x\\Rightarrow v_x=-0,5\\ \\mathrm{m/s}\\).\n\n\\(y:\\ 2(-3)+4(-3)=2(-2)+4v_y\\Rightarrow v_y=-3,5\\ \\mathrm{m/s}\\).\n\nMódulo: \\(\\sqrt{0,5^2+3,5^2}=3,54\\ \\mathrm{m/s}\\).\n\n(b) Antes: \\(\\tfrac12\\cdot2\\cdot13+\\tfrac12\\cdot4\\cdot18=49\\ \\mathrm{J}\\). Después: \\(\\tfrac12\\cdot2\\cdot13+\\tfrac12\\cdot4\\cdot12,5=38\\ \\mathrm{J}\\). La energía cinética disminuye: no es elástico.\n\n(c) Primera: \\(13-13=0\\) (cambia la dirección de la velocidad, no su módulo). Segunda: \\(25-36=-11,0\\ \\mathrm{J}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_p_007",
+      "number": 68,
+      "version": 1,
+      "title": "Dos péndulos que chocan elásticamente",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v1",
+          "label": "Velocidad de M₁, positiva hacia la derecha",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -1.044,
+          "unit": "m/s",
+          "tolerance": 0.0104,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "v2",
+          "label": "Velocidad de M₂, positiva hacia la derecha",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.088,
+          "unit": "m/s",
+          "tolerance": 0.0209,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "dp",
+          "label": "Variación de la cantidad de movimiento de M₁",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -0.8352,
+          "unit": "kg·m/s",
+          "tolerance": 0.00835,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "h",
+          "label": "Altura de M₂",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.2222,
+          "unit": "m",
+          "tolerance": 0.00222,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_pau_p_007.svg",
+          "alt": "Dos hilos de longitud L cuelgan del mismo punto del techo. El de M2 está vertical y el de M1, a la izquierda, forma 60° con él."
+        }
+      ],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "choques",
+        "pendulo"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2008, sèrie 5, problema P2 (opció B)",
+        "exam": {
+          "region": "catalunya",
+          "year": 2008,
+          "sitting": "juny",
+          "special": false,
+          "series": 5,
+          "exercise": "P2",
+          "option": "B",
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar conservación de la energía y choque elástico.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "olvidar que M1 rebota (velocidad negativa)",
+        "usar la longitud del hilo como altura inicial"
+      ],
+      "parts_count": 3,
+      "statement_source": "Dos masas, \\(M_1=200\\ \\mathrm{g}\\) y \\(M_2=400\\ \\mathrm{g}\\), cuelgan de dos hilos inextensibles de \\(1\\ \\mathrm{m}\\) de longitud cada uno. Inicialmente los dos hilos forman un ángulo de \\(60^\\circ\\), tal como se muestra en la figura. En un momento determinado dejamos ir la masa \\(M_1\\), de manera que se produce un choque perfectamente elástico contra la masa \\(M_2\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\). Calcula:\n\n(a) La velocidad de cada masa justo después del choque.\n\n(b) El valor de la variación de la cantidad de movimiento que experimenta la masa \\(M_1\\) en el choque.\n\n(c) La altura que alcanzará la masa \\(M_2\\) después del choque.",
+      "solution_source": "(a) \\(M_1\\) baja \\(L(1-\\cos60^\\circ)=0,5\\ \\mathrm{m}\\): llega con \\(v=\\sqrt{2g\\cdot0,5}=3,13\\ \\mathrm{m/s}\\), hacia la derecha. Choque elástico con \\(M_2\\) en reposo:\n\n\\(v_1'=\\dfrac{M_1-M_2}{M_1+M_2}v=-\\dfrac v3=-1,04\\ \\mathrm{m/s}\\) (rebota hacia la izquierda) y \\(v_2'=\\dfrac{2M_1}{M_1+M_2}v=\\dfrac{2v}3=2,09\\ \\mathrm{m/s}\\).\n\n(b) \\(\\Delta p_1=M_1(v_1'-v)=-0,835\\ \\mathrm{kg\\cdot m/s}\\), hacia la izquierda.\n\n(c) \\(h=\\dfrac{v_2'^2}{2g}=0,222\\ \\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    },
+    {
+      "id": "t6_pau_p_008",
+      "number": 69,
+      "version": 1,
+      "title": "Montaña rusa que acaba en un choque",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Momento lineal, impulso y choques",
+      "block": "Problemas PAU",
+      "family": "pau_p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad del conjunto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.228,
+          "unit": "m/s",
+          "tolerance": 0.0923,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "p",
+          "label": "Peso de M₁",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 24520.0,
+          "unit": "N",
+          "tolerance": 245.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "n",
+          "label": "Fuerza normal en B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 85840.0,
+          "unit": "N",
+          "tolerance": 858.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "3 cifras significativas."
+        },
+        {
+          "id": "r",
+          "label": "Radio mínimo en C",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10.0,
+          "unit": "m",
+          "tolerance": 0.1,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "3 cifras significativas."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t6/assets/t6_pau_p_008.svg",
+          "alt": "La vagoneta M1 está en A, el punto más alto. La pista baja hasta B, sube a la cima C, más baja que A, y baja hasta D, a la misma altura que B, donde está parada la vagoneta M2."
+        }
+      ],
+      "tags": [
+        "t6",
+        "pau",
+        "catalunya",
+        "problema",
+        "adaptado",
+        "choques",
+        "circular"
+      ],
+      "origin": {
+        "kind": "adapted_from_pau",
+        "reference": "PAU Catalunya, Física, juny 2009, sèrie 3, problema P1",
+        "exam": {
+          "region": "catalunya",
+          "year": 2009,
+          "sitting": "juny",
+          "special": false,
+          "series": 3,
+          "exercise": "P1",
+          "option": null,
+          "part": null
+        },
+        "source": "pau/fuentes/PAU-Fisica-Catalunya/indice.md (clasificación 2026-12-10)",
+        "adaptation_note": "Traducción casi literal del original en catalán, con sus mismos datos; g = 9,81 m/s² (el original no fija el valor). El esquema de fuerzas se explica en la solución; la web comprueba una pregunta sobre él. Solución propia."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar conservación de la energía, dinámica circular y un choque perfectamente inelástico.",
+      "prerequisites": [
+        "T6: Momento lineal, impulso y choques"
+      ],
+      "difficulty_reason": "Problema de selectividad con apartados encadenados.",
+      "common_mistakes": [
+        "conservar la energía cinética en el choque",
+        "usar en C la condición del fondo de un arco"
+      ],
+      "parts_count": 3,
+      "statement_source": "En una montaña rusa, una vagoneta de masa \\(M_1=2500\\ \\mathrm{kg}\\) arranca del reposo en el punto A y recorre una pista como la representada en la figura. Después de recorrer el trayecto, choca con otra vagoneta de masa \\(M_2=3500\\ \\mathrm{kg}\\), que estaba parada en el punto D, de manera que después de la colisión quedan las dos unidas. El rozamiento es despreciable en todo el recorrido. El punto A está a una altura de \\(25\\ \\mathrm{m}\\) respecto de la horizontal que pasa por los puntos B y D, y el punto C está a una altura de \\(20\\ \\mathrm{m}\\). Usa \\(g=9,81\\ \\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad que tendrá el conjunto de las dos vagonetas después del choque.\n\n(b) Dibuja el esquema de las fuerzas que actúan sobre la vagoneta de masa \\(M_1\\) cuando pasa por el punto B. Calcula el valor de cada una de estas fuerzas. Sabemos que el punto B es el punto más bajo de un arco de circunferencia de \\(20\\ \\mathrm{m}\\) de radio.\n\n(c) Calcula el mínimo radio de curvatura que ha de tener la pista en el punto C para que la vagoneta no pierda el contacto con las vías.",
+      "solution_source": "(a) \\(v=\\sqrt{2gh_A}=22,1\\ \\mathrm{m/s}\\) en D. El choque es inelástico: \\(M_1v=(M_1+M_2)V\\Rightarrow V=9,23\\ \\mathrm{m/s}\\).\n\n(b) En B actúan dos fuerzas verticales: el peso, hacia abajo, \\(P=M_1g=24500\\ \\mathrm{N}\\), y la normal, hacia arriba (hacia el centro del arco). B está a la misma altura que D: \\(v_B^2=2g\\cdot25\\). \\(N-P=\\dfrac{M_1v_B^2}{R}\\Rightarrow N=85800\\ \\mathrm{N}\\).\n\n(c) En C, el centro de curvatura está debajo: \\(M_1g-N=\\dfrac{M_1v_C^2}{R}\\), con \\(v_C^2=2g(25-20)=10g\\). En el límite \\(N=0\\): \\(R=\\dfrac{v_C^2}{g}=10,0\\ \\mathrm{m}\\). Con un radio menor, la vagoneta se despegaría.",
+      "solution_reference": "Elaboración propia; resultados recalculados numéricamente."
+    }
+  ]
+}

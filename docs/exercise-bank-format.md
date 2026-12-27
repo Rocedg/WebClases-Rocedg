@@ -23,10 +23,12 @@ content/exercises/
 │   ├── t0/ … t6/
 │   │   ├── _topic.json          # manifiesto del tema
 │   │   └── <bloque>.json        # ejercicios de un bloque, en orden
+├── 2bach/
+│   ├── t7/ … t16/               # mismo formato que 1.º
 ├── 2bach/electromagnetismo/induccion/exercises.json   # piloto antiguo, fuera del catálogo
 ├── index.json                   # generado; no se edita a mano
 └── quizzes.json
-static/exercises/1bach/tN/assets/   # SVG de los enunciados (públicos)
+static/exercises/<curso>/tN/assets/   # SVG de los enunciados (públicos)
 ```
 
 Los nombres de bloque cambian según el tema. En T0 son descriptivos
@@ -97,7 +99,7 @@ Ejemplo recortado (`t1_u_001`):
 | `id` | sí | `tN_<familia>_<NNN>`, único en todo el catálogo. No se reutiliza nunca. |
 | `version` | sí | Entero ≥ 1. Los intentos se guardan con `id` + `version`. |
 | `number` | no | Número visible en el catálogo. Si falta, se usa el sufijo del `id`. T1 lo usa para numerar de 1 a 60 en orden de bloque. |
-| `title`, `course`, `topic`, `block`, `concept` | sí | `course` debe ser `1bach` para salir en la web. |
+| `title`, `course`, `topic`, `block`, `concept` | sí | `course` es `1bach` o `2bach`. Los de `2bach` salen en la web si tienen `response_mode` (el piloto antiguo no lo tiene). |
 | `family`, `subtype` | sí | Agrupación y tipo de ejercicio para filtros (`services/exercise_taxonomy.py`). |
 | `difficulty` | sí | Entero de 1 a 5. Dentro de cada bloque de T1 va de menor a mayor (lo comprueba un test). |
 | `estimated_minutes` | recomendado | Entero. |
@@ -161,6 +163,7 @@ comprueba así:
 | --- | --- | --- |
 | `kind` | sí | `original_teacher_bank` (propio), `adapted_from_pau` (enunciado casi literal de un examen PAU, con cambios mínimos) u `official_pau` (enunciado oficial PAU, literal). |
 | `reference` | sí, la clave siempre presente | `null` en los propios. En `adapted_from_pau` y `official_pau` es obligatoria: la fuente externa (convocatoria, año, número de ejercicio). |
+| `exam` | solo en PAU | Los mismos datos de `reference` en campos separados (ver "Examen de origen"). Lo rellena un script; no se escribe a mano. |
 | `source` | sí | El documento interno del que sale el ejercicio: la especificación, el prompt o la revisión. Puede ser una ruta del repo o una descripción si el documento ya no existe. |
 | `batch` | no | Lote de trabajo que lo produjo. Lo usa T0 (`exercise_bank_t0_v4_spec`, `t0_unit_vector_extension`...). |
 | `adaptation_note` | no | Qué se ha cambiado respecto a la fuente, o "propio". Lo usan T1-T6. |
@@ -175,6 +178,61 @@ asumido.
 
 Hoy todos los ejercicios de 1.º son `original_teacher_bank`. El piloto de 2.º
 conserva su formato antiguo (`pilot_adapted`) y no pasa por esta regla.
+
+## Bloques PAU (`pau_p.json` y `pau_q.json`)
+
+Los ejercicios basados en exámenes PAU de Catalunya van en dos bloques al final
+de cada tema, después de los bloques propios:
+
+| Archivo | Bloque visible | `family` | Qué contiene |
+| --- | --- | --- | --- |
+| `pau_p.json` | Problemas PAU | `pau_p` | Ejercicios largos, con varios apartados encadenados. |
+| `pau_q.json` | Cuestiones PAU | `pau_q` | Ejercicios cortos: un concepto y poco cálculo. |
+
+- `id`: `tN_pau_p_NNN` o `tN_pau_q_NNN`.
+- `origin.kind` es `adapted_from_pau` (traducción casi literal del original:
+  misma situación, mismos datos y mismas preguntas; figura redibujada lo más
+  parecida posible y solución propia) u `official_pau` (enunciado literal, solo
+  2021 en adelante). Decidido el 25/12/2026; sustituye a la norma anterior de
+  reescribir el enunciado y cambiar los datos.
+- Cambios permitidos: `g = 9,81 m/s²` en todos, campos corregibles donde el
+  original pide dibujar o razonar, y letras (a), (b)... en las preguntas de
+  test. `origin.adaptation_note` los declara.
+- `origin.reference` cita la convocatoria, la sèrie y el ejercicio del examen.
+- La numeración sigue a la de los bloques propios del tema. En T7-T16 empieza en
+  11: los números 1-10 son de los ejercicios propios.
+- Pueden no tener figura (`assets` vacío) si el enunciado no la necesita.
+- Fuente interna: `pau/fuentes/PAU-Fisica-Catalunya/indice.md` (los PDF no
+  se suben a Git).
+- `tests/test_pau_exercises.py` comprueba estos bloques; los recuentos de los
+  tests de cada tema cuentan solo los ejercicios propios.
+
+### Examen de origen (`origin.exam`)
+
+Sirve para filtrar, ordenar y juntar los ejercicios de un mismo examen. La web
+todavía no lo usa.
+
+```json
+"reference": "PAU Catalunya, Física, juny 2025 (tribunal especial), sèrie 4, exercici 1 (opció A)",
+"exam": {"region": "catalunya", "year": 2025, "sitting": "juny", "special": true, "series": 4, "exercise": "E1", "option": "A", "part": null}
+```
+
+| Clave | Valores |
+| --- | --- |
+| `region` | `catalunya`. |
+| `year` | Año, número entero. |
+| `sitting` | `juny` o `setembre`. |
+| `special` | `true` si es del tribunal especial. |
+| `series` | Número de la sèrie, entero. |
+| `exercise` | `P1` (problema), `Q3` (qüestió) o `E1` (exercici, desde 2025), como en el índice de la biblioteca PAU. |
+| `option` | `A`, `B` o `null` si no hay opciones. |
+| `part` | Letra del apartado si solo se usa uno; si no, `null`. |
+
+- Un examen es la combinación de `region`, `year`, `sitting`, `special` y `series`.
+- Al añadir un ejercicio PAU, escribe solo `reference` y ejecuta
+  `python scripts/add_pau_exam_fields.py --write`. Se puede repetir sin problema
+  y avisa de las referencias que no entiende (por ejemplo, si falta la sèrie).
+- `validate_exercises.py` da error si `exam` y `reference` no coinciden.
 
 ## `status`
 

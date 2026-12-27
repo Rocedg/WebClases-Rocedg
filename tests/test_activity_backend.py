@@ -90,14 +90,14 @@ def test_reserved_quizzes_are_not_accessible_from_the_web():
     assert client.get("/static/pdfs/quizzes/quiz1.questions.pdf").status_code == 404
 
 
-def test_induction_exercises_are_not_in_the_public_catalogue():
+def test_induction_pilot_exercises_are_not_in_the_public_catalogue():
     client = flask_app.test_client()
     assert login(client).status_code == 302
 
     homework = client.get("/homework")
 
     assert homework.status_code == 200
-    assert "Inducción electromagnética".encode("utf-8") not in homework.data
+    assert b"faraday_" not in homework.data
     assert client.get("/exercise/faraday_area_motional_001").status_code == 404
 
 
