@@ -1,8 +1,101 @@
 {
   "exercises": [
     {
+      "id": "t9_d_003",
+      "number": 23,
+      "version": 1,
+      "title": "Un tren que silba al acercarse",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Efecto Doppler",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.68,
+          "unit": "m",
+          "tolerance": 0.0068,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "x",
+          "label": "Avance del tren",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.068,
+          "unit": "m",
+          "tolerance": 0.00068,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "Longitud de onda delante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.612,
+          "unit": "m",
+          "tolerance": 0.00612,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 555.56,
+          "unit": "Hz",
+          "tolerance": 5.56,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Entender el efecto Doppler por el acortamiento de la onda.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Fácil: se construye la fórmula paso a paso con números.",
+      "common_mistakes": [
+        "Creer que el sonido viaja más rápido cuando el tren se acerca",
+        "Alargar la onda en lugar de acortarla"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un tren va hacia una estación a \\(34{,}0\\,\\mathrm{m/s}\\) y emite un silbido de \\(500\\,\\mathrm{Hz}\\). El sonido va a \\(340\\,\\mathrm{m/s}\\).\n\nEntre una cresta y la siguiente el tren avanza un poco, y las crestas salen más juntas.\n\n(a) Calcula la longitud de onda con el tren parado, \\(\\lambda=\\dfrac vf\\), en metros.\n(b) El periodo es \\(\\dfrac1{500}=2{,}00\\times10^{-3}\\,\\mathrm{s}\\). Calcula cuánto avanza el tren en un periodo.\n(c) Resta las dos cantidades para obtener la longitud de onda delante del tren.\n(d) El sonido sigue yendo a \\(340\\,\\mathrm{m/s}\\). Divide entre la nueva longitud de onda para hallar la frecuencia que se oye en la estación.",
+      "solution_source": "(a) \\(\\lambda=\\dfrac{340}{500}=0{,}680\\,\\mathrm{m}\\).\n(b) \\(34{,}0\\cdot2{,}00\\times10^{-3}=0{,}0680\\,\\mathrm{m}\\).\n(c) \\(\\lambda'=0{,}680-0{,}0680=0{,}612\\,\\mathrm{m}\\).\n(d) \\(f'=\\dfrac{340}{0{,}612}=556\\,\\mathrm{Hz}\\). Es lo mismo que \\(f'=f\\,\\dfrac v{v-v_F}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t9_d_001",
-      "number": 9,
+      "number": 24,
       "version": 1,
       "title": "La sirena de una ambulancia",
       "course": "2bach",
@@ -91,8 +184,517 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t9_d_004",
+      "number": 25,
+      "version": 1,
+      "title": "Una ciclista y una alarma",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Efecto Doppler",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f1",
+          "label": "Frecuencia al acercarse",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 828.24,
+          "unit": "Hz",
+          "tolerance": 5,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f2",
+          "label": "Frecuencia al alejarse",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 771.76,
+          "unit": "Hz",
+          "tolerance": 5,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "l",
+          "label": "La longitud de onda…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "es menor delante de la tienda"
+            },
+            {
+              "id": "b",
+              "label": "es menor cuando ella se acerca"
+            },
+            {
+              "id": "c",
+              "label": "es siempre la misma"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "c"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar el efecto Doppler con el observador en movimiento.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Cuestión PAU: caso directo con observador móvil y foco en reposo.",
+      "common_mistakes": [
+        "Usar la fórmula del foco en movimiento",
+        "Equivocar el signo al alejarse"
+      ],
+      "parts_count": 3,
+      "statement_source": "La alarma de una tienda suena a \\(800\\,\\mathrm{Hz}\\). Una ciclista se acerca a ella a \\(12{,}0\\,\\mathrm{m/s}\\), pasa por delante y se aleja a la misma velocidad. El sonido va a \\(340\\,\\mathrm{m/s}\\).\n\n(a) Calcula la frecuencia que oye al acercarse.\n(b) Calcula la que oye al alejarse.\n(c) Indica qué ocurre con la longitud de onda del sonido en el aire.",
+      "solution_source": "(a) \\(f'=f\\,\\dfrac{v+v_O}v=800\\cdot\\dfrac{352}{340}=828\\,\\mathrm{Hz}\\).\n(b) \\(f'=800\\cdot\\dfrac{328}{340}=772\\,\\mathrm{Hz}\\).\n(c) El foco está quieto: las crestas están igual de separadas para todos. La ciclista se las encuentra más o menos deprisa.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t9_d_005",
+      "number": 26,
+      "version": 1,
+      "title": "Leer un dibujo de frentes de onda",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Efecto Doppler",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "s",
+          "label": "El foco va…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "a ningún lado: está quieto"
+            },
+            {
+              "id": "b",
+              "label": "hacia la derecha"
+            },
+            {
+              "id": "c",
+              "label": "hacia la izquierda"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad del foco",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 170.0,
+          "unit": "m/s",
+          "tolerance": 1.7,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "r",
+          "label": "Cociente a la derecha",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "l",
+          "label": "Cociente a la izquierda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.66667,
+          "unit": "",
+          "tolerance": 0.00667,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t9/assets/t9_d_005.svg",
+          "alt": "Cuatro circunferencias que no comparten centro. Sus centros avanzan hacia la derecha a intervalos iguales y los radios van de 8 a 2 cuadros. Las circunferencias quedan muy juntas a la derecha y separadas a la izquierda."
+        }
+      ],
+      "tags": [
+        "t9",
+        "d",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Deducir el movimiento de un foco a partir de sus frentes de onda.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Cuestión PAU: interpretación de una figura y un cociente.",
+      "common_mistakes": [
+        "Pensar que el foco se mueve hacia donde las ondas están separadas",
+        "Confundir la posición del foco con el centro del círculo mayor"
+      ],
+      "parts_count": 4,
+      "statement_source": "La figura muestra los frentes de onda que ha emitido un foco que se mueve en línea recta, a intervalos iguales. Los puntos marcan dónde estaba al emitir cada uno. El sonido va a \\(340\\,\\mathrm{m/s}\\).\n\n(a) Indica hacia dónde se mueve el foco.\n(b) Mientras el primer frente recorre 8 cuadros, el foco avanza 4. Calcula la velocidad del foco.\n(c) Calcula el cociente entre la frecuencia que oye un observador situado a la derecha y la que emite el foco.\n(d) Calcula ese cociente para un observador situado a la izquierda.",
+      "solution_source": "(a) Los frentes están más juntos a la derecha: va hacia allí.\n(b) En el mismo tiempo recorre la mitad que el sonido: \\(v_F=\\dfrac4 8\\cdot340=170\\,\\mathrm{m/s}\\).\n(c) \\(\\dfrac{f'}f=\\dfrac v{v-v_F}=\\dfrac{340}{170}=2{,}00\\).\n(d) \\(\\dfrac{f'}f=\\dfrac v{v+v_F}=\\dfrac{340}{510}=0{,}667\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t9_d_006",
+      "number": 27,
+      "version": 1,
+      "title": "El coche de carreras que pasa",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Efecto Doppler",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 78.462,
+          "unit": "m/s",
+          "tolerance": 0.785,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "k",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 282.46,
+          "unit": "km/h",
+          "tolerance": 2.82,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia del motor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 492.31,
+          "unit": "Hz",
+          "tolerance": 4.92,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "Porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el aumento al acercarse es mayor que la disminución al alejarse"
+            },
+            {
+              "id": "b",
+              "label": "el sonido va más rápido cuando el coche se acerca"
+            },
+            {
+              "id": "c",
+              "label": "el coche emite otra frecuencia al alejarse"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Hallar la velocidad y la frecuencia propia a partir de dos frecuencias medidas.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Problema PAU: dos ecuaciones con dos incógnitas.",
+      "common_mistakes": [
+        "Tomar como frecuencia propia la media de las dos",
+        "Usar la misma fórmula al acercarse y al alejarse"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una espectadora junto a la pista graba el motor de un coche. Mientras se acerca mide \\(640\\,\\mathrm{Hz}\\) y, cuando se aleja, \\(400\\,\\mathrm{Hz}\\). El coche no cambia de velocidad ni de marcha. El sonido va a \\(340\\,\\mathrm{m/s}\\).\n\n(a) Calcula la velocidad del coche.\n(b) Exprésala en kilómetros por hora.\n(c) Calcula la frecuencia que emite el motor.\n(d) Indica por qué esa frecuencia no es la media de las dos medidas.",
+      "solution_source": "(a) \\(640=f\\,\\dfrac v{v-v_F}\\) y \\(400=f\\,\\dfrac v{v+v_F}\\). Al dividir, \\(\\dfrac{640}{400}=\\dfrac{v+v_F}{v-v_F}=1{,}60\\). Queda \\(v_F=v\\,\\dfrac{0{,}60}{2{,}60}=78{,}5\\,\\mathrm{m/s}\\).\n(b) \\(78{,}5\\cdot3{,}6=282\\,\\mathrm{km/h}\\).\n(c) \\(f=640\\cdot\\dfrac{v-v_F}v=492\\,\\mathrm{Hz}\\).\n(d) La media es \\(520\\,\\mathrm{Hz}\\). La velocidad del foco está en el denominador, y el aumento al acercarse es mayor que la disminución al alejarse.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t9_d_007",
+      "number": 28,
+      "version": 1,
+      "title": "Dos trenes que se cruzan",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Efecto Doppler",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f1",
+          "label": "Frecuencia al acercarse",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 696.77,
+          "unit": "Hz",
+          "tolerance": 6.97,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f2",
+          "label": "Frecuencia al alejarse",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 518.92,
+          "unit": "Hz",
+          "tolerance": 5.19,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.51667,
+          "unit": "m",
+          "tolerance": 0.00517,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "Oye…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(600\\,\\mathrm{Hz}\\)"
+            },
+            {
+              "id": "b",
+              "label": "más de \\(600\\,\\mathrm{Hz}\\)"
+            },
+            {
+              "id": "c",
+              "label": "menos de \\(600\\,\\mathrm{Hz}\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar foco y observador en movimiento.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Problema PAU: las dos velocidades intervienen a la vez, cada una en su sitio.",
+      "common_mistakes": [
+        "Usar la velocidad relativa como si se moviera solo uno",
+        "Cambiar solo un signo después de cruzarse"
+      ],
+      "parts_count": 4,
+      "statement_source": "Dos trenes circulan en sentidos opuestos por vías paralelas. El tren A va a \\(30{,}0\\,\\mathrm{m/s}\\) y hace sonar una bocina de \\(600\\,\\mathrm{Hz}\\). En el tren B, que va a \\(20{,}0\\,\\mathrm{m/s}\\), viaja una pasajera. El sonido va a \\(340\\,\\mathrm{m/s}\\).\n\n(a) Calcula la frecuencia que oye mientras se acercan.\n(b) Calcula la que oye después de cruzarse.\n(c) Calcula la longitud de onda del sonido delante del tren A.\n(d) Los dos trenes van ahora en el mismo sentido y a la misma velocidad. Indica qué frecuencia oye la pasajera.",
+      "solution_source": "(a) El foco acorta la onda y la observadora va a su encuentro: \\(f'=f\\,\\dfrac{v+v_O}{v-v_F}=600\\cdot\\dfrac{360}{310}=697\\,\\mathrm{Hz}\\).\n(b) Los dos signos cambian: \\(f'=600\\cdot\\dfrac{320}{370}=519\\,\\mathrm{Hz}\\).\n(c) \\(\\lambda'=\\dfrac{v-v_F}f=\\dfrac{310}{600}=0{,}517\\,\\mathrm{m}\\).\n(d) Los dos efectos se compensan: \\(f'=f\\,\\dfrac{v\\pm u}{v\\pm u}=600\\,\\mathrm{Hz}\\). No hay movimiento relativo entre ellos.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t9_d_008",
+      "number": 29,
+      "version": 1,
+      "title": "Medir la sangre con ultrasonidos",
+      "course": "2bach",
+      "topic": "t9",
+      "concept": "Sonido",
+      "block": "Efecto Doppler",
+      "family": "d",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "u",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.5005,
+          "unit": "m/s",
+          "tolerance": 0.00601,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "w",
+          "label": "Velocidad correcta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.001,
+          "unit": "m/s",
+          "tolerance": 0.012,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Variación de frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.8,
+          "unit": "kHz",
+          "tolerance": 0.078,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Se mide…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la mitad de la variación máxima"
+            },
+            {
+              "id": "b",
+              "label": "la variación máxima"
+            },
+            {
+              "id": "c",
+              "label": "una variación nula"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t9",
+        "d",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar dos veces el efecto Doppler y aproximar para velocidades pequeñas.",
+      "prerequisites": [
+        "Lección T9"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: doble efecto Doppler con ángulo y una aproximación que hay que justificar.",
+      "common_mistakes": [
+        "Contar el efecto una sola vez",
+        "Olvidar la componente de la velocidad en la dirección del haz"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un ecógrafo envía ultrasonidos de \\(4{,}00\\,\\mathrm{MHz}\\) hacia una arteria. Los glóbulos rojos se mueven y devuelven un eco con otra frecuencia. En el cuerpo el sonido va a \\(1540\\,\\mathrm{m/s}\\).\n\nPista: el glóbulo es primero un observador móvil y después un foco móvil. Si su velocidad \\(u\\) es mucho menor que \\(v\\), el cambio total es \\(\\Delta f\\approx\\dfrac{2u}vf\\).\n\n(a) El haz va en la dirección de la sangre, que se acerca, y \\(\\Delta f=2{,}60\\,\\mathrm{kHz}\\). Calcula la velocidad de la sangre.\n(b) En realidad el haz forma \\(60{,}0^\\circ\\) con la arteria. Solo cuenta la componente de la velocidad en la dirección del haz. Calcula la velocidad correcta.\n(c) Una placa estrecha la arteria a un tercio de su sección. El caudal es el mismo. Calcula la nueva variación de frecuencia, en kilohercios.\n(d) El haz se pone perpendicular a la arteria. Indica qué se mide.",
+      "solution_source": "(a) \\(u=\\dfrac{v\\,\\Delta f}{2f}=\\dfrac{1540\\cdot2600}{2\\cdot4{,}00\\times10^{6}}=0{,}500\\,\\mathrm{m/s}\\).\n(b) Lo medido es \\(u\\cos60{,}0^\\circ\\): \\(u=\\dfrac{0{,}500}{0{,}500}=1{,}00\\,\\mathrm{m/s}\\).\n(c) El mismo caudal por un tercio de la sección pide el triple de velocidad. \\(\\Delta f\\) es proporcional: \\(3\\cdot2{,}60=7{,}80\\,\\mathrm{kHz}\\). Así se localizan las arterias obstruidas.\n(d) La componente en la dirección del haz es cero: no hay cambio de frecuencia, aunque la sangre se mueva.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t9_d_002",
-      "number": 10,
+      "number": 30,
       "version": 1,
       "title": "Cómo caza un murciélago",
       "course": "2bach",
