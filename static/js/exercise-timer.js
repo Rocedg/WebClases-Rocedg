@@ -18,6 +18,9 @@
     let visiblePaused = document.hidden;
     let lastTick = Date.now();
     let syncTimer = null;
+    // The form already carries the final time. Another sync could arrive first with a
+    // later time, and the server would then reject the form and lose the answers.
+    let formSent = false;
 
     function writeState() {
         durationInput.value = String(Math.max(0, Math.floor(duration)));
@@ -48,6 +51,7 @@
     }
 
     function sync(useBeacon) {
+        if (formSent) return Promise.resolve();
         tick();
         const payload = JSON.stringify({
             duration_seconds: Math.max(0, Math.floor(duration)),
@@ -101,8 +105,14 @@
         form.addEventListener('submit', function () {
             tick();
             writeState();
+            formSent = true;
         });
     }
+
+    // Coming back with the browser's Back button shows the same page still running.
+    window.addEventListener('pageshow', function () {
+        formSent = false;
+    });
 
     render();
     setInterval(tick, 1000);

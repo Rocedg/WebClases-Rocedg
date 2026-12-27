@@ -156,3 +156,25 @@ def test_every_exercise_looks_right(teacher_page, topic):
         teacher_page.goto(f"/teacher/exercises/{exercise['id']}")
         problems += [f"{exercise['id']}: {problem}" for problem in layout_problems(teacher_page)]
     assert not problems, "\n".join(problems)
+
+
+def test_timer_does_not_spoil_handing_in(student_page):
+    """The timer once sent a later time while the form was on its way, and the answers were lost."""
+    exercise, field = numeric_exercise()
+    start_exercise(student_page, exercise)
+    answer_field(student_page, field, correct_answer(field))
+    # The clock advances just after pressing the button and the form is slow to arrive.
+    student_page.evaluate(
+        """() => {
+            const now = Date.now;
+            document.querySelector('[data-exercise-timer-form]')
+                .addEventListener('submit', () => { Date.now = () => now() + 5000; });
+        }"""
+    )
+
+    def slow_submit(route):
+        student_page.wait_for_timeout(1000)
+        route.continue_()
+
+    student_page.route("**/submit", slow_submit)
+    submit(student_page)

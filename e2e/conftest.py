@@ -134,10 +134,7 @@ class Problems(list):
         page.on("pageerror", lambda error: self.append(f"{page.url}: error de JavaScript: {error}"))
 
         def check(response):
-            # Leaving the page sends the timer once more. If the exercise has just been
-            # handed in, the website answers 403 and nothing is lost.
-            late_timer = response.status == 403 and response.url.endswith("/timer")
-            if response.url.startswith(base_url) and response.status >= 400 and not late_timer:
+            if response.url.startswith(base_url) and response.status >= 400:
                 self.append(f"{page.url}: {response.status} en {response.url}")
 
         page.on("response", check)
