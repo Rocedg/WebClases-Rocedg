@@ -12,10 +12,19 @@
         <fieldset>
             <legend>Aspecto</legend>
             <div class="pill-row">
-                {% for value, text in [('light', 'Claro'), ('dark', 'Oscuro'), ('auto', 'Como el dispositivo')] %}
+                {% for value, text in [('light', 'Modo claro'), ('dark', 'Modo oscuro'), ('auto', 'Como el dispositivo')] %}
                 <label class="pill"><input class="visually-hidden" type="radio" name="theme" value="{{ value }}">{{ text }}</label>
                 {% endfor %}
             </div>
+        </fieldset>
+        <fieldset>
+            <legend>Idioma</legend>
+            <div class="pill-row">
+                {% for value, text in [('es', 'Castellano'), ('ca', 'Català'), ('en', 'English')] %}
+                <label class="pill notranslate"><input class="visually-hidden" type="radio" name="language" value="{{ value }}">{{ text }}</label>
+                {% endfor %}
+            </div>
+            <p class="settings-note">El catalán y el inglés son traducciones automáticas: el texto de cada página se envía a Google y puede haber errores. Los PDF y los dibujos siguen en <span class="notranslate">castellano</span>.</p>
         </fieldset>
         <form method="POST" action="{{ url_for('settings') }}">
             <div class="form-check form-switch">
@@ -28,7 +37,7 @@
         <p>Estos ajustes se guardan en este navegador.</p>
         <div>
             <h2>Tu cuenta</h2>
-            <p>Has entrado como <strong>{{ session.username }}</strong>.</p>
+            <p>Has entrado como <strong class="notranslate">{{ session.username }}</strong>.</p>
             <a class="btn btn-soft" href="{{ url_for('account_password') }}">Cambiar contraseña</a>
         </div>
     </div>

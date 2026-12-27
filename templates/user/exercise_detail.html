@@ -175,12 +175,12 @@
                                 {% endif %}
                             </div>
                             {% if field.unit_options %}
-                            <select class="form-select exercise-unit-select" name="unit_{{ field.id }}" aria-label="Unidad">
+                            <select class="form-select exercise-unit-select notranslate" name="unit_{{ field.id }}" aria-label="Unidad">
                                 {% for unit in field.unit_options %}
                                 <option value="{{ unit }}"{% if unit == (chosen_unit or field.unit) %} selected{% endif %}>{{ unit }}</option>
                                 {% endfor %}
                             </select>
-                            {% elif field.unit %}<span class="exercise-unit" id="unit_{{ field.id }}">{{ field.unit }}</span>{% endif %}
+                            {% elif field.unit %}<span class="exercise-unit notranslate" id="unit_{{ field.id }}">{{ field.unit }}</span>{% endif %}
                         </div>
                         {% if help %}
                         <div class="collapse" id="help_{{ field.id }}">

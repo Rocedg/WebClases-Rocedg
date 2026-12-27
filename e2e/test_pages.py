@@ -127,7 +127,7 @@ def test_dark_mode_is_chosen_in_settings_and_kept(open_page, screenshot):
     theme = "document.documentElement.dataset.bsTheme"
     page.goto("/settings")
     assert page.evaluate(theme) == "light"
-    page.get_by_text("Oscuro", exact=True).click()
+    page.get_by_text("Modo oscuro").click()
     page.goto("/homework")
     assert page.evaluate(theme) == "dark"
     screenshot(page, "paginas/banco-oscuro")
@@ -138,3 +138,29 @@ def test_dark_mode_is_chosen_in_settings_and_kept(open_page, screenshot):
     assert page.evaluate(theme) == "light"
     page.emulate_media(color_scheme="dark")
     page.wait_for_function(f"{theme} === 'dark'")
+
+
+def test_google_is_only_asked_when_a_language_is_chosen(open_page):
+    page = open_page(TEST_STUDENT)
+    asked = []
+
+    def pretend_to_be_google(route):
+        asked.append(route.request.url)
+        route.fulfill(content_type="text/javascript", body="")
+
+    page.route("https://translate.google.com/**", pretend_to_be_google)
+    note = page.locator("[data-translation-note]")
+    page.goto("/settings")
+    page.wait_for_load_state("networkidle")
+    assert not asked and not note.is_visible()
+
+    with page.expect_request("https://translate.google.com/**"):
+        page.get_by_text("Català", exact=True).click()
+    note.wait_for()
+
+    page.get_by_role("button", name="Ver en castellano").click()
+    note.wait_for(state="hidden")
+    asked.clear()
+    page.goto("/homework")
+    page.wait_for_load_state("networkidle")
+    assert not asked

@@ -60,6 +60,9 @@ not like a generic dashboard:
   drawn. The student chooses light, dark or like the device in `/settings`; light is
   the default and the choice stays in the browser. Check every new page in both.
   Figures of the exercises keep their light background and printing is always light.
+- Catalan and English are automatic Google translations (`static/js/translate.js`),
+  chosen in `/settings`. In Spanish nothing is requested from Google. Put the class
+  `notranslate` on names, units and anything that must stay as written.
 
 Do not invent a completely new visual identity unless the user explicitly asks for a redesign spec.
 

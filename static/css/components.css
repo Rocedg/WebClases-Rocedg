@@ -914,3 +914,35 @@
 [class*="badge-status-"] {
     align-self: flex-start;
 }
+
+.settings-note {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+}
+
+/* Automatic translation: our own note replaces the bar that Google puts on top of the page. */
+.translation-note {
+    margin-bottom: 1.25rem;
+}
+
+.link-button {
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    text-decoration: underline;
+}
+
+body > .skiptranslate {
+    display: none;
+}
+
+body {
+    top: 0 !important;
+}
+
+/* Google removes the spaces around what it does not translate. */
+.translated-ltr mjx-container:not([display="true"]),
+.translated-ltr .site-footer .notranslate {
+    margin-inline: 0.2em !important;
+}
