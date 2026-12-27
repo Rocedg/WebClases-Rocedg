@@ -185,9 +185,40 @@
     }
 }
 
-/* On a laptop the teacher's menu has one entry more: without the icons it fits in one line. */
-@media (min-width: 1200px) and (max-width: 1399.98px) {
-    .site-nav-list:has(> :nth-child(5)) .nav-link .icon {
-        display: none;
+/* The whole bar fits in one line, also with the teacher's extra entry or a long user name. */
+@media (min-width: 1200px) {
+    .nav-container {
+        column-gap: 0.75rem;
+    }
+
+    .site-nav .navbar-collapse {
+        flex-wrap: nowrap;
+        column-gap: 0.5rem;
+        min-width: 0;
+    }
+
+    .site-nav-list {
+        gap: 0.1rem;
+    }
+
+    .site-nav .nav-link {
+        gap: 0.35rem;
+        padding: 0 0.4rem;
+        font-size: 0.95rem;
+    }
+
+    .nav-user {
+        gap: 0.6rem;
+        min-width: 0;
+        font-size: 0.95rem;
+    }
+
+    /* A long name is cut instead of pushing the bar into a second line. */
+    .nav-user a[title="Ajustes"] {
+        min-width: 0;
+    }
+
+    .nav-user .icon {
+        flex-shrink: 0;
     }
 }
