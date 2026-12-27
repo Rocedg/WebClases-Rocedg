@@ -367,7 +367,7 @@ def _format_unit_dimensions(dimensions):
     return " ".join(parts)
 
 
-def start_or_resume_attempt(username, exercise):
+def start_or_resume_attempt(username, exercise, timer_enabled=True):
     if not username:
         raise ExerciseAttemptForbidden("Authentication is required.")
 
@@ -394,7 +394,7 @@ def start_or_resume_attempt(username, exercise):
         started_at=utc_now(),
         updated_at=utc_now(),
         active_duration_seconds=0,
-        timer_enabled=True,
+        timer_enabled=timer_enabled,
         timer_paused=False,
     )
     db.session.add(attempt)

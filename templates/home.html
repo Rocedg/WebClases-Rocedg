@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "components/_icons.html" import icon, orbit_sketch %}
+{% from "components/_icons.html" import icon, orbit_sketch, tile %}
 {% block title %}Web Clases Rocedg{% endblock %}
 
 {% block content %}
@@ -8,11 +8,19 @@
         <div class="page-hero-row">
             <div>
                 <h1 class="page-title">{% if session.username %}Hola, {{ session.username }}{% else %}Física de Bachillerato{% endif %}</h1>
+                {% if study_state and study_state.last_exercise_id %}
+                <p class="page-copy">Lo último que hiciste fue «{{ study_state.last_exercise_title }}», de {{ topic_name(study_state.last_exercise_topic) }}.</p>
+                <div class="action-row mt-4">
+                    <a href="{{ url_for('exercise_detail', exercise_id=study_state.last_exercise_id) }}" class="btn btn-primary btn-lg">Seguir con ese ejercicio</a>
+                    <a href="{{ url_for('homework', topic=study_state.last_exercise_topic) }}" class="btn btn-soft btn-lg">Ver el tema</a>
+                </div>
+                {% else %}
                 <p class="page-copy">Repasa cada tema con su lección y practica después con ejercicios que se corrigen solos.</p>
                 <div class="action-row mt-4">
-                    <a href="{{ url_for('homework') }}" class="btn btn-primary btn-lg">Elegir práctica</a>
+                    <a href="{{ url_for('homework') }}" class="btn btn-primary btn-lg">Elegir un tema</a>
                     <a href="{{ url_for('topics') }}" class="btn btn-soft btn-lg">Ver los apuntes</a>
                 </div>
+                {% endif %}
             </div>
             {{ orbit_sketch() }}
         </div>
@@ -25,37 +33,36 @@
                 {{ icon('notes', 44, 2.6) }}
                 <strong>Apuntes</strong>
                 <span>Quiero entender el tema</span>
-                <span class="door-note">{{ stats.lessons }} lecciones propias</span>
+                <span class="door-note">{{ lesson_count }} lecciones de {{ course_names[course] }}</span>
             </a>
             <a class="door tone-blue" href="{{ url_for('homework') }}">
                 {{ icon('bank', 44, 2.6) }}
-                <strong>Ejercicios</strong>
+                <strong>Banco de preguntas</strong>
                 <span>Quiero practicar por temas</span>
-                <span class="door-note">{{ stats.exercises }} ejercicios, por tipo y dificultad</span>
+                <span class="door-note">{{ exercise_count }} ejercicios, por tema y dificultad</span>
             </a>
             <a class="door tone-pau" href="{{ url_for('exams') }}">
                 {{ icon('exam', 44, 2.6) }}
                 <strong>Exámenes</strong>
                 <span>Quiero practicar para la PAU</span>
-                <span class="door-note">{{ stats.exams }} simulacros y correcciones</span>
+                <span class="door-note">{% if exam_count %}{{ exam_count }} exámenes completos, desde 2021{% else %}Simulacros y ejercicios de la PAU{% endif %}</span>
             </a>
         </div>
     </section>
 
-    {% if recent_lessons %}
+    {% if weak_topics %}
     <section class="home-section">
-        <h2>Empieza por una lección</h2>
-        <div class="recommended-grid">
-            {% for lesson in recent_lessons %}
-            <article class="recommended-card">
-                <h3 class="mt-0">{{ lesson.title }}</h3>
-                <p class="mb-3">{{ lesson.description }}</p>
-                <a href="{{ url_for('lesson_viewer', lesson_id=lesson.id) }}" class="btn btn-soft">Abrir la lección, {{ lesson.pages }} páginas</a>
-            </article>
+        <h2>Para reforzar</h2>
+        <div class="exercise-list">
+            {% for item in weak_topics %}
+            <a class="exercise-row" href="{{ url_for('homework', topic=item.key) }}">
+                {{ tile(item.key, topic_tone(item.key)) }}
+                <span class="exercise-row-title"><strong>{{ topic_name(item.key) }}</strong><span>Has acertado el {{ item.accuracy }} % de lo corregido</span></span>
+                <span>Practicar</span>
+            </a>
             {% endfor %}
         </div>
     </section>
     {% endif %}
-    <p class="home-section mb-0">También tienes los <a href="{{ url_for('miscellaneous') }}">resúmenes y formularios</a> y <a href="{{ url_for('progress') }}">tu progreso</a>.</p>
 </section>
 {% endblock %}

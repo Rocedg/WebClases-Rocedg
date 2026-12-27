@@ -13,7 +13,7 @@
 </head>
 <body>
     <div class="site-shell">
-        <nav class="navbar navbar-expand-lg site-nav" aria-label="Navegación principal">
+        <nav class="navbar navbar-expand-xl site-nav" aria-label="Navegación principal">
             <div class="container nav-container">
                 <a class="navbar-brand brand-mark" href="{{ url_for('home') }}">
                     <img src="{{ url_for('static', filename='images/brand/logo-tinta.png') }}" alt="" class="brand-logo">
@@ -31,8 +31,8 @@
                         {% for item in nav_items %}
                         {% if not item.teacher_only or session.role == 'teacher' %}
                         <li class="nav-item">
-                            <a class="nav-link {% if request.endpoint == item.endpoint %}active{% endif %}"
-                               {% if request.endpoint == item.endpoint %}aria-current="page"{% endif %}
+                            <a class="nav-link {% if nav_section == item.endpoint %}active{% endif %}"
+                               {% if nav_section == item.endpoint %}aria-current="page"{% endif %}
                                href="{{ url_for(item.endpoint) }}">
                                 {{ icon(item.icon, 20, 3.4) }}{{ item.label }}
                             </a>
@@ -41,9 +41,16 @@
                         {% endfor %}
                     </ul>
 
-                    <div class="nav-user mt-3 mt-lg-0">
+                    <div class="nav-user">
                         {% if session.username %}
-                        <a href="{{ url_for('account_password') }}">{{ icon('user', 20, 3.4) }}{{ session.username }}</a>
+                        <div class="course-switch" role="group" aria-label="Curso">
+                            {% for course, text in [('1bach', '1.º'), ('2bach', '2.º')] %}
+                            <a href="{{ url_for('choose_course', course=course, section=nav_section) }}"
+                               {% if course == current_course %}aria-current="true"{% endif %}
+                               aria-label="{{ course_names[course] }}">{{ text }}</a>
+                            {% endfor %}
+                        </div>
+                        <a href="{{ url_for('settings') }}" title="Ajustes">{{ icon('cog', 20, 3.4) }}{{ session.username }}</a>
                         <a href="{{ url_for('logout') }}">Salir</a>
                         {% else %}
                         <a href="{{ url_for('login') }}" class="btn btn-primary">
@@ -54,6 +61,12 @@
                 </div>
             </div>
         </nav>
+
+        <div class="exam-timer-bar" data-exam-timer-bar data-exam-url="{{ url_for('exam_detail', slug='SLUG') }}" hidden>
+            <a data-exam-timer-link href="#"></a>
+            <strong role="timer" data-exam-timer-left></strong>
+            <button type="button" data-exam-timer-stop>Quitar</button>
+        </div>
 
         <main class="site-main">
             {% with messages = get_flashed_messages(with_categories=true) %}
@@ -82,6 +95,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/exam-timer.js') }}"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

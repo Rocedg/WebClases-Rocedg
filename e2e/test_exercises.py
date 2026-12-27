@@ -160,8 +160,12 @@ def test_every_exercise_looks_right(teacher_page, topic):
 
 def test_timer_does_not_spoil_handing_in(student_page):
     """The timer once sent a later time while the form was on its way, and the answers were lost."""
+    student_page.goto("/settings")
+    with student_page.expect_navigation():
+        student_page.get_by_role("switch", name="Cronómetro en los ejercicios").check()
     exercise, field = numeric_exercise()
     start_exercise(student_page, exercise)
+    student_page.get_by_text("Cronómetro", exact=True).wait_for()
     answer_field(student_page, field, correct_answer(field))
     # The clock advances just after pressing the button and the form is slow to arrive.
     student_page.evaluate(

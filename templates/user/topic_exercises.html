@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "components/_macros.html" import page_header, exercise_row with context %}
+{% from "components/_icons.html" import icon %}
+
+{% set heading = topic|upper ~ '. ' ~ topic_name(topic) if topic else ('Ejercicios de la PAU de ' ~ filters.year if filters.year else 'Ejercicios encontrados') %}
+{% block title %}{{ heading }}{% endblock %}
+
+{% block content %}
+<section class="section-shell">
+    {% if topic %}
+    {% call page_header(
+        heading,
+        topic_summary.count ~ ' ejercicios: ' ~ topic_summary.own ~ ' propios y ' ~ topic_summary.pau ~ ' de la PAU. Has hecho ' ~ topic_summary.done ~ '.',
+        [('Banco de preguntas', url_for('homework')), (topic_name(topic), None)],
+        topic, topic_tone(topic)
+    ) %}
+    <div class="action-row mt-4">
+        {% if lesson %}<a class="btn btn-soft" href="{{ url_for('lesson_viewer', lesson_id=lesson.id) }}">{{ icon('notes', 22) }}Lección{% if lesson.pages %}, {{ lesson.pages }} páginas{% endif %}</a>{% endif %}
+        {% for summary in summaries %}
+        <a class="btn btn-soft" target="_blank" rel="noopener" href="{{ url_for('tracked_resource', resource_type='summary_pdf', resource_id=summary.id, action='open') }}">{{ icon('sheet', 22) }}Resumen{% if summaries|length > 1 %}: {{ summary.title }}{% endif %}</a>
+        {% endfor %}
+    </div>
+    {% endcall %}
+    {% else %}
+    {{ page_header(
+        heading,
+        ('Búsqueda: «' ~ filters.q ~ '», en ' ~ course_names[course] ~ '.') if filters.q else ('De este año no está el examen entero en la web, solo estos ejercicios.' if filters.year else course_names[course]),
+        [('Exámenes', url_for('exams')) if filters.year else ('Banco de preguntas', url_for('homework')), (filters.year or 'Resultados', None)]
+    ) }}
+    {% endif %}
+
+    <div class="{% if filter_groups %}list-layout{% endif %}">
+        {% if filter_groups %}
+        <aside aria-label="Filtros">
+            <button class="btn btn-soft d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#filters" aria-expanded="false" aria-controls="filters">Filtros{% if filters.origin or filters.type or filters.difficulty or filters.status %} (hay filtros puestos){% endif %}</button>
+            <div class="filter-panel collapse" id="filters">
+            {% for title, name, options in filter_groups %}
+            <div role="group" aria-labelledby="filter-{{ name }}">
+                <h2 id="filter-{{ name }}">{{ title }}</h2>
+                <div class="pill-row">
+                    {% for value, text in options %}
+                    {% set changed = {name: value} %}
+                    {# Another origin has other sections, so it forgets the chosen one. #}
+                    {% if name == 'origin' %}{% set changed = {'origin': value, 'type': ''} %}{% endif %}
+                    {% set address = dict(filters, **changed) %}
+                    <a class="pill{% if filters[name] == value %} is-on{% endif %}"
+                       {% if filters[name] == value %}aria-current="true"{% endif %}
+                       href="{{ url_for('homework', topic=address.topic, type=address.type or none, origin=address.origin or none, difficulty=address.difficulty or none, status=address.status or none) }}">{{ text }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+            </div>
+        </aside>
+        {% endif %}
+
+        <section aria-labelledby="list-title">
+            <div class="section-heading">
+                <h2 id="list-title">Ejercicios</h2>
+                <span class="section-heading-note">{{ exercises|length }}{% if topic %} de {{ topic_summary.count }}{% endif %}</span>
+            </div>
+            {% if exercises %}
+            <div class="exercise-list">
+                {% for exercise in exercises %}
+                {{ exercise_row(exercise, attempt_summaries.get(exercise.id), show_topic=not topic) }}
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="mt-3">No encontramos ejercicios con estos filtros.</p>
+            <a class="btn btn-soft" href="{{ url_for('homework', topic=topic or none) }}">Quitar los filtros</a>
+            {% endif %}
+        </section>
+    </div>
+</section>
+{% endblock %}

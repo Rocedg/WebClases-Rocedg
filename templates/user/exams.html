@@ -1,50 +1,51 @@
 {% extends "base.html" %}
 {% from "components/_macros.html" import page_header, pdf_card, empty_state with context %}
 
-{% block title %}Exámenes PAU{% endblock %}
+{% block title %}Exámenes{% endblock %}
 
 {% block content %}
 <section class="section-shell">
-    {{ page_header('Exámenes PAU', 'Simulacros, correcciones y recursos para practicar con formato de examen.', icon_name='exam', tone='pau') }}
-
-    <section class="section-block">
-        <div class="course-heading">
-            <div>
-                <h2>Primero de Bachillerato</h2>
-            </div>
-            <span class="badge-soft">{{ y1_exams|length }} recursos</span>
-        </div>
-        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-            {% for exam in y1_exams %}
-            <div class="col">
-                {{ pdf_card(exam, 'primary', 'fa-file-alt', 'Examen', 'exam_pdf') }}
-            </div>
-            {% else %}
-            <div class="col">
-                {{ empty_state('Sin exámenes de primero', 'Todavía no hay recursos publicados para este curso.', 'fa-folder-open') }}
-            </div>
+    {% if years %}
+    {{ page_header('Exámenes PAU', 'Los exámenes de Física de Cataluña, enteros. Hazlos ejercicio a ejercicio en la web o imprímelos.', icon_name='exam', tone='pau') }}
+    <h2 class="block-title">Exámenes completos</h2>
+    <div class="year-grid">
+        {% for year, exams in years.items() %}
+        <section>
+            <h3>{{ year }}</h3>
+            {% for exam in exams %}
+            <a class="exam-link" href="{{ url_for('exam_detail', slug=exam.slug) }}">
+                <span><strong>{{ exam.title }}</strong><span>{{ exam.kind }}</span></span>
+                {% if exam.done %}
+                <span class="badge-soft badge-state-{{ 'completed' if exam.done == exam.to_answer else 'started' }}">{% if exam.done == exam.to_answer %}Hecho{% else %}{{ exam.done }} de {{ exam.to_answer }}{% endif %}</span>
+                {% endif %}
+            </a>
             {% endfor %}
-        </div>
-    </section>
+        </section>
+        {% endfor %}
+    </div>
+    {% else %}
+    {{ page_header('Exámenes', 'La PAU es de 2.º, pero muchos de sus ejercicios ya se pueden hacer con lo que se estudia en 1.º.', icon_name='exam', tone='pau') }}
+    {% endif %}
 
-    <section class="section-block">
-        <div class="course-heading">
-            <div>
-                <h2>Segundo de Bachillerato</h2>
-            </div>
-            <span class="badge-soft">{{ y2_exams|length }} recursos</span>
-        </div>
-        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-            {% for exam in y2_exams %}
-            <div class="col">
-                {{ pdf_card(exam, 'primary', 'fa-file-alt', 'Examen', 'exam_pdf') }}
-            </div>
-            {% else %}
-            <div class="col">
-                {{ empty_state('Sin exámenes de segundo', 'Todavía no hay recursos publicados para este curso.', 'fa-folder-open') }}
-            </div>
-            {% endfor %}
-        </div>
-    </section>
+    {% if loose_years %}
+    <h2 class="block-title">Ejercicios sueltos de la PAU, por año</h2>
+    <p>De estos años no está el examen entero en la web. Elige uno para ver los ejercicios que hay.</p>
+    <div class="pill-row">
+        {% for year, count in loose_years %}
+        <a class="pill" href="{{ url_for('homework', year=year) }}">{{ year }}<span class="visually-hidden">, {{ count }} ejercicio{% if count != 1 %}s{% endif %}</span></a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <h2 class="block-title">Simulacros y correcciones en PDF</h2>
+    {% if mock_exams %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+        {% for exam in mock_exams %}
+        <div class="col">{{ pdf_card(exam, 'primary', 'fa-file-alt', 'Examen', 'exam_pdf') }}</div>
+        {% endfor %}
+    </div>
+    {% else %}
+    {{ empty_state('Sin simulacros', 'Todavía no hay simulacros publicados para este curso.', 'fa-folder-open') }}
+    {% endif %}
 </section>
 {% endblock %}

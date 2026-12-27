@@ -1,0 +1,97 @@
+/* Exam and solutions as a document. On screen it looks like a sheet; on paper only the sheet is printed. */
+body {
+    margin: 0;
+    color: var(--text-main);
+    background: var(--surface-soft);
+    font: 10.5pt/1.5 var(--font-family);
+}
+
+.print-bar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1.25rem;
+    color: #ffffff;
+    background: var(--surface-footer);
+    font-size: 1rem;
+    z-index: 1;
+}
+
+.print-bar a { color: #ffffff; font-weight: 600; }
+
+.print-bar button {
+    min-height: 44px;
+    padding: 0 1.1rem;
+    color: #1b2a6b;
+    background: #ffffff;
+    border: 0;
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+main {
+    box-sizing: border-box;
+    max-width: 210mm;
+    margin: 1.5rem auto;
+    padding: clamp(1rem, 5vw, 16mm);
+    background: #ffffff;
+    box-shadow: var(--shadow-sheet);
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--heading);
+}
+
+header img { height: 52px; }
+header p { margin: 2px 0 0; }
+h1, h2 { color: var(--heading); font-family: var(--font-heading); }
+h1 { margin: 0; font-size: 17pt; line-height: 1.15; }
+h2 { margin: 20px 0 4px; font-size: 13pt; break-after: avoid; }
+h2 small { margin-left: 8px; color: var(--muted); font: 400 10pt var(--font-family); }
+h3 { margin: 10px 0 4px; font-size: 10.5pt; break-after: avoid; }
+p { margin: 0 0 6px; white-space: pre-line; }
+ol { margin: 4px 0; padding-left: 22px; }
+li { margin-bottom: 6px; padding-left: 2px; white-space: pre-line; }
+li::marker { font-weight: 700; }
+
+.name-line { margin: 12px 0 0; }
+.name-line span { display: inline-block; width: min(260px, 60%); margin-right: 20px; border-bottom: 1px solid currentColor; }
+.name-line .date { width: 110px; margin: 0; }
+
+.statement { break-inside: avoid; }
+.figure { display: block; max-width: min(100%, 420px); max-height: 180px; margin: 8px auto; mix-blend-mode: multiply; }
+
+.question {
+    margin: 0 0 8px;
+    padding: 7px 12px;
+    background: var(--surface-soft);
+    border-left: 3px solid var(--heading);
+    font-size: 9.5pt;
+    break-inside: avoid;
+}
+
+.question p:last-child { margin: 0; }
+.part { display: flex; gap: 8px; margin-top: 12px; break-after: avoid; }
+.part strong { color: var(--heading); }
+.answer { padding-left: 15px; line-height: 1.6; }
+.answer p { margin: 0 0 7px; break-inside: avoid; }
+mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+@page { size: A4; margin: 14mm; }
+
+@media print {
+    body { background: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .print-bar { display: none; }
+    main { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    mjx-container { overflow: visible; }
+}

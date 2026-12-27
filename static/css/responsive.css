@@ -1,4 +1,4 @@
-@media (max-width: 991px) {
+@media (max-width: 1199px) {
     .site-nav .navbar-collapse {
         padding-top: 1rem;
     }
@@ -16,7 +16,9 @@
     .site-nav .nav-link {
         width: 100%;
     }
+}
 
+@media (max-width: 991px) {
     .exercise-main-grid,
     .progress-layout {
         grid-template-columns: 1fr;
@@ -42,7 +44,28 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
+    .list-layout,
+    .notes-block,
+    .exam-question {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .notes-row .action-row {
+        padding-left: 0;
+    }
+
+    .filter-panel {
+        padding-top: 1.25rem;
+    }
+
+    .page-hero .tile-large {
+        display: none;
+    }
+
+    .exam-timer-card {
+        flex: 1 1 100%;
+    }
 
     .exercise-submitted-actions,
     .exercise-timer,
@@ -112,6 +135,10 @@
         width: 100%;
     }
 
+    .notes-row .action-row .btn {
+        width: auto;
+    }
+
     .lesson-pdf-workspace {
         min-height: 390px;
         height: 67vh;
@@ -148,5 +175,12 @@
 
     .btn-group > .btn {
         border-radius: var(--radius-sm) !important;
+    }
+}
+
+/* From tablets up, the filters are always open. */
+@media (min-width: 768px) {
+    .filter-panel.collapse {
+        display: block;
     }
 }

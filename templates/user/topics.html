@@ -1,85 +1,46 @@
 {% extends "base.html" %}
-{% from "components/_macros.html" import page_header, pdf_card, empty_state with context %}
+{% from "components/_macros.html" import page_header with context %}
+{% from "components/_icons.html" import icon, tile %}
 
-{% block title %}Apuntes y formularios{% endblock %}
+{% block title %}Apuntes{% endblock %}
 
 {% block content %}
 <section class="section-shell">
-    {{ page_header('Apuntes', 'Lecciones propias de Física, ordenadas por temas para estudiar y repasar.', icon_name='notes', tone='green') }}
+    {{ page_header(
+        'Apuntes',
+        'Cada tema de ' ~ course_names[course] ~ ' tiene su lección, con todas las demostraciones. Algunos tienen también un resumen corto para repasar.',
+        icon_name='notes', tone='green'
+    ) }}
 
-    <section class="section-block">
-        <div class="course-heading">
-            <div>
-                <h2>Primero de Bachillerato</h2>
-            </div>
-            <span class="badge-soft">{{ lessons|length }} apunte{% if lessons|length != 1 %}s{% endif %}</span>
-        </div>
-        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-            {% for lesson in lessons %}
-            <div class="col">
-                {{ pdf_card(
-                    lesson,
-                    'primary',
-                    'fa-book',
-                    'Apunte propio',
-                    'lesson_pdf',
-                    url_for('lesson_viewer', lesson_id=lesson.id),
-                    'Ver apunte',
-                    'fa-book-open',
-                    false,
-                    'Descargar PDF'
-                ) }}
-            </div>
-            {% else %}
-            <div class="col">
-                {{ empty_state('Sin apuntes de primero', 'Todavía no hay PDFs publicados para este curso.', 'fa-folder-open') }}
-            </div>
+    {% for block, tone, block_topics in blocks %}
+    <section class="notes-block tone-{{ tone }}">
+        <h2>{{ block }}</h2>
+        <div>
+            {% for key in block_topics %}
+            {% set lesson = lessons.get(key) %}
+            <article class="notes-row">
+                {{ tile(key, tone) }}
+                <div class="notes-row-copy">
+                    <h3>{{ key|upper }}. {{ topic_name(key) }}</h3>
+                    {% if lesson %}<p>{{ lesson.description }}</p>{% endif %}
+                </div>
+                <div class="action-row">
+                    {% if lesson %}
+                    <a class="btn btn-primary" href="{{ url_for('lesson_viewer', lesson_id=lesson.id) }}">Lección{% if lesson.pages %}, {{ lesson.pages }} páginas{% endif %}</a>
+                    <a class="btn btn-soft" href="{{ url_for('tracked_resource', resource_type='lesson_pdf', resource_id=lesson.id, action='download') }}" download aria-label="Descargar la lección de {{ topic_name(key) }} en PDF">PDF</a>
+                    {% else %}<span class="badge-soft">Sin lección todavía</span>{% endif %}
+                    {% for summary in summaries.get(key, []) %}
+                    <a class="btn btn-soft" target="_blank" rel="noopener" href="{{ url_for('tracked_resource', resource_type='summary_pdf', resource_id=summary.id, action='open') }}">{{ icon('sheet', 20) }}Resumen{% if summaries[key]|length > 1 %}: {{ summary.title }}{% endif %}</a>
+                    {% endfor %}
+                    <a class="btn btn-link" href="{{ url_for('homework', topic=key) }}">Practicar</a>
+                </div>
+            </article>
             {% endfor %}
         </div>
     </section>
+    {% endfor %}
 
-    {% if y2_lessons %}
-    <section class="section-block">
-        <div class="course-heading">
-            <div>
-                <h2>Segundo de Bachillerato</h2>
-            </div>
-            <span class="badge-soft">{{ y2_lessons|length }} apunte{% if y2_lessons|length != 1 %}s{% endif %}</span>
-        </div>
-        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-            {% for lesson in y2_lessons %}
-            <div class="col">
-                {{ pdf_card(
-                    lesson,
-                    'primary',
-                    'fa-book',
-                    'Apunte propio',
-                    'lesson_pdf',
-                    url_for('lesson_viewer', lesson_id=lesson.id),
-                    'Ver apunte',
-                    'fa-book-open',
-                    false,
-                    'Descargar PDF'
-                ) }}
-            </div>
-            {% endfor %}
-        </div>
-    </section>
-    {% endif %}
-
-    <aside class="panel-card mt-5">
-        <span class="eyebrow">
-            <i class="fas fa-link" aria-hidden="true"></i>
-            Referencias de inspiración
-        </span>
-        <p>
-            Estos apuntes son creación propia de Web Clases Rocedg. Como referencia de organización
-            y selección de temas se ha consultado
-            <a href="https://fisquiweb.es/Apuntes/apun1B.htm" target="_blank" rel="noopener">FisQuiWeb (1º)</a>
-            y <a href="https://fisquiweb.es/Apuntes/apun2BFis.htm" target="_blank" rel="noopener">FisQuiWeb (2º)</a>,
-            junto con el material de trabajo revisado durante la creación de las lecciones.
-        </p>
-        <p class="mb-0">Los PDFs publicados aquí no son una copia de esa página: están redactados, maquetados y ajustados para esta plataforma.</p>
-    </aside>
+    <p class="notes-credits">Estos apuntes son creación propia de Web Clases Rocedg. Para organizar los temas se ha consultado
+        <a href="https://fisquiweb.es/Apuntes/{{ 'apun1B.htm' if course == '1bach' else 'apun2BFis.htm' }}" target="_blank" rel="noopener">FisQuiWeb</a>, y no son una copia de esa página.</p>
 </section>
 {% endblock %}

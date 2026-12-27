@@ -12,10 +12,15 @@ SCREENS = ["ordenador", "movil"]
 STUDENT_PAGES = {
     "inicio": "/",
     "apuntes": "/topics",
-    "ejercicios": "/homework",
-    "ejercicios-t0": "/homework?topic=t0",
+    "banco": "/homework",
+    "banco-t0": "/homework?topic=t0",
+    "banco-t7": "/homework?topic=t7&origin=pau",
+    "banco-busqueda": "/homework?q=satélite",
     "examenes": "/exams",
-    "resumenes": "/miscellaneous",
+    "examen": "/exams/2026-junio-1",
+    "examen-imprimir": "/exams/2026-junio-1/print/exam",
+    "examen-soluciones": "/exams/2024-junio-1/print/solutions",
+    "ajustes": "/settings",
     "progreso": "/progress",
     "historial": "/practice/history",
     "contrasena": "/account/password",
@@ -56,16 +61,29 @@ def test_new_student_sees_empty_pages(open_page, screenshot):
         screenshot(page, f"paginas/{name}-sin-datos-movil")
 
 
-def test_phone_menu_leads_to_exercises(open_page, screenshot):
+def test_phone_menu_leads_to_the_bank(open_page, screenshot):
     page = open_page(TEST_STUDENT, "movil")
     page.goto("/")
     page.get_by_role("button", name="Abrir navegación").click()
-    link = page.locator("#mainNav").get_by_role("link", name="Ejercicios")
+    link = page.locator("#mainNav").get_by_role("link", name="Banco de preguntas")
     link.wait_for()
     page.wait_for_function("!document.querySelector('#mainNav').classList.contains('collapsing')")
     screenshot(page, "paginas/menu-movil", full_page=False)
     link.click()
     page.wait_for_url("**/homework")
+
+
+def test_exam_countdown_follows_the_student(open_page):
+    page = open_page(TEST_STUDENT)
+    page.goto("/exams/2026-junio-1")
+    bar = page.locator("[data-exam-timer-bar]")
+    assert not bar.is_visible()
+    page.get_by_role("switch", name="Con cronómetro").check()
+    page.goto("/exercise/t7_pau_p_001")
+    assert bar.get_by_role("link", name="PAU junio 2026, serie 1").is_visible()
+    assert re.match(r"1:(30:00|29:\d\d)", bar.get_by_role("timer").inner_text())
+    bar.get_by_role("button", name="Quitar").click()
+    assert not bar.is_visible()
 
 
 def test_login(open_page, base_url, screenshot):

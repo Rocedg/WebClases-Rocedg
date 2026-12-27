@@ -34,7 +34,7 @@ def test_teacher_can_log_in_and_sees_student_pages():
         assert session["role"] == "teacher"
     for path in ["/topics", "/homework", "/progress", "/exams"]:
         assert client.get(path).status_code == 200
-    assert "Panel del profesor" in client.get("/topics").get_data(as_text=True)
+    assert 'href="/teacher"' in client.get("/topics").get_data(as_text=True)
 
 
 def test_database_password_replaces_the_seed_password_for_teacher_login():

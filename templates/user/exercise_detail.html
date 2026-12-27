@@ -8,13 +8,13 @@
 <section class="section-shell exercise-detail-page{% if exercise.statement_source is defined %} exercise-pilot{% endif %}"{% if exercise.statement_source is not defined %} data-legacy-math{% endif %}>
     <header class="page-hero">
         {{ breadcrumbs([
-            ('Ejercicios', url_for('homework')),
-            (topic_title(exercise), url_for('homework', topic=exercise.topic)),
-            (exercise_type(exercise), None)
+            ('Banco de preguntas', url_for('homework')),
+            (topic_name(exercise.topic), url_for('homework', topic=exercise.topic)),
+            (exercise_type(exercise), url_for('homework', type=exercise_type_key(exercise)))
         ]) }}
         <h1 class="page-title page-title-long">{% if exercise_number(exercise) is not none %}{{ exercise_number(exercise) }}. {% endif %}{{ exercise.title }}</h1>
         <div class="metadata-row mt-3">
-            {{ pau_tag(exercise) }}
+            {% if exam_slug(exercise) %}<a class="pau-link" href="{{ url_for('exam_detail', slug=exam_slug(exercise)) }}">{{ pau_tag(exercise) }} Ver el examen entero</a>{% else %}{{ pau_tag(exercise) }}{% endif %}
             <span>Dificultad {{ exercise.difficulty }}/5</span>
             {% if exercise_time(exercise) %}<span>Tiempo estimado: {{ exercise_time(exercise) }} min</span>{% endif %}
         </div>
@@ -72,11 +72,14 @@
                     <h2 class="exercise-form-title" id="exercise-response-title">Tu respuesta</h2>
                     <p class="mb-0">Lee el enunciado con calma. Cuando empieces, aquí saldrán las casillas para responder y podrás guardar un borrador.</p>
                     <button type="submit" class="btn btn-primary btn-lg">Empezar ejercicio</button>
+                    {% if attempt_summary and attempt_summary.latest_submitted_attempt %}
+                    <a class="btn btn-soft" href="{{ url_for('exercise_attempt_detail', exercise_id=exercise.id, attempt_id=attempt_summary.latest_submitted_attempt.id) }}">Ver tu último intento</a>
+                    {% endif %}
                 </form>
                 {% elif attempt.status == 'started' %}
                 <form class="exercise-form" method="POST" data-exercise-timer-form>
                     <input type="hidden" name="timer_duration_seconds" value="{{ attempt.active_duration_seconds or 0 }}" data-timer-duration-input>
-                    <input type="hidden" name="timer_enabled" value="{{ '1' if attempt.timer_enabled else '0' }}" data-timer-enabled-input>
+                    <input type="hidden" name="timer_enabled" value="{{ '1' if attempt.timer_enabled and timer_wanted else '0' }}" data-timer-enabled-input>
                     <input type="hidden" name="timer_paused" value="{{ '1' if attempt.timer_paused else '0' }}" data-timer-paused-input>
 
                     <div class="section-heading">
@@ -89,7 +92,8 @@
                         data-timer-root
                         data-sync-url="{{ url_for('sync_exercise_attempt_timer', exercise_id=exercise.id, attempt_id=attempt.id) }}"
                         data-duration="{{ attempt.active_duration_seconds or 0 }}"
-                        data-enabled="{{ '1' if attempt.timer_enabled else '0' }}"
+                        data-enabled="{{ '1' if attempt.timer_enabled and timer_wanted else '0' }}"
+                        {% if not timer_wanted %}hidden{% endif %}
                         data-paused="{{ '1' if attempt.timer_paused else '0' }}"
                     >
                         <div>
@@ -189,8 +193,8 @@
                     {% endfor %}
 
                     <div class="action-row justify-content-between mt-4">
-                        <a href="{{ url_for('homework') }}" class="btn btn-outline-primary">
-                            <i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Volver
+                        <a href="{{ url_for('homework', topic=exercise.topic) }}" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Volver al tema
                         </a>
                         <div class="action-row">
                             <button type="submit" formaction="{{ url_for('save_exercise_draft', exercise_id=exercise.id, attempt_id=attempt.id) }}" class="btn btn-outline-primary">
@@ -224,7 +228,7 @@
                         </div>
                         <span class="metric-icon"><i class="fas fa-bullseye" aria-hidden="true"></i></span>
                     </article>
-                    {% if attempt.active_duration_seconds is not none %}
+                    {% if attempt.active_duration_seconds %}
                     <article class="metric-card">
                         <div>
                             <span class="metric-card-label">Tiempo activo</span>

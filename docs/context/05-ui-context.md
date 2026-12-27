@@ -49,6 +49,7 @@ not like a generic dashboard:
   `services/exercise_taxonomy.py`, `.tone-*` in `tokens.css`) and one line icon
   per topic (`templates/components/_icons.html`).
 - Yellow marks only the selected menu entry. Keep it pale.
+- The bank, the notes and the exams show one course at a time.
 - Exercises from a real exam show year, sitting and series on pink with normal
   text (`pau_tag`). No red text on red.
 - Answer boxes are empty. How to write the answer goes behind the (i) of each

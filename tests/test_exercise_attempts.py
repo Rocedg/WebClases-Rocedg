@@ -102,36 +102,37 @@ def test_reopening_started_exercise_resumes_same_draft():
         assert ExerciseAttempt.query.count() == 1
 
 
-def test_homework_new_exercise_cta_does_not_create_attempt_before_click():
+def test_opening_an_exercise_does_not_create_an_attempt():
     client = flask_app.test_client()
     assert login(client).status_code == 302
 
-    response = client.get("/homework", query_string={"type": EXERCISE_TYPE_KEY})
+    listing = client.get("/homework", query_string={"type": EXERCISE_TYPE_KEY})
+    assert listing.status_code == 200
+    assert f'href="/exercise/{EXERCISE_ID}"'.encode() in listing.data
 
-    assert response.status_code == 200
-    assert b"Empezar ejercicio" in response.data
-    assert f"/exercise/{EXERCISE_ID}/start".encode() in response.data
+    page = client.get(f"/exercise/{EXERCISE_ID}")
+    assert b"Empezar ejercicio" in page.data
+    assert f"/exercise/{EXERCISE_ID}/start".encode() in page.data
     with flask_app.app_context():
         assert ExerciseAttempt.query.count() == 0
 
 
-def test_homework_landing_groups_real_exercise_types_with_catalogue_metrics():
+def test_bank_shows_the_topics_of_the_course_and_their_sections():
     client = flask_app.test_client()
     assert login(client).status_code == 302
 
-    landing = client.get("/homework")
+    bank = client.get("/homework")
 
-    assert landing.status_code == 200
-    assert "Referencia y posición".encode("utf-8") in landing.data
-    assert "Dificultad media".encode("utf-8") in landing.data
-    assert b"Tiempo total" in landing.data
-    assert b"type=1bach:t1:r" in landing.data
-    assert b">r<" not in landing.data
+    assert bank.status_code == 200
+    assert "Referencia y posición".encode("utf-8") in bank.data
+    assert b'href="/homework?topic=t1"' in bank.data
+    assert b'href="/homework?topic=t7"' not in bank.data
+    assert b">r<" not in bank.data
 
     practice = client.get("/homework", query_string={"type": "1bach:t1:r"})
     assert practice.status_code == 200
-    assert b"t1_r_001" in practice.data
-    assert b"Empezar ejercicio" in practice.data
+    assert b"/exercise/t1_r_001" in practice.data
+    assert b"/exercise/t1_a_001" not in practice.data
     assert b"expected_value" not in practice.data
 
 
@@ -158,8 +159,9 @@ def test_started_exercise_is_shown_as_continue_and_reopens_attempt():
     response = client.get("/homework", query_string={"type": EXERCISE_TYPE_KEY})
 
     assert response.status_code == 200
-    assert b"Continuar ejercicio" in response.data
-    assert f"/exercise/{EXERCISE_ID}/attempt/{attempt_id}".encode() in response.data
+    assert "badge-state-started" in response.get_data(as_text=True)
+    reopened = client.get(f"/exercise/{EXERCISE_ID}")
+    assert reopened.headers["Location"].endswith(f"/exercise/{EXERCISE_ID}/attempt/{attempt_id}")
 
 
 def test_draft_response_persists_and_can_be_updated_with_raw_and_normalized_numeric():
@@ -323,49 +325,59 @@ def test_timer_endpoint_rejects_other_user_and_malformed_values():
     assert malformed.status_code == 400
 
 
-def test_homework_filter_by_course_topic_difficulty_status_and_invalid_value():
+def test_bank_filters():
     client = flask_app.test_client()
     assert login(client).status_code == 302
     client.post(f"/exercise/{EXERCISE_ID}/start")
 
-    course = client.get("/homework?course=1bach")
-    topic = client.get("/homework?topic=t1")
-    difficulty = client.get("/homework?difficulty=1")
-    status = client.get("/homework?status=started")
-    invalid = client.get("/homework?course=nope")
+    row = f'href="/exercise/{EXERCISE_ID}"'
+    shown = {
+        "topic=t1": True,
+        "topic=t1&difficulty=facil": True,
+        "topic=t1&difficulty=1": True,
+        "topic=t1&difficulty=dificil": False,
+        "topic=t1&origin=own": True,
+        "topic=t1&origin=pau": False,
+        "topic=t1&status=started": True,
+        "topic=t1&status=completed": False,
+        "topic=t2": False,
+    }
+    for query, expected in shown.items():
+        page = client.get(f"/homework?{query}")
+        assert page.status_code == 200, query
+        assert (row in page.get_data(as_text=True)) is expected, query
 
-    assert course.status_code == 200
-    assert topic.status_code == 200
-    assert difficulty.status_code == 200
-    assert status.status_code == 200
-    assert invalid.status_code == 200
-    assert EXERCISE_ID.encode() in course.data
-    assert EXERCISE_ID.encode() in topic.data
-    assert EXERCISE_ID.encode() in difficulty.data
-    assert b"Continuar ejercicio" in status.data
-    assert b"No encontramos ejercicios con estos filtros." in invalid.data
+    nothing = client.get("/homework?q=nada-se-llama-asi")
+    assert b"No encontramos ejercicios con estos filtros." in nothing.data
+    assert client.get("/homework?topic=nope").status_code == 404
 
 
-def test_homework_card_states_and_completed_cta():
+def test_exercise_state_in_the_list_and_retry():
     client = flask_app.test_client()
     assert login(client).status_code == 302
 
-    new_page = client.get("/homework", query_string={"type": EXERCISE_TYPE_KEY})
-    assert b"exercise-card-new" in new_page.data
-    assert b"Nuevo" in new_page.data
+    def listing():
+        return client.get("/homework", query_string={"type": EXERCISE_TYPE_KEY}).get_data(as_text=True)
 
+    assert "badge-state-started" not in listing()
     client.post(f"/exercise/{EXERCISE_ID}/start")
-    started_page = client.get("/homework", query_string={"type": EXERCISE_TYPE_KEY})
-    assert b"exercise-card-started" in started_page.data
-    assert b"En progreso" in started_page.data
+    assert "En curso" in listing()
 
     with flask_app.app_context():
         attempt_id = ExerciseAttempt.query.filter_by(exercise_id=EXERCISE_ID).one().id
+    # One right answer out of four: the exercise asks to be repeated.
     client.post(f"/exercise/{EXERCISE_ID}/attempt/{attempt_id}/submit", data={"response_xa": "-300"})
-    completed_page = client.get("/homework", query_string={"type": EXERCISE_TYPE_KEY})
-    assert b"exercise-card-completed" in completed_page.data
-    assert b"Completado" in completed_page.data
-    assert b"Practicar de nuevo" in completed_page.data
+    assert "badge-state-repeat" in listing()
+    assert "Ver tu último intento" in client.get(f"/exercise/{EXERCISE_ID}").get_data(as_text=True)
+
+    client.post(f"/exercise/{EXERCISE_ID}/start")
+    with flask_app.app_context():
+        attempt_id = ExerciseAttempt.query.filter_by(exercise_id=EXERCISE_ID, status="started").one().id
+    client.post(
+        f"/exercise/{EXERCISE_ID}/attempt/{attempt_id}/submit",
+        data={"response_xa": "-300", "response_xb": "500", "response_dx": "-800", "response_d": "800"},
+    )
+    assert "badge-state-completed" in listing()
 
 
 def test_submitted_retry_creates_new_attempt_and_guided_solution_is_submission_only():
