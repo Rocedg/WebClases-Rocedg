@@ -917,6 +917,7 @@
 }
 
 .exercise-answer {
+    position: relative;
     display: flex;
     gap: 0.5rem;
 }
@@ -943,15 +944,30 @@
     background: transparent;
     border: 0;
     border-radius: var(--radius-sm);
+    cursor: help;
 }
 
+/* It floats over what is below while the mouse is on the (i). A tap or the keyboard also open it. */
 .exercise-help {
-    margin: 0.5rem 0 0;
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    z-index: 20;
+    display: none;
+    width: max-content;
+    max-width: 100%;
+    margin: 0;
     padding: 0.7rem 0.9rem;
     color: #ffffff;
     background: var(--help);
     border-radius: var(--radius-sm);
     font-size: 0.95rem;
+    box-shadow: var(--shadow-sheet);
+}
+
+.exercise-answer:has(.exercise-help-button:hover) .exercise-help,
+.exercise-answer:has(.exercise-help-button:focus-visible) .exercise-help {
+    display: block;
 }
 
 .exercise-unit {

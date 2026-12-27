@@ -53,7 +53,8 @@ not like a generic dashboard:
 - Exercises from a real exam show year, sitting and series on pink with normal
   text (`pau_tag`). No red text on red.
 - Answer boxes are empty. How to write the answer goes behind the (i) of each
-  written answer (`response_help()`); multiple choice has none.
+  written answer (`response_help()`) and floats while the mouse is on it (tap on a
+  phone); multiple choice has none.
 - Every colour is a variable of `tokens.css`; do not write colours in other files.
 - Dark mode: the block `[data-bs-theme="dark"]` of `tokens.css` gives the same
   variables other, muted values. `static/js/theme.js` applies it before the page is
