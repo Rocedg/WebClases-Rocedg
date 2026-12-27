@@ -4,6 +4,7 @@
 
 - Branch `staging` joins every open pull request (13-36) for review. Fixed while joining: T7-T16 PAU exercises are renumbered from 31 because the own ones now use 1-30, exam fields filled for T8-T16, and the T5 checks cover only the 60 own exercises.
 - Fixed on `staging`: the practice page lists topics in course order (T2 before T10) and result cards no longer split words.
+- From Edgar's review: `t2_h_011` (mud drop from a wheel) is rewritten as version 2, difficulty 5 to 2, with the wheel motion explained and one hint per part; `t11_b_006` has its own diagram. Checked: 351 pytest tests, the T2 and T11 browser tests, and both exercises submitted with the right answers.
 
 ## 2026-12-27
 

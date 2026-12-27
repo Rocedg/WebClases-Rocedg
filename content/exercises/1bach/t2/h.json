@@ -457,7 +457,7 @@
     {
       "id": "t2_h_011",
       "number": 24,
-      "version": 1,
+      "version": 2,
       "title": "La gota de barro de una rueda",
       "course": "1bach",
       "topic": "t2",
@@ -465,66 +465,21 @@
       "block": "Tiro horizontal",
       "family": "h",
       "subtype": "multi_step",
-      "difficulty": 5,
-      "estimated_minutes": 20,
+      "difficulty": 2,
+      "estimated_minutes": 10,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "top",
-          "label": "Velocidad del punto más alto",
-          "type": "vector",
-          "response_kind": "vector",
+          "id": "v",
+          "label": "Velocidad de la gota al soltarse",
+          "type": "numeric",
           "required": true,
-          "component_order": [
-            "x",
-            "y"
-          ],
-          "expected_components": [
-            12,
-            0
-          ],
+          "expected_value": 12,
           "unit": "m/s",
           "tolerance": 0.12,
           "rounding": "Tres cifras significativas.",
-          "part": "a"
-        },
-        {
-          "id": "low",
-          "label": "Velocidad del punto que toca el suelo",
-          "type": "vector",
-          "response_kind": "vector",
-          "required": true,
-          "component_order": [
-            "x",
-            "y"
-          ],
-          "expected_components": [
-            0,
-            0
-          ],
-          "unit": "m/s",
-          "tolerance": 0.02,
-          "rounding": "Tres cifras significativas.",
-          "part": "a"
-        },
-        {
-          "id": "front",
-          "label": "Velocidad del punto más adelantado",
-          "type": "vector",
-          "response_kind": "vector",
-          "required": true,
-          "component_order": [
-            "x",
-            "y"
-          ],
-          "expected_components": [
-            6,
-            -6
-          ],
-          "unit": "m/s",
-          "tolerance": 0.085,
-          "rounding": "Tres cifras significativas.",
+          "significant_figures": 3,
           "part": "a"
         },
         {
@@ -541,7 +496,7 @@
         },
         {
           "id": "x",
-          "label": "Coordenada \\(x\\) de la caída",
+          "label": "Distancia horizontal que recorre la gota",
           "type": "numeric",
           "required": true,
           "expected_value": 4.5332613773746075,
@@ -549,7 +504,7 @@
           "tolerance": 0.046,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "b"
+          "part": "c"
         },
         {
           "id": "ahead",
@@ -561,13 +516,13 @@
           "tolerance": 0.023,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "c"
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t2/assets/t2_h_011.svg",
-          "alt": "Esquema sin escala. Una rueda de radio 0,35 m se apoya en el suelo, y = 0, con el punto de contacto en el origen O. Su eje avanza hacia la derecha a 6 m/s y la rueda gira en sentido horario. Están marcados tres puntos del borde: el más alto, el que toca el suelo y el más adelantado, a la altura del eje. No se dibujan sus velocidades."
+          "alt": "Dibujo sin escala. Una bicicleta avanza hacia la derecha a 6 m/s. Del punto más alto de la rueda delantera, de radio 0,35 m, se suelta una gota de barro. En ese punto hay dos flechas hacia la derecha: avance, 6 m/s, y giro, 6 m/s. Una línea de puntos muestra la caída de la gota hasta el suelo, por delante de la rueda. El origen x = 0 está donde la rueda toca el suelo al soltarse la gota."
         }
       ],
       "tags": [
@@ -582,19 +537,19 @@
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Componer traslación y giro en una rueda y usar el resultado como salida de un tiro horizontal.",
+      "learning_objective": "Sumar dos velocidades y usar el resultado como salida de un tiro horizontal.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
+        "Composición de velocidades",
         "Tiro horizontal"
       ],
-      "difficulty_reason": "La rodadura no está en la lección: hay que combinar composición de velocidades, movimiento circular y tiro horizontal.",
+      "difficulty_reason": "El enunciado explica cómo se mueve un punto de la rueda y da una pista por apartado; el resto es un tiro horizontal.",
       "common_mistakes": [
-        "Dar 6 m/s a todos los puntos del borde",
-        "Usar la velocidad respecto al eje como velocidad respecto al suelo"
+        "Olvidar el giro y soltar la gota a 6 m/s",
+        "Olvidar que la rueda sigue avanzando mientras la gota cae"
       ],
-      "parts_count": 3,
-      "statement_source": "Una bicicleta avanza hacia la derecha a \\(6\\,\\mathrm{m/s}\\) constantes y sus ruedas, de radio \\(0{,}35\\,\\mathrm{m}\\), giran sin deslizar. Eso significa que la rapidez de un punto del borde respecto al eje de la rueda es igual a la rapidez de la bicicleta.\n\nLos ejes son \\(+x\\) hacia la derecha y \\(+y\\) hacia arriba. El suelo es \\(y=0\\), y en \\(t=0\\) la rueda lo toca en el origen. Desprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad respecto al suelo de tres puntos del borde: el más alto, el que toca el suelo y el más adelantado, a la altura del eje.\n(b) En \\(t=0\\) se suelta una gota de barro del punto más alto. Calcula el tiempo que tarda en caer y la coordenada \\(x\\) donde llega al suelo.\n(c) Calcula a qué distancia por delante del punto de contacto de la rueda cae la gota.",
-      "solution_source": "(a) La velocidad respecto al suelo es la del eje, \\((6;0)\\,\\mathrm{m/s}\\), más la de giro respecto al eje, tangente al borde y de \\(6\\,\\mathrm{m/s}\\). Al avanzar hacia la derecha, la rueda gira en sentido horario.\nArriba: \\((6;0)+(6;0)=(12;0)\\,\\mathrm{m/s}\\). En el suelo: \\((6;0)+(-6;0)=(0;0)\\,\\mathrm{m/s}\\). Delante: \\((6;0)+(0;-6)=(6;-6)\\,\\mathrm{m/s}\\), con módulo \\(8{,}49\\,\\mathrm{m/s}\\).\n(b) La gota sale en horizontal a \\(12\\,\\mathrm{m/s}\\) desde \\(y=2R=0{,}70\\,\\mathrm{m}\\): \\(0{,}70-4{,}905t^2=0\\Rightarrow t=0{,}378\\,\\mathrm{s}\\) y \\(x=12\\cdot0{,}3778=4{,}53\\,\\mathrm{m}\\).\n(c) En ese tiempo la rueda avanza \\(6\\cdot0{,}3778=2{,}27\\,\\mathrm{m}\\): la gota cae \\(4{,}533-2{,}267=2{,}27\\,\\mathrm{m}\\) por delante.\n\nEl punto que toca el suelo está en reposo en ese instante. Por eso la rueda no desliza.",
+      "parts_count": 4,
+      "statement_source": "Una bicicleta avanza hacia la derecha a \\(6\\,\\mathrm{m/s}\\) constantes. Sus ruedas tienen \\(0{,}35\\,\\mathrm{m}\\) de radio. De lo más alto de la rueda delantera se suelta una gota de barro.\n\nAntes de soltarse, la gota hace dos cosas a la vez: avanza con la bicicleta y da vueltas con la rueda. Como la rueda no patina, el giro también la mueve a \\(6\\,\\mathrm{m/s}\\). Para alguien parado en la acera, la velocidad de la gota es la suma de las dos, como la de un nadador al que además empuja el río.\n\nDesprecia el aire y usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad de la gota al soltarse, vista desde la acera. Pista: en lo más alto, el avance y el giro van los dos hacia la derecha.\n(b) Calcula el tiempo que tarda en llegar al suelo. Pista: sale en horizontal y su altura inicial es el diámetro de la rueda.\n(c) Calcula la distancia horizontal que recorre hasta el suelo. Pista: en horizontal su velocidad no cambia.\n(d) Calcula a qué distancia por delante de la rueda cae, medida desde el punto donde la rueda toca el suelo en ese momento. Pista: mientras la gota cae, la bicicleta sigue avanzando.",
+      "solution_source": "(a) Las dos velocidades van hacia la derecha, así que se suman: \\(v=6+6=12\\,\\mathrm{m/s}\\).\n(b) Es un tiro horizontal desde \\(h=2\\cdot0{,}35=0{,}70\\,\\mathrm{m}\\). La velocidad vertical inicial es cero: \\(h=\\tfrac12gt^2\\).\n\\(t=\\sqrt{\\dfrac{2h}{g}}=\\sqrt{\\dfrac{2\\cdot0{,}70}{9{,}81}}=0{,}378\\,\\mathrm{s}\\).\n(c) En horizontal la velocidad es constante: \\(x=vt=12\\cdot0{,}3778=4{,}53\\,\\mathrm{m}\\).\n(d) En ese tiempo la rueda avanza \\(6\\cdot0{,}3778=2{,}27\\,\\mathrm{m}\\). La gota cae \\(4{,}533-2{,}267=2{,}27\\,\\mathrm{m}\\) por delante.\n\nCuriosidad: en el punto que toca el suelo, el giro va hacia atrás y se resta del avance: \\(6-6=0\\). Ese punto está quieto un instante, y por eso la rueda no patina.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
