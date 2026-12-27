@@ -120,3 +120,18 @@ def test_teacher_sees_the_answers_of_a_student(teacher_page, screenshot):
     teacher_page.wait_for_url("**/attempt/*")
     assert not layout_problems(teacher_page)
     screenshot(teacher_page, "profesor/respuestas-ordenador")
+
+
+@pytest.mark.parametrize("width", [1200, 1440, 1920])
+@pytest.mark.parametrize("name", ["demo-ana", TEACHER])
+def test_menu_bar_is_one_aligned_line(open_page, name, width):
+    page = open_page(name)
+    page.set_viewport_size({"width": width, "height": 800})
+    page.goto("/")
+    centres = page.evaluate(
+        """() => ['.brand-mark', '.site-nav-list', '.nav-user'].map(selector => {
+            const box = document.querySelector(selector).getBoundingClientRect();
+            return box.top + box.height / 2;
+        })"""
+    )
+    assert max(centres) - min(centres) <= 2
