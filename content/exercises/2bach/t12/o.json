@@ -2,7 +2,7 @@
   "exercises": [
     {
       "id": "t12_o_001",
-      "number": 5,
+      "number": 13,
       "version": 1,
       "title": "Del campo eléctrico al magnético",
       "course": "2bach",
@@ -98,7 +98,7 @@
     },
     {
       "id": "t12_o_002",
-      "number": 6,
+      "number": 14,
       "version": 1,
       "title": "Leer la ecuación de una onda",
       "course": "2bach",
@@ -203,8 +203,246 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t12_o_004",
+      "number": 15,
+      "version": 1,
+      "title": "Hacia dónde apunta el otro campo",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Los campos de la onda",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "b",
+          "label": "Apunta hacia…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(+x\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(-y\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(+z\\), sale del papel"
+            },
+            {
+              "id": "d",
+              "label": "\\(-z\\), entra en el papel"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "m",
+          "label": "Medio periodo después…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "solo ha cambiado de sentido \\(\\vec B\\)"
+            },
+            {
+              "id": "b",
+              "label": "los dos han cambiado de sentido"
+            },
+            {
+              "id": "c",
+              "label": "los dos están igual"
+            },
+            {
+              "id": "d",
+              "label": "solo ha cambiado de sentido \\(\\vec E\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Campo magnético",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8e-07,
+          "unit": "T",
+          "tolerance": 8e-09,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t12/assets/t12_o_004.svg",
+          "alt": "Ejes x hacia la derecha e y hacia arriba; el eje z sale del papel. En un punto, el campo eléctrico apunta hacia arriba y la onda avanza hacia la derecha."
+        }
+      ],
+      "tags": [
+        "t12",
+        "o",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar el producto vectorial para situar los campos de una onda.",
+      "prerequisites": [
+        "Lección T12"
+      ],
+      "difficulty_reason": "Cuestión PAU: tres veces la misma regla en situaciones distintas.",
+      "common_mistakes": [
+        "Colocar el campo magnético en la dirección de avance",
+        "Creer que E y B alcanzan el máximo en momentos distintos"
+      ],
+      "parts_count": 3,
+      "statement_source": "La figura muestra una onda electromagnética en un punto y en un instante. La onda avanza en el sentido de \\(\\vec E\\times\\vec B\\). El eje \\(z\\) sale del papel.\n\n(a) Indica hacia dónde apunta \\(\\vec B\\) en ese instante.\n(b) Medio periodo después, en el mismo punto, indica cómo están los dos campos.\n(c) El módulo de \\(\\vec E\\) en ese instante es \\(240\\,\\mathrm{V/m}\\). Calcula el de \\(\\vec B\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).",
+      "solution_source": "(a) Hace falta \\(\\vec E\\times\\vec B\\) hacia \\(+x\\), con \\(\\vec E\\) hacia \\(+y\\). Como \\(\\vec\\jmath\\times\\vec k=\\vec\\imath\\), \\(\\vec B\\) va hacia \\(+z\\): sale del papel.\n(b) Van en fase: los dos cambian de sentido a la vez. \\(\\vec E\\times\\vec B\\) sigue apuntando a \\(+x\\).\n(c) \\(B=\\dfrac Ec=8{,}00\\times10^{-7}\\,\\mathrm{T}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t12_o_005",
+      "number": 16,
+      "version": 1,
+      "title": "Gafas de sol polarizadas",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Los campos de la onda",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "i",
+          "label": "Intensidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 300.0,
+          "unit": "W/m²",
+          "tolerance": 3.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "La intensidad es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(300\\,\\mathrm{W/m^2}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(150\\,\\mathrm{W/m^2}\\)"
+            },
+            {
+              "id": "c",
+              "label": "cero"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "La luz es una onda…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "que necesita un medio"
+            },
+            {
+              "id": "b",
+              "label": "transversal"
+            },
+            {
+              "id": "c",
+              "label": "longitudinal"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "El eje debe ser…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "vertical"
+            },
+            {
+              "id": "b",
+              "label": "horizontal"
+            },
+            {
+              "id": "c",
+              "label": "indiferente"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t12",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Explicar qué demuestra la polarización y qué hace un filtro.",
+      "prerequisites": [
+        "Lección T12"
+      ],
+      "difficulty_reason": "Cuestión PAU: cuestión conceptual sobre el carácter transversal de la luz.",
+      "common_mistakes": [
+        "Creer que un polarizador cambia el color",
+        "Creer que el sonido también se puede polarizar"
+      ],
+      "parts_count": 4,
+      "statement_source": "La luz del Sol oscila en todas las direcciones perpendiculares a su avance. Un filtro polarizador solo deja pasar la componente de \\(\\vec E\\) en una dirección, su eje.\n\n(a) Un filtro ideal recibe luz del Sol de \\(600\\,\\mathrm{W/m^2}\\) y deja pasar la mitad. Calcula la intensidad que sale.\n(b) Detrás se pone otro filtro con el eje perpendicular al del primero. Indica la intensidad que sale.\n(c) Indica qué demuestra este experimento.\n(d) El reflejo del Sol en el mar oscila sobre todo en horizontal. Indica cómo debe ser el eje de unas gafas para eliminarlo.",
+      "solution_source": "(a) \\(\\dfrac{600}2=300\\,\\mathrm{W/m^2}\\).\n(b) La luz que sale del primero no tiene componente en el eje del segundo: cero.\n(c) Una onda longitudinal vibra en la dirección de avance, y girar un filtro no le afectaría. La luz es transversal.\n(d) Vertical: así bloquea la oscilación horizontal.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t12_o_003",
-      "number": 7,
+      "number": 17,
       "version": 1,
       "title": "Una luz que baja por el eje z",
       "course": "2bach",
@@ -328,6 +566,357 @@
       "parts_count": 5,
       "statement_source": "Un láser verde de \\(532\\,\\mathrm{nm}\\) viaja en el vacío en el sentido negativo del eje \\(z\\). Su campo eléctrico vibra según el eje \\(x\\), con una amplitud de \\(900\\,\\mathrm{V/m}\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\n(a) Calcula el número de onda \\(k\\).\n(b) Calcula la pulsación \\(\\omega\\).\n(c) Calcula la amplitud del campo magnético.\n(d) Elige la ecuación del campo eléctrico.\n(e) La onda avanza en el sentido de \\(\\vec E\\times\\vec B\\). Indica hacia dónde apunta \\(\\vec B\\) cuando \\(\\vec E\\) apunta hacia \\(+x\\).",
       "solution_source": "(a) \\(k=\\dfrac{2\\pi}\\lambda=\\dfrac{2\\pi}{532\\times10^{-9}}=1{,}18\\times10^{7}\\,\\mathrm{rad/m}\\).\n(b) \\(\\omega=ck=3{,}54\\times10^{15}\\,\\mathrm{rad/s}\\).\n(c) \\(B_0=\\dfrac{900}{3{,}00\\times10^{8}}=3{,}00\\times10^{-6}\\,\\mathrm{T}\\).\n(d) Viaja según \\(-z\\): la fase es \\(\\omega t+kz\\). Vibra según \\(x\\): el vector unitario es \\(\\vec\\imath\\).\n(e) Hace falta \\(\\vec\\imath\\times\\vec B\\) hacia \\(-\\vec k\\). Como \\(\\vec\\imath\\times\\vec\\jmath=\\vec k\\), \\(\\vec B\\) apunta hacia \\(-y\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t12_o_006",
+      "number": 18,
+      "version": 1,
+      "title": "Escribir una onda a partir de su foto",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Los campos de la onda",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.04,
+          "unit": "m",
+          "tolerance": 0.0012,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Frecuencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7500000000.0,
+          "unit": "Hz",
+          "tolerance": 225000000.0,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "k",
+          "label": "Número de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 157.08,
+          "unit": "rad/m",
+          "tolerance": 4.71,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Campo magnético máximo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1e-07,
+          "unit": "T",
+          "tolerance": 3e-09,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Campo eléctrico",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(-30\\,\\mathrm{sen}(kx-\\omega t)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(30\\,\\mathrm{sen}(kx-\\omega t)\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(30\\cos(kx-\\omega t)\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(30\\,\\mathrm{sen}(kx+\\omega t)\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "e"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t12/assets/t12_o_006.svg",
+          "alt": "Gráfica del campo eléctrico frente a x en el instante inicial. Es un seno de amplitud 30 voltios por metro que sale de cero creciendo, con un ciclo completo cada 4 centímetros."
+        }
+      ],
+      "tags": [
+        "t12",
+        "o",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Construir la ecuación de una onda electromagnética desde una gráfica.",
+      "prerequisites": [
+        "Lección T12"
+      ],
+      "difficulty_reason": "Problema PAU: lectura de una gráfica y escritura completa de los dos campos.",
+      "common_mistakes": [
+        "Tomar la distancia entre un máximo y un mínimo como longitud de onda",
+        "Dar a los campos fases distintas"
+      ],
+      "parts_count": 5,
+      "statement_source": "La gráfica muestra el campo eléctrico de una onda en el vacío, a lo largo del eje \\(x\\), en el instante \\(t=0\\). La onda avanza hacia \\(x\\) positivas. \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\n(a) Escribe la longitud de onda, en metros.\n(b) Calcula la frecuencia.\n(c) Calcula el número de onda.\n(d) Calcula la amplitud del campo magnético.\n(e) Elige la expresión del campo eléctrico.",
+      "solution_source": "(a) Un ciclo completo ocupa \\(4{,}0\\,\\mathrm{cm}\\): \\(\\lambda=0{,}0400\\,\\mathrm{m}\\).\n(b) \\(f=\\dfrac c\\lambda=7{,}50\\times10^{9}\\,\\mathrm{Hz}\\): son microondas.\n(c) \\(k=\\dfrac{2\\pi}\\lambda=50\\pi=157\\,\\mathrm{rad/m}\\).\n(d) \\(B_0=\\dfrac{E_0}c=\\dfrac{30}{3{,}00\\times10^{8}}=1{,}00\\times10^{-7}\\,\\mathrm{T}\\).\n(e) En \\(t=0\\) es \\(+E_0\\,\\mathrm{sen}(kx)\\) y avanza hacia \\(+x\\): \\(E=30\\,\\mathrm{sen}(kx-\\omega t)\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t12_o_007",
+      "number": 19,
+      "version": 1,
+      "title": "De dos constantes a un índice de refracción",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Los campos de la onda",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "c",
+          "label": "Velocidad de la luz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 299860000.0,
+          "unit": "m/s",
+          "tolerance": 3000000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "r",
+          "label": "Relación",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(n=\\varepsilon_r^2\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(n=\\dfrac1{\\sqrt{\\varepsilon_r}}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(n=\\varepsilon_r\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(n=\\sqrt{\\varepsilon_r}\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "b"
+        },
+        {
+          "id": "n",
+          "label": "Índice",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5,
+          "unit": "",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad en el plástico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 200000000.0,
+          "unit": "m/s",
+          "tolerance": 2000000.0,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Campo magnético",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5e-07,
+          "unit": "T",
+          "tolerance": 1.5e-09,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t12",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar la velocidad de la luz con las constantes eléctrica y magnética.",
+      "prerequisites": [
+        "Lección T12"
+      ],
+      "difficulty_reason": "Problema PAU: usa la expresión de Maxwell en el vacío y en un material.",
+      "common_mistakes": [
+        "Olvidar la raíz cuadrada",
+        "Aplicar el factor a la velocidad en lugar de a la constante"
+      ],
+      "parts_count": 5,
+      "statement_source": "Maxwell demostró que \\(c=\\dfrac1{\\sqrt{\\mu_0\\varepsilon_0}}\\). En un material transparente, \\(\\varepsilon_0\\) se sustituye por \\(\\varepsilon_r\\varepsilon_0\\), donde \\(\\varepsilon_r\\) es un número propio del material. \\(\\mu_0=4\\pi\\cdot10^{-7}\\,\\mathrm{T\\,m/A}\\), \\(\\varepsilon_0=8{,}85\\times10^{-12}\\,\\mathrm{C^2/(N\\,m^2)}\\).\n\n(a) Calcula \\(c\\) con esas constantes.\n(b) Elige la relación entre el índice de refracción y \\(\\varepsilon_r\\).\n(c) Para la luz visible, un plástico tiene \\(\\varepsilon_r=2{,}25\\). Calcula su índice.\n(d) Calcula la velocidad de la luz en ese plástico.\n(e) En el plástico, la amplitud del campo eléctrico es \\(30{,}0\\,\\mathrm{V/m}\\). Calcula la del campo magnético, \\(B_0=\\dfrac{E_0}v\\).",
+      "solution_source": "(a) \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n(b) \\(v=\\dfrac1{\\sqrt{\\mu_0\\varepsilon_r\\varepsilon_0}}=\\dfrac c{\\sqrt{\\varepsilon_r}}\\). Como \\(n=\\dfrac cv\\), \\(n=\\sqrt{\\varepsilon_r}\\).\n(c) \\(n=\\sqrt{2{,}25}=1{,}50\\).\n(d) \\(v=\\dfrac c{1{,}50}=2{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n(e) \\(B_0=\\dfrac{30{,}0}{2{,}00\\times10^{8}}=1{,}50\\times10^{-7}\\,\\mathrm{T}\\), mayor que en el vacío.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t12_o_008",
+      "number": 20,
+      "version": 1,
+      "title": "Tres filtros dejan pasar más que dos",
+      "course": "2bach",
+      "topic": "t12",
+      "concept": "Ondas electromagnéticas",
+      "block": "Los campos de la onda",
+      "family": "o",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "f",
+          "label": "Intensidad",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(I_0\\cos^2\\theta\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(I_0\\cos\\theta\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(\\dfrac{I_0}2\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(I_0\\,\\mathrm{sen}^2\\theta\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "a",
+          "label": "Intensidad a 30°",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 60.0,
+          "unit": "W/m²",
+          "tolerance": 0.6,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Intensidad con dos filtros",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20.0,
+          "unit": "W/m²",
+          "tolerance": 0.2,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "Intensidad con tres filtros",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 33.75,
+          "unit": "W/m²",
+          "tolerance": 0.338,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t12",
+        "o",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la proyección del campo eléctrico en varios polarizadores.",
+      "prerequisites": [
+        "Lección T12"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: la ley de intensidades hay que deducirla y el resultado contradice la intuición.",
+      "common_mistakes": [
+        "Restar porcentajes en cada filtro",
+        "Medir todos los ángulos desde el primer filtro"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una luz ya polarizada, de \\(80{,}0\\,\\mathrm{W/m^2}\\), llega a un filtro ideal. El filtro solo deja pasar la componente de \\(\\vec E\\) en la dirección de su eje, que forma un ángulo \\(\\theta\\) con \\(\\vec E\\). La intensidad es proporcional a \\(E_0^2\\).\n\n(a) Elige la intensidad que sale en función de la que llega, \\(I_0\\).\n(b) Calcula la intensidad que sale si \\(\\theta=30{,}0^\\circ\\).\n(c) La misma luz llega a un filtro con el eje perpendicular a \\(\\vec E\\). Se intercala delante otro con el eje a \\(45{,}0^\\circ\\). Calcula la intensidad que sale del último.\n(d) Se ponen en su lugar tres filtros, a \\(30{,}0^\\circ\\), \\(60{,}0^\\circ\\) y \\(90{,}0^\\circ\\) de la dirección inicial. Calcula la intensidad que sale del último.",
+      "solution_source": "(a) La componente es \\(E_0\\cos\\theta\\), y la intensidad va con el cuadrado: \\(I=I_0\\cos^2\\theta\\).\n(b) \\(80{,}0\\cdot\\cos^230{,}0^\\circ=60{,}0\\,\\mathrm{W/m^2}\\).\n(c) Cada filtro gira la polarización hasta su eje. Hay dos pasos de \\(45{,}0^\\circ\\): \\(80{,}0\\cdot0{,}500\\cdot0{,}500=20{,}0\\,\\mathrm{W/m^2}\\). Sin el filtro intermedio saldría cero.\n(d) Tres pasos de \\(30{,}0^\\circ\\): \\(80{,}0\\cdot0{,}750^3=33{,}8\\,\\mathrm{W/m^2}\\). Con más filtros y pasos más pequeños se pierde menos.",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]
