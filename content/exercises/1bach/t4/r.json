@@ -3,820 +3,1090 @@
     {
       "id": "t4_r_001",
       "number": 1,
-      "version": 1,
-      "title": "Caja 10 kg, , empuje 20 N",
+      "version": 2,
+      "title": "¿Se mueve la caja?",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
       "block": "Rozamiento estático y cinético",
       "family": "r",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 11,
+      "difficulty": 1,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "rozamiento_estatico",
-          "label": "Rozamiento estático",
+          "id": "normal",
+          "label": "Normal \\(N\\)",
           "type": "numeric",
           "required": true,
-          "expected_value": 20.0,
+          "expected_value": 98.1,
           "unit": "N",
-          "tolerance": 0.1,
+          "tolerance": 0.98,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "a"
         },
         {
-          "id": "rozamiento_estatico_maximo",
+          "id": "fmax",
           "label": "Rozamiento estático máximo",
           "type": "numeric",
           "required": true,
-          "expected_value": 39.2,
+          "expected_value": 39.24,
           "unit": "N",
-          "tolerance": 0.196,
+          "tolerance": 0.39,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "b"
         },
         {
-          "id": "concepto_3",
-          "label": "Estado",
+          "id": "mueve",
+          "label": "¿Se mueve la caja?",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "reposo",
-              "label": "Reposo"
+              "id": "si",
+              "label": "Sí: el empuje supera el rozamiento máximo"
             },
             {
-              "id": "desliza",
-              "label": "Desliza"
+              "id": "no",
+              "label": "No: el empuje no llega al rozamiento máximo"
             },
             {
-              "id": "no_desliza",
-              "label": "No desliza"
+              "id": "siempre",
+              "label": "Sí: cualquier empuje mueve la caja"
             }
           ],
-          "correct_option_id": "reposo",
+          "correct_option_id": "no",
           "part": "c"
+        },
+        {
+          "id": "fs",
+          "label": "Rozamiento que actúa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20,
+          "unit": "N",
+          "tolerance": 0.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_r_001.svg",
-          "alt": "DCL y barra de margen estático."
+          "alt": "Caja sobre el suelo con el peso y la normal en vertical, el empuje de 20 N hacia la derecha y el rozamiento, desconocido, hacia la izquierda."
         }
       ],
       "tags": [
         "t4",
         "r",
-        "comprension",
-        "diagrama",
-        "original"
+        "rozamiento"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Distinguir el rozamiento estático que actúa del máximo posible.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Guiado: cada apartado indica el paso y da una pista.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
+        "Dar siempre al rozamiento estático su valor máximo",
+        "Usar la masa en lugar del peso"
       ],
-      "parts_count": 3,
-      "statement_source": "Caja \\(10 kg\\), \\(μ_s=0,4\\), empuje \\(20 N\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Rozamiento estático.\n(b) Calcula: Rozamiento estático máximo.\n(c) Selecciona: Estado.",
-      "solution_source": "Reposo; \\(f_s=20 N\\); \\(f_s,max=39,2 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 4,
+      "statement_source": "Una caja de \\(10\\,\\mathrm{kg}\\) está quieta en un suelo horizontal. El coeficiente de rozamiento estático es \\(\\mu_s=0{,}40\\). La empujas horizontalmente con \\(20\\,\\mathrm{N}\\) y quieres saber si se mueve. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nEl rozamiento estático no tiene un valor fijo: crece lo necesario para que la caja siga quieta, hasta un máximo \\(\\mu_sN\\).\n\n(a) La caja no se mueve en vertical, así que la normal equilibra el peso. Calcula la normal.\n(b) Calcula el rozamiento estático máximo, \\(\\mu_sN\\).\n(c) Compara tu empuje con ese máximo. ¿Se mueve la caja?\n(d) Calcula el rozamiento que actúa de verdad. Pista: si la caja está quieta, las fuerzas horizontales se compensan.",
+      "solution_source": "(a) \\(N=mg=10\\cdot9{,}81=98{,}1\\,\\mathrm{N}\\).\n(b) \\(f_{s,\\mathrm{máx}}=\\mu_sN=0{,}40\\cdot98{,}1\\) \\(=39{,}2\\,\\mathrm{N}\\).\n(c) El empuje, \\(20\\,\\mathrm{N}\\), es menor que \\(39{,}2\\,\\mathrm{N}\\): el suelo puede compensarlo y la caja no se mueve.\n(d) Como está quieta, \\(20-f_s=0\\Rightarrow f_s=20{,}0\\,\\mathrm{N}\\), en contra del empuje. No vale \\(39{,}2\\,\\mathrm{N}\\): ese es el máximo posible, no el valor actual.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t4_r_002",
       "number": 2,
-      "version": 1,
-      "title": "Misma caja con empuje 45 N",
+      "version": 2,
+      "title": "La caja empieza a deslizar",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
       "block": "Rozamiento estático y cinético",
       "family": "r",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 11,
+      "difficulty": 1,
+      "estimated_minutes": 9,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "rozamiento_cinetico",
-          "label": "Rozamiento cinético",
+          "id": "fmax",
+          "label": "Rozamiento estático máximo",
           "type": "numeric",
           "required": true,
-          "expected_value": 29.4,
+          "expected_value": 39.24,
           "unit": "N",
-          "tolerance": 0.147,
+          "tolerance": 0.39,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "a"
         },
         {
-          "id": "aceleracion",
-          "label": "Aceleración",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 1.56,
-          "unit": "m/s²",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "concepto_3",
-          "label": "Estado",
+          "id": "arranca",
+          "label": "¿Arranca la caja?",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "reposo",
-              "label": "Reposo"
+              "id": "no",
+              "label": "No: el rozamiento siempre iguala al empuje"
             },
             {
-              "id": "desliza",
-              "label": "Desliza"
+              "id": "si",
+              "label": "Sí: el empuje supera el rozamiento estático máximo"
             },
             {
-              "id": "no_desliza",
-              "label": "No desliza"
+              "id": "lento",
+              "label": "No: el empuje es menor que el peso"
             }
           ],
-          "correct_option_id": "desliza",
+          "correct_option_id": "si",
+          "part": "b"
+        },
+        {
+          "id": "fk",
+          "label": "Rozamiento cinético",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 29.43,
+          "unit": "N",
+          "tolerance": 0.29,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
           "part": "c"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.557,
+          "unit": "m/s²",
+          "tolerance": 0.02,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_r_002.svg",
-          "alt": "Gráfica fuerza aplicada/rozamiento."
+          "alt": "Caja que desliza hacia la derecha: empuje de 45 N, más largo que el rozamiento, que apunta hacia la izquierda; la aceleración va hacia la derecha."
         }
       ],
       "tags": [
         "t4",
         "r",
-        "comprension",
-        "diagrama",
-        "original"
+        "rozamiento"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Comprobar el arranque con el coeficiente estático y calcular la aceleración con el cinético.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Guiado: separa la comprobación del arranque y el cálculo del movimiento.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
+        "Usar el coeficiente estático cuando la caja ya desliza",
+        "Olvidar el rozamiento al calcular la aceleración"
       ],
-      "parts_count": 3,
-      "statement_source": "Misma caja con empuje \\(45 N\\), \\(μ_k=0,3\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Rozamiento cinético.\n(b) Calcula: Aceleración.\n(c) Selecciona: Estado.",
-      "solution_source": "Desliza; \\(f_k=29,4 N\\); \\(a=1,56 m/s²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_r_003",
-      "number": 3,
-      "version": 1,
-      "title": "Barrido F de 0 a 60 N en caja anterior",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Rozamiento estático y cinético",
-      "family": "r",
-      "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "tramos_de_y_umbral",
-          "label": "Tramos de y umbral",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 39.2,
-          "unit": "N",
-          "tolerance": 0.196,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_r_003.svg",
-          "alt": "Panel f frente a F."
-        }
-      ],
-      "tags": [
-        "t4",
-        "r",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
-      ],
-      "parts_count": 1,
-      "statement_source": "Barrido \\(F\\) de \\(0\\) a \\(60 N\\) en caja anterior. Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Tramos de y umbral.",
-      "solution_source": "Función por tramos de \\(f(F)\\) y umbral \\(39,2 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_r_004",
-      "number": 4,
-      "version": 1,
-      "title": "Bloque 5 kg, tirón 30 N a 25°",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Rozamiento estático y cinético",
-      "family": "r",
-      "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "normal",
-          "label": "Normal",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 36.4,
-          "unit": "N",
-          "tolerance": 0.182,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "rozamiento_cinetico",
-          "label": "Rozamiento cinético",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 7.27,
-          "unit": "N",
-          "tolerance": 0.03635,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "aceleracion",
-          "label": "Aceleración",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 3.98,
-          "unit": "m/s²",
-          "tolerance": 0.0199,
-          "significant_figures": 3,
-          "part": "c",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_r_004.svg",
-          "alt": "Fuerza oblicua hacia arriba."
-        }
-      ],
-      "tags": [
-        "t4",
-        "r",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
-      ],
-      "parts_count": 3,
-      "statement_source": "Bloque \\(5 kg\\), tirón \\(30 N\\) a \\(25°\\), \\(μ_k=0,2\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Normal.\n(b) Calcula: Rozamiento cinético.\n(c) Calcula: Aceleración.",
-      "solution_source": "\\(N=36,4 N\\); \\(f_k=7,27 N\\); \\(a=3,98 m/s²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_r_005",
-      "number": 5,
-      "version": 1,
-      "title": "Mismos datos empujando 25° hacia abajo",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Rozamiento estático y cinético",
-      "family": "r",
-      "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "normal",
-          "label": "Normal",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 61.7,
-          "unit": "N",
-          "tolerance": 0.3085,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "rozamiento_cinetico",
-          "label": "Rozamiento cinético",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 12.3,
-          "unit": "N",
-          "tolerance": 0.061500000000000006,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "aceleracion",
-          "label": "Aceleración",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 2.97,
-          "unit": "m/s²",
-          "tolerance": 0.014850000000000002,
-          "significant_figures": 3,
-          "part": "c",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_r_005.svg",
-          "alt": "Comparación tirar/empujar."
-        }
-      ],
-      "tags": [
-        "t4",
-        "r",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
-      ],
-      "parts_count": 3,
-      "statement_source": "Mismos datos empujando \\(25°\\) hacia abajo. Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Normal.\n(b) Calcula: Rozamiento cinético.\n(c) Calcula: Aceleración.",
-      "solution_source": "\\(N=61,7 N\\); \\(f_k=12,3 N\\); \\(a=2,97 m/s²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 4,
+      "statement_source": "Una caja de \\(10\\,\\mathrm{kg}\\) está quieta en un suelo horizontal con \\(\\mu_s=0{,}40\\) y \\(\\mu_k=0{,}30\\). Ahora la empujas horizontalmente con \\(45\\,\\mathrm{N}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nPrimero se comprueba si arranca, con \\(\\mu_s\\). Si arranca, a partir de ese momento el rozamiento es el cinético, \\(\\mu_kN\\).\n\n(a) Calcula el rozamiento estático máximo.\n(b) ¿Arranca la caja?\n(c) Calcula el rozamiento mientras desliza. Pista: ahora se usa \\(\\mu_k\\).\n(d) Calcula la aceleración. Pista: resta el rozamiento al empuje y divide entre la masa.",
+      "solution_source": "(a) \\(N=mg=98{,}1\\,\\mathrm{N}\\) y \\(f_{s,\\mathrm{máx}}=0{,}40\\cdot98{,}1=39{,}2\\,\\mathrm{N}\\).\n(b) \\(45\\,\\mathrm{N}>39{,}2\\,\\mathrm{N}\\): el suelo no puede compensar el empuje y la caja arranca.\n(c) \\(f_k=\\mu_kN=0{,}30\\cdot98{,}1\\) \\(=29{,}4\\,\\mathrm{N}\\).\n(d) \\(45-29{,}4=ma\\) \\(\\Rightarrow a=\\dfrac{15{,}6}{10}=1{,}56\\,\\mathrm{m/s^2}\\), en el sentido del empuje.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t4_r_006",
-      "number": 6,
-      "version": 1,
-      "title": "Hallar fuerza horizontal mínima para mover",
+      "number": 3,
+      "version": 2,
+      "title": "Arrancar cuesta más que seguir",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
       "block": "Rozamiento estático y cinético",
       "family": "r",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
+      "difficulty": 1,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "f_min",
-          "label": "F min",
+          "id": "normal",
+          "label": "Normal \\(N\\)",
           "type": "numeric",
           "required": true,
-          "expected_value": 41.2,
+          "expected_value": 588.6,
           "unit": "N",
-          "tolerance": 0.20600000000000002,
+          "tolerance": 5.9,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "a"
+        },
+        {
+          "id": "farr",
+          "label": "Fuerza para arrancar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 206.01,
+          "unit": "N",
+          "tolerance": 2.1,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "fcte",
+          "label": "Fuerza a velocidad constante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 147.15,
+          "unit": "N",
+          "tolerance": 1.5,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_r_006.svg",
-          "alt": "Umbral con bloque aún en reposo."
+          "alt": "Persona que empuja un armario de 60 kg hacia la derecha; el rozamiento del suelo apunta hacia la izquierda."
         }
       ],
       "tags": [
         "t4",
         "r",
-        "comprension",
-        "diagrama",
-        "original"
+        "rozamiento"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Comparar la fuerza de arranque con la que mantiene la velocidad constante.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Guiado: una fórmula por apartado, con pista.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
-      ],
-      "parts_count": 1,
-      "statement_source": "Hallar fuerza horizontal mínima para mover \\(m=12 kg\\), \\(μ_s=0,35\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: F min.",
-      "solution_source": "\\(F_min=41,2 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_r_007",
-      "number": 7,
-      "version": 1,
-      "title": "Dos superficies con mismo μ, masas 4 y 8 kg",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Rozamiento estático y cinético",
-      "family": "r",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "f_k2_f_k1",
-          "label": "f k2/f k1",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 2.0,
-          "unit": "",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_r_007.svg",
-          "alt": "Dos bloques y gráfica v(t)."
-        }
-      ],
-      "tags": [
-        "t4",
-        "r",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
-      ],
-      "parts_count": 1,
-      "statement_source": "Dos superficies con mismo \\(μ\\), masas \\(4\\) y \\(8 kg\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: f k2/f k1.",
-      "solution_source": "Razón \\(f_k2/f_k1=2\\); misma desaceleración \\(μg\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_r_008",
-      "number": 8,
-      "version": 1,
-      "title": "Bloque lanzado a 6 m/s",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Rozamiento estático y cinético",
-      "family": "r",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "aceleracion",
-          "label": "Aceleración",
-          "type": "numeric",
-          "required": true,
-          "expected_value": -2.45,
-          "unit": "m/s²",
-          "tolerance": 0.01225,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "parada",
-          "label": "Parada",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 2.45,
-          "unit": "s",
-          "tolerance": 0.01225,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "distancia",
-          "label": "Distancia",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 7.34,
-          "unit": "m",
-          "tolerance": 0.0367,
-          "significant_figures": 3,
-          "part": "c",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_r_008.svg",
-          "alt": "Trayectoria y panel v(t)."
-        }
-      ],
-      "tags": [
-        "t4",
-        "r",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
+        "Pensar que hace falta una fuerza neta para mantener la velocidad",
+        "Usar el mismo coeficiente en los dos casos"
       ],
       "parts_count": 3,
-      "statement_source": "Bloque lanzado a \\(6 m/s\\), \\(μ_k=0,25\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Aceleración.\n(b) Calcula: Parada.\n(c) Calcula: Distancia.",
-      "solution_source": "\\(a=-2,45 m/s²\\); parada \\(2,45 s\\); distancia \\(7,34 m\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_r_009",
-      "number": 9,
-      "version": 1,
-      "title": "Determinar μ_k desde parada",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Rozamiento estático y cinético",
-      "family": "r",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "k",
-          "label": "μ k",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 0.326,
-          "unit": "",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_r_009.svg",
-          "alt": "Gráfica v² frente a distancia."
-        }
-      ],
-      "tags": [
-        "t4",
-        "r",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
-      ],
-      "parts_count": 1,
-      "statement_source": "Determinar \\(μ_k\\) desde parada: \\(v_0=8 m/s\\), \\(d=10 m\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: μ k.",
-      "solution_source": "\\(μ_k=0,326\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "statement_source": "Quieres mover un armario de \\(60\\,\\mathrm{kg}\\) empujándolo horizontalmente. Entre el armario y el suelo, \\(\\mu_s=0{,}35\\) y \\(\\mu_k=0{,}25\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la normal. Pista: el suelo es horizontal y empujas en horizontal.\n(b) Calcula la fuerza necesaria para ponerlo en marcha. Pista: justo antes de moverse, el rozamiento está en su máximo.\n(c) Cuando ya se mueve, calcula la fuerza necesaria para que siga a velocidad constante. Pista: con velocidad constante la aceleración es cero, y el rozamiento ya es el cinético.",
+      "solution_source": "(a) \\(N=mg=60\\cdot9{,}81=589\\,\\mathrm{N}\\).\n(b) En el límite, \\(F=\\mu_sN=0{,}35\\cdot588{,}6=206\\,\\mathrm{N}\\). Con cualquier fuerza algo mayor, el armario arranca.\n(c) Con \\(a=0\\), \\(F=\\mu_kN=0{,}25\\cdot588{,}6=147\\,\\mathrm{N}\\).\n\nPor eso cuesta más arrancar un mueble que mantenerlo en movimiento.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t4_r_010",
-      "number": 10,
-      "version": 1,
-      "title": "Caja sobre camión acelera 2 m/s²",
+      "number": 4,
+      "version": 2,
+      "title": "La caja en el camión que arranca",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
       "block": "Rozamiento estático y cinético",
       "family": "r",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 12,
+      "difficulty": 1,
+      "estimated_minutes": 9,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "limite_de_aceleracion",
-          "label": "Límite de aceleración",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 2.45,
-          "unit": "m/s²",
-          "tolerance": 0.01225,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "concepto_2",
-          "label": "Estado",
+          "id": "sentido",
+          "label": "Sentido del rozamiento sobre la caja",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "reposo",
-              "label": "Reposo"
+              "id": "atras",
+              "label": "Hacia atrás, porque el rozamiento siempre frena"
             },
             {
-              "id": "desliza",
-              "label": "Desliza"
+              "id": "delante",
+              "label": "Hacia delante, en el sentido de la aceleración"
             },
             {
-              "id": "no_desliza",
-              "label": "No desliza"
+              "id": "cero",
+              "label": "No hay rozamiento, porque nadie empuja la caja"
             }
           ],
-          "correct_option_id": "no_desliza",
+          "correct_option_id": "delante",
+          "part": "a"
+        },
+        {
+          "id": "f",
+          "label": "Rozamiento necesario",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 80,
+          "unit": "N",
+          "tolerance": 0.8,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
           "part": "b"
+        },
+        {
+          "id": "fmax",
+          "label": "Rozamiento estático máximo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 98.1,
+          "unit": "N",
+          "tolerance": 0.98,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "desliza",
+          "label": "¿Desliza la caja?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "no",
+              "label": "No: el rozamiento necesario cabe dentro del máximo"
+            },
+            {
+              "id": "si",
+              "label": "Sí: se queda atrás respecto al camión"
+            }
+          ],
+          "correct_option_id": "no",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_r_010.svg",
-          "alt": "Caja/camión y tendencia relativa."
+          "alt": "Camión que acelera hacia la derecha a 2 m/s² con una caja de 40 kg en la plataforma."
         }
       ],
       "tags": [
         "t4",
         "r",
-        "comprension",
-        "diagrama",
-        "original"
+        "rozamiento"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Reconocer que el rozamiento puede ser la fuerza que acelera un cuerpo.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Guiado: el enunciado identifica la fuerza y da la fórmula de cada paso.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
+        "Dibujar siempre el rozamiento en contra del movimiento",
+        "Buscar una fuerza del camión distinta del contacto"
       ],
-      "parts_count": 2,
-      "statement_source": "Caja sobre camión acelera \\(2 m/s²\\), \\(μ_s=0,25\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Límite de aceleración.\n(b) Selecciona: Estado.",
-      "solution_source": "No desliza; \\(f_s=ma\\); límite de aceleración \\(2,45 m/s²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 4,
+      "statement_source": "Una caja de \\(40\\,\\mathrm{kg}\\) va suelta en la plataforma horizontal de un camión que arranca con aceleración \\(2\\,\\mathrm{m/s^2}\\). Entre la caja y la plataforma, \\(\\mu_s=0{,}25\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\nNadie empuja la caja. La única fuerza horizontal que puede hacerla avanzar con el camión es el rozamiento de la plataforma.\n\n(a) ¿Hacia dónde actúa el rozamiento sobre la caja? Pista: la fuerza neta tiene el sentido de la aceleración.\n(b) Calcula el rozamiento necesario para que la caja acelere igual que el camión. Pista: \\(f=ma\\).\n(c) Calcula el rozamiento estático máximo.\n(d) Compara los dos valores. ¿Desliza la caja?",
+      "solution_source": "(a) La caja acelera hacia delante y el rozamiento es la única fuerza horizontal: actúa hacia delante. Se opone a que la caja resbale hacia atrás respecto a la plataforma, no a que avance.\n(b) \\(f=ma=40\\cdot2=80{,}0\\,\\mathrm{N}\\).\n(c) \\(f_{s,\\mathrm{máx}}=\\mu_smg=0{,}25\\cdot40\\cdot9{,}81\\) \\(=98{,}1\\,\\mathrm{N}\\).\n(d) Se necesitan \\(80{,}0\\,\\mathrm{N}\\) y el contacto puede dar hasta \\(98{,}1\\,\\mathrm{N}\\): la caja no desliza y viaja con el camión.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
-      "id": "t4_r_011",
+      "id": "t4_r_016",
+      "number": 5,
+      "version": 2,
+      "title": "Encuentra el error",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Rozamiento estático y cinético",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "paso",
+          "label": "Primer paso erróneo",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "p1",
+              "label": "Paso 1"
+            },
+            {
+              "id": "p2",
+              "label": "Paso 2"
+            },
+            {
+              "id": "p3",
+              "label": "Paso 3"
+            },
+            {
+              "id": "p4",
+              "label": "Paso 4"
+            }
+          ],
+          "correct_option_id": "p3",
+          "part": "a"
+        },
+        {
+          "id": "fs",
+          "label": "Rozamiento correcto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12,
+          "unit": "N",
+          "tolerance": 0.12,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración correcta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "m/s²",
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_r_016.svg",
+          "alt": "Diagrama del compañero: la caja con una fuerza de 12 N hacia la derecha y un rozamiento mucho mayor, de 39,2 N, hacia la izquierda."
+        }
+      ],
+      "tags": [
+        "t4",
+        "r",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Detectar el uso incorrecto del rozamiento máximo en un cuerpo en reposo.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Guiado: el enunciado señala por qué el resultado es absurdo.",
+      "common_mistakes": [
+        "Dar siempre al rozamiento estático su valor máximo",
+        "Aceptar un resultado sin comprobar su sentido"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una caja de \\(8\\,\\mathrm{kg}\\) está quieta en un suelo horizontal con \\(\\mu_s=0{,}50\\). Tiras de ella hacia la derecha con \\(12\\,\\mathrm{N}\\) y sigue quieta. Un compañero resuelve el ejercicio así:\n\nPaso 1: \\(N=mg=78{,}5\\,\\mathrm{N}\\).\n\nPaso 2: el rozamiento máximo es \\(\\mu_sN=39{,}2\\,\\mathrm{N}\\).\n\nPaso 3: como la caja está quieta, el rozamiento vale \\(39{,}2\\,\\mathrm{N}\\).\n\nPaso 4: \\(a=\\dfrac{12-39{,}2}{8}=-3{,}4\\,\\mathrm{m/s^2}\\).\n\nEl resultado no tiene sentido: dice que, al tirar hacia la derecha, la caja quieta acelera hacia la izquierda.\n\n(a) ¿En qué paso está el primer error? Pista: piensa qué diferencia hay entre «máximo» y «valor actual».\n(b) Calcula el rozamiento correcto. Pista: la caja está en equilibrio.\n(c) Calcula la aceleración correcta.",
+      "solution_source": "(a) En el paso 3. Los pasos 1 y 2 son correctos, pero \\(39{,}2\\,\\mathrm{N}\\) es el máximo que puede dar el contacto, no lo que está dando. El paso 4 arrastra ese error.\n(b) En equilibrio, \\(12-f_s=0\\Rightarrow f_s=12{,}0\\,\\mathrm{N}\\), hacia la izquierda.\n(c) La fuerza neta es cero: \\(a=0\\).",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_r_003",
+      "number": 6,
+      "version": 2,
+      "title": "Leer los coeficientes en una gráfica",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Rozamiento estático y cinético",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 10,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "mus",
+          "label": "\\(\\mu_s\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.40774719673802245,
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "muk",
+          "label": "\\(\\mu_k\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.30581039755351686,
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "f25",
+          "label": "Rozamiento con \\(F=25\\,\\mathrm{N}\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 25,
+          "unit": "N",
+          "tolerance": 0.5,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "a50",
+          "label": "Aceleración con \\(F=50\\,\\mathrm{N}\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "m/s²",
+          "tolerance": 0.05,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_r_003.svg",
+          "alt": "Gráfica del rozamiento f frente a la fuerza F: sube en línea recta hasta el punto (40 N, 40 N), cae de golpe a 30 N y se mantiene horizontal hasta 60 N."
+        }
+      ],
+      "tags": [
+        "t4",
+        "r",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Interpretar los tramos de la gráfica del rozamiento frente a la fuerza aplicada.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: lectura de una gráfica y un cálculo por apartado.",
+      "common_mistakes": [
+        "Usar el valor de la meseta para el coeficiente estático",
+        "Aplicar el rozamiento cinético antes del arranque"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un sensor mide la fuerza de rozamiento \\(f\\) sobre un bloque de \\(10\\,\\mathrm{kg}\\), en un suelo horizontal, mientras una fuerza horizontal \\(F\\) aumenta poco a poco desde cero. La gráfica muestra el resultado. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el coeficiente de rozamiento estático y el cinético.\n(b) Calcula el rozamiento cuando \\(F=25\\,\\mathrm{N}\\).\n(c) Calcula la aceleración del bloque cuando \\(F=50\\,\\mathrm{N}\\).",
+      "solution_source": "(a) \\(N=mg=98{,}1\\,\\mathrm{N}\\). El rozamiento crece hasta \\(40\\,\\mathrm{N}\\) y entonces el bloque arranca: \\(\\mu_s=\\dfrac{40}{98{,}1}=0{,}408\\). Mientras desliza se mantiene en \\(30\\,\\mathrm{N}\\): \\(\\mu_k=\\dfrac{30}{98{,}1}=0{,}306\\).\n(b) En el primer tramo el bloque está en reposo y \\(f=F\\): \\(f=25{,}0\\,\\mathrm{N}\\).\n(c) Con \\(F=50\\,\\mathrm{N}\\) ya desliza: \\(a=\\dfrac{50-30}{10}=2{,}00\\,\\mathrm{m/s^2}\\).",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_r_004",
+      "number": 7,
+      "version": 2,
+      "title": "Arrastrar un saco con una cuerda",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Rozamiento estático y cinético",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 11,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "normal",
+          "label": "Normal \\(N\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 121.79290429555803,
+          "unit": "N",
+          "tolerance": 1.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "fk",
+          "label": "Rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 30.448226073889508,
+          "unit": "N",
+          "tolerance": 0.3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5953494098872993,
+          "unit": "m/s²",
+          "tolerance": 0.03,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_r_004.svg",
+          "alt": "Saco de 15 kg en el suelo, del que tira una cuerda con 60 N a 25° sobre la horizontal, hacia la derecha."
+        }
+      ],
+      "tags": [
+        "t4",
+        "r",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la normal cuando la fuerza aplicada es oblicua.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: descomponer la fuerza y aplicar Newton en dos ejes.",
+      "common_mistakes": [
+        "Suponer que la normal es siempre igual al peso",
+        "Intercambiar seno y coseno"
+      ],
+      "parts_count": 3,
+      "statement_source": "Arrastras un saco de \\(15\\,\\mathrm{kg}\\) por un suelo horizontal tirando de una cuerda con \\(60\\,\\mathrm{N}\\). La cuerda forma \\(25^\\circ\\) con la horizontal, hacia arriba. El saco ya se mueve y \\(\\mu_k=0{,}25\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la fuerza normal.\n(b) Calcula la fuerza de rozamiento.\n(c) Calcula la aceleración del saco.",
+      "solution_source": "(a) En vertical no hay aceleración: \\(N+F\\sin25^\\circ=mg\\) \\(\\Rightarrow N=147{,}2-25{,}4=122\\,\\mathrm{N}\\). La cuerda sostiene parte del peso, así que \\(N\\) es menor que \\(mg\\).\n(b) \\(f_k=\\mu_kN=0{,}25\\cdot121{,}8\\) \\(=30{,}4\\,\\mathrm{N}\\).\n(c) En horizontal: \\(F\\cos25^\\circ-f_k=ma\\) \\(\\Rightarrow a=\\dfrac{54{,}4-30{,}4}{15}\\) \\(=1{,}60\\,\\mathrm{m/s^2}\\).",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_r_008",
+      "number": 8,
+      "version": 2,
+      "title": "Un bloque que se frena solo",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Rozamiento estático y cinético",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 11,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -2.4525,
+          "unit": "m/s²",
+          "tolerance": 0.025,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "t",
+          "label": "Tiempo hasta pararse",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4464831804281344,
+          "unit": "s",
+          "tolerance": 0.03,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "d",
+          "label": "Distancia recorrida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.339449541284403,
+          "unit": "m",
+          "tolerance": 0.1,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "masa",
+          "label": "Distancia con el bloque de 4 kg",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "mitad",
+              "label": "La mitad, porque el rozamiento es el doble"
+            },
+            {
+              "id": "doble",
+              "label": "El doble, porque cuesta más frenarlo"
+            },
+            {
+              "id": "igual",
+              "label": "La misma, porque la aceleración no depende de la masa"
+            }
+          ],
+          "correct_option_id": "igual",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_r_008.svg",
+          "alt": "Bloque lanzado hacia la derecha a 6 m/s que se para tras una distancia d desconocida."
+        }
+      ],
+      "tags": [
+        "t4",
+        "r",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar el rozamiento cinético con las ecuaciones del movimiento rectilíneo.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: dinámica y cinemática en dos pasos.",
+      "common_mistakes": [
+        "Escribir la aceleración con signo positivo",
+        "Creer que el bloque más pesado recorre menos"
+      ],
+      "parts_count": 3,
+      "statement_source": "Lanzas un bloque de madera de \\(2\\,\\mathrm{kg}\\) por un suelo horizontal con una velocidad inicial de \\(6\\,\\mathrm{m/s}\\). Solo lo frena el rozamiento, con \\(\\mu_k=0{,}25\\). Toma \\(+x\\) en el sentido del lanzamiento. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la aceleración del bloque, con su signo.\n(b) Calcula el tiempo que tarda en pararse y la distancia que recorre.\n(c) Se repite el lanzamiento con un bloque de \\(4\\,\\mathrm{kg}\\) del mismo material. ¿Qué distancia recorre?",
+      "solution_source": "(a) La única fuerza horizontal es el rozamiento, en contra del movimiento: \\(-\\mu_kmg=ma\\) \\(\\Rightarrow a=-\\mu_kg=-2{,}45\\,\\mathrm{m/s^2}\\).\n(b) \\(v(t)=6-2{,}4525t=0\\) \\(\\Rightarrow t=2{,}45\\,\\mathrm{s}\\). La distancia es \\(x=6t-\\dfrac{2{,}4525}{2}t^2=7{,}34\\,\\mathrm{m}\\).\n(c) La misma. Con el doble de masa, el rozamiento es el doble, pero también cuesta el doble frenar el bloque: en \\(a=-\\mu_kg\\) la masa se cancela.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_r_009",
+      "number": 9,
+      "version": 2,
+      "title": "La huella de la frenada",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Rozamiento estático y cinético",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 11,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Módulo de la aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.142857142857143,
+          "unit": "m/s²",
+          "tolerance": 0.071,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "muk",
+          "label": "\\(\\mu_k\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.72811999417504,
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "d",
+          "label": "Huella con el asfalto mojado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 50.9683995922528,
+          "unit": "m",
+          "tolerance": 0.51,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_r_009.svg",
+          "alt": "Vista superior de una carretera: el coche, que iba a 72 km/h, se detiene tras dejar dos marcas de neumático de 28 m."
+        }
+      ],
+      "tags": [
+        "t4",
+        "r",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener el coeficiente de rozamiento a partir de la distancia de frenado.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: cinemática inversa y segunda ley de Newton.",
+      "common_mistakes": [
+        "No pasar la velocidad a m/s",
+        "Creer que falta la masa del coche"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un coche circula a \\(72\\,\\mathrm{km/h}\\) por una carretera horizontal. El conductor bloquea las ruedas y el coche se detiene dejando una huella recta de \\(28\\,\\mathrm{m}\\). Supón que la aceleración es constante. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el módulo de la aceleración durante la frenada.\n(b) Calcula el coeficiente de rozamiento cinético entre los neumáticos y el asfalto.\n(c) Con el asfalto mojado, \\(\\mu_k=0{,}40\\). Calcula la longitud de la huella si el coche va a la misma velocidad.",
+      "solution_source": "(a) \\(v_0=72\\,\\mathrm{km/h}=20\\,\\mathrm{m/s}\\). Con \\(v(t)=20-at\\), se para en \\(t=\\dfrac{20}{a}\\). Sustituyendo en \\(x(t)=20t-\\dfrac{a}{2}t^2\\) queda \\(28=\\dfrac{20^2}{2a}\\Rightarrow a=7{,}14\\,\\mathrm{m/s^2}\\).\n(b) El rozamiento es la única fuerza horizontal: \\(\\mu_kmg=ma\\Rightarrow\\mu_k=\\dfrac{a}{g}=0{,}728\\). No hace falta la masa.\n(c) Ahora \\(a=0{,}40\\cdot9{,}81=3{,}92\\,\\mathrm{m/s^2}\\) y \\(x=\\dfrac{20^2}{2\\cdot3{,}924}=51{,}0\\,\\mathrm{m}\\), casi el doble.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_r_014",
+      "number": 10,
+      "version": 2,
+      "title": "El ladrillo, tumbado o de canto",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Rozamiento estático y cinético",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "area",
+          "label": "El rozamiento es mayor…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "tumbado",
+              "label": "tumbado, porque toca más superficie"
+            },
+            {
+              "id": "canto",
+              "label": "de canto, porque aprieta más en cada punto"
+            },
+            {
+              "id": "igual",
+              "label": "en ninguna: es igual en las dos posiciones"
+            }
+          ],
+          "correct_option_id": "igual",
+          "part": "a"
+        },
+        {
+          "id": "f1",
+          "label": "Fuerza con un ladrillo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 14.715,
+          "unit": "N",
+          "tolerance": 0.15,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "f2",
+          "label": "Fuerza con dos ladrillos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 29.43,
+          "unit": "N",
+          "tolerance": 0.29,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_r_014.svg",
+          "alt": "El mismo ladrillo en dos posiciones, tumbado sobre la cara grande y de canto sobre una cara pequeña, con una cuerda que tira hacia la derecha en cada caso."
+        }
+      ],
+      "tags": [
+        "t4",
+        "r",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Reconocer que el rozamiento depende de la normal y no del área de contacto.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: razonar con el modelo y comprobarlo con un cálculo.",
+      "common_mistakes": [
+        "Relacionar más superficie con más rozamiento",
+        "Olvidar que el segundo ladrillo aumenta la normal"
+      ],
+      "parts_count": 3,
+      "statement_source": "Arrastras un ladrillo de \\(2{,}5\\,\\mathrm{kg}\\) a velocidad constante por una mesa horizontal, primero apoyado sobre su cara grande y después de canto, sobre una cara más pequeña del mismo material. En los dos casos \\(\\mu_k=0{,}60\\), y la cuerda es horizontal. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿En qué posición es mayor el rozamiento?\n(b) Calcula la fuerza de la cuerda con el ladrillo tumbado.\n(c) Colocas otro ladrillo idéntico encima. Calcula ahora la fuerza de la cuerda.",
+      "solution_source": "(a) Es igual en las dos. En este modelo, \\(f_k=\\mu_kN\\): depende de los materiales y de la normal, y ninguno cambia. Al apoyar menos superficie, el ladrillo aprieta más en cada punto, y los dos efectos se compensan.\n(b) Con velocidad constante, \\(F=f_k=\\mu_kmg\\) \\(=0{,}60\\cdot2{,}5\\cdot9{,}81=14{,}7\\,\\mathrm{N}\\).\n(c) La normal se duplica: \\(F=0{,}60\\cdot5{,}0\\cdot9{,}81=29{,}4\\,\\mathrm{N}\\). Lo que cambia el rozamiento es la normal, no el área.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_r_015",
       "number": 11,
-      "version": 1,
-      "title": "Camión frena a 4 m/s²",
+      "version": 2,
+      "title": "Medir el coeficiente en el laboratorio",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Rozamiento estático y cinético",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 10,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "pend",
+          "label": "La pendiente representa",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "masa",
+              "label": "la masa del bloque"
+            },
+            {
+              "id": "muk",
+              "label": "el coeficiente \\(\\mu_k\\)"
+            },
+            {
+              "id": "peso",
+              "label": "el peso del bloque"
+            }
+          ],
+          "correct_option_id": "muk",
+          "part": "a"
+        },
+        {
+          "id": "muk",
+          "label": "\\(\\mu_k\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.3,
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "f50",
+          "label": "Rozamiento con \\(N=50\\,\\mathrm{N}\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15,
+          "unit": "N",
+          "tolerance": 0.5,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_r_015.svg",
+          "alt": "Gráfica del rozamiento cinético frente a la normal con cuatro puntos: (20; 6,1), (40; 11,8), (60; 18,2) y (80; 23,9), en newtons."
+        }
+      ],
+      "tags": [
+        "t4",
+        "r",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener el coeficiente de rozamiento como pendiente de unos datos experimentales.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Cuestión de nivel PAU: interpretar una pendiente y usarla para predecir.",
+      "common_mistakes": [
+        "Calcular la pendiente al revés",
+        "Usar una sola medida e ignorar las demás"
+      ],
+      "parts_count": 3,
+      "statement_source": "En el laboratorio se arrastra un bloque a velocidad constante por una mesa horizontal y se añaden pesas encima para cambiar la normal. Un dinamómetro mide el rozamiento cinético. Los resultados están en la gráfica:\n\n\\(N=20\\,\\mathrm{N}\\), \\(f_k=6{,}1\\,\\mathrm{N}\\); \\(N=40\\,\\mathrm{N}\\), \\(f_k=11{,}8\\,\\mathrm{N}\\); \\(N=60\\,\\mathrm{N}\\), \\(f_k=18{,}2\\,\\mathrm{N}\\); \\(N=80\\,\\mathrm{N}\\), \\(f_k=23{,}9\\,\\mathrm{N}\\).\n\n(a) ¿Qué representa la pendiente de la recta que mejor se ajusta a los puntos y pasa por el origen?\n(b) Calcula \\(\\mu_k\\) usando las cuatro medidas.\n(c) Predice el rozamiento cuando la normal es de \\(50\\,\\mathrm{N}\\).",
+      "solution_source": "(a) El modelo es \\(f_k=\\mu_kN\\), una recta por el origen: su pendiente es \\(\\mu_k\\), sin unidades.\n(b) Los cocientes \\(f_k/N\\) son \\(0{,}305\\), \\(0{,}295\\), \\(0{,}303\\) y \\(0{,}299\\). Su media es \\(0{,}301\\), y el ajuste de la recta da \\(0{,}300\\): \\(\\mu_k\\approx0{,}30\\). Las pequeñas diferencias son errores de medida.\n(c) \\(f_k=0{,}30\\cdot50=15{,}0\\,\\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_r_005",
+      "number": 12,
+      "version": 2,
+      "title": "¿Tirar o empujar?",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
@@ -824,86 +1094,229 @@
       "family": "r",
       "subtype": "multi_step",
       "difficulty": 3,
-      "estimated_minutes": 12,
+      "estimated_minutes": 16,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "maximo",
-          "label": "Máximo",
+          "id": "a",
+          "label": "Aceleración al tirar",
           "type": "numeric",
           "required": true,
-          "expected_value": 2.94,
+          "expected_value": 1.6291143170299738,
           "unit": "m/s²",
-          "tolerance": 0.0147,
+          "tolerance": 0.03,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "a"
         },
         {
-          "id": "concepto_2",
-          "label": "Estado",
+          "id": "arranca",
+          "label": "Al empujar, la caja…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "reposo",
-              "label": "Reposo"
+              "id": "si",
+              "label": "arranca, porque la fuerza horizontal es la misma que al tirar"
             },
             {
-              "id": "desliza",
-              "label": "Desliza"
+              "id": "no",
+              "label": "no arranca, porque la normal y el rozamiento máximo son mayores"
             },
             {
-              "id": "no_desliza",
-              "label": "No desliza"
+              "id": "menos",
+              "label": "arranca, pero con menos aceleración"
             }
           ],
-          "correct_option_id": "desliza",
+          "correct_option_id": "no",
           "part": "b"
+        },
+        {
+          "id": "f",
+          "label": "Rozamiento al empujar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 77.94228634059948,
+          "unit": "N",
+          "tolerance": 0.78,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "fmin",
+          "label": "Fuerza mínima para arrancar empujando",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 117.83334322394754,
+          "unit": "N",
+          "tolerance": 1.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_r_005.svg",
+          "alt": "Dos situaciones con la misma caja de 20 kg: a la izquierda se tira con 90 N a 30° hacia arriba; a la derecha se empuja con 90 N a 30° hacia abajo."
+        }
+      ],
+      "tags": [
+        "t4",
+        "r",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Analizar cómo una fuerza oblicua cambia la normal, el rozamiento y el arranque.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Problema de nivel PAU: dos situaciones, comprobación del arranque y caso límite.",
+      "common_mistakes": [
+        "Suponer que la normal es igual al peso",
+        "Usar el rozamiento máximo aunque la caja no arranque",
+        "Usar la misma normal en los dos casos"
+      ],
+      "parts_count": 3,
+      "statement_source": "Tienes que mover una caja de \\(20\\,\\mathrm{kg}\\), en reposo sobre un suelo horizontal, con una fuerza de \\(90\\,\\mathrm{N}\\). Puedes tirar de ella con una cuerda a \\(30^\\circ\\) por encima de la horizontal o empujarla con una barra a \\(30^\\circ\\) por debajo de la horizontal, como en la figura. Los coeficientes son \\(\\mu_s=0{,}40\\) y \\(\\mu_k=0{,}30\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Comprueba que, al tirar, la caja arranca y calcula su aceleración.\n(b) Decide si la caja arranca al empujar y calcula la fuerza de rozamiento en ese caso.\n(c) Calcula la fuerza mínima, con la misma inclinación, para que la caja arranque al empujar.",
+      "solution_source": "(a) Al tirar, la fuerza levanta un poco la caja: \\(N=mg-F\\sin30^\\circ\\) \\(=196{,}2-45=151\\,\\mathrm{N}\\). El máximo estático es \\(0{,}40\\cdot151{,}2=60{,}5\\,\\mathrm{N}\\) y la fuerza horizontal es \\(F\\cos30^\\circ=77{,}9\\,\\mathrm{N}\\): arranca. Después, \\(f_k=0{,}30\\cdot151{,}2=45{,}4\\,\\mathrm{N}\\) y \\(a=\\dfrac{77{,}9-45{,}4}{20}=1{,}63\\,\\mathrm{m/s^2}\\).\n(b) Al empujar, la fuerza aprieta la caja contra el suelo: \\(N=196{,}2+45=241\\,\\mathrm{N}\\) y el máximo estático es \\(96{,}5\\,\\mathrm{N}\\). Como \\(77{,}9<96{,}5\\), no arranca, y el rozamiento iguala a la fuerza horizontal: \\(f_s=77{,}9\\,\\mathrm{N}\\).\n(c) En el límite, \\(F\\cos30^\\circ=\\mu_s(mg+F\\sin30^\\circ)\\):\n\\[F=\\frac{\\mu_smg}{\\cos30^\\circ-\\mu_s\\sin30^\\circ}\\]\n\\[F=\\frac{78{,}5}{0{,}666}=118\\,\\mathrm{N}.\\]\n\nCon la misma fuerza, tirar mueve la caja y empujar no: la diferencia está en la normal.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_r_011",
+      "number": 13,
+      "version": 2,
+      "title": "La caja que se va contra la cabina",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Rozamiento estático y cinético",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 16,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "amax",
+          "label": "Aceleración máxima sin deslizar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.943,
+          "unit": "m/s²",
+          "tolerance": 0.029,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "desliza",
+          "label": "Con la frenada de 4 m/s², la caja…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "quieta",
+              "label": "no desliza"
+            },
+            {
+              "id": "delante",
+              "label": "desliza hacia la cabina"
+            },
+            {
+              "id": "atras",
+              "label": "desliza hacia la parte trasera"
+            }
+          ],
+          "correct_option_id": "delante",
+          "part": "a"
+        },
+        {
+          "id": "ac",
+          "label": "Aceleración de la caja (módulo)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4525,
+          "unit": "m/s²",
+          "tolerance": 0.025,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "t",
+          "label": "Tiempo hasta el choque",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.392339995244927,
+          "unit": "s",
+          "tolerance": 0.02,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad respecto al camión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.1546461426415244,
+          "unit": "m/s",
+          "tolerance": 0.03,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_r_011.svg",
-          "alt": "Dos marcos temporales."
+          "alt": "Camión que avanza hacia la derecha a 20 m/s mientras frena; en la plataforma hay una caja a 1,5 m de la cabina."
         }
       ],
       "tags": [
         "t4",
         "r",
-        "comprension",
-        "diagrama",
-        "original"
+        "rozamiento"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Decidir si un cuerpo desliza sobre otro que frena y describir su movimiento relativo.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Problema de nivel PAU: límite estático, segunda ley de Newton y movimiento relativo encadenados.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
+        "Creer que una fuerza empuja la caja hacia delante",
+        "Usar el coeficiente estático cuando ya desliza",
+        "Olvidar que el camión también se mueve"
       ],
-      "parts_count": 2,
-      "statement_source": "Camión frena a \\(4 m/s²\\), \\(μ_s=0,3\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Máximo.\n(b) Selecciona: Estado.",
-      "solution_source": "Desliza; dirección del rozamiento sobre caja hacia atrás; máximo \\(2,94 m/s²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Un camión circula a \\(20\\,\\mathrm{m/s}\\) por una carretera recta y horizontal con una caja suelta en la plataforma, a \\(1{,}5\\,\\mathrm{m}\\) de la pared de la cabina. El camión frena con una aceleración constante de módulo \\(4\\,\\mathrm{m/s^2}\\). Entre la caja y la plataforma, \\(\\mu_s=0{,}30\\) y \\(\\mu_k=0{,}25\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la aceleración máxima, en módulo, con la que el camión podría frenar sin que la caja deslizara, y decide si desliza.\n(b) Calcula el módulo de la aceleración de la caja respecto al suelo mientras desliza.\n(c) Calcula cuánto tarda la caja en chocar con la cabina y a qué velocidad, respecto al camión, lo hace.",
+      "solution_source": "(a) Solo el rozamiento puede frenar la caja: \\(ma\\le\\mu_smg\\) \\(\\Rightarrow a_{\\mathrm{máx}}=\\mu_sg=2{,}94\\,\\mathrm{m/s^2}\\). El camión frena con \\(4\\,\\mathrm{m/s^2}\\), así que la caja desliza hacia la cabina.\n(b) Al deslizar, el rozamiento es cinético, hacia atrás: \\(a_c=\\mu_kg=2{,}45\\,\\mathrm{m/s^2}\\). La caja también frena, pero menos que el camión.\n(c) Las dos velocidades iniciales son iguales. Respecto al camión, la caja parte del reposo y acelera hacia delante con \\(4-2{,}45=1{,}55\\,\\mathrm{m/s^2}\\). De \\(1{,}5=\\dfrac{1{,}5475}{2}t^2\\) sale \\(t=1{,}39\\,\\mathrm{s}\\), y \\(v_{\\mathrm{rel}}=1{,}5475\\cdot1{,}392\\) \\(=2{,}15\\,\\mathrm{m/s}\\).\n\nEl camión tarda \\(5\\,\\mathrm{s}\\) en pararse, así que el choque ocurre mientras todavía frena y el cálculo es válido.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
-      "id": "t4_r_012",
-      "number": 12,
-      "version": 1,
-      "title": "Dos bloques apilados, superior 2 kg, inferior acelerado a 3 m/s²",
+      "id": "t4_r_013",
+      "number": 14,
+      "version": 2,
+      "title": "Sujetar un libro contra la pared",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
@@ -911,384 +1324,336 @@
       "family": "r",
       "subtype": "multi_step",
       "difficulty": 3,
-      "estimated_minutes": 13,
+      "estimated_minutes": 15,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "rozamiento_estatico",
-          "label": "Rozamiento estático",
+          "id": "fmin",
+          "label": "Empuje horizontal mínimo",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.0,
+          "expected_value": 23.544,
           "unit": "N",
-          "tolerance": 0.03,
+          "tolerance": 0.24,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "a"
         },
         {
-          "id": "umbral",
-          "label": "Umbral",
+          "id": "f40",
+          "label": "Rozamiento con \\(40\\,\\mathrm{N}\\)",
           "type": "numeric",
           "required": true,
-          "expected_value": 3.92,
-          "unit": "m/s²",
-          "tolerance": 0.0196,
+          "expected_value": 11.772,
+          "unit": "N",
+          "tolerance": 0.12,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "b"
         },
         {
-          "id": "concepto_3",
-          "label": "Estado",
+          "id": "finc",
+          "label": "Rozamiento con el empuje inclinado",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.7720000000000002,
+          "unit": "N",
+          "tolerance": 0.04,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "sost",
+          "label": "Con el empuje inclinado, el libro…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "reposo",
-              "label": "Reposo"
+              "id": "no",
+              "label": "cae, porque 20 N es menos que el empuje mínimo de (a)"
             },
             {
-              "id": "desliza",
-              "label": "Desliza"
+              "id": "no2",
+              "label": "cae, porque la normal es menor que el peso"
             },
             {
-              "id": "no_desliza",
-              "label": "No desliza"
+              "id": "si",
+              "label": "se sostiene, porque la mano también soporta parte del peso"
             }
           ],
-          "correct_option_id": "no_desliza",
+          "correct_option_id": "si",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_r_013.svg",
+          "alt": "Libro contra una pared vertical en dos situaciones: con un empuje horizontal y con un empuje de 20 N inclinado 30° hacia arriba."
+        }
+      ],
+      "tags": [
+        "t4",
+        "r",
+        "rozamiento"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar el rozamiento estático en un contacto vertical, donde la normal no depende del peso.",
+      "prerequisites": [
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
+      ],
+      "difficulty_reason": "Problema de nivel PAU: la normal es horizontal y hay que comparar tres situaciones.",
+      "common_mistakes": [
+        "Tomar la normal igual al peso",
+        "Creer que apretar más aumenta el rozamiento que actúa",
+        "Aplicar el mínimo de (a) a una fuerza inclinada"
+      ],
+      "parts_count": 3,
+      "statement_source": "Sujetas un libro de \\(1{,}2\\,\\mathrm{kg}\\) contra una pared vertical empujándolo con la mano. Entre el libro y la pared, \\(\\mu_s=0{,}50\\). Desprecia el rozamiento entre la mano y el libro. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el empuje horizontal mínimo para que el libro no caiga.\n(b) Calcula la fuerza de rozamiento si empujas horizontalmente con \\(40\\,\\mathrm{N}\\).\n(c) Ahora empujas con solo \\(20\\,\\mathrm{N}\\), pero inclinando la fuerza \\(30^\\circ\\) hacia arriba respecto a la horizontal. Calcula el rozamiento necesario para el equilibrio y decide si el libro se sostiene.",
+      "solution_source": "(a) En horizontal, la normal de la pared iguala al empuje: \\(N=F\\). En vertical, el rozamiento sostiene el peso: \\(f_s=mg=11{,}8\\,\\mathrm{N}\\). Como \\(f_s\\le\\mu_sN\\), \\(F_{\\mathrm{mín}}=\\dfrac{mg}{\\mu_s}=23{,}5\\,\\mathrm{N}\\).\n(b) \\(40\\,\\mathrm{N}\\) es más que el mínimo: el libro está quieto y el rozamiento solo equilibra el peso, \\(f_s=11{,}8\\,\\mathrm{N}\\). Apretar más aumenta el máximo disponible (\\(20\\,\\mathrm{N}\\)), no el rozamiento.\n(c) \\(N=20\\cos30^\\circ=17{,}3\\,\\mathrm{N}\\), con un máximo de \\(8{,}66\\,\\mathrm{N}\\). La mano ya sostiene \\(20\\sin30^\\circ=10\\,\\mathrm{N}\\) del peso, así que el rozamiento necesario es \\(11{,}8-10=1{,}77\\,\\mathrm{N}\\), hacia arriba. Es menor que \\(8{,}66\\,\\mathrm{N}\\): el libro se sostiene, aunque el empuje sea menor que el mínimo de (a).",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_r_012",
+      "number": 15,
+      "version": 2,
+      "title": "Dos bloques: ¿van juntos?",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Rozamiento estático y cinético",
+      "family": "r",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "amax",
+          "label": "Aceleración máxima sin deslizar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.9240000000000004,
+          "unit": "m/s²",
+          "tolerance": 0.039,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "fmax",
+          "label": "\\(F\\) máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 39.24,
+          "unit": "N",
+          "tolerance": 0.39,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "aa",
+          "label": "Aceleración de A con \\(F=60\\,\\mathrm{N}\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.943,
+          "unit": "m/s²",
+          "tolerance": 0.029,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "ab",
+          "label": "Aceleración de B con \\(F=60\\,\\mathrm{N}\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.710999999999999,
+          "unit": "m/s²",
+          "tolerance": 0.077,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
           "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_r_012.svg",
-          "alt": "DCL separados de ambos bloques."
+          "alt": "Bloque A de 2 kg sobre el bloque B de 6 kg, que se apoya en el suelo; una fuerza F tira de B hacia la derecha."
         }
       ],
       "tags": [
         "t4",
         "r",
-        "comprension",
-        "diagrama",
-        "original"
+        "rozamiento"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Analizar dos cuerpos en contacto con rozamiento entre ellos y con el suelo.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Difícil: dos contactos con rozamiento y un cambio de régimen que hay que detectar.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
+        "Dibujar el rozamiento sobre A hacia la izquierda",
+        "Olvidar la reacción de A sobre B",
+        "Usar solo el peso de B en el rozamiento con el suelo"
       ],
       "parts_count": 3,
-      "statement_source": "Dos bloques apilados, superior \\(2 kg\\), inferior acelerado a \\(3 m/s²\\), \\(μ_s=0,4\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Rozamiento estático.\n(b) Calcula: Umbral.\n(c) Selecciona: Estado.",
-      "solution_source": "\\(f_s=6 N\\); no desliza; umbral \\(3,92 m/s²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "statement_source": "Un bloque A de \\(2\\,\\mathrm{kg}\\) está encima de un bloque B de \\(6\\,\\mathrm{kg}\\), que se apoya en un suelo horizontal. Una fuerza horizontal \\(F\\) tira de B hacia la derecha. Entre A y B, \\(\\mu_s=0{,}40\\) y \\(\\mu_k=0{,}30\\). Entre B y el suelo, el rozamiento cinético es \\(\\mu_k=0{,}10\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la aceleración máxima con la que A puede moverse junto con B sin deslizar.\n(b) Calcula el valor máximo de \\(F\\) para que los dos bloques vayan juntos, una vez que B ya se mueve.\n(c) Calcula la aceleración de cada bloque cuando \\(F=60\\,\\mathrm{N}\\).",
+      "solution_source": "(a) La única fuerza horizontal sobre A es el rozamiento de B, hacia la derecha: \\(m_Aa\\le\\mu_sm_Ag\\) \\(\\Rightarrow a_{\\mathrm{máx}}=\\mu_sg=3{,}92\\,\\mathrm{m/s^2}\\).\n(b) En el límite, los dos se mueven con esa aceleración. El suelo soporta los dos pesos: \\(f_{\\mathrm{suelo}}=0{,}10\\cdot8\\cdot9{,}81=7{,}85\\,\\mathrm{N}\\). Para el conjunto, \\(F-7{,}85=8\\cdot3{,}924\\) \\(\\Rightarrow F=39{,}2\\,\\mathrm{N}\\).\n(c) \\(60\\,\\mathrm{N}>39{,}2\\,\\mathrm{N}\\): A desliza sobre B y el rozamiento entre ellos es cinético, \\(0{,}30\\cdot2\\cdot9{,}81=5{,}89\\,\\mathrm{N}\\).\nSobre A, hacia la derecha: \\(a_A=\\dfrac{5{,}89}{2}=2{,}94\\,\\mathrm{m/s^2}\\).\nSobre B, la reacción de A apunta hacia la izquierda: \\(60-5{,}89-7{,}85=6a_B\\) \\(\\Rightarrow a_B=7{,}71\\,\\mathrm{m/s^2}\\).\n\nLos dos avanzan hacia la derecha, pero A se va quedando atrás respecto a B.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
-      "id": "t4_r_013",
-      "number": 13,
-      "version": 1,
-      "title": "Empuje horizontal sobre pared mantiene bloque 1 kg",
+      "id": "t4_r_007",
+      "number": 16,
+      "version": 2,
+      "title": "El mejor ángulo para tirar",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
       "block": "Rozamiento estático y cinético",
       "family": "r",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 12,
+      "difficulty": 5,
+      "estimated_minutes": 25,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "empuje_minimo",
-          "label": "Empuje mínimo",
-          "type": "numeric",
+          "id": "expr",
+          "label": "Expresión de \\(F(\\theta)\\)",
+          "type": "single_choice",
           "required": true,
-          "expected_value": 19.6,
-          "unit": "N",
-          "tolerance": 0.098,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(\\dfrac{\\mu_smg}{\\cos\\theta}\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(\\dfrac{\\mu_smg}{\\cos\\theta-\\mu_s\\sin\\theta}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(\\dfrac{\\mu_smg}{\\cos\\theta+\\mu_s\\sin\\theta}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(\\dfrac{\\mu_smg}{\\sin\\theta+\\mu_s\\cos\\theta}\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
         },
         {
-          "id": "rozamiento_vertical",
-          "label": "Rozamiento vertical",
+          "id": "ang",
+          "label": "Ángulo óptimo",
           "type": "numeric",
           "required": true,
-          "expected_value": 9.81,
+          "expected_value": 21.80140948635181,
+          "unit": "°",
+          "tolerance": 0.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "fmin",
+          "label": "Fuerza mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 72.86685070067517,
           "unit": "N",
-          "tolerance": 0.04905,
+          "tolerance": 0.4,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
+          "part": "b"
+        },
         {
-          "path": "static/exercises/1bach/t4/assets/t4_r_013.svg",
-          "alt": "Pared y fuerzas perpendiculares."
-        }
-      ],
-      "tags": [
-        "t4",
-        "r",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
-      ],
-      "parts_count": 2,
-      "statement_source": "Empuje horizontal sobre pared mantiene bloque \\(1 kg\\), \\(μ_s=0,5\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Empuje mínimo.\n(b) Calcula: Rozamiento vertical.",
-      "solution_source": "Empuje mínimo \\(19,6 N\\); rozamiento vertical \\(9,81 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_r_014",
-      "number": 14,
-      "version": 1,
-      "title": "Comparar área de contacto doble con misma masa/material",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Rozamiento estático y cinético",
-      "family": "r",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Selección: modelo seco ideal da mismo rozamiento"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_r_014.svg",
-          "alt": "Dos bases y fuerzas iguales."
-        }
-      ],
-      "tags": [
-        "t4",
-        "r",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
-      ],
-      "parts_count": 1,
-      "statement_source": "Comparar área de contacto doble con misma masa/material.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Selección: modelo seco ideal da mismo rozamiento.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_r_015",
-      "number": 15,
-      "version": 1,
-      "title": "Tabla experimental N-f_k lineal",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Rozamiento estático y cinético",
-      "family": "r",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "k",
-          "label": "μ k",
+          "id": "f45",
+          "label": "Fuerza con \\(45^\\circ\\)",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.3,
-          "unit": "",
-          "tolerance": 0.01,
+          "expected_value": 79.27677169645752,
+          "unit": "N",
+          "tolerance": 0.4,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
+          "part": "c"
+        },
         {
-          "path": "static/exercises/1bach/t4/assets/t4_r_015.svg",
-          "alt": "Dispersión por el origen."
-        }
-      ],
-      "tags": [
-        "t4",
-        "r",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
-      ],
-      "parts_count": 1,
-      "statement_source": "Tabla experimental \\(N-f_k\\) lineal.\n\n(a) Calcula: μ k.",
-      "solution_source": "Pendiente \\(μ_k\\); con datos \\((20,6),(40,12),(60,18)\\), \\(μ_k=0,30\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_r_016",
-      "number": 16,
-      "version": 1,
-      "title": "Auditar solución que usa μ_sN aunque el cuerpo está en reposo con fuerza peq",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Rozamiento estático y cinético",
-      "family": "r",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "porque",
+          "label": "A \\(45^\\circ\\) hace falta más fuerza que en horizontal porque…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Error seleccionado; valor correcto de f_s igual a fuerza aplicada"
+              "id": "normal",
+              "label": "la normal aumenta al inclinar la cuerda"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "mu",
+              "label": "el coeficiente de rozamiento depende del ángulo"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "comp",
+              "label": "se pierde más fuerza hacia delante de lo que baja el rozamiento"
             }
           ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
+          "correct_option_id": "comp",
+          "part": "c"
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t4/assets/t4_r_016.svg",
-          "alt": "Dos curvas y paso erróneo resaltado."
+          "path": "static/exercises/1bach/t4/assets/t4_r_007.svg",
+          "alt": "Caja de 20 kg de la que tira una cuerda con un ángulo θ variable: se muestran tres posibles posiciones de la cuerda."
         }
       ],
       "tags": [
         "t4",
         "r",
-        "comprension",
-        "diagrama",
-        "original"
+        "rozamiento"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Rozamiento estático y cinético: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Optimizar la dirección de una fuerza en presencia de rozamiento.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Rozamiento estático y cinético"
+        "T3: diagrama de fuerzas y segunda ley de Newton",
+        "T4: rozamiento estático y cinético"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Muy difícil: exige obtener una función y buscar su mínimo, algo que la lección no enseña.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia r"
+        "Suponer que la normal es igual al peso",
+        "Pensar que tirar en horizontal es siempre lo mejor",
+        "Derivar el cociente sin ver que basta con el denominador"
       ],
-      "parts_count": 1,
-      "statement_source": "Auditar solución que usa \\(μ_sN\\) aunque el cuerpo está en reposo con fuerza pequeña.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Error seleccionado; valor correcto de \\(f_s\\) igual a fuerza aplicada.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Quieres poner en movimiento una caja de \\(20\\,\\mathrm{kg}\\), en reposo sobre un suelo horizontal, tirando de una cuerda. El coeficiente de rozamiento estático es \\(\\mu_s=0{,}40\\) y puedes elegir el ángulo \\(\\theta\\) de la cuerda sobre la horizontal, entre \\(0^\\circ\\) y \\(90^\\circ\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Expresa la fuerza mínima necesaria para que la caja arranque en función de \\(\\theta\\).\n(b) Encuentra el ángulo con el que esa fuerza es la menor posible y calcula su valor.\n(c) Calcula la fuerza necesaria con \\(\\theta=45^\\circ\\), compárala con la de tirar en horizontal y explica el resultado.",
+      "solution_source": "(a) En vertical, \\(N=mg-F\\sin\\theta\\). En el límite, \\(F\\cos\\theta=\\mu_sN\\). Sustituyendo y despejando:\n\\[F(\\theta)=\\frac{\\mu_smg}{\\cos\\theta+\\mu_s\\sin\\theta}.\\]\n(b) El numerador es constante, así que \\(F\\) es mínima cuando el denominador \\(D(\\theta)=\\cos\\theta+\\mu_s\\sin\\theta\\) es máximo. Derivando, \\(D'(\\theta)=-\\sin\\theta+\\mu_s\\cos\\theta=0\\) \\(\\Rightarrow\\tan\\theta=\\mu_s\\), es decir, \\(\\theta=21{,}8^\\circ\\). Es un máximo de \\(D\\), porque la derivada pasa de positiva a negativa. Entonces \\(F=\\dfrac{78{,}5}{0{,}928+0{,}40\\cdot0{,}371}\\) \\(=72{,}9\\,\\mathrm{N}\\).\n(c) Con \\(45^\\circ\\), \\(F=\\dfrac{78{,}5}{0{,}707\\,(1+0{,}40)}=79{,}3\\,\\mathrm{N}\\); en horizontal, \\(F=\\mu_smg=78{,}5\\,\\mathrm{N}\\). Inclinar la cuerda tiene dos efectos opuestos: reduce la normal, y con ella el rozamiento, pero también reduce la parte de la fuerza que tira hacia delante. Con ángulos pequeños gana el primero; a \\(45^\\circ\\) ya gana el segundo.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     }
   ]
 }

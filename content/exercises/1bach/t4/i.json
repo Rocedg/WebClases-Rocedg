@@ -1,10 +1,10 @@
 {
   "exercises": [
     {
-      "id": "t4_i_001",
+      "id": "t4_i_002",
       "number": 51,
-      "version": 1,
-      "title": "Identificar μ_s y μ_k desde gráfica fuerza-tiempo al tirar de una caja",
+      "version": 2,
+      "title": "El mismo bloque en varias superficies",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
@@ -12,429 +12,243 @@
       "family": "i",
       "subtype": "multi_step",
       "difficulty": 2,
-      "estimated_minutes": 9,
+      "estimated_minutes": 10,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "p",
+          "label": "Pendiente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 49.05,
+          "unit": "N",
+          "tolerance": 0.8,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "que",
+          "label": "La pendiente representa…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Pico/N y meseta/N; regímenes seleccionados"
+              "id": "masa",
+              "label": "la masa"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "normal",
+              "label": "la normal"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "mu",
+              "label": "el coeficiente de rozamiento"
             }
           ],
-          "correct_option_id": "modelo_correcto",
+          "correct_option_id": "normal",
           "part": "a"
-        }
-      ],
-      "assets": [
+        },
         {
-          "path": "static/exercises/1bach/t4/assets/t4_i_001.svg",
-          "alt": "F(t) con pico y meseta."
-        }
-      ],
-      "tags": [
-        "t4",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Experimento, integración y auditoría: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Experimento, integración y auditoría"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 1,
-      "statement_source": "Identificar \\(μ_s\\) y \\(μ_k\\) desde gráfica fuerza-tiempo al tirar de una caja.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Pico/N y meseta/N; regímenes seleccionados.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_i_002",
-      "number": 52,
-      "version": 1,
-      "title": "La recta experimental f_k(μ) tiene pendiente 49,05 N",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Experimento, integración y auditoría",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "masa",
-          "label": "Masa",
+          "id": "m",
+          "label": "Masa del bloque",
           "type": "numeric",
           "required": true,
-          "expected_value": 5.0,
+          "expected_value": 5,
           "unit": "kg",
-          "tolerance": 0.025,
+          "tolerance": 0.1,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "b"
+        },
+        {
+          "id": "p2",
+          "label": "Nueva pendiente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 68.67,
+          "unit": "N",
+          "tolerance": 0.9,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_i_002.svg",
-          "alt": "Familia de rectas."
+          "alt": "Gráfica del rozamiento frente al coeficiente cinético: una recta por el origen que pasa por el punto (0,40; 19,6 N)."
         }
       ],
       "tags": [
         "t4",
         "i",
-        "comprension",
-        "diagrama",
-        "original"
+        "integradores"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Experimento, integración y auditoría: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Interpretar la pendiente de una recta experimental.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Experimento, integración y auditoría"
+        "T4: rozamiento, curvas y muelles"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Cuestión de nivel PAU: lectura de una gráfica y significado de la pendiente.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia i"
+        "Decir que la pendiente es la masa",
+        "Olvidar que la normal incluye el bloque añadido"
       ],
-      "parts_count": 1,
-      "statement_source": "La recta experimental \\(f_k(μ)\\) tiene pendiente \\(49,05 N\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Masa.",
-      "solution_source": "Función \\(f_k=mgμ\\); masa \\(5,00 kg\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_i_003",
-      "number": 53,
-      "version": 1,
-      "title": "Caja-muelle sobre mesa rugosa",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Experimento, integración y auditoría",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "x_min=μ_smg/k"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_i_003.svg",
-          "alt": "Muelle, bloque y umbral."
-        }
-      ],
-      "tags": [
-        "t4",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Experimento, integración y auditoría: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Experimento, integración y auditoría"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 1,
-      "statement_source": "Caja-muelle sobre mesa rugosa: hallar deformación mínima para iniciar movimiento. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "\\(x_min=μ_smg/k\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_i_004",
-      "number": 54,
-      "version": 1,
-      "title": "Tras iniciarse el movimiento, un muelle  está deformado 0,08 m",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Experimento, integración y auditoría",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 9,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "aceleracion",
-          "label": "Aceleración",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 4.44,
-          "unit": "m/s²",
-          "tolerance": 0.0222,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_i_004.svg",
-          "alt": "Cambio estático/cinético en una misma escena."
-        }
-      ],
-      "tags": [
-        "t4",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Experimento, integración y auditoría: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Experimento, integración y auditoría"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 1,
-      "statement_source": "Tras iniciarse el movimiento, un muelle \\(k=120 N/m\\) está deformado \\(0,08 m\\); \\(m=1,5 kg\\), \\(μ_k=0,20\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Aceleración.",
-      "solution_source": "\\(a=(kx-μ_kmg)/m=4,44 m/s²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_i_005",
-      "number": 55,
-      "version": 1,
-      "title": "Vehículo toma curva y frena a la vez",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Experimento, integración y auditoría",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Composición vectorial; comprobar sqrt(a_t²+a_r²)≤μ_sg"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_i_005.svg",
-          "alt": "Círculo de adherencia."
-        }
-      ],
-      "tags": [
-        "t4",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Experimento, integración y auditoría: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Experimento, integración y auditoría"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 1,
-      "statement_source": "Vehículo toma curva y frena a la vez: límite de adherencia. Usa \\(g=9,81 m/s²\\).\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Composición vectorial; comprobar \\(sqrt(a_t²+a_r²)≤μ_sg\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Se arrastra el mismo bloque por mesas horizontales de distintos materiales y se mide el rozamiento cinético en cada una. La gráfica muestra el rozamiento frente al coeficiente \\(\\mu_k\\): es una recta que pasa por el origen. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la pendiente de la recta. ¿Qué magnitud representa?\n(b) Calcula la masa del bloque.\n(c) Se pega encima otro bloque de \\(2\\,\\mathrm{kg}\\). Calcula la nueva pendiente.",
+      "solution_source": "(a) La recta pasa por \\((0{,}40;\\ 19{,}6\\,\\mathrm{N})\\): la pendiente es \\(\\dfrac{19{,}6}{0{,}40}=49{,}0\\,\\mathrm{N}\\). Como \\(f_k=\\mu_kN\\), la pendiente es la normal.\n(b) En una mesa horizontal, \\(N=mg\\Rightarrow m=\\dfrac{49{,}0}{9{,}81}=4{,}99\\,\\mathrm{kg}\\), es decir, unos \\(5\\,\\mathrm{kg}\\).\n(c) \\(N=(5+2)\\cdot9{,}81=68{,}7\\,\\mathrm{N}\\): la recta es más inclinada.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
       "id": "t4_i_006",
-      "number": 56,
-      "version": 1,
-      "title": "Seleccionar modelo para cuatro escenas",
+      "number": 52,
+      "version": 2,
+      "title": "Cuatro escenas, cuatro rozamientos",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
       "block": "Experimento, integración y auditoría",
       "family": "i",
       "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
+      "difficulty": 2,
+      "estimated_minutes": 9,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
+          "id": "s1",
+          "label": "Maleta en la cinta",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "modelo_correcto",
-              "label": "Clasificación cerrada de sentido y régimen"
+              "id": "nulo",
+              "label": "No hay rozamiento"
             },
             {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
+              "id": "est",
+              "label": "Estático"
             },
             {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
+              "id": "cin",
+              "label": "Cinético"
             }
           ],
-          "correct_option_id": "modelo_correcto",
+          "correct_option_id": "nulo",
           "part": "a"
+        },
+        {
+          "id": "s2",
+          "label": "Libro contra la pared",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "nulo",
+              "label": "No hay rozamiento"
+            },
+            {
+              "id": "est",
+              "label": "Estático"
+            },
+            {
+              "id": "cin",
+              "label": "Cinético"
+            }
+          ],
+          "correct_option_id": "est",
+          "part": "b"
+        },
+        {
+          "id": "s3",
+          "label": "Trineo en la ladera",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "nulo",
+              "label": "No hay rozamiento"
+            },
+            {
+              "id": "est",
+              "label": "Estático"
+            },
+            {
+              "id": "cin",
+              "label": "Cinético"
+            }
+          ],
+          "correct_option_id": "cin",
+          "part": "c"
+        },
+        {
+          "id": "s4",
+          "label": "Coche en la curva",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "nulo",
+              "label": "No hay rozamiento"
+            },
+            {
+              "id": "est",
+              "label": "Estático"
+            },
+            {
+              "id": "cin",
+              "label": "Cinético"
+            }
+          ],
+          "correct_option_id": "est",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t4/assets/t4_i_006.svg",
-          "alt": "Cuadrícula de escenas."
+          "alt": "Cuatro viñetas: maleta en una cinta transportadora, libro contra una pared, trineo en una ladera y coche en una curva visto desde arriba."
         }
       ],
       "tags": [
         "t4",
         "i",
-        "comprension",
-        "diagrama",
-        "original"
+        "integradores"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Experimento, integración y auditoría: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Clasificar el rozamiento según el contacto y no según el movimiento del objeto.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Experimento, integración y auditoría"
+        "T4: rozamiento, curvas y muelles"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Cuestión de nivel PAU: cuatro decisiones cortas sobre el modelo.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia i"
+        "Asociar movimiento con rozamiento cinético",
+        "Suponer que siempre hay rozamiento"
       ],
-      "parts_count": 1,
-      "statement_source": "Seleccionar modelo para cuatro escenas: cinta, pared, plano, curva.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Clasificación cerrada de sentido y régimen.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 4,
+      "statement_source": "En cada escena, decide qué rozamiento actúa sobre el objeto indicado. Fíjate en si hay deslizamiento entre las dos superficies y en si haría falta una fuerza para mantener el movimiento o el reposo.\n\n(a) Una maleta viaja sin resbalar sobre una cinta transportadora horizontal que se mueve a velocidad constante. No hay aire.\n(b) Un libro se mantiene quieto contra una pared porque lo empujas con la mano.\n(c) Un trineo baja deslizando por una ladera.\n(d) Un coche toma una curva plana sin derrapar.",
+      "solution_source": "(a) No hay. La maleta va a velocidad constante y no tiende a resbalar: la fuerza neta es cero sin necesidad de rozamiento. Que algo se mueva no significa que haya rozamiento.\n(b) Estático, hacia arriba: equilibra el peso y no hay deslizamiento.\n(c) Cinético, cuesta arriba: las superficies deslizan.\n(d) Estático, hacia el centro de la curva. El coche se mueve, pero el neumático no resbala de lado sobre el asfalto.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
-      "id": "t4_i_007",
-      "number": 57,
-      "version": 1,
-      "title": "Ajuste de muelle con intercepto no nulo por precarga",
+      "id": "t4_i_001",
+      "number": 53,
+      "version": 2,
+      "title": "El tirón y la calma",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
@@ -442,74 +256,94 @@
       "family": "i",
       "subtype": "multi_step",
       "difficulty": 3,
-      "estimated_minutes": 11,
+      "estimated_minutes": 14,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
+          "id": "mus",
+          "label": "\\(\\mu_s\\)",
+          "type": "numeric",
           "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "F=kx+F_0; extraer k e F_0"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
+          "expected_value": 0.4077471967380224,
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
           "part": "a"
+        },
+        {
+          "id": "muk",
+          "label": "\\(\\mu_k\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.3058103975535168,
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "f1",
+          "label": "Rozamiento en \\(t=1\\,\\mathrm{s}\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 30,
+          "unit": "N",
+          "tolerance": 0.6,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración con 60 N",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1,
+          "unit": "m/s²",
+          "tolerance": 0.03,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t4/assets/t4_i_007.svg",
-          "alt": "Dispersión con intercepto."
+          "path": "static/exercises/1bach/t4/assets/t4_i_001.svg",
+          "alt": "Gráfica de la fuerza frente al tiempo: sube en línea recta hasta 60 N en t = 2 s, baja de golpe a 45 N y se mantiene hasta 5 s."
         }
       ],
       "tags": [
         "t4",
         "i",
-        "comprension",
-        "diagrama",
-        "original"
+        "integradores"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Experimento, integración y auditoría: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Obtener los coeficientes de una gráfica fuerza-tiempo.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Experimento, integración y auditoría"
+        "T4: rozamiento, curvas y muelles"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Problema de nivel PAU: lectura de gráfica, identificación del régimen y dinámica.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia i"
+        "Usar 60 N para el coeficiente cinético",
+        "Aplicar el rozamiento máximo en t = 1 s"
       ],
-      "parts_count": 1,
-      "statement_source": "Ajuste de muelle con intercepto no nulo por precarga.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "\\(F=kx+F_0\\); extraer \\(k\\) e \\(F_0\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "parts_count": 3,
+      "statement_source": "Una caja de \\(15\\,\\mathrm{kg}\\) está en reposo en un suelo horizontal. Tiras de ella en horizontal con un dinamómetro, cada vez con más fuerza, hasta que arranca. A partir de entonces ajustas la fuerza para que se mueva a velocidad constante. La gráfica muestra la fuerza frente al tiempo. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula los coeficientes de rozamiento estático y cinético.\n(b) Calcula la fuerza de rozamiento en \\(t=1\\,\\mathrm{s}\\).\n(c) Con la caja ya en movimiento, vuelves a tirar con \\(60\\,\\mathrm{N}\\). Calcula su aceleración.",
+      "solution_source": "(a) \\(N=mg=147\\,\\mathrm{N}\\). La caja arranca con \\(60\\,\\mathrm{N}\\): \\(\\mu_s=\\dfrac{60}{147{,}2}=0{,}408\\). A velocidad constante, la fuerza iguala al rozamiento cinético, \\(45\\,\\mathrm{N}\\): \\(\\mu_k=\\dfrac{45}{147{,}2}=0{,}306\\).\n(b) En \\(t=1\\,\\mathrm{s}\\) la fuerza es de \\(30\\,\\mathrm{N}\\) y la caja todavía está quieta: el rozamiento es estático y vale lo mismo, \\(30{,}0\\,\\mathrm{N}\\).\n(c) Ahora el rozamiento es de \\(45\\,\\mathrm{N}\\), no de \\(60\\,\\mathrm{N}\\): \\(a=\\dfrac{60-45}{15}=1{,}00\\,\\mathrm{m/s^2}\\). La misma fuerza que apenas bastaba para arrancar ahora acelera la caja.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {
-      "id": "t4_i_008",
-      "number": 58,
-      "version": 1,
-      "title": "Comparar trabajo posterior sin calcularlo aún",
+      "id": "t4_i_003",
+      "number": 54,
+      "version": 2,
+      "title": "Tirar de un bloque con un muelle",
       "course": "1bach",
       "topic": "t4",
       "concept": "Rozamiento y aplicaciones de las fuerzas",
@@ -517,244 +351,692 @@
       "family": "i",
       "subtype": "multi_step",
       "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Orden cerrado de fuerzas y aceleraciones"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_i_008.svg",
-          "alt": "Dos superficies y barras de fuerza."
-        }
-      ],
-      "tags": [
-        "t4",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Experimento, integración y auditoría: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Experimento, integración y auditoría"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 1,
-      "statement_source": "Comparar trabajo posterior sin calcularlo aún: misma distancia, rozamientos distintos.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Orden cerrado de fuerzas y aceleraciones.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_i_009",
-      "number": 59,
-      "version": 1,
-      "title": "Auditoría completa de curva peraltada con rozamiento mal orientado",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Experimento, integración y auditoría",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "conclusion",
-          "label": "Conclusión física",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "modelo_correcto",
-              "label": "Elegir sentido, ecuaciones correctas y rango de velocidad"
-            },
-            {
-              "id": "signo_opuesto",
-              "label": "La magnitud relevante tiene siempre el signo opuesto."
-            },
-            {
-              "id": "indeterminado",
-              "label": "Los datos no permiten establecer ninguna relación."
-            }
-          ],
-          "correct_option_id": "modelo_correcto",
-          "part": "a"
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t4/assets/t4_i_009.svg",
-          "alt": "DCL numerado y sección vial."
-        }
-      ],
-      "tags": [
-        "t4",
-        "i",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Experimento, integración y auditoría: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Experimento, integración y auditoría"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia i"
-      ],
-      "parts_count": 1,
-      "statement_source": "Auditoría completa de curva peraltada con rozamiento mal orientado.\n\n(a) Selecciona: Conclusión física.",
-      "solution_source": "Elegir sentido, ecuaciones correctas y rango de velocidad.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t4_i_010",
-      "number": 60,
-      "version": 1,
-      "title": "Plano variable con",
-      "course": "1bach",
-      "topic": "t4",
-      "concept": "Rozamiento y aplicaciones de las fuerzas",
-      "block": "Experimento, integración y auditoría",
-      "family": "i",
-      "subtype": "multi_step",
-      "difficulty": 4,
       "estimated_minutes": 16,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "c",
-          "label": "θ c",
+          "id": "x1",
+          "label": "Alargamiento al arrancar",
           "type": "numeric",
           "required": true,
-          "expected_value": 16.7,
-          "unit": "°",
-          "tolerance": 0.2,
+          "expected_value": 0.052320000000000005,
+          "unit": "m",
+          "tolerance": 0.00052,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "a"
         },
         {
-          "id": "aceleracione_2",
-          "label": "Aceleracione 2",
+          "id": "a",
+          "label": "Aceleración tras arrancar",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.51,
-          "unit": "",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "aceleracione_3",
-          "label": "Aceleracione 3",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 3.21,
-          "unit": "",
-          "tolerance": 0.016050000000000002,
-          "significant_figures": 3,
-          "part": "c",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "aceleracione_4",
-          "label": "Aceleracione 4",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 5.55,
+          "expected_value": 1.4715,
           "unit": "m/s²",
-          "tolerance": 0.02775,
+          "tolerance": 0.015,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "d",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+          "part": "b"
+        },
+        {
+          "id": "x2",
+          "label": "Alargamiento a velocidad constante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0327,
+          "unit": "m",
+          "tolerance": 0.00033,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t4/assets/t4_i_010.svg",
-          "alt": "Plano articulado y gráfica."
+          "path": "static/exercises/1bach/t4/assets/t4_i_003.svg",
+          "alt": "Bloque de 2 kg sobre una mesa rugosa, del que se tira hacia la derecha a través de un muelle con alargamiento x."
         }
       ],
       "tags": [
         "t4",
         "i",
-        "comprension",
-        "diagrama",
-        "original"
+        "integradores"
       ],
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T4 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T4 (2026-12-25)",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Experimento, integración y auditoría: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Combinar la ley de Hooke con el paso del rozamiento estático al cinético.",
       "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Experimento, integración y auditoría"
+        "T4: rozamiento, curvas y muelles"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Problema de nivel PAU: dos leyes de fuerza y un cambio de régimen.",
       "common_mistakes": [
-        "usar siempre el rozamiento estático máximo",
-        "elegir el sentido del rozamiento sin analizar la tendencia",
-        "ignorar la representación específica de la familia i"
+        "Usar el rozamiento cinético para el arranque",
+        "Creer que la fuerza del muelle cambia de golpe al arrancar"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un bloque de \\(2\\,\\mathrm{kg}\\) está en una mesa horizontal con \\(\\mu_s=0{,}40\\) y \\(\\mu_k=0{,}25\\). Tiras de él en horizontal a través de un muelle de \\(k=150\\,\\mathrm{N/m}\\), estirándolo muy poco a poco. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el alargamiento del muelle cuando el bloque está a punto de moverse.\n(b) Calcula la aceleración del bloque justo después de arrancar, cuando el muelle todavía tiene ese alargamiento.\n(c) Calcula el alargamiento con el que el bloque se movería a velocidad constante.",
+      "solution_source": "(a) Hasta que arranca, la fuerza del muelle iguala al rozamiento estático. En el límite, \\(kx=\\mu_smg\\) \\(\\Rightarrow x=\\dfrac{0{,}40\\cdot2\\cdot9{,}81}{150}\\) \\(=0{,}0523\\,\\mathrm{m}\\).\n(b) El muelle tira con \\(kx=7{,}85\\,\\mathrm{N}\\), pero el rozamiento baja a \\(\\mu_kmg=4{,}91\\,\\mathrm{N}\\): \\(a=\\dfrac{7{,}848-4{,}905}{2}\\) \\(=1{,}47\\,\\mathrm{m/s^2}\\).\n(c) Con \\(a=0\\), \\(kx=\\mu_kmg\\) \\(\\Rightarrow x=\\dfrac{4{,}905}{150}=0{,}0327\\,\\mathrm{m}\\).\n\nEsta diferencia explica por qué algunos objetos avanzan a tirones cuando se arrastran con algo elástico.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_i_007",
+      "number": 55,
+      "version": 2,
+      "title": "Un muelle con precarga",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Experimento, integración y auditoría",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 14,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "k",
+          "label": "Constante elástica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 150,
+          "unit": "N/m",
+          "tolerance": 2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "F0",
+          "label": "Precarga \\(F_0\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5,
+          "unit": "N",
+          "tolerance": 0.1,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "fun",
+          "label": "Función \\(F(x)\\)",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(F=150x\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(F=5+150x\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(F=5-150x\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(F=150+5x\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "x4",
+          "label": "Alargamiento con 4 N",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "m",
+          "tolerance": 0.0005,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_i_007.svg",
+          "alt": "Gráfica de la fuerza frente al alargamiento con cuatro puntos alineados en una recta que no pasa por el origen."
+        }
+      ],
+      "tags": [
+        "t4",
+        "i",
+        "integradores"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Interpretar la pendiente y la ordenada en el origen de una recta experimental.",
+      "prerequisites": [
+        "T4: rozamiento, curvas y muelles"
+      ],
+      "difficulty_reason": "Problema de nivel PAU: la recta no pasa por el origen y el modelo tiene un límite de validez.",
+      "common_mistakes": [
+        "Calcular k como F/x",
+        "Aplicar la función fuera de su intervalo"
+      ],
+      "parts_count": 3,
+      "statement_source": "El muelle de una puerta viene montado ya tenso, con las espiras apretadas unas contra otras: no empieza a estirarse hasta que se supera una cierta fuerza, llamada precarga. Se mide la fuerza necesaria para varios alargamientos:\n\n\\(1\\,\\mathrm{cm}\\): \\(6{,}5\\,\\mathrm{N}\\); \\(2\\,\\mathrm{cm}\\): \\(8{,}0\\,\\mathrm{N}\\); \\(3\\,\\mathrm{cm}\\): \\(9{,}5\\,\\mathrm{N}\\); \\(4\\,\\mathrm{cm}\\): \\(11{,}0\\,\\mathrm{N}\\).\n\n(a) Calcula la constante elástica del muelle.\n(b) Calcula la precarga y elige la función \\(F(x)\\) que describe el muelle, en unidades SI.\n(c) ¿Cuánto se alarga el muelle si se tira de él con \\(4\\,\\mathrm{N}\\)?",
+      "solution_source": "(a) La fuerza crece \\(1{,}5\\,\\mathrm{N}\\) por cada centímetro: \\(k=\\dfrac{\\Delta F}{\\Delta x}=\\dfrac{1{,}5}{0{,}01}=150\\,\\mathrm{N/m}\\). No vale dividir \\(F\\) entre \\(x\\), porque la recta no pasa por el origen.\n(b) Prolongando la recta hasta \\(x=0\\), \\(F_0=6{,}5-1{,}5=5{,}00\\,\\mathrm{N}\\). La función es \\(F=5+150x\\).\n(c) Nada. \\(4\\,\\mathrm{N}\\) es menos que la precarga: las espiras siguen juntas. La función solo vale a partir de \\(5\\,\\mathrm{N}\\); si se usara con \\(4\\,\\mathrm{N}\\), daría un alargamiento negativo, que no tiene sentido aquí.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_i_010",
+      "number": 56,
+      "version": 2,
+      "title": "La rampa que se levanta",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Experimento, integración y auditoría",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 17,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "tc",
+          "label": "Ángulo límite",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 16.69924423399362,
+          "unit": "°",
+          "tolerance": 0.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "a20",
+          "label": "Aceleración a 20°",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5115406840428576,
+          "unit": "m/s²",
+          "tolerance": 0.02,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "a45",
+          "label": "Aceleración a 45°",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.549374018752024,
+          "unit": "m/s²",
+          "tolerance": 0.055,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "ac",
+          "label": "Aceleración justo después del límite",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.9396275858019495,
+          "unit": "m/s²",
+          "tolerance": 0.02,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "graf",
+          "label": "Gráfica correcta",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "A",
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "label": "C"
+            }
+          ],
+          "correct_option_id": "B",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_i_010.svg",
+          "alt": "Tres gráficas de la aceleración frente al ángulo: A crece desde el origen; B vale cero, salta en un ángulo y después crece; C vale cero y después crece sin salto."
+        }
+      ],
+      "tags": [
+        "t4",
+        "i",
+        "integradores"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Describir la aceleración en función del ángulo con los dos coeficientes de rozamiento.",
+      "prerequisites": [
+        "T4: rozamiento, curvas y muelles"
+      ],
+      "difficulty_reason": "Problema de nivel PAU: límite estático, régimen cinético y elección razonada de una gráfica.",
+      "common_mistakes": [
+        "Usar un solo coeficiente",
+        "Olvidar el salto al empezar a deslizar"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un bloque está sobre una plataforma cuya inclinación \\(\\theta\\) se puede cambiar. Entre el bloque y la plataforma, \\(\\mu_s=0{,}30\\) y \\(\\mu_k=0{,}20\\). En cada prueba se fija un ángulo y se deja el bloque en reposo. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula el ángulo a partir del cual el bloque desliza.\n(b) Calcula la aceleración del bloque con \\(\\theta=20^\\circ\\) y con \\(\\theta=45^\\circ\\).\n(c) ¿Cuál de las tres gráficas de la figura representa la aceleración en función del ángulo? Justifícalo calculando la aceleración justo después de superar el ángulo de (a).",
+      "solution_source": "(a) \\(\\tan\\theta_c=\\mu_s\\Rightarrow\\theta_c=16{,}7^\\circ\\).\n(b) Los dos ángulos superan \\(\\theta_c\\). \\(a=g(\\sin\\theta-\\mu_k\\cos\\theta)\\): \\(1{,}51\\,\\mathrm{m/s^2}\\) con \\(20^\\circ\\) y \\(5{,}55\\,\\mathrm{m/s^2}\\) con \\(45^\\circ\\).\n(c) La B. Por debajo de \\(16{,}7^\\circ\\) el bloque está quieto y \\(a=0\\). Justo por encima, el rozamiento pasa a ser cinético y \\(a\\) \\(=g(\\sin16{,}7^\\circ-0{,}20\\cos16{,}7^\\circ)\\) \\(=0{,}940\\,\\mathrm{m/s^2}\\): la aceleración salta de golpe y después crece. La A no tiene zona de reposo y a la C le falta el salto.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_i_004",
+      "number": 57,
+      "version": 2,
+      "title": "El muelle que empuja un bloque",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Experimento, integración y auditoría",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Aceleración inicial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.438000000000001,
+          "unit": "m/s²",
+          "tolerance": 0.044,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "x",
+          "label": "Compresión cuando \\(a=0\\)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.024525,
+          "unit": "m",
+          "tolerance": 0.00025,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "En ese momento, la velocidad…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "cero",
+              "label": "es cero: el bloque se para"
+            },
+            {
+              "id": "max",
+              "label": "es máxima"
+            },
+            {
+              "id": "min",
+              "label": "empieza a aumentar"
+            }
+          ],
+          "correct_option_id": "max",
+          "part": "c"
+        },
+        {
+          "id": "f",
+          "label": "Rozamiento con 3 cm",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.6,
+          "unit": "N",
+          "tolerance": 0.036,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_i_004.svg",
+          "alt": "Bloque de 1,5 kg unido a un muelle comprimido 8 cm sobre una mesa rugosa, con la posición natural marcada."
+        }
+      ],
+      "tags": [
+        "t4",
+        "i",
+        "integradores"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Analizar un movimiento con fuerza elástica variable y rozamiento.",
+      "prerequisites": [
+        "T4: rozamiento, curvas y muelles"
+      ],
+      "difficulty_reason": "Difícil: la fuerza cambia con la posición y el máximo de velocidad no está donde se espera.",
+      "common_mistakes": [
+        "Suponer que la velocidad es máxima en la longitud natural",
+        "Usar el rozamiento cinético cuando no arranca"
       ],
       "parts_count": 4,
-      "statement_source": "Plano variable con \\(μ_s=0,30\\), \\(μ_k=0,20\\): predecir inicio y calcular al bajar para \\(20°\\), \\(30°\\), \\(45°\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: θ c.\n(b) Calcula: Aceleracione 2.\n(c) Calcula: Aceleracione 3.\n(d) Calcula: Aceleracione 4.",
-      "solution_source": "\\(θ_c=16,7°\\); aceleraciones \\(1,51\\), \\(3,21\\), \\(5,55 m/s²\\); seleccionar la curva creciente compatible.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
+      "statement_source": "Un bloque de \\(1{,}5\\,\\mathrm{kg}\\) está apoyado en una mesa horizontal, pegado al extremo de un muelle de \\(k=120\\,\\mathrm{N/m}\\) que está comprimido \\(8\\,\\mathrm{cm}\\). Entre el bloque y la mesa, \\(\\mu_s=0{,}30\\) y \\(\\mu_k=0{,}20\\). Se suelta desde el reposo. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Comprueba que el bloque arranca y calcula su aceleración inicial.\n(b) Calcula la compresión del muelle en el momento en que la aceleración del bloque se anula.\n(c) Explica qué le ocurre a la velocidad del bloque en ese momento.\n(d) Se repite la prueba comprimiendo el muelle solo \\(3\\,\\mathrm{cm}\\). Calcula la fuerza de rozamiento sobre el bloque.",
+      "solution_source": "(a) El muelle empuja con \\(kx=120\\cdot0{,}08=9{,}60\\,\\mathrm{N}\\), más que el rozamiento estático máximo, \\(0{,}30\\cdot1{,}5\\cdot9{,}81=4{,}41\\,\\mathrm{N}\\): arranca. Después, \\(a=\\dfrac{9{,}60-0{,}20\\cdot1{,}5\\cdot9{,}81}{1{,}5}\\) \\(=\\dfrac{9{,}60-2{,}94}{1{,}5}=4{,}44\\,\\mathrm{m/s^2}\\).\n(b) Al avanzar, el muelle empuja cada vez menos. \\(a=0\\) cuando \\(kx=\\mu_kmg\\) \\(\\Rightarrow x=\\dfrac{2{,}943}{120}=0{,}0245\\,\\mathrm{m}\\). Ocurre antes de llegar a la longitud natural.\n(c) Es máxima. Hasta ese punto el muelle gana al rozamiento y el bloque acelera; a partir de ahí gana el rozamiento y frena.\n(d) \\(kx=120\\cdot0{,}03=3{,}60\\,\\mathrm{N}\\), menos que \\(4{,}41\\,\\mathrm{N}\\): no arranca y el rozamiento iguala al muelle, \\(f_s=3{,}60\\,\\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_i_005",
+      "number": 58,
+      "version": 2,
+      "title": "Frenar dentro de una curva",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Experimento, integración y auditoría",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "ac",
+          "label": "Aceleración centrípeta",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.75,
+          "unit": "m/s²",
+          "tolerance": 0.037,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "at",
+          "label": "Frenado máximo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.75266798972442,
+          "unit": "m/s²",
+          "tolerance": 0.058,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad límite",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20.298275788844727,
+          "unit": "m/s",
+          "tolerance": 0.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_i_005.svg",
+          "alt": "Vista superior de un coche en una curva de 60 m de radio, con la aceleración centrípeta hacia el centro y la de frenado opuesta a la velocidad."
+        }
+      ],
+      "tags": [
+        "t4",
+        "i",
+        "integradores"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Repartir el rozamiento disponible entre girar y frenar.",
+      "prerequisites": [
+        "T4: rozamiento, curvas y muelles"
+      ],
+      "difficulty_reason": "Difícil: hay que componer dos aceleraciones con un único límite de rozamiento.",
+      "common_mistakes": [
+        "Restar las aceleraciones en lugar de componerlas",
+        "Suponer que al frenar se dispone de todo el rozamiento"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un coche entra a \\(15\\,\\mathrm{m/s}\\) en una curva plana de \\(60\\,\\mathrm{m}\\) de radio. El coeficiente de rozamiento estático entre los neumáticos y el asfalto es \\(\\mu_s=0{,}70\\). En plena curva, el conductor ve un obstáculo y frena sin que las ruedas resbalen. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la aceleración centrípeta que necesita el coche en el momento de empezar a frenar.\n(b) Calcula la aceleración de frenado máxima que puede tener en ese momento sin derrapar.\n(c) Calcula la velocidad a la que ya no podría frenar nada en esa curva sin derrapar.",
+      "solution_source": "(a) \\(a_c=\\dfrac{v^2}{R}=\\dfrac{15^2}{60}=3{,}75\\,\\mathrm{m/s^2}\\), hacia el centro.\n(b) Un único rozamiento tiene que girar y frenar a la vez. Las dos aceleraciones son perpendiculares, y la total no puede superar \\(\\mu_sg=6{,}87\\,\\mathrm{m/s^2}\\): \\(\\sqrt{a_c^2+a_t^2}\\le\\mu_sg\\) \\(\\Rightarrow a_t=\\sqrt{6{,}867^2-3{,}75^2}\\) \\(=5{,}75\\,\\mathrm{m/s^2}\\). En una recta podría frenar con \\(6{,}87\\,\\mathrm{m/s^2}\\).\n(c) Cuando girar gasta todo el rozamiento: \\(\\dfrac{v^2}{R}=\\mu_sg\\) \\(\\Rightarrow v=\\sqrt{0{,}70\\cdot9{,}81\\cdot60}\\) \\(=20{,}3\\,\\mathrm{m/s}\\).\n\nPor eso se recomienda frenar antes de la curva y no dentro.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_i_008",
+      "number": 59,
+      "version": 2,
+      "title": "Un bloque en una cuña que acelera",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Experimento, integración y auditoría",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 28,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a0",
+          "label": "Aceleración sin rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.6638061407502285,
+          "unit": "m/s²",
+          "tolerance": 0.057,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "amin",
+          "label": "Aceleración mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.3191223643481953,
+          "unit": "m/s²",
+          "tolerance": 0.023,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "amax",
+          "label": "Aceleración máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10.409844013832732,
+          "unit": "m/s²",
+          "tolerance": 0.1,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_i_008.svg",
+          "alt": "Cuña con la cara inclinada 30° y un bloque encima; la cuña acelera hacia la izquierda, en el sentido en que su cara empuja el bloque."
+        }
+      ],
+      "tags": [
+        "t4",
+        "i",
+        "integradores"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Analizar el equilibrio relativo de un bloque sobre una superficie acelerada.",
+      "prerequisites": [
+        "T4: rozamiento, curvas y muelles"
+      ],
+      "difficulty_reason": "Muy difícil: la superficie de apoyo acelera, algo que la lección no trata, y hay dos límites.",
+      "common_mistakes": [
+        "Usar N = mg cos θ, que solo vale si la cuña está quieta",
+        "Poner la aceleración paralela a la cara inclinada"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un bloque está apoyado en la cara inclinada \\(30^\\circ\\) de una cuña. La cuña se mueve en horizontal con aceleración \\(a\\), de forma que la cara inclinada empuja el bloque, como en la figura. Entre el bloque y la cuña, \\(\\mu_s=0{,}30\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la aceleración con la que el bloque no resbalaría aunque no hubiera rozamiento.\n(b) Calcula la aceleración mínima con la que el bloque no resbala.\n(c) Calcula la aceleración máxima con la que el bloque no resbala.",
+      "solution_source": "Si el bloque no resbala, tiene la misma aceleración que la cuña: horizontal. Por eso conviene usar ejes horizontal y vertical.\n(a) Solo actúan el peso y la normal: \\(N\\cos30^\\circ=mg\\) y \\(N\\sin30^\\circ=ma\\). Dividiendo, \\(a=g\\tan30^\\circ=5{,}66\\,\\mathrm{m/s^2}\\).\n(b) Con menos aceleración, el bloque tiende a bajar y el rozamiento va cuesta arriba. En el límite, \\(f=\\mu_sN\\):\n\\[N\\cos30^\\circ+\\mu_sN\\sin30^\\circ=mg,\\]\n\\[N\\sin30^\\circ-\\mu_sN\\cos30^\\circ=ma.\\]\nDividiendo, \\(a_{\\mathrm{mín}}=g\\,\\dfrac{\\tan30^\\circ-\\mu_s}{1+\\mu_s\\tan30^\\circ}\\) \\(=2{,}32\\,\\mathrm{m/s^2}\\).\n(c) Con más aceleración, el bloque tiende a subir por la cuña y el rozamiento va cuesta abajo. Cambian los signos de \\(\\mu_s\\): \\(a_{\\mathrm{máx}}=g\\,\\dfrac{\\tan30^\\circ+\\mu_s}{1-\\mu_s\\tan30^\\circ}\\) \\(=10{,}4\\,\\mathrm{m/s^2}\\).\n\nLa masa no aparece en ningún resultado.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
+    },
+    {
+      "id": "t4_i_009",
+      "number": 60,
+      "version": 2,
+      "title": "El intervalo de velocidades de un peralte",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento y aplicaciones de las fuerzas",
+      "block": "Experimento, integración y auditoría",
+      "family": "i",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 28,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "vd",
+          "label": "Velocidad sin rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 14.5012594701269,
+          "unit": "m/s",
+          "tolerance": 0.15,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "vmax",
+          "label": "Velocidad máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20.872732110077653,
+          "unit": "m/s",
+          "tolerance": 0.21,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "vmin",
+          "label": "Velocidad mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.6334762791135438,
+          "unit": "m/s",
+          "tolerance": 0.036,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "parado",
+          "label": "Si se detuviera, el coche…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "quieto",
+              "label": "se quedaría quieto, porque hay rozamiento"
+            },
+            {
+              "id": "resbala",
+              "label": "resbalaría hacia el interior, porque \\(\\tan15^\\circ>\\mu_s\\)"
+            },
+            {
+              "id": "fuera",
+              "label": "resbalaría hacia fuera de la curva"
+            }
+          ],
+          "correct_option_id": "resbala",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t4/assets/t4_i_009.svg",
+          "alt": "Dos cortes de una calzada inclinada 15°, uno para la velocidad máxima y otro para la mínima, con el centro de la curva a la izquierda."
+        }
+      ],
+      "tags": [
+        "t4",
+        "i",
+        "integradores"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T4 (2026-12-25)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Hallar el intervalo de velocidades seguras en una curva peraltada con rozamiento.",
+      "prerequisites": [
+        "T4: rozamiento, curvas y muelles"
+      ],
+      "difficulty_reason": "Muy difícil: la lección solo menciona que existe un intervalo; aquí hay que deducirlo.",
+      "common_mistakes": [
+        "Mantener el sentido del rozamiento en los dos límites",
+        "Tomar la normal igual a mg cos θ"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una curva de \\(80\\,\\mathrm{m}\\) de radio tiene un peralte de \\(15^\\circ\\). En un día de lluvia, el coeficiente de rozamiento estático entre los neumáticos y la calzada es \\(\\mu_s=0{,}25\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la velocidad a la que un coche toma la curva sin necesitar rozamiento.\n(b) Calcula la velocidad máxima a la que puede tomarla sin resbalar.\n(c) Calcula la velocidad mínima y razona qué ocurriría si el coche se detuviera en la curva.",
+      "solution_source": "(a) \\(v_d=\\sqrt{Rg\\tan15^\\circ}=14{,}5\\,\\mathrm{m/s}\\).\n(b) A la velocidad máxima, el coche tiende a irse hacia fuera y el rozamiento va peralte abajo, con su valor límite \\(\\mu_sN\\). Con ejes vertical y horizontal:\n\\[N\\cos15^\\circ-\\mu_sN\\sin15^\\circ=mg,\\]\n\\[N\\sin15^\\circ+\\mu_sN\\cos15^\\circ=\\frac{mv^2}{R}.\\]\nDividiendo, \\(v_{\\mathrm{máx}}=\\sqrt{Rg\\,\\dfrac{\\tan15^\\circ+\\mu_s}{1-\\mu_s\\tan15^\\circ}}\\) \\(=20{,}9\\,\\mathrm{m/s}\\).\n(c) A la velocidad mínima, tiende a resbalar hacia el interior y el rozamiento va peralte arriba. Cambian los signos de \\(\\mu_s\\): \\(v_{\\mathrm{mín}}=\\sqrt{Rg\\,\\dfrac{\\tan15^\\circ-\\mu_s}{1+\\mu_s\\tan15^\\circ}}\\) \\(=3{,}63\\,\\mathrm{m/s}\\). Parado, el coche resbalaría peralte abajo, porque \\(\\tan15^\\circ=0{,}268\\) es mayor que \\(\\mu_s=0{,}25\\). Si \\(\\mu_s\\) superara \\(0{,}268\\), no habría velocidad mínima.",
+      "solution_reference": "Elaboración propia; revisión matemática documentada."
     }
   ]
 }
