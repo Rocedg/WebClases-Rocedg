@@ -46,7 +46,7 @@ For staging or browser tests (`e2e/`), read `docs/staging.md`.
 
 ## Exercise Content
 
-State of the `staging` branch (2026-12-27), with every open pull request.
+State of `main` once the `staging` branch is merged (2026-12-27).
 Recount before relying on it.
 
 | Topic | active | draft | retired |
@@ -113,11 +113,12 @@ Physics and grading conventions (decided 2026-11-22):
 
 ## Repository State
 
-Verified 2026-12-25; check `git branch -r` before relying on it.
+Verified 2026-12-27; check `git branch -r` before relying on it.
 
 - `main` includes required login on `/exams` (PR #4), no hardcoded or seeded
   accounts, and a required `SECRET_KEY` outside `python app.py`.
-- Tests: 194 pass on `main` with `SECRET_KEY` set.
+- Tests: 351 pass with `SECRET_KEY` set; browser tests run in GitHub Actions.
+- `staging` deploys to the test site and goes to `main` through a pull request.
 - `claude/project-thread-lhgsoc` holds a parked PAU bank spec draft.
 - `CLAUDE.md` only imports this file, which is the agent entry point. Keep the
   instructions here.

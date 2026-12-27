@@ -1023,7 +1023,7 @@
       "response_fields": [
         {
           "id": "d0",
-          "label": "Desplazamiento aguas abajo apuntando recto",
+          "label": "Desviación río abajo apuntando recto",
           "type": "numeric",
           "required": true,
           "expected_value": 90,
@@ -1035,7 +1035,7 @@
         },
         {
           "id": "phi",
-          "label": "Rumbo con menor desplazamiento",
+          "label": "Ángulo con menor desviación",
           "type": "numeric",
           "required": true,
           "expected_value": 131.81031489577862,
@@ -1047,7 +1047,7 @@
         },
         {
           "id": "t",
-          "label": "Tiempo de cruce con ese rumbo",
+          "label": "Tiempo de cruce con ese ángulo",
           "type": "numeric",
           "required": true,
           "expected_value": 40.249223594996224,
@@ -1059,7 +1059,7 @@
         },
         {
           "id": "dmin",
-          "label": "Menor desplazamiento aguas abajo",
+          "label": "Menor desviación río abajo",
           "type": "numeric",
           "required": true,
           "expected_value": 67.0820393249937,
@@ -1093,14 +1093,14 @@
         "T0: unidades, signos y álgebra",
         "Vectores y composición"
       ],
-      "difficulty_reason": "La lección compone velocidades, pero no busca el rumbo óptimo. Hay que escribir la deriva en función del ángulo y minimizarla.",
+      "difficulty_reason": "La lección suma velocidades, pero no busca el mejor ángulo. El enunciado da las componentes; hay que escribir la desviación, derivarla y hallar el mínimo.",
       "common_mistakes": [
         "Buscar un rumbo que anule la deriva, que aquí no existe",
         "Confundir el cruce más rápido con el de menor deriva"
       ],
       "parts_count": 3,
-      "statement_source": "Una barca debe cruzar un río de \\(60\\,\\mathrm{m}\\) de ancho. El agua baja a \\(3\\,\\mathrm{m/s}\\) respecto a tierra y la barca solo alcanza \\(2\\,\\mathrm{m/s}\\) respecto al agua, así que la corriente siempre la arrastra. En vista en planta, \\(+x\\) apunta aguas abajo y \\(+y\\) hacia la otra orilla.\n\n(a) Calcula cuánto se desplaza aguas abajo si apunta directamente a la otra orilla.\n(b) Calcula hacia dónde debe apuntar para que ese desplazamiento sea el menor posible. Da el ángulo \\(\\varphi\\) de su velocidad respecto al agua, medido desde \\(+x\\) en sentido antihorario.\n(c) Calcula el tiempo de cruce y el desplazamiento aguas abajo con ese rumbo.",
-      "solution_source": "(a) Cruza con \\(v_y=2\\,\\mathrm{m/s}\\): \\(t=60/2=30{,}0\\,\\mathrm{s}\\), y la corriente la arrastra \\(3\\cdot30=90{,}0\\,\\mathrm{m}\\).\n(b) Si apunta con un ángulo \\(\\varphi\\), la velocidad respecto a tierra es \\(\\vec v=(3+2\\cos\\varphi;2\\sin\\varphi)\\,\\mathrm{m/s}\\). Cruza en \\(t=\\dfrac{60}{2\\sin\\varphi}\\) y se desplaza \\(D(\\varphi)=60\\,\\dfrac{3+2\\cos\\varphi}{2\\sin\\varphi}\\). Derivando e igualando a cero: \\(-2\\sin^2\\varphi-\\cos\\varphi\\,(3+2\\cos\\varphi)=0\\), es decir, \\(-2-3\\cos\\varphi=0\\). Por tanto \\(\\cos\\varphi=-2/3\\) y \\(\\varphi=131{,}8^\\circ\\): apunta en parte contra la corriente.\n(c) \\(\\sin\\varphi=\\sqrt5/3=0{,}745\\): \\(t=\\dfrac{60}{2\\cdot0{,}745}=40{,}2\\,\\mathrm{s}\\) y \\(D=(3-\\tfrac43)\\cdot40{,}25=67{,}1\\,\\mathrm{m}\\).\n\nTarda más que apuntando recto, pero se desvía menos. En el rumbo óptimo, la velocidad respecto al agua es perpendicular a la velocidad respecto a tierra.",
+      "statement_source": "Una barca debe cruzar un río de \\(60\\,\\mathrm{m}\\) de ancho. El agua baja a \\(3\\,\\mathrm{m/s}\\) y la barca, por sí sola, solo alcanza \\(2\\,\\mathrm{m/s}\\). Por eso la corriente siempre la arrastra río abajo, apunte hacia donde apunte.\n\nLa velocidad de la barca vista desde la orilla es la suma de dos: la que le dan sus remos, de \\(2\\,\\mathrm{m/s}\\) hacia donde apunta, y la del agua que la lleva. Visto desde arriba, \\(+x\\) va río abajo y \\(+y\\) hacia la otra orilla.\n\n(a) La barca apunta directamente a la otra orilla. Calcula cuántos metros río abajo llega. Pista: los remos la hacen cruzar y el agua la arrastra durante ese mismo tiempo.\n(b) Ahora quiere que la corriente la desvíe lo menos posible. Calcula el ángulo \\(\\varphi\\) hacia el que debe apuntar, medido desde \\(+x\\) en sentido antihorario. Pista: con ese ángulo, cruza a \\(2\\,\\sin\\varphi\\) y avanza río abajo a \\(3+2\\cos\\varphi\\). Escribe la desviación en función de \\(\\varphi\\), deriva e iguala a cero.\n(c) Calcula el tiempo de cruce y la desviación río abajo con ese ángulo.",
+      "solution_source": "(a) Cruza con \\(v_y=2\\,\\mathrm{m/s}\\): \\(t=60/2=30{,}0\\,\\mathrm{s}\\), y la corriente la arrastra \\(3\\cdot30=90{,}0\\,\\mathrm{m}\\).\n(b) Si apunta con un ángulo \\(\\varphi\\), la velocidad vista desde la orilla es \\(\\vec v=(3+2\\cos\\varphi;2\\sin\\varphi)\\,\\mathrm{m/s}\\). Cruza en \\(t=\\dfrac{60}{2\\sin\\varphi}\\) y se desplaza \\(D(\\varphi)=60\\,\\dfrac{3+2\\cos\\varphi}{2\\sin\\varphi}\\). Derivando e igualando a cero: \\(-2\\sin^2\\varphi-\\cos\\varphi\\,(3+2\\cos\\varphi)=0\\), es decir, \\(-2-3\\cos\\varphi=0\\). Por tanto \\(\\cos\\varphi=-2/3\\) y \\(\\varphi=131{,}8^\\circ\\): apunta en parte contra la corriente.\n(c) \\(\\sin\\varphi=\\sqrt5/3=0{,}745\\): \\(t=\\dfrac{60}{2\\cdot0{,}745}=40{,}2\\,\\mathrm{s}\\) y \\(D=(3-\\tfrac43)\\cdot40{,}25=67{,}1\\,\\mathrm{m}\\).\n\nTarda más que apuntando recto, pero se desvía menos. Con el mejor ángulo, la velocidad de los remos es perpendicular a la velocidad vista desde la orilla.",
       "solution_reference": "Elaboración propia; revisión matemática documentada."
     },
     {

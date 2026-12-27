@@ -5,10 +5,13 @@
 - Branch `staging` joins every open pull request (13-36) for review. Fixed while joining: T7-T16 PAU exercises are renumbered from 31 because the own ones now use 1-30, exam fields filled for T8-T16, and the T5 checks cover only the 60 own exercises.
 - Fixed on `staging`: the practice page lists topics in course order (T2 before T10) and result cards no longer split words.
 - From Edgar's review: `t2_h_011` (mud drop from a wheel) is rewritten as version 2, difficulty 5 to 2, with the wheel motion explained and one hint per part; `t11_b_006` has its own diagram. Checked: 351 pytest tests, the T2 and T11 browser tests, and both exercises submitted with the right answers.
+- `t2_v_011` (river faster than the boat) explains the two velocities and hints at the derivative; same data and answers.
+- The teacher asked to publish everything on `staging` to `main`. The visual redesign is not included.
 
 ## 2026-12-27
 
-- Staging prepared: `scripts/seed_staging.py` fills a separate database with invented data, `e2e/` holds Playwright browser tests and `.github/workflows/tests.yml` runs them with pytest on every pull request. Steps in `docs/staging.md`. The Render service and the `staging` branch are not created yet.
+- Staging prepared: `scripts/seed_staging.py` fills a separate database with invented data, `e2e/` holds Playwright browser tests and `.github/workflows/tests.yml` runs them with pytest on every pull request. Steps in `docs/staging.md`.
+
 ## 2026-12-26
 
 - T3 audit: the other 52 exercises rewritten in the same style as the sample of 8 (version 2), each with its own diagram. The teacher has not reviewed the style yet. T3 now has 14 easy, 31 PAU-level, 10 hard and 5 very hard exercises.
