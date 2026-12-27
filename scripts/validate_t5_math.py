@@ -230,7 +230,8 @@ CHOICES = {
 
 
 def validate_math() -> list[str]:
-    exercises = load_topic_bank(BANK_PATH)["exercises"]
+    # The PAU exercises keep the official results; only the own ones are recomputed here.
+    exercises = [item for item in load_topic_bank(BANK_PATH)["exercises"] if "_pau_" not in item["id"]]
     expected = expected_values()
     errors: list[str] = []
     seen: set[tuple[str, str]] = set()

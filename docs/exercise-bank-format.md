@@ -200,7 +200,7 @@ de cada tema, después de los bloques propios:
   test. `origin.adaptation_note` los declara.
 - `origin.reference` cita la convocatoria, la sèrie y el ejercicio del examen.
 - La numeración sigue a la de los bloques propios del tema. En T7-T16 empieza en
-  11: los números 1-10 son de los ejercicios propios.
+  31: los números 1-30 son de los ejercicios propios.
 - Pueden no tener figura (`assets` vacío) si el enunciado no la necesita.
 - Fuente interna: `pau/fuentes/PAU-Fisica-Catalunya/indice.md` (los PDF no
   se suben a Git).

@@ -1,5 +1,9 @@
 # Progress Tracker
 
+## 2026-12-27 (staging)
+
+- Branch `staging` joins every open pull request (13-36) for review. Fixed while joining: T7-T16 PAU exercises are renumbered from 31 because the own ones now use 1-30, exam fields filled for T8-T16, and the T5 checks cover only the 60 own exercises.
+
 ## 2026-12-27
 
 - Staging prepared: `scripts/seed_staging.py` fills a separate database with invented data, `e2e/` holds Playwright browser tests and `.github/workflows/tests.yml` runs them with pytest on every pull request. Steps in `docs/staging.md`. The Render service and the `staging` branch are not created yet.

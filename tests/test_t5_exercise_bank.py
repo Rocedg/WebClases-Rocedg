@@ -17,6 +17,12 @@ BANK_PATH = ROOT / "content" / "exercises" / "1bach" / "t5"
 BLOCK_ORDER = ["w", "k", "g", "e", "b"]
 
 
+def own_exercises():
+    """The 60 exercises of the teacher, without the PAU ones (tested in test_pau_exercises.py)."""
+    exercises = load_topic_bank(BANK_PATH)["exercises"]
+    return [exercise for exercise in exercises if "_pau_" not in exercise["id"]]
+
+
 def load_script(relative_path: str, module_name: str):
     spec = importlib.util.spec_from_file_location(module_name, ROOT / relative_path)
     module = importlib.util.module_from_spec(spec)
@@ -31,7 +37,10 @@ def test_t5_math_validator_passes():
 
 
 def test_t5_numbers_run_from_1_to_60_in_catalogue_order():
-    t5 = [exercise for exercise in load_exercise_catalogue()["exercises"] if exercise["topic"] == "t5"]
+    t5 = [
+        exercise for exercise in load_exercise_catalogue()["exercises"]
+        if exercise["topic"] == "t5" and "_pau_" not in exercise["id"]
+    ]
     assert [exercise["number"] for exercise in t5] == list(range(1, 61))
 
 
@@ -47,7 +56,7 @@ def test_t5_blocks_go_from_easy_to_hard_and_use_the_five_levels():
 
 
 def test_t5_statements_have_parts_matching_fields_and_no_legacy_wording():
-    for exercise in load_topic_bank(BANK_PATH)["exercises"]:
+    for exercise in own_exercises():
         statement = exercise["statement_source"]
         assert "Calcula: " not in statement, exercise["id"]
         text = json.dumps(exercise, ensure_ascii=False).lower()
@@ -61,7 +70,7 @@ def test_t5_statements_have_parts_matching_fields_and_no_legacy_wording():
 
 def test_t5_every_exercise_has_its_own_drawing():
     drawings = {}
-    for exercise in load_topic_bank(BANK_PATH)["exercises"]:
+    for exercise in own_exercises():
         (asset,) = exercise["assets"]
         svg = (ROOT / asset["path"]).read_text(encoding="utf-8")
         body = svg.split("</desc>", 1)[1]
