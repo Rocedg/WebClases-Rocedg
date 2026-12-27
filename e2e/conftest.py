@@ -178,7 +178,9 @@ def screenshot():
     def save(page, name, full_page=True):
         path = SCREENSHOTS / f"{re.sub(r'[^A-Za-z0-9/_-]+', '-', name)}.png"
         path.parent.mkdir(parents=True, exist_ok=True)
-        page.screenshot(path=path, full_page=full_page, animations="disabled")
+        # One pixel per CSS pixel: long pages at the phone's own density (over 30,000 pixels
+        # tall) are too big for the browser, which then sometimes fails to capture them.
+        page.screenshot(path=path, full_page=full_page, animations="disabled", scale="css")
 
     return save
 
