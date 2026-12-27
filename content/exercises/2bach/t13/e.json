@@ -2,7 +2,7 @@
   "exercises": [
     {
       "id": "t13_e_001",
-      "number": 7,
+      "number": 17,
       "version": 1,
       "title": "La energía de un clip",
       "course": "2bach",
@@ -81,8 +81,176 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t13_e_005",
+      "number": 18,
+      "version": 1,
+      "title": "Materia y antimateria",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Masa y energía",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "m",
+          "label": "Masa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.822e-30,
+          "unit": "kg",
+          "tolerance": 1.82e-32,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Energía",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.6398e-13,
+          "unit": "J",
+          "tolerance": 1.64e-15,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Energía de un fotón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 511.8,
+          "unit": "keV",
+          "tolerance": 5.12,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "e",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la energía de una aniquilación.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Fácil: la masa que desaparece es toda y las unidades se dan.",
+      "common_mistakes": [
+        "Contar la masa de una sola partícula",
+        "Olvidar elevar c al cuadrado"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un electrón y un positrón casi en reposo chocan y desaparecen. En su lugar salen dos fotones iguales. Cada partícula tiene una masa de \\(9{,}11\\times10^{-31}\\,\\mathrm{kg}\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\nToda la masa se convierte en energía: \\(E=\\Delta m\\,c^2\\).\n\n(a) Calcula la masa total que desaparece.\n(b) Calcula la energía que se libera, en julios.\n(c) Los dos fotones se reparten la energía. Calcula la de cada uno, en kiloelectronvoltios. Divide entre \\(1{,}602\\times10^{-16}\\,\\mathrm{J}\\).",
+      "solution_source": "(a) \\(2\\cdot9{,}11\\times10^{-31}=1{,}82\\times10^{-30}\\,\\mathrm{kg}\\).\n(b) \\(E=1{,}82\\times10^{-30}\\cdot(3{,}00\\times10^{8})^2=1{,}64\\times10^{-13}\\,\\mathrm{J}\\).\n(c) Cada fotón se lleva la mitad, \\(8{,}20\\times10^{-14}\\,\\mathrm{J}\\), que son \\(512\\,\\mathrm{keV}\\). Es la energía en reposo del electrón.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_e_006",
+      "number": 19,
+      "version": 1,
+      "title": "¿Pesa más el agua caliente?",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Masa y energía",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "m",
+          "label": "Aumento de masa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.7111e-12,
+          "unit": "kg",
+          "tolerance": 3.71e-14,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "La balanza…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no lo notaría"
+            },
+            {
+              "id": "b",
+              "label": "sí lo notaría"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "e",
+          "label": "Energía",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 90000000.0,
+          "unit": "J",
+          "tolerance": 900000.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "e",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la equivalencia entre masa y energía a un caso cotidiano.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Fácil: solo hay que dividir entre c al cuadrado.",
+      "common_mistakes": [
+        "Multiplicar por c al cuadrado en lugar de dividir",
+        "Creer que la masa solo cambia en las reacciones nucleares"
+      ],
+      "parts_count": 3,
+      "statement_source": "Para calentar un litro de agua de \\(20\\) a \\(100^\\circ\\mathrm{C}\\) hacen falta \\(3{,}34\\times10^{5}\\,\\mathrm{J}\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\nCualquier energía que se guarda en un cuerpo aumenta su masa en \\(\\Delta m=\\dfrac E{c^2}\\).\n\n(a) Calcula cuánto aumenta la masa del agua.\n(b) Una balanza muy buena aprecia \\(1{,}00\\times10^{-9}\\,\\mathrm{kg}\\). Indica si notaría la diferencia.\n(c) Calcula qué energía aumenta la masa en \\(1{,}00\\times10^{-9}\\,\\mathrm{kg}\\).",
+      "solution_source": "(a) \\(\\Delta m=\\dfrac{3{,}34\\times10^{5}}{9{,}00\\times10^{16}}=3{,}71\\times10^{-12}\\,\\mathrm{kg}\\).\n(b) Es casi 300 veces menor que lo que aprecia: no.\n(c) \\(E=1{,}00\\times10^{-9}\\cdot9{,}00\\times10^{16}=9{,}00\\times10^{7}\\,\\mathrm{J}\\): bastaría para calentar así unos 270 litros.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t13_e_002",
-      "number": 8,
+      "number": 20,
       "version": 1,
       "title": "El Sol pierde masa",
       "course": "2bach",
@@ -161,8 +329,343 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t13_e_007",
+      "number": 21,
+      "version": 1,
+      "title": "Un electrón con el doble de energía",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Masa y energía",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "g",
+          "label": "Factor de Lorentz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "k",
+          "label": "Energía cinética",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 511.0,
+          "unit": "keV",
+          "tolerance": 5.11,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "v/c",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.86603,
+          "unit": "",
+          "tolerance": 0.00866,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "La velocidad…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no cambia"
+            },
+            {
+              "id": "b",
+              "label": "supera \\(c\\)"
+            },
+            {
+              "id": "c",
+              "label": "se duplica"
+            },
+            {
+              "id": "d",
+              "label": "aumenta un poco, sin llegar a \\(c\\)"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "e",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar energía total, energía cinética y velocidad.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Cuestión PAU: dos definiciones y un despeje.",
+      "common_mistakes": [
+        "Confundir energía total con energía cinética",
+        "Usar la energía cinética clásica"
+      ],
+      "parts_count": 4,
+      "statement_source": "La energía en reposo de un electrón es de \\(511\\,\\mathrm{keV}\\). Se acelera hasta que su energía total es de \\(1022\\,\\mathrm{keV}\\).\n\n(a) Calcula el factor de Lorentz.\n(b) Calcula su energía cinética, en kiloelectronvoltios.\n(c) Calcula su velocidad. Escribe \\(v/c\\).\n(d) Se vuelve a duplicar la energía total. Indica qué ocurre con la velocidad.",
+      "solution_source": "(a) \\(E=\\gamma mc^2\\): \\(\\gamma=\\dfrac{1022}{511}=2{,}00\\).\n(b) \\(E_c=E-mc^2=511\\,\\mathrm{keV}\\).\n(c) \\(\\dfrac vc=\\sqrt{1-\\dfrac1{\\gamma^2}}=0{,}866\\).\n(d) Con \\(\\gamma=4\\), \\(\\dfrac vc=0{,}968\\): aumenta poco. Cerca de \\(c\\) la energía sube mucho y la velocidad, apenas.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_e_008",
+      "number": 22,
+      "version": 1,
+      "title": "La masa que mantiene unida una molécula",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Masa y energía",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Masa perdida (agua)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.691e-35,
+          "unit": "kg",
+          "tolerance": 1.69e-37,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Fracción",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.6555e-10,
+          "unit": "",
+          "tolerance": 8.48e-12,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "Masa perdida (helio)",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.0374e-29,
+          "unit": "kg",
+          "tolerance": 5.04e-31,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Porcentaje",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.75864,
+          "unit": "%",
+          "tolerance": 0.0114,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "e",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Comparar el defecto de masa químico con el nuclear.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Cuestión PAU: una fórmula aplicada a dos escalas.",
+      "common_mistakes": [
+        "Creer que en las reacciones químicas la masa es exactamente constante",
+        "Olvidar pasar los electronvoltios a julios"
+      ],
+      "parts_count": 4,
+      "statement_source": "Al formarse una molécula de agua a partir de sus átomos se liberan \\(9{,}50\\,\\mathrm{eV}\\). Al formarse un núcleo de helio 4 a partir de sus nucleones se liberan \\(28{,}3\\,\\mathrm{MeV}\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\), \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\).\n\n(a) Calcula la masa que se pierde al formarse la molécula de agua.\n(b) La molécula tiene una masa de \\(2{,}99\\times10^{-26}\\,\\mathrm{kg}\\). Calcula qué fracción de su masa se pierde.\n(c) Calcula la masa que se pierde al formarse el núcleo de helio.\n(d) Un núcleo de helio tiene \\(6{,}64\\times10^{-27}\\,\\mathrm{kg}\\). Calcula qué porcentaje de su masa supone.",
+      "solution_source": "(a) \\(\\Delta m=\\dfrac{9{,}50\\cdot1{,}602\\times10^{-19}}{9{,}00\\times10^{16}}=1{,}69\\times10^{-35}\\,\\mathrm{kg}\\).\n(b) \\(\\dfrac{1{,}69\\times10^{-35}}{2{,}99\\times10^{-26}}=5{,}66\\times10^{-10}\\): indetectable con una balanza.\n(c) \\(\\Delta m=\\dfrac{2{,}83\\times10^{7}\\cdot1{,}602\\times10^{-19}}{9{,}00\\times10^{16}}=5{,}04\\times10^{-29}\\,\\mathrm{kg}\\).\n(d) Un \\(0{,}759\\,\\%\\). Por eso el defecto de masa se descubrió en los núcleos.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_e_009",
+      "number": 23,
+      "version": 1,
+      "title": "La frontera que no se cruza",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Masa y energía",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "La relatividad corresponde a…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la curva A"
+            },
+            {
+              "id": "b",
+              "label": "la curva B"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "Su energía…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "disminuye"
+            },
+            {
+              "id": "b",
+              "label": "llega a un máximo"
+            },
+            {
+              "id": "c",
+              "label": "aumenta siempre"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "Haría falta…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "una energía infinita"
+            },
+            {
+              "id": "b",
+              "label": "una energía de \\(mc^2\\)"
+            },
+            {
+              "id": "c",
+              "label": "el doble de \\(mc^2\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "Los fotones…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no tienen masa"
+            },
+            {
+              "id": "b",
+              "label": "tienen la masa del electrón"
+            },
+            {
+              "id": "c",
+              "label": "tienen una masa muy grande"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t13/assets/t13_e_009.svg",
+          "alt": "Gráfica de velocidad frente a tiempo. La recta A crece sin límite y supera c. La curva B empieza igual, pero se curva y se acerca a la línea horizontal v igual a c sin alcanzarla."
+        }
+      ],
+      "tags": [
+        "t13",
+        "e",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Explicar por qué un cuerpo con masa no alcanza la velocidad de la luz.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Cuestión PAU: cuestión de argumentación sobre energía y velocidad.",
+      "common_mistakes": [
+        "Decir que el motor no tiene bastante fuerza",
+        "Aplicar el factor de Lorentz a un fotón"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una fuerza constante empuja una partícula durante mucho tiempo. La gráfica muestra su velocidad según Newton y según la relatividad.\n\n(a) Indica qué curva corresponde a la relatividad.\n(b) La fuerza sigue haciendo trabajo aunque la velocidad casi no cambie. Indica qué ocurre con la energía de la partícula.\n(c) Indica qué energía haría falta para llevar la partícula hasta \\(c\\).\n(d) Los fotones van a \\(c\\). Indica qué implica eso sobre su masa.",
+      "solution_source": "(a) La B: se acerca a \\(c\\) sin alcanzarla. En la A la velocidad crece sin límite.\n(b) Aumenta siempre: \\(E=\\gamma mc^2\\), y \\(\\gamma\\) puede crecer sin límite.\n(c) Si \\(v\\) tiende a \\(c\\), \\(\\gamma\\) tiende a infinito: haría falta una energía infinita.\n(d) Con masa necesitarían una energía infinita. Su masa es cero, y \\(E=pc\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t13_e_003",
-      "number": 9,
+      "number": 24,
       "version": 1,
       "title": "Protones en un gran acelerador",
       "course": "2bach",
@@ -275,8 +778,333 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t13_e_010",
+      "number": 25,
+      "version": 1,
+      "title": "Un electrón y un fotón con la misma energía",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Masa y energía",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "p",
+          "label": "pc del electrón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.1954,
+          "unit": "MeV",
+          "tolerance": 0.012,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "v/c",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.91951,
+          "unit": "",
+          "tolerance": 0.0092,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "pc del fotón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.3,
+          "unit": "MeV",
+          "tolerance": 0.013,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "q",
+          "label": "Cantidad de movimiento del fotón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.942e-22,
+          "unit": "kg·m/s",
+          "tolerance": 6.94e-24,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "k",
+          "label": "Energía cinética",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.789,
+          "unit": "MeV",
+          "tolerance": 0.00789,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "e",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la relación entre energía y cantidad de movimiento.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Problema PAU: aplica la relación completa a una partícula con masa y a otra sin ella.",
+      "common_mistakes": [
+        "Usar p = mv sin el factor de Lorentz",
+        "Restar la energía en reposo sin elevar al cuadrado"
+      ],
+      "parts_count": 5,
+      "statement_source": "Un electrón y un fotón tienen los dos una energía total de \\(1{,}30\\,\\mathrm{MeV}\\). La energía en reposo del electrón es de \\(0{,}511\\,\\mathrm{MeV}\\). \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\), \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\).\n\n(a) Calcula el producto \\(pc\\) del electrón, en megaelectronvoltios.\n(b) Calcula la velocidad del electrón. Usa \\(\\dfrac vc=\\dfrac{pc}E\\) y escribe \\(v/c\\).\n(c) Escribe el producto \\(pc\\) del fotón, en megaelectronvoltios.\n(d) Calcula la cantidad de movimiento del fotón, en unidades del SI.\n(e) Calcula la energía cinética del electrón, en megaelectronvoltios.",
+      "solution_source": "(a) \\(E^2=(pc)^2+(mc^2)^2\\): \\(pc=\\sqrt{1{,}30^2-0{,}511^2}=1{,}20\\,\\mathrm{MeV}\\).\n(b) \\(\\dfrac vc=\\dfrac{1{,}20}{1{,}30}=0{,}920\\).\n(c) No tiene masa: \\(pc=E=1{,}30\\,\\mathrm{MeV}\\).\n(d) \\(p=\\dfrac Ec=\\dfrac{1{,}30\\times10^{6}\\cdot1{,}602\\times10^{-19}}{3{,}00\\times10^{8}}=6{,}94\\times10^{-22}\\,\\mathrm{kg\\,m/s}\\).\n(e) \\(E_c=1{,}30-0{,}511=0{,}789\\,\\mathrm{MeV}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_e_011",
+      "number": 26,
+      "version": 1,
+      "title": "Fabricar un antiprotón",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Masa y energía",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3752.0,
+          "unit": "MeV",
+          "tolerance": 37.5,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "k",
+          "label": "Energía cinética",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 938.0,
+          "unit": "MeV",
+          "tolerance": 9.38,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "g",
+          "label": "Factor de Lorentz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.0,
+          "unit": "",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "v/c",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.86603,
+          "unit": "",
+          "tolerance": 0.00866,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "c",
+          "label": "Porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no habría energía suficiente"
+            },
+            {
+              "id": "b",
+              "label": "no se conservaría la carga"
+            },
+            {
+              "id": "c",
+              "label": "el antiprotón no tiene masa"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "e"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "e",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la energía necesaria para crear pares de partículas.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Problema PAU: energía en reposo, factor de Lorentz y conservación en un mismo caso.",
+      "common_mistakes": [
+        "Contar la masa del antiprotón y olvidar la del protón que lo acompaña",
+        "Olvidar que hay dos protones que aportan energía"
+      ],
+      "parts_count": 5,
+      "statement_source": "Dos protones chocan de frente con la misma velocidad y producen un par nuevo: \\(p+p\\to p+p+p+\\bar p\\). La energía en reposo del protón y la del antiprotón son de \\(938\\,\\mathrm{MeV}\\). La energía mínima corresponde a que las cuatro partículas finales queden en reposo.\n\n(a) Calcula la energía total mínima de los dos protones iniciales, en megaelectronvoltios.\n(b) Calcula la energía cinética mínima de cada uno, en megaelectronvoltios.\n(c) Calcula su factor de Lorentz.\n(d) Calcula su velocidad. Escribe \\(v/c\\).\n(e) Indica por qué no se puede producir solo un antiprotón, sin el protón nuevo.",
+      "solution_source": "(a) Al final hay cuatro masas en reposo: \\(4\\cdot938=3752\\,\\mathrm{MeV}\\).\n(b) Cada protón aporta \\(1876\\,\\mathrm{MeV}\\) en total: \\(E_c=1876-938=938\\,\\mathrm{MeV}\\).\n(c) \\(\\gamma=\\dfrac{1876}{938}=2{,}00\\).\n(d) \\(\\dfrac vc=\\sqrt{1-\\dfrac14}=0{,}866\\).\n(e) La carga inicial es \\(+2e\\). Con solo un antiprotón más sería \\(+e\\): no se conservaría.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_e_012",
+      "number": 27,
+      "version": 1,
+      "title": "El combustible de un viaje interestelar",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Masa y energía",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "g",
+          "label": "Factor de Lorentz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.1547,
+          "unit": "",
+          "tolerance": 0.0115,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Energía cinética",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.7846e+22,
+          "unit": "J",
+          "tolerance": 8.35e+20,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Años de consumo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 46.41,
+          "unit": "años",
+          "tolerance": 1.39,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "Masa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 309400.0,
+          "unit": "kg",
+          "tolerance": 9280.0,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Error",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 19.199,
+          "unit": "%",
+          "tolerance": 1,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "e",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la energía cinética relativista de una nave y valorar su coste.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Problema PAU: la energía cinética relativista en un caso con órdenes de magnitud.",
+      "common_mistakes": [
+        "Usar la energía cinética clásica",
+        "Redondear el factor de Lorentz antes de restar 1"
+      ],
+      "parts_count": 5,
+      "statement_source": "Se quiere llevar una nave de \\(2{,}00\\times10^{6}\\,\\mathrm{kg}\\) hasta \\(0{,}500c\\). La humanidad consume unos \\(6{,}00\\times10^{20}\\,\\mathrm{J}\\) al año. \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\n(a) Calcula el factor de Lorentz.\n(b) Calcula la energía cinética de la nave.\n(c) Calcula cuántos años de consumo de la humanidad supone.\n(d) Calcula qué masa habría que convertir por completo en energía.\n(e) Calcula qué porcentaje de error se comete con \\(\\tfrac12mv^2\\), respecto al valor correcto.",
+      "solution_source": "(a) \\(\\gamma=\\dfrac1{\\sqrt{1-0{,}250}}=1{,}155\\).\n(b) \\(E_c=(\\gamma-1)mc^2=2{,}78\\times10^{22}\\,\\mathrm{J}\\). Conserva cifras de \\(\\gamma\\): al restar 1 se pierden.\n(c) \\(\\dfrac{2{,}78\\times10^{22}}{6{,}00\\times10^{20}}=46{,}4\\) años.\n(d) \\(m=\\dfrac{E_c}{c^2}=(\\gamma-1)\\cdot2{,}00\\times10^{6}=3{,}09\\times10^{5}\\,\\mathrm{kg}\\). Para frenar haría falta otro tanto.\n(e) \\(\\tfrac12mv^2=0{,}125\\,mc^2\\), frente a \\(0{,}155\\,mc^2\\): un \\(19{,}2\\,\\%\\) menos.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t13_e_004",
-      "number": 10,
+      "number": 28,
       "version": 1,
       "title": "Cuando la fórmula de siempre falla",
       "course": "2bach",
@@ -364,6 +1192,226 @@
       "parts_count": 4,
       "statement_source": "La energía en reposo de un electrón es de \\(511\\,\\mathrm{keV}\\). Se quiere saber hasta qué velocidad se puede usar \\(\\tfrac12mv^2\\). Escribe las velocidades en función de \\(c\\).\n\n(a) Calcula la energía cinética relativista de un electrón a \\(0{,}100c\\).\n(b) Calcula el error relativo que se comete con la fórmula clásica a esa velocidad.\n(c) Un electrón se acelera desde el reposo con \\(300\\,\\mathrm{kV}\\). Calcula el cociente \\(v/c\\) que da la fórmula clásica.\n(d) Calcula el cociente \\(v/c\\) correcto.",
       "solution_source": "(a) \\(\\gamma=\\dfrac1{\\sqrt{1-0{,}0100}}=1{,}0050\\). \\(E_c=(\\gamma-1)mc^2=5{,}038\\times10^{-3}\\cdot511=2{,}574\\,\\mathrm{keV}\\).\n(b) La clásica da \\(\\tfrac12\\cdot511\\cdot0{,}100^2=2{,}555\\,\\mathrm{keV}\\). El error relativo es \\(\\dfrac{2{,}574-2{,}555}{2{,}574}=7{,}51\\times10^{-3}\\), es decir, \\(0{,}751\\) %.\n(c) \\(\\tfrac12mc^2\\left(\\dfrac vc\\right)^2=300\\,\\mathrm{keV}\\): \\(\\dfrac vc=\\sqrt{\\dfrac{600}{511}}=1{,}08\\). Supera la velocidad de la luz: es imposible.\n(d) \\(\\gamma=1+\\dfrac{300}{511}=1{,}587\\), y \\(\\dfrac vc=\\sqrt{1-\\dfrac1{\\gamma^2}}=0{,}777\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_e_013",
+      "number": 29,
+      "version": 1,
+      "title": "Un choque que crea masa",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Masa y energía",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía de una bola",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.5e+17,
+          "unit": "J",
+          "tolerance": 4500000000000000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "Masa final",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10.0,
+          "unit": "kg",
+          "tolerance": 0.1,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "k",
+          "label": "Energía cinética total",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.6e+17,
+          "unit": "J",
+          "tolerance": 3600000000000000.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Está…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "dentro del conjunto, como energía interna"
+            },
+            {
+              "id": "b",
+              "label": "en ninguna parte: se ha perdido"
+            },
+            {
+              "id": "c",
+              "label": "en el campo gravitatorio"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        },
+        {
+          "id": "p",
+          "label": "Aumento de masa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3e-12,
+          "unit": "kg",
+          "tolerance": 3e-14,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "e",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la conservación de la energía relativista a un choque inelástico.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: la masa final no es la suma de las iniciales, y hay que justificarlo.",
+      "common_mistakes": [
+        "Suponer que la masa se conserva",
+        "Decir que la energía cinética se pierde"
+      ],
+      "parts_count": 5,
+      "statement_source": "Dos bolas iguales de \\(3{,}00\\,\\mathrm{kg}\\) chocan de frente, cada una a \\(0{,}800c\\), y se quedan pegadas y en reposo. No se escapa nada de energía. \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\).\n\n(a) Calcula la energía total de cada bola antes del choque.\n(b) Calcula la masa del conjunto después del choque.\n(c) Calcula la energía cinética total que había.\n(d) Indica dónde está ahora esa energía.\n(e) Calcula cuánto aumentaría la masa total si chocaran a \\(300\\,\\mathrm{m/s}\\). Usa la energía cinética clásica.",
+      "solution_source": "(a) \\(\\gamma=\\dfrac1{0{,}600}=1{,}67\\) y \\(E=\\gamma mc^2=4{,}50\\times10^{17}\\,\\mathrm{J}\\).\n(b) Está en reposo: \\(Mc^2=2\\gamma mc^2\\). \\(M=2\\gamma\\cdot3{,}00=10{,}0\\,\\mathrm{kg}\\), no \\(6{,}00\\).\n(c) \\(E_c=(10{,}0-6{,}00)c^2=3{,}60\\times10^{17}\\,\\mathrm{J}\\).\n(d) Dentro del conjunto, como energía interna. Eso es lo que miden los \\(4{,}00\\,\\mathrm{kg}\\) de más.\n(e) \\(\\Delta m=\\dfrac{2\\cdot\\frac12\\cdot3{,}00\\cdot300^2}{c^2}=3{,}00\\times10^{-12}\\,\\mathrm{kg}\\). A velocidades corrientes la masa parece conservarse.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t13_e_014",
+      "number": 30,
+      "version": 1,
+      "title": "Un pion que se convierte en luz",
+      "course": "2bach",
+      "topic": "t13",
+      "concept": "Relatividad",
+      "block": "Masa y energía",
+      "family": "e",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía del pion",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 225.0,
+          "unit": "MeV",
+          "tolerance": 2.25,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "pc del pion",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 180.0,
+          "unit": "MeV",
+          "tolerance": 1.8,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Fotón hacia delante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 202.5,
+          "unit": "MeV",
+          "tolerance": 2.02,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "g",
+          "label": "Fotón hacia atrás",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 22.5,
+          "unit": "MeV",
+          "tolerance": 0.225,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "h",
+          "label": "Fotones para el observador",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 67.5,
+          "unit": "MeV",
+          "tolerance": 0.675,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t13",
+        "e",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Resolver una desintegración en vuelo con energía y cantidad de movimiento.",
+      "prerequisites": [
+        "Lección T13"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: sistema de dos ecuaciones con fotones en sentidos opuestos.",
+      "common_mistakes": [
+        "Repartir la energía por igual entre los dos fotones",
+        "Olvidar que el fotón de atrás tiene cantidad de movimiento negativa"
+      ],
+      "parts_count": 5,
+      "statement_source": "Un pion neutro, de energía en reposo \\(135\\,\\mathrm{MeV}\\), se mueve a \\(0{,}800c\\) y se desintegra en dos fotones. Uno sale hacia delante y el otro, hacia atrás. Para un fotón, \\(E=pc\\).\n\n(a) Calcula la energía total del pion, en megaelectronvoltios.\n(b) Calcula el producto \\(pc\\) del pion, en megaelectronvoltios.\n(c) Calcula la energía del fotón que sale hacia delante, en megaelectronvoltios.\n(d) Calcula la del que sale hacia atrás, en megaelectronvoltios.\n(e) Un observador viaja con el pion. Calcula la energía de cada fotón para él, en megaelectronvoltios.",
+      "solution_source": "(a) \\(\\gamma=\\dfrac1{0{,}600}\\) y \\(E=\\dfrac{135}{0{,}600}=225\\,\\mathrm{MeV}\\).\n(b) \\(pc=E\\,\\dfrac vc=225\\cdot0{,}800=180\\,\\mathrm{MeV}\\).\n(c) Energía: \\(E_1+E_2=225\\). Cantidad de movimiento: \\(E_1-E_2=180\\). Sumando, \\(E_1=202{,}5\\,\\mathrm{MeV}\\).\n(d) \\(E_2=225-202{,}5=22{,}5\\,\\mathrm{MeV}\\).\n(e) Para él el pion está en reposo: los fotones salen con cantidades de movimiento opuestas y energías iguales, \\(67{,}5\\,\\mathrm{MeV}\\) cada uno.",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]
