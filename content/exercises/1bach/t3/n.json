@@ -3,25 +3,25 @@
     {
       "id": "t3_n_001",
       "number": 13,
-      "version": 1,
-      "title": "Fuerzas horizontales 14 N derecha y 8 N izquierda sobre 2 kg",
+      "version": 2,
+      "title": "Dos personas tiran de un carrito",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Resultante y leyes de Newton",
       "family": "n",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 11,
+      "difficulty": 1,
+      "estimated_minutes": 8,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "fuerza_resultante",
-          "label": "Fuerza resultante",
+          "id": "resultante",
+          "label": "Resultante",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.0,
+          "expected_value": 6,
           "unit": "N",
           "tolerance": 0.03,
           "significant_figures": 3,
@@ -29,44 +29,44 @@
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "aceleracion",
-          "label": "Aceleración",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 3.0,
-          "unit": "m/s²",
-          "tolerance": 0.015,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "concepto_3",
-          "label": "Sentido",
+          "id": "sentido",
+          "label": "El carrito acelera…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "derecha",
-              "label": "Derecha"
+              "id": "a",
+              "label": "hacia la derecha"
             },
             {
-              "id": "izquierda",
-              "label": "Izquierda"
+              "id": "b",
+              "label": "hacia la izquierda"
             },
             {
-              "id": "resultante_nula",
-              "label": "Resultante nula"
+              "id": "c",
+              "label": "no acelera"
             }
           ],
-          "correct_option_id": "derecha",
-          "part": "c"
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "aceleracion",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3,
+          "unit": "m/s²",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_n_001.svg",
-          "alt": "Recta, fuerzas y vector resultante a completar."
+          "alt": "Carrito de 2,0 kg visto de lado con una fuerza de 14 N hacia la derecha y otra de 8,0 N hacia la izquierda."
         }
       ],
       "tags": [
@@ -79,48 +79,47 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Resultante y leyes de Newton: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Sumar fuerzas opuestas y aplicar la segunda ley.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Resultante y leyes de Newton"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Fácil: el enunciado fija los signos y da la ecuación.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia n"
+        "Sumar los módulos",
+        "Usar solo la fuerza mayor"
       ],
       "parts_count": 3,
-      "statement_source": "Fuerzas horizontales \\(14 N\\) derecha y \\(8 N\\) izquierda sobre \\(2 kg\\).\n\n(a) Calcula: Fuerza resultante.\n(b) Calcula: Aceleración.\n(c) Selecciona: Sentido.",
-      "solution_source": "\\(F_R=6 N\\); \\(a=3 m/s²\\), derecha.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "statement_source": "Dos personas tiran de un carrito de \\(2{,}0\\,\\mathrm{kg}\\) en sentidos opuestos: una con \\(14\\,\\mathrm{N}\\) hacia la derecha y la otra con \\(8{,}0\\,\\mathrm{N}\\) hacia la izquierda. No hay rozamiento.\n\nElige como positivo el sentido hacia la derecha. Las fuerzas hacia la derecha suman y las que van hacia la izquierda restan.\n\n(a) Calcula el módulo de la resultante.\n(b) Fíjate en qué fuerza es mayor. Indica hacia dónde acelera el carrito.\n(c) Usa \\(F_R=ma\\) para calcular el módulo de la aceleración.",
+      "solution_source": "(a) \\(F_R=14-8{,}0=6{,}00\\,\\mathrm{N}\\).\n(b) El resultado es positivo: acelera hacia la derecha.\n(c) \\(a=6{,}0/2{,}0=3{,}00\\,\\mathrm{m/s^2}\\).\n\nLa aceleración depende de la resultante, no de cada fuerza por separado.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_n_002",
       "number": 14,
-      "version": 1,
-      "title": "Fuerzas perpendiculares 6 N y 8 N sobre 5 kg",
+      "version": 2,
+      "title": "Dos fuerzas en ángulo recto",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Resultante y leyes de Newton",
       "family": "n",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 11,
+      "difficulty": 1,
+      "estimated_minutes": 10,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "vector",
-          "label": "Vector",
+          "id": "resultante",
+          "label": "Resultante",
           "type": "vector",
-          "response_kind": "vector",
           "required": true,
+          "response_kind": "vector",
           "expected_components": [
             6.0,
             8.0
@@ -133,15 +132,15 @@
             "y"
           ],
           "unit": "N",
-          "tolerance": 0.02,
+          "tolerance": 0.05,
           "part": "a"
         },
         {
           "id": "modulo",
-          "label": "Módulo",
+          "label": "Módulo de la resultante",
           "type": "numeric",
           "required": true,
-          "expected_value": 10.0,
+          "expected_value": 10,
           "unit": "N",
           "tolerance": 0.05,
           "significant_figures": 3,
@@ -149,22 +148,34 @@
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
+          "id": "angulo",
+          "label": "Ángulo con el eje x",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 53.130102,
+          "unit": "°",
+          "tolerance": 0.27,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
           "id": "aceleracion",
           "label": "Aceleración",
           "type": "numeric",
           "required": true,
-          "expected_value": 2.0,
+          "expected_value": 2,
           "unit": "m/s²",
           "tolerance": 0.01,
           "significant_figures": 3,
-          "part": "c",
+          "part": "d",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_n_002.svg",
-          "alt": "Paralelogramo vectorial."
+          "alt": "Disco de 5,0 kg visto desde arriba con ejes x e y. Una fuerza de 6,0 N va según +x y otra de 8,0 N según +y. La diagonal discontinua señala la resultante."
         }
       ],
       "tags": [
@@ -177,334 +188,49 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Resultante y leyes de Newton: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Componer dos fuerzas perpendiculares y hallar la aceleración.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Resultante y leyes de Newton"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Fácil: el enunciado indica la herramienta de cada apartado.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia n"
+        "Sumar los módulos de fuerzas perpendiculares",
+        "Invertir el cociente de la tangente"
       ],
-      "parts_count": 3,
-      "statement_source": "Fuerzas perpendiculares \\(6 N\\) y \\(8 N\\) sobre \\(5 kg\\).\n\n(a) Calcula: Vector.\n(b) Calcula: Módulo.\n(c) Calcula: Aceleración.",
-      "solution_source": "Resultante \\((6;8) N\\); módulo \\(10 N\\); \\(a=2 m/s²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Un disco de \\(5{,}0\\,\\mathrm{kg}\\) está sobre una mesa horizontal lisa. Lo empujan dos fuerzas horizontales: una de \\(6{,}0\\,\\mathrm{N}\\) según \\(+x\\) y otra de \\(8{,}0\\,\\mathrm{N}\\) según \\(+y\\). La figura lo muestra desde arriba.\n\nLas fuerzas son perpendiculares, así que cada una es ya una componente de la resultante.\n\n(a) Escribe la resultante como \\((x;y)\\).\n(b) Las componentes son los catetos y la resultante es la hipotenusa. Calcula su módulo con Pitágoras.\n(c) La tangente del ángulo con el eje \\(x\\) es \\(8{,}0/6{,}0\\). Calcula el ángulo.\n(d) Calcula el módulo de la aceleración.",
+      "solution_source": "(a) \\(\\vec F_R=(6{,}0;\\,8{,}0)\\,\\mathrm{N}\\).\n(b) \\(F_R=\\sqrt{6{,}0^2+8{,}0^2}=10{,}0\\,\\mathrm{N}\\).\n(c) \\(\\alpha=\\arctan(8{,}0/6{,}0)=53{,}1^\\circ\\).\n(d) \\(a=10{,}0/5{,}0=2{,}00\\,\\mathrm{m/s^2}\\), en la dirección de la resultante.\n\nLos módulos no se suman: \\(6+8=14\\) solo valdría si las fuerzas fueran paralelas.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_n_003",
       "number": 15,
-      "version": 1,
-      "title": "Carrito pasa de 2 a 8 m/s en 3 s",
+      "version": 2,
+      "title": "De la velocidad a la fuerza",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Resultante y leyes de Newton",
       "family": "n",
       "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 10,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "aceleracion",
-          "label": "Aceleración",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 2.0,
-          "unit": "m/s²",
-          "tolerance": 0.01,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "fuerza_resultante",
-          "label": "Fuerza resultante",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 8.0,
-          "unit": "N",
-          "tolerance": 0.04,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_n_003.svg",
-          "alt": "Panel v(t) y DCL incompleto."
-        }
-      ],
-      "tags": [
-        "t3",
-        "n",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Resultante y leyes de Newton: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Resultante y leyes de Newton"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia n"
-      ],
-      "parts_count": 2,
-      "statement_source": "Carrito pasa de \\(2\\) a \\(8 m/s\\) en \\(3 s\\), \\(m=4 kg\\).\n\n(a) Calcula: Aceleración.\n(b) Calcula: Fuerza resultante.",
-      "solution_source": "\\(a=2 m/s²\\); \\(F_R=8 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_n_004",
-      "number": 16,
-      "version": 1,
-      "title": "Resultante constante -12 N",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Resultante y leyes de Newton",
-      "family": "n",
-      "subtype": "multi_step",
-      "difficulty": 2,
-      "estimated_minutes": 10,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "aceleracion",
-          "label": "Aceleración",
-          "type": "numeric",
-          "required": true,
-          "expected_value": -4.0,
-          "unit": "m/s²",
-          "tolerance": 0.02,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        },
-        {
-          "id": "parada",
-          "label": "Parada",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 2.5,
-          "unit": "s",
-          "tolerance": 0.0125,
-          "significant_figures": 3,
-          "part": "b",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_n_004.svg",
-          "alt": "Vectores v y a opuestos."
-        }
-      ],
-      "tags": [
-        "t3",
-        "n",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Resultante y leyes de Newton: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Resultante y leyes de Newton"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia n"
-      ],
-      "parts_count": 2,
-      "statement_source": "Resultante constante \\(-12 N\\), \\(m=3 kg\\), \\(v_0=10 m/s\\).\n\n(a) Calcula: Aceleración.\n(b) Calcula: Parada.",
-      "solution_source": "\\(a=-4 m/s²\\); parada \\(2,5 s\\); selección del sentido antes de parar.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_n_005",
-      "number": 17,
-      "version": 1,
-      "title": "Dos cuerpos reciben la misma resultante",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Resultante y leyes de Newton",
-      "family": "n",
-      "subtype": "multi_step",
-      "difficulty": 2,
+      "difficulty": 1,
       "estimated_minutes": 9,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "a_1_a_2",
-          "label": "a 1/a 2",
+          "id": "aceleracion",
+          "label": "Aceleración",
           "type": "numeric",
           "required": true,
-          "expected_value": 2.5,
-          "unit": "",
-          "tolerance": 0.0125,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_n_005.svg",
-          "alt": "Dos carros y gráfica comparativa."
-        }
-      ],
-      "tags": [
-        "t3",
-        "n",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Resultante y leyes de Newton: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Resultante y leyes de Newton"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia n"
-      ],
-      "parts_count": 1,
-      "statement_source": "Dos cuerpos reciben la misma resultante; masas \\(2\\) y \\(5 kg\\).\n\n(a) Calcula: a 1/a 2.",
-      "solution_source": "Razón \\(a_1/a_2=2,5\\); elección de la gráfica \\(a(F)\\) correcta.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_n_006",
-      "number": 18,
-      "version": 1,
-      "title": "Experimento F-a",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Resultante y leyes de Newton",
-      "family": "n",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 11,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "pendiente_masa",
-          "label": "Pendiente/masa",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 4.0,
-          "unit": "kg",
-          "tolerance": 0.02,
-          "significant_figures": 3,
-          "part": "a",
-          "rounding": "Tres cifras significativas; conservar precisión intermedia."
-        }
-      ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/t3/assets/t3_n_006.svg",
-          "alt": "Dispersión lineal con origen."
-        }
-      ],
-      "tags": [
-        "t3",
-        "n",
-        "comprension",
-        "diagrama",
-        "original"
-      ],
-      "origin": {
-        "kind": "original_teacher_bank",
-        "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
-        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
-      },
-      "status": "draft",
-      "learning_objective": "Resultante y leyes de Newton: conectar la representación con el modelo físico y comprobar el resultado.",
-      "prerequisites": [
-        "T0: unidades, signos y álgebra",
-        "Resultante y leyes de Newton"
-      ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
-      "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia n"
-      ],
-      "parts_count": 1,
-      "statement_source": "Experimento \\(F-a\\): puntos \\((2,0,5)\\), \\((4,1)\\), \\((6,1,5)\\).\n\n(a) Calcula: Pendiente/masa.",
-      "solution_source": "Pendiente/masa \\(4 kg\\); función \\(F=4a\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
-      "solution_reference": "Elaboración propia y revisión matemática."
-    },
-    {
-      "id": "t3_n_007",
-      "number": 19,
-      "version": 1,
-      "title": "Velocidad constante pese a motor de 500 N",
-      "course": "1bach",
-      "topic": "t3",
-      "concept": "Leyes de Newton",
-      "block": "Resultante y leyes de Newton",
-      "family": "n",
-      "subtype": "multi_step",
-      "difficulty": 3,
-      "estimated_minutes": 12,
-      "response_mode": "structured",
-      "response_prompt": "Responde los apartados en sus campos.",
-      "response_fields": [
-        {
-          "id": "fuerza_resistiva",
-          "label": "Fuerza resistiva",
-          "type": "numeric",
-          "required": true,
-          "expected_value": 500.0,
-          "unit": "N",
-          "tolerance": 2.5,
+          "expected_value": 2,
+          "unit": "m/s²",
+          "tolerance": 0.01,
           "significant_figures": 3,
           "part": "a",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
@@ -514,18 +240,30 @@
           "label": "Resultante",
           "type": "numeric",
           "required": true,
-          "expected_value": 0.0,
+          "expected_value": 8,
           "unit": "N",
-          "tolerance": 0.01,
+          "tolerance": 0.04,
           "significant_figures": 3,
           "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "aceleracion_2",
+          "label": "Aceleración con doble fuerza",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "m/s²",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "c",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
-          "path": "static/exercises/1bach/t3/assets/t3_n_007.svg",
-          "alt": "Vehículo con fuerzas horizontales equilibradas."
+          "path": "static/exercises/1bach/t3/assets/t3_n_003.svg",
+          "alt": "Gráfica v(t) de un carrito: recta que va de 2,0 m/s en t = 0 a 8,0 m/s en t = 3,0 s."
         }
       ],
       "tags": [
@@ -538,31 +276,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Resultante y leyes de Newton: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Obtener la resultante a partir de una gráfica v(t).",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Resultante y leyes de Newton"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Fácil: el enunciado explica el orden de los pasos.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia n"
+        "Dividir 8 entre 3 sin restar la velocidad inicial",
+        "Creer que más velocidad implica más fuerza"
       ],
-      "parts_count": 2,
-      "statement_source": "Velocidad constante pese a motor de \\(500 N\\).\n\n(a) Calcula: Fuerza resistiva.\n(b) Calcula: Resultante.",
-      "solution_source": "Fuerza resistiva \\(500 N\\); resultante \\(0 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "La gráfica muestra la velocidad de un carrito de \\(4{,}0\\,\\mathrm{kg}\\) que se mueve en línea recta.\n\nLa fuerza no se lee directamente en la gráfica. Primero se halla la aceleración, que es la pendiente, y después se aplica la segunda ley.\n\n(a) Calcula la aceleración: divide lo que cambia la velocidad entre el tiempo.\n(b) Calcula la resultante con \\(F_R=ma\\).\n(c) Si la resultante fuera el doble, con la misma masa, calcula la aceleración.",
+      "solution_source": "(a) \\(a=\\dfrac{8{,}0-2{,}0}{3{,}0}=2{,}00\\,\\mathrm{m/s^2}\\).\n(b) \\(F_R=4{,}0\\cdot2{,}00=8{,}00\\,\\mathrm{N}\\).\n(c) Con doble fuerza, doble aceleración: \\(4{,}00\\,\\mathrm{m/s^2}\\).\n\nUna recta en \\(v(t)\\) significa aceleración constante y, por tanto, resultante constante.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
-      "id": "t3_n_008",
-      "number": 20,
-      "version": 1,
-      "title": "Trineo 20 kg, fuerza (60",
+      "id": "t3_n_004",
+      "number": 16,
+      "version": 2,
+      "title": "Una fuerza que frena",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
@@ -571,6 +308,406 @@
       "subtype": "multi_step",
       "difficulty": 3,
       "estimated_minutes": 12,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "aceleracion",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -4,
+          "unit": "m/s²",
+          "tolerance": 0.02,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "tiempo",
+          "label": "Instante de parada",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.5,
+          "unit": "s",
+          "tolerance": 0.013,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "distancia",
+          "label": "Distancia hasta parar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12.5,
+          "unit": "m",
+          "tolerance": 0.062,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "velocidad",
+          "label": "Velocidad a los 4,0 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": -6,
+          "unit": "m/s",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_n_004.svg",
+          "alt": "Bloque de 3,0 kg que se mueve hacia la derecha a 10 m/s mientras una fuerza de 12 N actúa hacia la izquierda. El eje x es positivo hacia la derecha."
+        }
+      ],
+      "tags": [
+        "t3",
+        "n",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Enlazar la segunda ley con las ecuaciones del MRUA.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Resultante y leyes de Newton"
+      ],
+      "difficulty_reason": "Problema PAU: dinámica y cinemática encadenadas en cuatro apartados.",
+      "common_mistakes": [
+        "Perder el signo de la aceleración",
+        "Suponer que el bloque se queda parado"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un bloque de \\(3{,}0\\,\\mathrm{kg}\\) se mueve hacia la derecha a \\(10\\,\\mathrm{m/s}\\) sobre una superficie lisa. En \\(t=0\\) empieza a actuar una fuerza horizontal constante de \\(12\\,\\mathrm{N}\\) hacia la izquierda. Toma como positivo el sentido hacia la derecha.\n\n(a) Calcula la aceleración, con su signo.\n(b) Calcula el instante en que el bloque se detiene.\n(c) Calcula la distancia que recorre hasta detenerse.\n(d) La fuerza sigue actuando después. Calcula la velocidad en \\(t=4{,}0\\,\\mathrm{s}\\), con su signo.",
+      "solution_source": "(a) \\(a=-12/3{,}0=-4{,}00\\,\\mathrm{m/s^2}\\).\n(b) \\(v=10-4{,}0t=0\\), luego \\(t=2{,}50\\,\\mathrm{s}\\).\n(c) \\(x=10t-2{,}0t^2\\). En \\(t=2{,}50\\,\\mathrm{s}\\), \\(x=25-12{,}5=12{,}5\\,\\mathrm{m}\\).\n(d) \\(v=10-4{,}0\\cdot4{,}0=-6{,}00\\,\\mathrm{m/s}\\): ya se mueve hacia la izquierda.\n\nLa fuerza no desaparece cuando el bloque se detiene: primero lo frena y después lo acelera en sentido contrario.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_n_005",
+      "number": 17,
+      "version": 2,
+      "title": "Dos carritos en la misma gráfica",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Resultante y leyes de Newton",
+      "family": "n",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 10,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "masa_1",
+          "label": "Masa del carrito 1",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "kg",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "masa_2",
+          "label": "Masa del carrito 2",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5,
+          "unit": "kg",
+          "tolerance": 0.025,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "cociente",
+          "label": "Cociente a₁/a₂",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.5,
+          "unit": "",
+          "tolerance": 0.013,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "aceleracion",
+          "label": "Aceleración del conjunto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "m/s²",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_n_005.svg",
+          "alt": "Gráfica de la aceleración frente a la fuerza para dos carritos. La recta del carrito 1 pasa por (10 N; 5,0 m/s²) y la del carrito 2 por (10 N; 2,0 m/s²)."
+        }
+      ],
+      "tags": [
+        "t3",
+        "n",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Interpretar la pendiente de una gráfica a(F).",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Resultante y leyes de Newton"
+      ],
+      "difficulty_reason": "Cuestión PAU: lectura de una gráfica y proporcionalidad inversa.",
+      "common_mistakes": [
+        "Tomar la pendiente como la masa",
+        "Asignar más masa a la recta más inclinada"
+      ],
+      "parts_count": 4,
+      "statement_source": "La gráfica muestra la aceleración de dos carritos según la fuerza resultante que se les aplica.\n\n(a) Calcula la masa del carrito 1.\n(b) Calcula la masa del carrito 2.\n(c) Se aplica la misma fuerza a los dos. Calcula el cociente \\(a_1/a_2\\).\n(d) Se atan los dos carritos y se aplica al conjunto una fuerza de \\(14\\,\\mathrm{N}\\). Calcula su aceleración.",
+      "solution_source": "(a) \\(m_1=F/a=10/5{,}0=2{,}00\\,\\mathrm{kg}\\).\n(b) \\(m_2=10/2{,}0=5{,}00\\,\\mathrm{kg}\\).\n(c) Con la misma fuerza, \\(a_1/a_2=m_2/m_1=2{,}50\\).\n(d) \\(a=14/(2{,}0+5{,}0)=2{,}00\\,\\mathrm{m/s^2}\\).\n\nEn una gráfica \\(a(F)\\) la pendiente es \\(1/m\\): la recta más inclinada es la del carrito más ligero.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_n_006",
+      "number": 18,
+      "version": 2,
+      "title": "La recta que no pasa por el origen",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Resultante y leyes de Newton",
+      "family": "n",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "masa",
+          "label": "Masa del carrito",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "kg",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "resistencia",
+          "label": "Resistencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5,
+          "unit": "N",
+          "tolerance": 0.0075,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "aceleracion",
+          "label": "Aceleración con 8,0 N",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.25,
+          "unit": "m/s²",
+          "tolerance": 0.016,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "fuerza",
+          "label": "Fuerza con la carga",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.5,
+          "unit": "N",
+          "tolerance": 0.022,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_n_006.svg",
+          "alt": "Gráfica de la fuerza aplicada frente a la aceleración. Los puntos (0,25; 2,0), (0,75; 3,0), (1,25; 4,0) y (1,75; 5,0) están en una recta que corta el eje de fuerzas por encima de cero."
+        }
+      ],
+      "tags": [
+        "t3",
+        "n",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Interpretar pendiente y ordenada en el origen de un experimento de dinámica.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Resultante y leyes de Newton"
+      ],
+      "difficulty_reason": "Difícil: hay que reconstruir el modelo a partir de la recta antes de usar ningún dato.",
+      "common_mistakes": [
+        "Calcular la masa con F/a en un punto",
+        "Olvidar la resistencia al extrapolar"
+      ],
+      "parts_count": 4,
+      "statement_source": "En el laboratorio se tira de un carrito con una fuerza horizontal \\(F\\) y se mide su aceleración \\(a\\). Los cuatro puntos de la gráfica son \\((0{,}25;\\,2{,}0)\\), \\((0{,}75;\\,3{,}0)\\), \\((1{,}25;\\,4{,}0)\\) y \\((1{,}75;\\,5{,}0)\\), con \\(a\\) en \\(\\mathrm{m/s^2}\\) y \\(F\\) en \\(\\mathrm{N}\\). La recta no pasa por el origen porque una resistencia constante se opone al movimiento.\n\n(a) Calcula la masa del carrito.\n(b) Calcula la resistencia.\n(c) Calcula la aceleración que tendría con \\(F=8{,}0\\,\\mathrm{N}\\).\n(d) Se carga el carrito con \\(1{,}0\\,\\mathrm{kg}\\) más y la resistencia no cambia. Calcula la fuerza necesaria para que acelere a \\(1{,}0\\,\\mathrm{m/s^2}\\).",
+      "solution_source": "La segunda ley da \\(F-R=ma\\), es decir, \\(F=ma+R\\). En la gráfica, la pendiente es la masa y el corte con el eje de fuerzas es la resistencia.\n\n(a) \\(m=\\dfrac{5{,}0-2{,}0}{1{,}75-0{,}25}=2{,}00\\,\\mathrm{kg}\\).\n(b) Con el primer punto: \\(R=2{,}0-2{,}0\\cdot0{,}25=1{,}50\\,\\mathrm{N}\\).\n(c) \\(a=\\dfrac{8{,}0-1{,}5}{2{,}0}=3{,}25\\,\\mathrm{m/s^2}\\).\n(d) \\(F=3{,}0\\cdot1{,}0+1{,}5=4{,}50\\,\\mathrm{N}\\).\n\nDividir \\(F/a\\) en un solo punto da un valor falso. En el primero saldrían \\(8{,}0\\,\\mathrm{kg}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_n_007",
+      "number": 19,
+      "version": 2,
+      "title": "Soltar el acelerador",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Resultante y leyes de Newton",
+      "family": "n",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 13,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "resultante",
+          "label": "Resultante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "N",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "resistencia",
+          "label": "Resistencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 500,
+          "unit": "N",
+          "tolerance": 2.5,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "aceleracion",
+          "label": "Aceleración al soltar",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.416667,
+          "unit": "m/s²",
+          "tolerance": 0.004,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "tiempo",
+          "label": "Tiempo hasta 72 km/h",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 12,
+          "unit": "s",
+          "tolerance": 0.1,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/t3/assets/t3_n_007.svg",
+          "alt": "Coche de 1200 kg que avanza hacia la derecha a 90 km/h, con la fuerza del motor de 500 N hacia delante y la resistencia R hacia atrás."
+        }
+      ],
+      "tags": [
+        "t3",
+        "n",
+        "comprension",
+        "diagrama",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la primera ley para hallar una resistencia y la segunda para estudiar la frenada.",
+      "prerequisites": [
+        "T0: unidades, signos y álgebra",
+        "Resultante y leyes de Newton"
+      ],
+      "difficulty_reason": "Problema PAU: equilibrio dinámico, segunda ley y cinemática.",
+      "common_mistakes": [
+        "Suponer una resultante de 500 N a velocidad constante",
+        "No pasar las velocidades a m/s"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un coche de \\(1200\\,\\mathrm{kg}\\) circula por una carretera recta y horizontal a \\(90\\,\\mathrm{km/h}\\) constantes. La fuerza que lo impulsa es de \\(500\\,\\mathrm{N}\\).\n\n(a) Calcula la resultante de las fuerzas sobre el coche.\n(b) Calcula la resistencia total que se opone al movimiento.\n(c) El conductor suelta el acelerador y desaparece el impulso. Si la resistencia no cambia, calcula el módulo de la aceleración.\n(d) En esas condiciones, calcula el tiempo que tarda en bajar a \\(72\\,\\mathrm{km/h}\\).",
+      "solution_source": "(a) La velocidad es constante, así que la resultante es cero.\n(b) \\(500-R=0\\), luego \\(R=500\\,\\mathrm{N}\\).\n(c) Solo queda la resistencia: \\(a=500/1200=0{,}417\\,\\mathrm{m/s^2}\\), hacia atrás.\n(d) \\(90\\,\\mathrm{km/h}=25\\,\\mathrm{m/s}\\) y \\(72\\,\\mathrm{km/h}=20\\,\\mathrm{m/s}\\). Entonces \\(t=\\dfrac{25-20}{0{,}417}=12{,}0\\,\\mathrm{s}\\).\n\nEl motor no mantiene el coche en movimiento «porque sí»: compensa la resistencia.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t3_n_008",
+      "number": 20,
+      "version": 2,
+      "title": "El trineo y su resistencia",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Leyes de Newton",
+      "block": "Resultante y leyes de Newton",
+      "family": "n",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 10,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
@@ -579,7 +716,7 @@
           "label": "Resistencia",
           "type": "numeric",
           "required": true,
-          "expected_value": 20.0,
+          "expected_value": 20,
           "unit": "N",
           "tolerance": 0.1,
           "significant_figures": 3,
@@ -587,31 +724,56 @@
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "vector",
-          "label": "Vector",
-          "type": "vector",
-          "response_kind": "vector",
+          "id": "fuerza",
+          "label": "Fuerza a velocidad constante",
+          "type": "numeric",
           "required": true,
-          "expected_components": [
-            40.0,
-            0.0
-          ],
-          "accepted_forms": [
-            "(40; 0)"
-          ],
-          "component_order": [
-            "x",
-            "y"
-          ],
+          "expected_value": 20,
           "unit": "N",
+          "tolerance": 0.1,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "aceleracion",
+          "label": "Aceleración con 100 N",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "m/s²",
           "tolerance": 0.02,
-          "part": "b"
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "movimiento",
+          "label": "Con 10 N, el trineo…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se para al instante"
+            },
+            {
+              "id": "b",
+              "label": "avanza cada vez más despacio"
+            },
+            {
+              "id": "c",
+              "label": "avanza a velocidad constante"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_n_008.svg",
-          "alt": "DCL con fuerza desconocida."
+          "alt": "Trineo de 20 kg sobre nieve con una fuerza de 60 N hacia la derecha y una resistencia desconocida R hacia la izquierda."
         }
       ],
       "tags": [
@@ -624,31 +786,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Resultante y leyes de Newton: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Hallar una fuerza desconocida y predecir el movimiento según la resultante.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Resultante y leyes de Newton"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Cuestión PAU: aplicación directa de las dos primeras leyes.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia n"
+        "Tomar la fuerza aplicada como resultante",
+        "Creer que con menos fuerza que la resistencia no se avanza"
       ],
-      "parts_count": 2,
-      "statement_source": "Trineo \\(20 kg\\), fuerza \\((60;0) N\\), aceleración \\((2;0)\\).\n\n(a) Calcula: Resistencia.\n(b) Calcula: Vector.",
-      "solution_source": "Resistencia \\(20 N\\) opuesta; resultante \\((40;0) N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Se tira de un trineo de \\(20\\,\\mathrm{kg}\\) con una fuerza horizontal de \\(60\\,\\mathrm{N}\\) y acelera a \\(2{,}0\\,\\mathrm{m/s^2}\\). La nieve ofrece una resistencia constante.\n\n(a) Calcula la resistencia.\n(b) El trineo ya está en movimiento. Calcula la fuerza necesaria para que siga a velocidad constante.\n(c) Calcula la aceleración si se tira con \\(100\\,\\mathrm{N}\\).\n(d) Con el trineo en marcha, se tira con \\(10\\,\\mathrm{N}\\). Indica qué le ocurre.",
+      "solution_source": "(a) \\(60-R=20\\cdot2{,}0\\), luego \\(R=20{,}0\\,\\mathrm{N}\\).\n(b) Resultante nula: \\(F=R=20{,}0\\,\\mathrm{N}\\).\n(c) \\(a=\\dfrac{100-20}{20}=4{,}00\\,\\mathrm{m/s^2}\\).\n(d) La resultante es de \\(10\\,\\mathrm{N}\\) hacia atrás: sigue avanzando, pero cada vez más despacio, hasta que se detiene.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_n_009",
       "number": 21,
-      "version": 1,
-      "title": "Cuerpo con",
+      "version": 2,
+      "title": "La fuerza que falta",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
@@ -656,16 +817,16 @@
       "family": "n",
       "subtype": "multi_step",
       "difficulty": 3,
-      "estimated_minutes": 12,
+      "estimated_minutes": 14,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "vector",
-          "label": "Vector",
+          "id": "resultante",
+          "label": "Resultante",
           "type": "vector",
-          "response_kind": "vector",
           "required": true,
+          "response_kind": "vector",
           "expected_components": [
             6.0,
             -3.0
@@ -678,26 +839,68 @@
             "y"
           ],
           "unit": "N",
-          "tolerance": 0.02,
+          "tolerance": 0.05,
           "part": "a"
         },
         {
+          "id": "f2",
+          "label": "Fuerza F₂",
+          "type": "vector",
+          "required": true,
+          "response_kind": "vector",
+          "expected_components": [
+            5.0,
+            -7.0
+          ],
+          "accepted_forms": [
+            "(5; -7)"
+          ],
+          "component_order": [
+            "x",
+            "y"
+          ],
+          "unit": "N",
+          "tolerance": 0.05,
+          "part": "b"
+        },
+        {
           "id": "modulo",
-          "label": "Módulo",
+          "label": "Módulo de F₂",
           "type": "numeric",
           "required": true,
-          "expected_value": 6.71,
+          "expected_value": 8.602325,
           "unit": "N",
-          "tolerance": 0.03355,
+          "tolerance": 0.043,
           "significant_figures": 3,
-          "part": "b",
+          "part": "c",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f3",
+          "label": "Tercera fuerza",
+          "type": "vector",
+          "required": true,
+          "response_kind": "vector",
+          "expected_components": [
+            -6.0,
+            3.0
+          ],
+          "accepted_forms": [
+            "(-6; 3)"
+          ],
+          "component_order": [
+            "x",
+            "y"
+          ],
+          "unit": "N",
+          "tolerance": 0.05,
+          "part": "d"
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_n_009.svg",
-          "alt": "Plano cartesiano de aceleración/resultante."
+          "alt": "Disco de 3,0 kg visto desde arriba, con ejes x e y. Se dibujan la fuerza conocida F1 = (1,0; 4,0) N y la aceleración a = (2,0; −1,0) m/s². La fuerza F2 no aparece."
         }
       ],
       "tags": [
@@ -710,31 +913,30 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Resultante y leyes de Newton: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar la segunda ley en forma vectorial para hallar una fuerza desconocida.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Resultante y leyes de Newton"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Problema PAU: cuatro apartados encadenados con vectores.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia n"
+        "Sumar F₁ a la resultante en lugar de restarla",
+        "Igualar F₂ a ma"
       ],
-      "parts_count": 2,
-      "statement_source": "Cuerpo con \\(a=(2;-1) m/s²\\), \\(m=3 kg\\).\n\n(a) Calcula: Vector.\n(b) Calcula: Módulo.",
-      "solution_source": "Resultante \\((6;-3) N\\); módulo \\(6,71 N\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Un disco de \\(3{,}0\\,\\mathrm{kg}\\) se mueve sobre una mesa horizontal lisa. Actúan sobre él dos fuerzas horizontales. Una es \\(\\vec F_1=(1{,}0;\\,4{,}0)\\,\\mathrm{N}\\) y la otra, \\(\\vec F_2\\), no se conoce. La aceleración es \\(\\vec a=(2{,}0;\\,-1{,}0)\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la resultante.\n(b) Calcula \\(\\vec F_2\\).\n(c) Calcula el módulo de \\(\\vec F_2\\).\n(d) Calcula la tercera fuerza que habría que añadir para que el disco se moviera a velocidad constante.",
+      "solution_source": "(a) \\(\\vec F_R=m\\vec a=(6{,}0;\\,-3{,}0)\\,\\mathrm{N}\\).\n(b) \\(\\vec F_2=\\vec F_R-\\vec F_1=(6{,}0-1{,}0;\\,-3{,}0-4{,}0)=(5{,}0;\\,-7{,}0)\\,\\mathrm{N}\\).\n(c) \\(F_2=\\sqrt{5{,}0^2+7{,}0^2}=8{,}60\\,\\mathrm{N}\\).\n(d) Debe anular la resultante: \\(\\vec F_3=-\\vec F_R=(-6{,}0;\\,3{,}0)\\,\\mathrm{N}\\).\n\nLa aceleración tiene la dirección de la resultante, no la de ninguna de las dos fuerzas.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_n_010",
       "number": 22,
-      "version": 1,
-      "title": "Elegir gráfica de aceleración cuando la fuerza neta cambia de signo",
+      "version": 2,
+      "title": "Una fuerza a tramos",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
@@ -742,27 +944,63 @@
       "family": "n",
       "subtype": "multi_step",
       "difficulty": 4,
-      "estimated_minutes": 13,
+      "estimated_minutes": 18,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "valores",
-          "label": "Valores",
+          "id": "v3",
+          "label": "Velocidad a los 3,0 s",
           "type": "numeric",
           "required": true,
-          "expected_value": 2.0,
-          "unit": "m/s²",
-          "tolerance": 0.01,
+          "expected_value": 6,
+          "unit": "m/s",
+          "tolerance": 0.03,
           "significant_figures": 3,
           "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v8",
+          "label": "Velocidad a los 8,0 s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3,
+          "unit": "m/s",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "distancia",
+          "label": "Distancia recorrida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 34.5,
+          "unit": "m",
+          "tolerance": 0.17,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "parada",
+          "label": "Instante de parada",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 11,
+          "unit": "s",
+          "tolerance": 0.055,
+          "significant_figures": 3,
+          "part": "d",
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_n_010.svg",
-          "alt": "Paneles escalonados F(t) y opciones a(t)."
+          "alt": "Gráfica escalonada F(t): 4,0 N entre 0 y 3,0 s, 0 entre 3,0 y 5,0 s y −2,0 N a partir de 5,0 s."
         }
       ],
       "tags": [
@@ -775,39 +1013,39 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Resultante y leyes de Newton: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Encadenar fuerza, aceleración, velocidad y distancia en un movimiento por tramos.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Resultante y leyes de Newton"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Difícil: exige construir v(t) a partir de F(t), sin que el enunciado lo diga.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia n"
+        "Creer que con F = 0 el carrito se detiene",
+        "Reiniciar la velocidad en cada tramo",
+        "Usar el tiempo total en lugar del transcurrido en el tramo"
       ],
-      "parts_count": 1,
-      "statement_source": "Elegir gráfica de aceleración cuando la fuerza neta cambia de signo.\n\n(a) Calcula: Valores.",
-      "solution_source": "Opción exacta \\(a(t)=F(t)/m\\); valores \\(2,0,-1 m/s²\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Un carrito de \\(2{,}0\\,\\mathrm{kg}\\) parte del reposo en una vía recta y lisa. La gráfica muestra la única fuerza horizontal que actúa sobre él.\n\n(a) Calcula la velocidad en \\(t=3{,}0\\,\\mathrm{s}\\).\n(b) Calcula la velocidad en \\(t=8{,}0\\,\\mathrm{s}\\).\n(c) Calcula la distancia recorrida entre \\(t=0\\) y \\(t=8{,}0\\,\\mathrm{s}\\).\n(d) La última fuerza se mantiene. Calcula el instante en que el carrito se detiene.",
+      "solution_source": "La aceleración de cada tramo es \\(F/m\\): \\(2{,}0\\), \\(0\\) y \\(-1{,}0\\,\\mathrm{m/s^2}\\). La velocidad final de un tramo es la inicial del siguiente.\n\n(a) \\(v(3)=2{,}0\\cdot3{,}0=6{,}00\\,\\mathrm{m/s}\\).\n(b) Entre 3 y 5 s sigue a \\(6{,}0\\,\\mathrm{m/s}\\). Después, \\(v(8)=6{,}0-1{,}0\\cdot3{,}0=3{,}00\\,\\mathrm{m/s}\\).\n(c) Es el área bajo \\(v(t)\\): \\(\\dfrac{3{,}0\\cdot6{,}0}{2}+2{,}0\\cdot6{,}0+\\dfrac{6{,}0+3{,}0}{2}\\cdot3{,}0=9{,}0+12{,}0+13{,}5=34{,}5\\,\\mathrm{m}\\).\n(d) \\(6{,}0-1{,}0\\,(t-5{,}0)=0\\), luego \\(t=11{,}0\\,\\mathrm{s}\\).\n\nCuando la fuerza se anula, el carrito no se para. Y cuando la fuerza se vuelve negativa, sigue avanzando mientras frena.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_n_011",
       "number": 23,
-      "version": 1,
-      "title": "Báscula en ascensor registra 735 N para",
+      "version": 2,
+      "title": "Lo que marca la báscula",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Resultante y leyes de Newton",
       "family": "n",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 14,
+      "difficulty": 3,
+      "estimated_minutes": 12,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
@@ -824,32 +1062,56 @@
           "rounding": "Tres cifras significativas; conservar precisión intermedia."
         },
         {
-          "id": "concepto_2",
-          "label": "Sentido",
+          "id": "movimiento",
+          "label": "El ascensor puede…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "hacia_arriba",
-              "label": "Hacia arriba"
+              "id": "a",
+              "label": "subir frenando o bajar acelerando"
             },
             {
-              "id": "hacia_abajo",
-              "label": "Hacia abajo"
+              "id": "b",
+              "label": "subir acelerando o bajar frenando"
             },
             {
-              "id": "sin_direccion_preferente",
-              "label": "Sin dirección preferente"
+              "id": "c",
+              "label": "solo subir acelerando"
             }
           ],
-          "correct_option_id": "hacia_arriba",
+          "correct_option_id": "b",
           "part": "b"
+        },
+        {
+          "id": "lectura",
+          "label": "Lectura con aceleración contraria",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 638.4,
+          "unit": "N",
+          "tolerance": 3.2,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "caida",
+          "label": "Lectura en caída libre",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "N",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_n_011.svg",
-          "alt": "Báscula y DCL con lectura N."
+          "alt": "Persona de 70 kg de pie sobre una báscula dentro de un ascensor. La báscula marca 735 N."
         }
       ],
       "tags": [
@@ -862,69 +1124,106 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Resultante y leyes de Newton: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Relacionar la lectura de una báscula con la aceleración, no con la velocidad.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Resultante y leyes de Newton"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Problema PAU: segunda ley en vertical con interpretación del movimiento.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia n"
+        "Deducir el sentido de la velocidad a partir de la aceleración",
+        "Decir que en caída libre no hay peso"
       ],
-      "parts_count": 2,
-      "statement_source": "Báscula en ascensor registra \\(735 N\\) para \\(m=70 kg\\). Usa \\(g=9,81 m/s²\\).\n\n(a) Calcula: Aceleración.\n(b) Selecciona: Sentido.",
-      "solution_source": "\\(a=0,69 m/s²\\) hacia arriba.\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 4,
+      "statement_source": "Una persona de \\(70\\,\\mathrm{kg}\\) está sobre una báscula dentro de un ascensor. La báscula, que mide la fuerza con que la persona la pisa, marca \\(735\\,\\mathrm{N}\\). Usa \\(9{,}81\\,\\mathrm{m/s^2}\\) para \\(g\\).\n\n(a) Calcula el módulo de la aceleración del ascensor.\n(b) Indica cómo puede estar moviéndose el ascensor.\n(c) Calcula lo que marcaría si la aceleración tuviera el mismo módulo y sentido contrario.\n(d) Calcula lo que marcaría si el ascensor cayera libremente.",
+      "solution_source": "La báscula marca \\(N\\), la fuerza de contacto. Con el sentido positivo hacia arriba, \\(N-mg=ma\\).\n\n(a) \\(a=\\dfrac{735}{70}-9{,}81=0{,}690\\,\\mathrm{m/s^2}\\), hacia arriba.\n(b) La aceleración apunta hacia arriba: puede subir cada vez más rápido o bajar frenando. La báscula no distingue los dos casos.\n(c) \\(N=70\\,(9{,}81-0{,}690)=638\\,\\mathrm{N}\\).\n(d) Con \\(a=-g\\), \\(N=0\\).\n\nEn caída libre el peso sigue siendo \\(687\\,\\mathrm{N}\\). Lo que desaparece es el contacto.",
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
       "id": "t3_n_012",
       "number": 24,
-      "version": 1,
-      "title": "Error",
+      "version": 2,
+      "title": "¿Resultante nula significa reposo?",
       "course": "1bach",
       "topic": "t3",
       "concept": "Leyes de Newton",
       "block": "Resultante y leyes de Newton",
       "family": "n",
       "subtype": "multi_step",
-      "difficulty": 4,
-      "estimated_minutes": 13,
+      "difficulty": 2,
+      "estimated_minutes": 9,
       "response_mode": "structured",
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "concepto_1",
-          "label": "Conclusión",
+          "id": "compatibles",
+          "label": "Compatibles con resultante nula:",
           "type": "single_choice",
           "required": true,
           "options": [
             {
-              "id": "se_conserva",
-              "label": "Se conserva"
+              "id": "a",
+              "label": "solo la I"
             },
             {
-              "id": "aumenta_necesariamente",
-              "label": "Aumenta necesariamente"
+              "id": "b",
+              "label": "la I y la II"
             },
             {
-              "id": "disminuye_necesariamente",
-              "label": "Disminuye necesariamente"
+              "id": "c",
+              "label": "la II y la III"
+            },
+            {
+              "id": "d",
+              "label": "las tres"
             }
           ],
-          "correct_option_id": "se_conserva",
+          "correct_option_id": "b",
           "part": "a"
+        },
+        {
+          "id": "contraejemplo",
+          "label": "La frase es falsa por la gráfica…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "I"
+            },
+            {
+              "id": "b",
+              "label": "II"
+            },
+            {
+              "id": "c",
+              "label": "III"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "b"
+        },
+        {
+          "id": "velocidad",
+          "label": "Velocidad de ese cuerpo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "m/s",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
         }
       ],
       "assets": [
         {
           "path": "static/exercises/1bach/t3/assets/t3_n_012.svg",
-          "alt": "Dos gráficas x(t) candidatas."
+          "alt": "Tres gráficas de posición frente a tiempo. La I es una recta horizontal, la II es una recta que sube de 2,0 m a 14 m en 6,0 s y la III es una curva que sube cada vez más deprisa."
         }
       ],
       "tags": [
@@ -937,24 +1236,23 @@
       "origin": {
         "kind": "original_teacher_bank",
         "reference": null,
-        "source": "Tabla orientativa inicial del T3 (eliminada el 2026-11-22; el JSON es la fuente)",
+        "source": "Auditoría del T3 (2026-12-25), reescritura de los 52 ejercicios restantes",
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Resultante y leyes de Newton: conectar la representación con el modelo físico y comprobar el resultado.",
+      "learning_objective": "Aplicar la primera ley a gráficas de posición.",
       "prerequisites": [
         "T0: unidades, signos y álgebra",
         "Resultante y leyes de Newton"
       ],
-      "difficulty_reason": "Exige identificar el modelo, leer el diagrama y coordinar varios resultados verificables.",
+      "difficulty_reason": "Cuestión PAU: razonamiento sobre la primera ley con lectura de gráficas.",
       "common_mistakes": [
-        "añadir la resultante como una fuerza independiente",
-        "confundir acción-reacción con fuerzas sobre el mismo cuerpo",
-        "ignorar la representación específica de la familia n"
+        "Identificar resultante nula con reposo",
+        "Confundir una recta inclinada en x(t) con aceleración"
       ],
-      "parts_count": 1,
-      "statement_source": "Error: “si la resultante es cero, el objeto está parado”.\n\n(a) Selecciona: Conclusión.",
-      "solution_source": "Selección contraejemplo: MRU; velocidad compatible \\(cualquier constante\\).\n\nLa comprobación debe respetar signos, unidades, sistema elegido y coherencia con el diagrama.",
+      "parts_count": 3,
+      "statement_source": "Un compañero afirma: «Si la resultante de las fuerzas sobre un cuerpo es cero, el cuerpo está parado». La figura muestra las gráficas \\(x(t)\\) de tres cuerpos.\n\n(a) Indica cuáles de las tres son compatibles con una resultante nula.\n(b) Indica cuál demuestra que la frase es falsa.\n(c) Calcula la velocidad de ese cuerpo.",
+      "solution_source": "(a) La I y la II. Resultante nula significa velocidad constante, es decir, \\(x(t)\\) recta. En la III la pendiente crece: hay aceleración.\n(b) La II: su resultante es nula y se mueve.\n(c) \\(v=\\dfrac{14-2{,}0}{6{,}0}=2{,}00\\,\\mathrm{m/s}\\).\n\nLa frase correcta es: «Si la resultante es cero, la velocidad no cambia». El reposo es solo un caso particular.",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]
