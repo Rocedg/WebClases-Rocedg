@@ -55,6 +55,11 @@ not like a generic dashboard:
 - Answer boxes are empty. How to write the answer goes behind the (i) of each
   written answer (`response_help()`); multiple choice has none.
 - Every colour is a variable of `tokens.css`; do not write colours in other files.
+- Dark mode: the block `[data-bs-theme="dark"]` of `tokens.css` gives the same
+  variables other, muted values. `static/js/theme.js` applies it before the page is
+  drawn. The student chooses light, dark or like the device in `/settings`; light is
+  the default and the choice stays in the browser. Check every new page in both.
+  Figures of the exercises keep their light background and printing is always light.
 
 Do not invent a completely new visual identity unless the user explicitly asks for a redesign spec.
 

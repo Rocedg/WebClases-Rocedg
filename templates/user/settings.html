@@ -9,6 +9,14 @@
 
     <div class="settings">
         {% if request.args.get('saved') %}<div class="alert alert-success" role="status">Ajustes guardados.</div>{% endif %}
+        <fieldset>
+            <legend>Aspecto</legend>
+            <div class="pill-row">
+                {% for value, text in [('light', 'Claro'), ('dark', 'Oscuro'), ('auto', 'Como el dispositivo')] %}
+                <label class="pill"><input class="visually-hidden" type="radio" name="theme" value="{{ value }}">{{ text }}</label>
+                {% endfor %}
+            </div>
+        </fieldset>
         <form method="POST" action="{{ url_for('settings') }}">
             <div class="form-check form-switch">
                 <input class="form-check-input" type="checkbox" role="switch" id="exercise_timer" name="exercise_timer" value="1"
@@ -17,7 +25,7 @@
             </div>
             <noscript><button type="submit" class="btn btn-primary mt-3">Guardar</button></noscript>
         </form>
-        <p>Se guarda en este navegador.</p>
+        <p>Estos ajustes se guardan en este navegador.</p>
         <div>
             <h2>Tu cuenta</h2>
             <p>Has entrado como <strong>{{ session.username }}</strong>.</p>

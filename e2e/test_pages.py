@@ -120,3 +120,21 @@ def test_teacher_sees_the_answers_of_a_student(teacher_page, screenshot):
     teacher_page.wait_for_url("**/attempt/*")
     assert not layout_problems(teacher_page)
     screenshot(teacher_page, "profesor/respuestas-ordenador")
+
+
+def test_dark_mode_is_chosen_in_settings_and_kept(open_page, screenshot):
+    page = open_page(TEST_STUDENT)
+    theme = "document.documentElement.dataset.bsTheme"
+    page.goto("/settings")
+    assert page.evaluate(theme) == "light"
+    page.get_by_text("Oscuro", exact=True).click()
+    page.goto("/homework")
+    assert page.evaluate(theme) == "dark"
+    screenshot(page, "paginas/banco-oscuro")
+
+    page.goto("/settings")
+    page.emulate_media(color_scheme="light")
+    page.get_by_text("Como el dispositivo").click()
+    assert page.evaluate(theme) == "light"
+    page.emulate_media(color_scheme="dark")
+    page.wait_for_function(f"{theme} === 'dark'")
