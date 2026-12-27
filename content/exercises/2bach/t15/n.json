@@ -103,8 +103,111 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
-      "id": "t15_n_002",
+      "id": "t15_n_004",
       "number": 2,
+      "version": 1,
+      "title": "El tamaño de un núcleo",
+      "course": "2bach",
+      "topic": "t15",
+      "concept": "Física nuclear y de partículas",
+      "block": "Núcleos y energía de enlace",
+      "family": "n",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Radio del aluminio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.6e-15,
+          "unit": "m",
+          "tolerance": 3.6e-17,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Radio con A = 216",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.2e-15,
+          "unit": "m",
+          "tolerance": 7.2e-17,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "k",
+          "label": "Cociente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 27778.0,
+          "unit": "",
+          "tolerance": 278.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "Está…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "en el núcleo"
+            },
+            {
+              "id": "b",
+              "label": "repartida por todo el átomo"
+            },
+            {
+              "id": "c",
+              "label": "en los electrones"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t15",
+        "n",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Estimar el radio de un núcleo y compararlo con el átomo.",
+      "prerequisites": [
+        "Lección T15"
+      ],
+      "difficulty_reason": "Fácil: las raíces cúbicas son exactas y se comparan tamaños.",
+      "common_mistakes": [
+        "Usar la raíz cuadrada en lugar de la cúbica",
+        "Creer que el radio es proporcional a A"
+      ],
+      "parts_count": 4,
+      "statement_source": "El radio de un núcleo con \\(A\\) nucleones es \\(r=1{,}20\\times10^{-15}\\cdot\\sqrt[3]A\\), en metros.\n\n(a) Calcula el radio del aluminio 27. La raíz cúbica de 27 es 3.\n(b) Un núcleo tiene \\(A=216\\), ocho veces más nucleones. Calcula su radio.\n(c) Un átomo mide unos \\(1{,}00\\times10^{-10}\\,\\mathrm{m}\\) de radio. Calcula cuántas veces es mayor que el núcleo de aluminio.\n(d) Indica dónde está casi toda la masa del átomo.",
+      "solution_source": "(a) \\(r=1{,}20\\times10^{-15}\\cdot3=3{,}60\\times10^{-15}\\,\\mathrm{m}\\).\n(b) \\(\\sqrt[3]{216}=6\\): \\(r=7{,}20\\times10^{-15}\\,\\mathrm{m}\\). Con ocho veces más nucleones, solo el doble de radio.\n(c) \\(\\dfrac{1{,}00\\times10^{-10}}{3{,}60\\times10^{-15}}=2{,}78\\times10^{4}\\). Si el núcleo fuera una canica de \\(1\\,\\mathrm{cm}\\), el átomo sería más ancho que un campo de fútbol.\n(d) En el núcleo. Los electrones apenas pesan.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t15_n_002",
+      "number": 3,
       "version": 1,
       "title": "¿Qué núcleo está más unido?",
       "course": "2bach",
@@ -201,8 +304,238 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t15_n_005",
+      "number": 4,
+      "version": 1,
+      "title": "La masa del cloro no es un número entero",
+      "course": "2bach",
+      "topic": "t15",
+      "concept": "Física nuclear y de partículas",
+      "block": "Núcleos y energía de enlace",
+      "family": "n",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "n",
+          "label": "Neutrones",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20,
+          "unit": "",
+          "tolerance": 0.01,
+          "part": "a"
+        },
+        {
+          "id": "p",
+          "label": "Porcentaje de cloro 35",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 75.764,
+          "unit": "%",
+          "tolerance": 0.758,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "d",
+          "label": "Se diferencian en…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el número de neutrones"
+            },
+            {
+              "id": "b",
+              "label": "el número de protones"
+            },
+            {
+              "id": "c",
+              "label": "el número de electrones"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "q",
+          "label": "Probabilidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.874,
+          "unit": "%",
+          "tolerance": 0.176,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t15",
+        "n",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar la masa atómica media con la abundancia de isótopos.",
+      "prerequisites": [
+        "Lección T15"
+      ],
+      "difficulty_reason": "Cuestión PAU: media ponderada con dos isótopos.",
+      "common_mistakes": [
+        "Hacer la media sin tener en cuenta la abundancia",
+        "Confundir isótopos con iones"
+      ],
+      "parts_count": 4,
+      "statement_source": "El cloro natural es una mezcla de dos isótopos: cloro 35, de \\(34{,}969\\,\\mathrm{u}\\), y cloro 37, de \\(36{,}966\\,\\mathrm{u}\\). La masa atómica media es \\(35{,}453\\,\\mathrm{u}\\). El número atómico del cloro es 17.\n\n(a) Calcula el número de neutrones del cloro 37.\n(b) Calcula qué porcentaje de los átomos son de cloro 35.\n(c) Indica en qué se diferencian los dos isótopos.\n(d) Una molécula de cloro tiene dos átomos. Calcula la probabilidad de que los dos sean de cloro 37, en tanto por ciento.",
+      "solution_source": "(a) \\(37-17=20\\).\n(b) Si la fracción es \\(x\\): \\(34{,}969x+36{,}966(1-x)=35{,}453\\). \\(x=\\dfrac{36{,}966-35{,}453}{36{,}966-34{,}969}=0{,}758\\): el \\(75{,}8\\,\\%\\).\n(c) Tienen los mismos protones, y por eso la misma química, pero distinto número de neutrones.\n(d) \\((1-x)^2=0{,}0587\\): el \\(5{,}87\\,\\%\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t15_n_006",
+      "number": 5,
+      "version": 1,
+      "title": "La curva que explica las estrellas y las centrales",
+      "course": "2bach",
+      "topic": "t15",
+      "concept": "Física nuclear y de partículas",
+      "block": "Núcleos y energía de enlace",
+      "family": "n",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Los más estables son…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "los que están cerca del hierro"
+            },
+            {
+              "id": "b",
+              "label": "los más pesados"
+            },
+            {
+              "id": "c",
+              "label": "los más ligeros"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "b",
+          "label": "Porque los fragmentos…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "tienen más energía de enlace por nucleón"
+            },
+            {
+              "id": "b",
+              "label": "tienen más nucleones en total"
+            },
+            {
+              "id": "c",
+              "label": "tienen menos energía de enlace por nucleón"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "Al fusionar hierro…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se libera energía"
+            },
+            {
+              "id": "b",
+              "label": "hay que aportar energía"
+            },
+            {
+              "id": "c",
+              "label": "no hay cambio de energía"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "e",
+          "label": "Energía",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 212.4,
+          "unit": "MeV",
+          "tolerance": 4.25,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t15/assets/t15_n_006.svg",
+          "alt": "Energía de enlace por nucleón frente al número de nucleones. Sube deprisa en los núcleos ligeros, alcanza un máximo de unos 8,8 megaelectronvoltios cerca de A igual a 56 y baja despacio hasta 7,6 en el uranio."
+        }
+      ],
+      "tags": [
+        "t15",
+        "n",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Usar la curva de energía de enlace por nucleón.",
+      "prerequisites": [
+        "Lección T15"
+      ],
+      "difficulty_reason": "Cuestión PAU: interpretación de una gráfica con un cálculo a partir de ella.",
+      "common_mistakes": [
+        "Creer que toda fusión libera energía",
+        "Confundir la energía de enlace con la energía que contiene el núcleo"
+      ],
+      "parts_count": 4,
+      "statement_source": "La gráfica muestra la energía de enlace por nucleón según el número de nucleones.\n\n(a) Indica cuáles son los núcleos más estables.\n(b) Indica por qué se libera energía al partir un núcleo de uranio.\n(c) Indica si se libera energía al fusionar dos núcleos de hierro 56.\n(d) Un núcleo con \\(A=236\\) y \\(7{,}60\\,\\mathrm{MeV}\\) por nucleón se parte en dos iguales, de \\(8{,}50\\,\\mathrm{MeV}\\) por nucleón. Calcula la energía que se libera, en megaelectronvoltios.",
+      "solution_source": "(a) Los del máximo de la curva, cerca del hierro (\\(A\\approx56\\)).\n(b) Los fragmentos tienen más energía de enlace por nucleón: están más unidos. La diferencia se libera.\n(c) No: el resultado estaría más abajo en la curva. Habría que aportar energía. Por eso las estrellas no obtienen energía del hierro.\n(d) \\(236\\cdot(8{,}50-7{,}60)=212\\,\\mathrm{MeV}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t15_n_003",
-      "number": 3,
+      "number": 6,
       "version": 1,
       "title": "Arrancar un neutrón del carbono",
       "course": "2bach",
@@ -300,6 +633,339 @@
       "parts_count": 4,
       "statement_source": "Masas atómicas: \\({}^{12}\\mathrm{C}\\), \\(12{,}000000\\,\\mathrm{u}\\); \\({}^{13}\\mathrm{C}\\), \\(13{,}003355\\,\\mathrm{u}\\); \\({}^{1}\\mathrm{H}\\), \\(1{,}007825\\,\\mathrm{u}\\). Masa del neutrón, \\(1{,}008665\\,\\mathrm{u}\\). \\(1\\,\\mathrm{u}\\) equivale a \\(931{,}5\\,\\mathrm{MeV}\\).\n\n(a) Calcula la energía de enlace del \\({}^{12}\\mathrm{C}\\). Usa la masa del átomo de hidrógeno para cada protón: así los electrones se compensan.\n(b) Calcula la energía de enlace por nucleón del \\({}^{12}\\mathrm{C}\\).\n(c) Calcula la energía necesaria para arrancar un neutrón al \\({}^{13}\\mathrm{C}\\) y dejar \\({}^{12}\\mathrm{C}\\).\n(d) Compara los resultados de (b) y (c). Indica cuál es la interpretación.",
       "solution_source": "(a) \\(\\Delta m=6\\cdot1{,}007825+6\\cdot1{,}008665-12=0{,}098940\\,\\mathrm{u}\\). \\(E=0{,}098940\\cdot931{,}5=92{,}2\\,\\mathrm{MeV}\\).\n(b) \\(\\dfrac{92{,}2}{12}=7{,}68\\,\\mathrm{MeV}\\).\n(c) \\(\\Delta m=12{,}000000+1{,}008665-13{,}003355=0{,}005310\\,\\mathrm{u}\\). \\(E=4{,}95\\,\\mathrm{MeV}\\).\n(d) Arrancarlo cuesta menos que la media por nucleón: está menos unido que los demás.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t15_n_007",
+      "number": 7,
+      "version": 1,
+      "title": "Una estrella hecha de neutrones",
+      "course": "2bach",
+      "topic": "t15",
+      "concept": "Física nuclear y de partículas",
+      "block": "Núcleos y energía de enlace",
+      "family": "n",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "d",
+          "label": "Densidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.3072e+17,
+          "unit": "kg/m³",
+          "tolerance": 2310000000000000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a",
+          "label": "La densidad…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "no depende de \\(A\\)"
+            },
+            {
+              "id": "b",
+              "label": "es proporcional a \\(A\\)"
+            },
+            {
+              "id": "c",
+              "label": "es proporcional a \\(\\sqrt[3]A\\)"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "r",
+          "label": "Radio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 14256.0,
+          "unit": "m",
+          "tolerance": 143.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "g",
+          "label": "Campo gravitatorio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 918950000000.0,
+          "unit": "m/s²",
+          "tolerance": 18400000000.0,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "Masa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 230720.0,
+          "unit": "t",
+          "tolerance": 3460.0,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t15",
+        "n",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la densidad nuclear y aplicarla a una estrella.",
+      "prerequisites": [
+        "Lección T15"
+      ],
+      "difficulty_reason": "Problema PAU: traslada la densidad del núcleo a un objeto astronómico y la une con la gravitación.",
+      "common_mistakes": [
+        "Creer que la densidad depende de A",
+        "Usar la gravedad terrestre"
+      ],
+      "parts_count": 5,
+      "statement_source": "El radio de un núcleo es \\(r=1{,}20\\times10^{-15}\\cdot\\sqrt[3]A\\), en metros, y su masa, \\(A\\,m_p\\). Una estrella de neutrones tiene aproximadamente la misma densidad que un núcleo. \\(m_p=1{,}67\\times10^{-27}\\,\\mathrm{kg}\\), \\(G=6{,}67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\).\n\n(a) Calcula la densidad de un núcleo.\n(b) Indica cómo depende de \\(A\\).\n(c) Calcula el radio de una estrella de neutrones de \\(2{,}80\\times10^{30}\\,\\mathrm{kg}\\), algo más que el Sol.\n(d) Calcula el campo gravitatorio en su superficie.\n(e) Calcula la masa de \\(1{,}00\\,\\mathrm{mm^3}\\) de esa materia, en toneladas.",
+      "solution_source": "(a) \\(\\rho=\\dfrac{A\\,m_p}{\\frac43\\pi(1{,}20\\times10^{-15})^3A}=2{,}31\\times10^{17}\\,\\mathrm{kg/m^3}\\).\n(b) \\(A\\) se cancela: todos los núcleos tienen la misma.\n(c) \\(R=\\sqrt[3]{\\dfrac{3M}{4\\pi\\rho}}=1{,}43\\times10^{4}\\,\\mathrm{m}\\): el tamaño de una ciudad.\n(d) \\(g=\\dfrac{GM}{R^2}=9{,}19\\times10^{11}\\,\\mathrm{m/s^2}\\).\n(e) \\(2{,}31\\times10^{17}\\cdot1{,}00\\times10^{-9}=2{,}31\\times10^{8}\\,\\mathrm{kg}=2{,}31\\times10^{5}\\,\\mathrm{t}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t15_n_008",
+      "number": 8,
+      "version": 1,
+      "title": "La energía de una partícula alfa",
+      "course": "2bach",
+      "topic": "t15",
+      "concept": "Física nuclear y de partículas",
+      "block": "Núcleos y energía de enlace",
+      "family": "n",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "m",
+          "label": "Masa perdida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.005229,
+          "unit": "u",
+          "tolerance": 5.23e-05,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "q",
+          "label": "Energía",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.8708,
+          "unit": "MeV",
+          "tolerance": 0.0487,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "p",
+          "label": "Son…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "iguales y de sentidos opuestos"
+            },
+            {
+              "id": "b",
+              "label": "mayor la de la alfa"
+            },
+            {
+              "id": "c",
+              "label": "mayor la del radón"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "k",
+          "label": "Energía de la alfa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.7846,
+          "unit": "MeV",
+          "tolerance": 0.0239,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t15",
+        "n",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la energía de una desintegración alfa y su reparto.",
+      "prerequisites": [
+        "Lección T15"
+      ],
+      "difficulty_reason": "Problema PAU: defecto de masa más conservación de la cantidad de movimiento.",
+      "common_mistakes": [
+        "Redondear las masas antes de restar",
+        "Dar toda la energía a la partícula alfa sin justificarlo"
+      ],
+      "parts_count": 4,
+      "statement_source": "El radio 226 emite una partícula alfa y se convierte en radón 222. Masas atómicas: radio 226, \\(226{,}025410\\,\\mathrm{u}\\); radón 222, \\(222{,}017578\\,\\mathrm{u}\\); helio 4, \\(4{,}002603\\,\\mathrm{u}\\). \\(1\\,\\mathrm{u}\\) equivale a \\(931{,}5\\,\\mathrm{MeV}\\).\n\n(a) Calcula la masa que se pierde, en unidades de masa atómica.\n(b) Calcula la energía que se libera, en megaelectronvoltios.\n(c) El radio estaba en reposo. Indica cómo son las cantidades de movimiento de los dos productos.\n(d) Calcula la energía cinética de la partícula alfa, en megaelectronvoltios. Usa \\(E_c=\\dfrac{p^2}{2m}\\) y los números másicos como masas.",
+      "solution_source": "(a) \\(226{,}025410-222{,}017578-4{,}002603=0{,}005229\\,\\mathrm{u}\\).\n(b) \\(0{,}005229\\cdot931{,}5=4{,}87\\,\\mathrm{MeV}\\).\n(c) Iguales y opuestas: la suma tiene que seguir siendo cero.\n(d) Con el mismo \\(p\\), la energía es inversamente proporcional a la masa. La alfa se lleva \\(\\dfrac{222}{226}\\) del total: \\(4{,}78\\,\\mathrm{MeV}\\). El radón retrocede con el resto.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t15_n_009",
+      "number": 9,
+      "version": 1,
+      "title": "Por qué cuesta tanto fusionar hidrógeno",
+      "course": "2bach",
+      "topic": "t15",
+      "concept": "Física nuclear y de partículas",
+      "block": "Núcleos y energía de enlace",
+      "family": "n",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "u",
+          "label": "Energía potencial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.4806,
+          "unit": "MeV",
+          "tolerance": 0.00481,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "k",
+          "label": "Energía de cada protón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.8496e-14,
+          "unit": "J",
+          "tolerance": 3.85e-16,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Temperatura",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1859700000.0,
+          "unit": "K",
+          "tolerance": 18600000.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Cociente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 123.98,
+          "unit": "",
+          "tolerance": 1.86,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "x",
+          "label": "Porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "los protones pueden atravesar la barrera por efecto túnel"
+            },
+            {
+              "id": "b",
+              "label": "en el Sol los protones no se repelen"
+            },
+            {
+              "id": "c",
+              "label": "la gravedad anula la repulsión eléctrica"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "e"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t15",
+        "n",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Estimar la temperatura de fusión y reconocer que el modelo clásico no basta.",
+      "prerequisites": [
+        "Lección T15"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: combina energía eléctrica, energía térmica y una discrepancia que hay que interpretar.",
+      "common_mistakes": [
+        "Creer que la repulsión se debe a la fuerza nuclear",
+        "Olvidar repartir la energía entre los dos núcleos"
+      ],
+      "parts_count": 5,
+      "statement_source": "Para que dos protones se fusionen tienen que acercarse hasta unos \\(3{,}00\\times10^{-15}\\,\\mathrm{m}\\). A esa distancia la fuerza nuclear los une. La energía cinética media de una partícula de un gas a temperatura \\(T\\) es \\(\\tfrac32kT\\), con \\(k=1{,}38\\times10^{-23}\\,\\mathrm{J/K}\\). \\(K=9{,}00\\times10^{9}\\,\\mathrm{N\\,m^2/C^2}\\), \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\).\n\n(a) Calcula la energía potencial eléctrica a esa distancia, en megaelectronvoltios.\n(b) Los dos protones se acercan de frente con la misma energía. Calcula la energía cinética que necesita cada uno, en julios.\n(c) Calcula la temperatura a la que esa es la energía media.\n(d) El centro del Sol está a \\(1{,}50\\times10^{7}\\,\\mathrm{K}\\). Calcula cuántas veces mayor es la temperatura del apartado (c).\n(e) Aun así, el Sol fusiona hidrógeno. Indica la explicación.",
+      "solution_source": "(a) \\(E_p=K\\dfrac{e^2}r=7{,}70\\times10^{-14}\\,\\mathrm{J}=0{,}481\\,\\mathrm{MeV}\\).\n(b) La mitad: \\(3{,}85\\times10^{-14}\\,\\mathrm{J}\\).\n(c) \\(T=\\dfrac{2E_c}{3k}=1{,}86\\times10^{9}\\,\\mathrm{K}\\).\n(d) \\(\\dfrac{1{,}86\\times10^{9}}{1{,}50\\times10^{7}}=124\\) veces.\n(e) Hay protones mucho más rápidos que la media y, además, se comportan como ondas: tienen una pequeña probabilidad de atravesar la barrera sin energía suficiente. Es el efecto túnel. Al ser tan improbable, el Sol dura miles de millones de años.",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]

@@ -1,8 +1,125 @@
 {
   "exercises": [
     {
+      "id": "t15_p_004",
+      "number": 22,
+      "version": 1,
+      "title": "El balance de una reacción",
+      "course": "2bach",
+      "topic": "t15",
+      "concept": "Física nuclear y de partículas",
+      "block": "Reacciones y partículas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "Número másico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 17,
+          "unit": "",
+          "tolerance": 0.01,
+          "part": "a"
+        },
+        {
+          "id": "z",
+          "label": "Número atómico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8,
+          "unit": "",
+          "tolerance": 0.01,
+          "part": "b"
+        },
+        {
+          "id": "x",
+          "label": "Es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "oxígeno"
+            },
+            {
+              "id": "b",
+              "label": "carbono"
+            },
+            {
+              "id": "c",
+              "label": "flúor"
+            },
+            {
+              "id": "d",
+              "label": "nitrógeno"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "y",
+          "label": "Es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "una partícula alfa"
+            },
+            {
+              "id": "b",
+              "label": "un protón"
+            },
+            {
+              "id": "c",
+              "label": "un neutrón"
+            },
+            {
+              "id": "d",
+              "label": "un electrón"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t15",
+        "p",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Completar reacciones con la conservación de carga y nucleones.",
+      "prerequisites": [
+        "Lección T15"
+      ],
+      "difficulty_reason": "Fácil: se explica la regla y se resuelve con sumas.",
+      "common_mistakes": [
+        "Mezclar los números de arriba con los de abajo",
+        "Olvidar el protón que sale"
+      ],
+      "parts_count": 4,
+      "statement_source": "En una reacción nuclear la suma de los números de arriba (nucleones) es igual antes y después. La de los números de abajo (carga), también.\n\nEn 1919, Rutherford bombardeó nitrógeno con partículas alfa: \\({}^{14}_{7}\\mathrm{N}+{}^{4}_{2}\\mathrm{He}\\to{}^{A}_{Z}\\mathrm X+{}^{1}_{1}\\mathrm{H}\\).\n\n(a) Suma los números de arriba y calcula \\(A\\).\n(b) Suma los números de abajo y calcula \\(Z\\).\n(c) Indica qué elemento es \\(\\mathrm X\\). El carbono tiene \\(Z=6\\); el nitrógeno, 7; el oxígeno, 8, y el flúor, 9.\n(d) En otra reacción, \\({}^{9}_{4}\\mathrm{Be}+{}^{4}_{2}\\mathrm{He}\\to{}^{12}_{6}\\mathrm{C}+\\mathrm Y\\). Indica qué es \\(\\mathrm Y\\).",
+      "solution_source": "(a) \\(14+4=A+1\\): \\(A=17\\).\n(b) \\(7+2=Z+1\\): \\(Z=8\\).\n(c) Oxígeno 17. Fue la primera transformación artificial de un elemento en otro.\n(d) \\(A=13-12=1\\) y \\(Z=6-6=0\\): un neutrón. Así se descubrió en 1932.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t15_p_001",
-      "number": 8,
+      "number": 23,
       "version": 1,
       "title": "Completar reacciones",
       "course": "2bach",
@@ -127,8 +244,359 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t15_p_005",
+      "number": 24,
+      "version": 1,
+      "title": "Reacciones permitidas y prohibidas",
+      "course": "2bach",
+      "topic": "t15",
+      "concept": "Física nuclear y de partículas",
+      "block": "Reacciones y partículas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "q",
+          "label": "Carga del pion",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.0,
+          "unit": "e",
+          "tolerance": 0.01,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Muestra que…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la reacción está completa"
+            },
+            {
+              "id": "b",
+              "label": "no se conserva la carga"
+            },
+            {
+              "id": "c",
+              "label": "falta un antineutrino entre los productos"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "b"
+        },
+        {
+          "id": "c",
+          "label": "Porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el neutrón tiene más masa que el protón"
+            },
+            {
+              "id": "b",
+              "label": "no se conserva la carga"
+            },
+            {
+              "id": "c",
+              "label": "el positrón no existe"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "Cambia…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "un quark u en d"
+            },
+            {
+              "id": "b",
+              "label": "ninguno"
+            },
+            {
+              "id": "c",
+              "label": "un quark d en u"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t15",
+        "p",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar leyes de conservación a partículas elementales.",
+      "prerequisites": [
+        "Lección T15"
+      ],
+      "difficulty_reason": "Cuestión PAU: cuatro comprobaciones con las mismas reglas.",
+      "common_mistakes": [
+        "Comprobar solo la carga",
+        "Olvidar que el neutrino no tiene carga"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un protón está formado por los quarks uud y un neutrón, por udd. El quark u tiene carga \\(+\\tfrac23e\\) y el d, \\(-\\tfrac13e\\). Un antiquark tiene la carga opuesta.\n\n(a) El pion positivo está formado por un quark u y un antiquark \\(\\bar{\\mathrm d}\\). Calcula su carga, en unidades de \\(e\\).\n(b) Cuando un neutrón en reposo se desintegra, el electrón sale unas veces con más energía y otras con menos. Indica qué muestra eso sobre la reacción \\(\\mathrm n\\to\\mathrm p+\\mathrm e^-\\).\n(c) Indica por qué un protón libre no puede desintegrarse en un neutrón, un positrón y un neutrino.\n(d) Indica qué cambia en los quarks en una desintegración beta negativa.",
+      "solution_source": "(a) \\(\\tfrac23+\\tfrac13=+1\\).\n(b) Con solo dos productos, el electrón saldría siempre con la misma energía. Falta otra partícula que se lleva el resto: el antineutrino.\n(c) El neutrón tiene más masa que el protón: faltaría energía. Dentro de algunos núcleos sí ocurre, porque el núcleo la aporta.\n(d) El neutrón (udd) pasa a protón (uud): un quark d se convierte en u.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t15_p_006",
+      "number": 25,
+      "version": 1,
+      "title": "Uranio frente a carbón",
+      "course": "2bach",
+      "topic": "t15",
+      "concept": "Física nuclear y de partículas",
+      "block": "Reacciones y partículas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "p",
+          "label": "Potencia del reactor",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3030300000.0,
+          "unit": "W",
+          "tolerance": 30300000.0,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Fisiones por segundo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.4579e+19,
+          "unit": "",
+          "tolerance": 9.46e+17,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "Uranio al día",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.1889,
+          "unit": "kg",
+          "tolerance": 0.0478,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "k",
+          "label": "Carbón al día",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8727300.0,
+          "unit": "kg",
+          "tolerance": 131000.0,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Deben ser…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "2"
+            },
+            {
+              "id": "b",
+              "label": "2,5"
+            },
+            {
+              "id": "c",
+              "label": "ninguno"
+            },
+            {
+              "id": "d",
+              "label": "1"
+            }
+          ],
+          "correct_option_id": "d",
+          "part": "e"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t15",
+        "p",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular el combustible de una central nuclear y compararlo.",
+      "prerequisites": [
+        "Lección T15"
+      ],
+      "difficulty_reason": "Problema PAU: encadena potencia, rendimiento, número de fisiones y masa.",
+      "common_mistakes": [
+        "Olvidar el rendimiento de la central",
+        "Usar 238 como masa molar del uranio 235"
+      ],
+      "parts_count": 5,
+      "statement_source": "Una central nuclear da \\(1{,}00\\,\\mathrm{GW}\\) de potencia eléctrica con un rendimiento del \\(33{,}0\\,\\%\\). Cada fisión de uranio 235 libera \\(200\\,\\mathrm{MeV}\\). La masa molar del uranio 235 es de \\(235\\,\\mathrm{g/mol}\\). \\(N_A=6{,}022\\times10^{23}\\,\\mathrm{mol^{-1}}\\), \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\). Un día tiene \\(86\\,400\\,\\mathrm{s}\\).\n\n(a) Calcula la potencia que debe producir el reactor.\n(b) Calcula cuántas fisiones ocurren por segundo.\n(c) Calcula la masa de uranio 235 que se gasta en un día, en kilogramos.\n(d) Un kilogramo de carbón da \\(3{,}00\\times10^{7}\\,\\mathrm{J}\\). Calcula la masa de carbón que gastaría en un día una central de igual potencia y rendimiento, en kilogramos.\n(e) Cada fisión libera unos \\(2{,}5\\) neutrones. Indica cuántos de ellos, de media, deben provocar otra fisión para que la potencia sea constante.",
+      "solution_source": "(a) \\(P=\\dfrac{1{,}00\\times10^{9}}{0{,}330}=3{,}03\\times10^{9}\\,\\mathrm{W}\\).\n(b) Cada fisión da \\(2{,}00\\times10^{8}\\cdot1{,}602\\times10^{-19}=3{,}20\\times10^{-11}\\,\\mathrm{J}\\). Son \\(\\dfrac{3{,}03\\times10^{9}}{3{,}20\\times10^{-11}}=9{,}46\\times10^{19}\\) por segundo.\n(c) Núcleos al día: \\(8{,}17\\times10^{24}\\). Masa: \\(m=\\dfrac N{N_A}\\cdot0{,}235=3{,}19\\,\\mathrm{kg}\\).\n(d) \\(\\dfrac{2{,}62\\times10^{14}}{3{,}00\\times10^{7}}=8{,}73\\times10^{6}\\,\\mathrm{kg}\\): casi nueve mil toneladas.\n(e) Exactamente uno. Con más, la reacción crece; con menos, se apaga. Las barras de control absorben neutrones para ajustarlo.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t15_p_007",
+      "number": 26,
+      "version": 1,
+      "title": "Localizar un tumor con dos fotones",
+      "course": "2bach",
+      "topic": "t15",
+      "concept": "Física nuclear y de partículas",
+      "block": "Reacciones y partículas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía de un fotón",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.199e-14,
+          "unit": "J",
+          "tolerance": 8.2e-16,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "l",
+          "label": "Longitud de onda",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.4259e-12,
+          "unit": "m",
+          "tolerance": 2.43e-14,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "o",
+          "label": "Porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se conserva la cantidad de movimiento"
+            },
+            {
+              "id": "b",
+              "label": "se conserva la carga"
+            },
+            {
+              "id": "c",
+              "label": "los fotones se repelen"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "x",
+          "label": "Distancia al centro",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 6.0,
+          "unit": "cm",
+          "tolerance": 0.06,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t15/assets/t15_p_007.svg",
+          "alt": "Anillo de detectores de 80,0 cm de diámetro. En un punto P, a una distancia x del centro, se produce la aniquilación, y salen dos fotones en sentidos opuestos hacia detectores enfrentados."
+        }
+      ],
+      "tags": [
+        "t15",
+        "p",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar la aniquilación con el funcionamiento de un escáner PET.",
+      "prerequisites": [
+        "Lección T15"
+      ],
+      "difficulty_reason": "Problema PAU: une energía en reposo, cantidad de movimiento y tiempos de llegada.",
+      "common_mistakes": [
+        "Creer que puede salir un solo fotón",
+        "Olvidar que un camino crece lo mismo que el otro disminuye"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un paciente recibe un isótopo que emite positrones. Cada positrón se aniquila con un electrón, casi en reposo, y salen dos fotones. Los detectores forman un anillo de \\(80{,}0\\,\\mathrm{cm}\\) de diámetro. \\(h=6{,}63\\times10^{-34}\\,\\mathrm{J\\,s}\\), \\(c=3{,}00\\times10^{8}\\,\\mathrm{m/s}\\), \\(m_e=9{,}11\\times10^{-31}\\,\\mathrm{kg}\\).\n\n(a) Calcula la energía de cada fotón, en julios.\n(b) Calcula su longitud de onda.\n(c) Indica por qué salen en sentidos opuestos.\n(d) Los dos fotones van por un diámetro del anillo y llegan con una diferencia de \\(0{,}400\\,\\mathrm{ns}\\). Calcula a qué distancia del centro se produjo la aniquilación, en centímetros.",
+      "solution_source": "(a) Cada fotón se lleva la energía en reposo de una partícula: \\(mc^2=8{,}20\\times10^{-14}\\,\\mathrm{J}\\), unos \\(511\\,\\mathrm{keV}\\).\n(b) \\(\\lambda=\\dfrac{hc}E=2{,}43\\times10^{-12}\\,\\mathrm{m}\\): un rayo gamma.\n(c) La cantidad de movimiento inicial es casi cero: las de los fotones tienen que anularse.\n(d) A una distancia \\(x\\) del centro, un fotón recorre \\(40{,}0+x\\) y el otro, \\(40{,}0-x\\). La diferencia es \\(2x=c\\,\\Delta t=0{,}120\\,\\mathrm{m}\\) y \\(x=6{,}00\\,\\mathrm{cm}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t15_p_002",
-      "number": 9,
+      "number": 27,
       "version": 1,
       "title": "Una central de fusión",
       "course": "2bach",
@@ -219,8 +687,123 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t15_p_008",
+      "number": 28,
+      "version": 1,
+      "title": "Cuánto le queda al Sol",
+      "course": "2bach",
+      "topic": "t15",
+      "concept": "Física nuclear y de partículas",
+      "block": "Reacciones y partículas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Energía por helio",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 26.731,
+          "unit": "MeV",
+          "tolerance": 0.267,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Helios por segundo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.9437e+37,
+          "unit": "",
+          "tolerance": 8.94e+35,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "m",
+          "label": "Hidrógeno por segundo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 598510000000.0,
+          "unit": "kg",
+          "tolerance": 5990000000.0,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "t",
+          "label": "Duración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9517300000.0,
+          "unit": "años",
+          "tolerance": 143000000.0,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Está…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "al principio"
+            },
+            {
+              "id": "b",
+              "label": "hacia la mitad"
+            },
+            {
+              "id": "c",
+              "label": "casi al final"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "e"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t15",
+        "p",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Estimar la vida del Sol a partir de la fusión del hidrógeno.",
+      "prerequisites": [
+        "Lección T15"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: estimación en varios pasos con hipótesis que hay que valorar.",
+      "common_mistakes": [
+        "Confundir la masa que se transforma con la que se pierde",
+        "Suponer que se gasta todo el hidrógeno"
+      ],
+      "parts_count": 5,
+      "statement_source": "En el Sol, cuatro átomos de hidrógeno acaban formando uno de helio 4. Masas atómicas: hidrógeno, \\(1{,}007825\\,\\mathrm{u}\\); helio 4, \\(4{,}002603\\,\\mathrm{u}\\). \\(1\\,\\mathrm{u}\\) equivale a \\(931{,}5\\,\\mathrm{MeV}\\) y \\(1\\,\\mathrm{u}=1{,}66\\times10^{-27}\\,\\mathrm{kg}\\). El Sol emite \\(3{,}83\\times10^{26}\\,\\mathrm{W}\\). \\(e=1{,}602\\times10^{-19}\\,\\mathrm{C}\\). Un año tiene \\(3{,}16\\times10^{7}\\,\\mathrm{s}\\).\n\n(a) Calcula la energía que se libera por cada helio formado, en megaelectronvoltios.\n(b) Calcula cuántos helios se forman por segundo.\n(c) Calcula la masa de hidrógeno que se transforma cada segundo.\n(d) Solo el centro alcanza la temperatura necesaria. Contenía al principio unos \\(1{,}80\\times10^{29}\\,\\mathrm{kg}\\) de hidrógeno. Calcula cuántos años dura al ritmo actual.\n(e) El Sol tiene unos \\(4{,}6\\times10^{9}\\) años. Indica en qué punto de su vida está.",
+      "solution_source": "(a) \\(\\Delta m=4\\cdot1{,}007825-4{,}002603=0{,}028697\\,\\mathrm{u}\\) y \\(E=0{,}028697\\cdot931{,}5=26{,}7\\,\\mathrm{MeV}\\).\n(b) \\(26{,}7\\,\\mathrm{MeV}=4{,}28\\times10^{-12}\\,\\mathrm{J}\\). \\(\\dfrac{3{,}83\\times10^{26}}{4{,}28\\times10^{-12}}=8{,}94\\times10^{37}\\) por segundo.\n(c) Cada uno gasta \\(4\\cdot1{,}007825\\,\\mathrm{u}=6{,}69\\times10^{-27}\\,\\mathrm{kg}\\): en total, \\(5{,}99\\times10^{11}\\,\\mathrm{kg}\\) por segundo. Solo el \\(0{,}7\\,\\%\\) de esa masa se convierte en energía.\n(d) \\(\\dfrac{1{,}80\\times10^{29}}{5{,}99\\times10^{11}}=3{,}01\\times10^{17}\\,\\mathrm{s}=9{,}52\\times10^{9}\\) años.\n(e) Hacia la mitad.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t15_p_003",
-      "number": 10,
+      "number": 29,
       "version": 1,
       "title": "Un muon que se queda parado",
       "course": "2bach",
@@ -346,6 +929,135 @@
       "parts_count": 5,
       "statement_source": "Un pion positivo en reposo se desintegra en un muon y un neutrino: \\(\\pi^+\\to\\mu^++\\nu_\\mu\\). Energías en reposo: pion, \\(139{,}6\\,\\mathrm{MeV}\\); muon, \\(105{,}7\\,\\mathrm{MeV}\\); neutrino, despreciable.\n\nPista: el neutrino cumple \\(E_\\nu=pc\\) y el muon, \\(E_\\mu^2=(pc)^2+(m_\\mu c^2)^2\\). Usa que se conservan la energía y la cantidad de movimiento.\n\n(a) Indica cómo son las cantidades de movimiento del muon y del neutrino.\n(b) Calcula la energía del neutrino.\n(c) Calcula la energía cinética del muon.\n(d) Calcula la velocidad del muon como fracción de \\(c\\). Usa \\(\\dfrac vc=\\dfrac{pc}{E_\\mu}\\).\n(e) En la desintegración beta los electrones salen con energías distintas; aquí el muon sale siempre con la misma. Indica por qué.",
       "solution_source": "(a) El pion estaba en reposo: la suma tiene que ser cero. Son iguales y opuestas.\n(b) \\(E_\\mu=m_\\pi c^2-E_\\nu\\) y \\(pc=E_\\nu\\). Al sustituir: \\((m_\\pi c^2-E_\\nu)^2=E_\\nu^2+(m_\\mu c^2)^2\\). Los \\(E_\\nu^2\\) se cancelan y \\(E_\\nu=\\dfrac{(m_\\pi c^2)^2-(m_\\mu c^2)^2}{2m_\\pi c^2}=\\dfrac{139{,}6^2-105{,}7^2}{2\\cdot139{,}6}=29{,}8\\,\\mathrm{MeV}\\).\n(c) \\(E_c=139{,}6-105{,}7-29{,}8=4{,}12\\,\\mathrm{MeV}\\). El neutrino, más ligero, se lleva casi toda la energía.\n(d) \\(\\dfrac vc=\\dfrac{29{,}8}{139{,}6-29{,}8}=0{,}271\\).\n(e) Con dos cuerpos, la conservación de la energía y la del momento fijan una única solución. Con tres hay infinitos repartos. Así se dedujo que en la beta tenía que haber un neutrino.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t15_p_009",
+      "number": 30,
+      "version": 1,
+      "title": "La energía mínima para romper un núcleo",
+      "course": "2bach",
+      "topic": "t15",
+      "concept": "Física nuclear y de partículas",
+      "block": "Reacciones y partículas",
+      "family": "p",
+      "subtype": "multi_step",
+      "difficulty": 5,
+      "estimated_minutes": 22,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "q",
+          "label": "Energía absorbida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.1923,
+          "unit": "MeV",
+          "tolerance": 0.0179,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "b",
+          "label": "Porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se conserva la cantidad de movimiento"
+            },
+            {
+              "id": "b",
+              "label": "los núcleos se atraen"
+            },
+            {
+              "id": "c",
+              "label": "se conserva la carga"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "b"
+        },
+        {
+          "id": "f",
+          "label": "Energía disponible",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(\\dfrac E2\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(E\\,\\dfrac M{m+M}\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(E\\,\\dfrac m{m+M}\\)"
+            },
+            {
+              "id": "d",
+              "label": "\\(E\\)"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "a",
+          "label": "Energía mínima de la alfa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.533,
+          "unit": "MeV",
+          "tolerance": 0.023,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "n",
+          "label": "Energía mínima del nitrógeno",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.3654,
+          "unit": "MeV",
+          "tolerance": 0.0805,
+          "significant_figures": 3,
+          "part": "e",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t15",
+        "p",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Hallar la energía umbral de una reacción que absorbe energía.",
+      "prerequisites": [
+        "Lección T15"
+      ],
+      "difficulty_reason": "Muy difícil, más allá de la lección: hay que reconocer que no toda la energía cinética está disponible.",
+      "common_mistakes": [
+        "Creer que basta con aportar la energía que falta",
+        "Suponer que los productos quedan en reposo"
+      ],
+      "parts_count": 5,
+      "statement_source": "La reacción de Rutherford, \\({}^{14}_{7}\\mathrm{N}+{}^{4}_{2}\\mathrm{He}\\to{}^{17}_{8}\\mathrm{O}+{}^{1}_{1}\\mathrm{H}\\), no libera energía: la absorbe. El nitrógeno está en reposo. Masas: nitrógeno 14, \\(14{,}003074\\,\\mathrm{u}\\); helio 4, \\(4{,}002603\\,\\mathrm{u}\\); oxígeno 17, \\(16{,}999132\\,\\mathrm{u}\\); hidrógeno 1, \\(1{,}007825\\,\\mathrm{u}\\). \\(1\\,\\mathrm{u}\\) equivale a \\(931{,}5\\,\\mathrm{MeV}\\).\n\nPista: con la energía mínima, los productos salen juntos, con la misma velocidad.\n\n(a) Calcula la energía que absorbe la reacción, en megaelectronvoltios.\n(b) Indica por qué los productos no pueden quedar en reposo.\n(c) Una partícula de masa \\(m\\) y energía cinética \\(E\\) choca con otra de masa \\(M\\) en reposo y siguen juntas. Elige la energía cinética que se pierde en el choque, la que queda disponible para la reacción.\n(d) Calcula la energía cinética mínima de la partícula alfa, en megaelectronvoltios. Usa los números másicos como masas y no tengas en cuenta la repulsión eléctrica.\n(e) Se bombardea helio en reposo con nitrógeno. Calcula la energía mínima del nitrógeno, en megaelectronvoltios.",
+      "solution_source": "(a) \\(\\Delta m=(16{,}999132+1{,}007825)-(14{,}003074+4{,}002603)=0{,}001280\\,\\mathrm{u}\\): \\(1{,}19\\,\\mathrm{MeV}\\).\n(b) La alfa trae cantidad de movimiento y se tiene que conservar.\n(c) Al seguir juntas, \\(E'=\\dfrac{p^2}{2(m+M)}=E\\,\\dfrac m{m+M}\\). Se pierde \\(E-E'=E\\,\\dfrac M{m+M}\\).\n(d) \\(E\\cdot\\dfrac{14}{18}=1{,}19\\): \\(E=1{,}53\\,\\mathrm{MeV}\\). En la práctica hace falta más, para vencer la repulsión eléctrica.\n(e) Ahora \\(m=14\\) y \\(M=4\\): \\(E=1{,}19\\cdot\\dfrac{18}4=5{,}37\\,\\mathrm{MeV}\\). Conviene lanzar el núcleo ligero contra el pesado o, mejor, hacer chocar los dos de frente.",
       "solution_reference": "Elaboración propia y revisión matemática."
     }
   ]
