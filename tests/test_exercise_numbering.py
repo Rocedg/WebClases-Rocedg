@@ -1,4 +1,6 @@
-from app import load_exercise_catalogue
+import re
+
+from app import app as flask_app, load_exercise_catalogue
 from services.exercise_presentation import exercise_number
 
 TOPICS = ["t0", "t1", "t2", "t3", "t4", "t5", "t6"]
@@ -26,3 +28,13 @@ def test_second_year_topics_follow_first_year_and_number_pau_after_own():
             e["number"] for e in exercises if e["topic"] == topic and e["family"] in {"pau_p", "pau_q"}
         ]
         assert numbers == list(range(31, 31 + len(numbers))), topic
+
+
+def test_practice_page_lists_the_topics_in_course_order():
+    client = flask_app.test_client()
+    with client.session_transaction() as session:
+        session["username"], session["role"] = "Guest", "student"
+    page = client.get("/homework").get_data(as_text=True)
+    shown = [int(number) for number in re.findall(r"<h2>T(\d+) ·", page)]
+    assert shown == sorted(shown)
+    assert len(shown) == 17

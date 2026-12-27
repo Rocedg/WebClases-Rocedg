@@ -3,6 +3,7 @@
 ## 2026-12-27 (staging)
 
 - Branch `staging` joins every open pull request (13-36) for review. Fixed while joining: T7-T16 PAU exercises are renumbered from 31 because the own ones now use 1-30, exam fields filled for T8-T16, and the T5 checks cover only the 60 own exercises.
+- Fixed on `staging`: the practice page lists topics in course order (T2 before T10) and result cards no longer split words.
 
 ## 2026-12-27
 

@@ -704,7 +704,12 @@
 .progress-metrics .metric-card strong {
     font-size: clamp(1.15rem, 2vw, 1.55rem);
     line-height: 1.15;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+}
+
+/* In the narrow column of an exercise, leave room for whole words ("correctas"). */
+.exercise-response-panel .progress-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
 }
 
 .progress-layout {

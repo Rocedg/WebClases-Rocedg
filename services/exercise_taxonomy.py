@@ -114,3 +114,11 @@ def build_exercise_type_summaries(exercises, attempt_summaries):
         del group["difficulty_total"]
 
     return list(grouped.values())
+
+
+def group_by_topic(type_summaries):
+    """List of (topic title, its exercise types), in course order: T2 before T10."""
+    groups = {}
+    for summary in sorted(type_summaries, key=lambda item: topic_sort_key(item["topic"])):
+        groups.setdefault(summary["topic_title"], []).append(summary)
+    return list(groups.items())

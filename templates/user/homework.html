@@ -12,7 +12,7 @@
     </div>
 
     {% if exercise_count and not has_active_filters %}
-        {% for topic_title, groups in type_summaries|groupby('topic_title') %}
+        {% for topic_title, groups in topic_groups %}
         <div class="section-heading exercise-type-heading">
             <h2>{{ topic_title }}</h2>
             <span class="section-heading-note">{{ groups|sum(attribute='count') }} ejercicios</span>

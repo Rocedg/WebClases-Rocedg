@@ -229,6 +229,7 @@ from services.exercise_taxonomy import (
     exercise_topic_title,
     exercise_type_key,
     exercise_type_title,
+    group_by_topic,
     topic_sort_key,
 )
 
@@ -1119,7 +1120,7 @@ def homework():
         filter_options=exercise_filter_options(exercises),
         selected_filters=filters,
         has_active_filters=any(filters.values()),
-        type_summaries=type_summaries,
+        topic_groups=group_by_topic(type_summaries),
         selected_type=selected_type,
         exercise_time=exercise_time,
         exercise_type=exercise_type,
