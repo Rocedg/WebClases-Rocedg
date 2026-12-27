@@ -52,7 +52,7 @@
                                aria-label="{{ course_names[course] }}">{{ text }}</a>
                             {% endfor %}
                         </div>
-                        <a href="{{ url_for('settings') }}" title="Ajustes">{{ icon('cog', 20, 3.4) }}{{ session.username }}</a>
+                        <a href="{{ url_for('settings') }}" title="Ajustes">{{ icon('cog', 20, 3.4) }}<span class="nav-username">{{ session.username }}</span></a>
                         <a href="{{ url_for('logout') }}">Salir</a>
                         {% else %}
                         <a href="{{ url_for('login') }}" class="btn btn-primary">
