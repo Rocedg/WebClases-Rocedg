@@ -18,6 +18,7 @@ For feature work, also read the relevant spec in `docs/context/feature-specs/`.
 
 For exercise content work, also read `docs/exercise-bank-format.md` and
 `docs/exercise-workflow.md`. For deployment questions, read `docs/deployment.md`.
+For staging or browser tests (`e2e/`), read `docs/staging.md`.
 
 ## Working Rules
 
