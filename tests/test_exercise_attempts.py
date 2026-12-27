@@ -457,7 +457,7 @@ def test_student_pages_hide_internal_metadata_and_show_format_help():
     assert b"Version" not in active.data
     assert b">unit_derived<" not in active.data
     assert "Unidad usando N".encode("utf-8") in active.data
-    assert "Puedes usar espacios".encode("utf-8") in active.data
+    assert "Ejemplo: kg*m/s^2".encode("utf-8") in active.data
 
     submitted = client.post(
         f"/exercise/t0_u_009/attempt/{attempt_id}/submit",

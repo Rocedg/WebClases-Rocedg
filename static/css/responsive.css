@@ -8,17 +8,16 @@
         align-items: stretch;
     }
 
+    .nav-user {
+        margin-top: 0.75rem;
+        justify-content: space-between;
+    }
+
     .site-nav .nav-link {
         width: 100%;
     }
 
-    .nav-user {
-        display: flex;
-    }
-
-    .dashboard-hero,
     .exercise-main-grid,
-    .focus-card,
     .progress-layout {
         grid-template-columns: 1fr;
     }
@@ -28,20 +27,13 @@
         min-height: 520px;
     }
 
-    .dashboard-hero-actions,
-    .focus-actions {
-        max-width: 420px;
-    }
-
     .exercise-filter-grid,
     .exercise-card-grid,
     .exercise-type-grid,
     .metric-grid,
     .access-grid,
-    .practice-grid,
     .recommended-grid,
-    .progress-metrics,
-    .practice-list {
+    .progress-metrics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -51,40 +43,17 @@
 }
 
 @media (max-width: 768px) {
-    .site-main {
-        padding-top: 1rem;
-    }
 
     .exercise-submitted-actions,
     .exercise-timer,
-    .progress-dashboard-header,
-    .footer-card,
     .course-heading,
     .section-heading {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .footer-contact {
-        text-align: left;
-    }
-
-    .page-hero,
     .panel-card {
         border-radius: var(--radius-md);
-    }
-
-    .dashboard-shell {
-        width: min(100% - 1.5rem, 1220px);
-        gap: 1rem;
-    }
-
-    .dashboard-hero {
-        min-height: auto;
-    }
-
-    .dashboard-title {
-        font-size: clamp(1.85rem, 8vw, 2.25rem);
     }
 
     .lesson-nav-strip,
@@ -112,30 +81,13 @@
         align-items: flex-start;
         flex-direction: column;
     }
-
-    .brand-copy {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 0.2rem;
-    }
-
-    .brand-title {
-        font-size: 0.95rem;
-    }
-
-    .nav-user {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 0.55rem;
-    }
 }
 
 @media (max-width: 576px) {
     .section-shell {
-        padding: 0 0.75rem;
+        padding: 0 1rem;
     }
 
-    .page-hero,
     .panel-card,
     .resource-card {
         padding: 1rem;
@@ -146,21 +98,12 @@
     .exercise-type-grid,
     .metric-grid,
     .access-grid,
-    .practice-grid,
     .recommended-grid,
     .progress-metrics,
-    .practice-list,
     .compact-access-grid {
         grid-template-columns: 1fr;
     }
 
-    .dashboard-shell {
-        width: min(100% - 1rem, 1220px);
-    }
-
-    .dashboard-hero,
-    .focus-card,
-    .action-card,
     .recommended-card {
         padding: 1rem;
     }
@@ -169,19 +112,10 @@
         width: 100%;
     }
 
-    .dashboard-hero-actions,
-    .focus-actions {
-        max-width: none;
-    }
-
     .lesson-pdf-workspace {
         min-height: 390px;
         height: 67vh;
         padding: 0.75rem;
-    }
-
-    .lesson-study-title {
-        font-size: clamp(1.45rem, 8vw, 1.9rem);
     }
 
     .lesson-document-actions {
@@ -204,12 +138,6 @@
     .viewer-link-button {
         flex: 1 1 2.6rem;
         min-width: 2.5rem;
-    }
-
-    .dashboard-hero-actions .btn,
-    .focus-actions .btn {
-        width: 100%;
-        white-space: normal;
     }
 
     .btn-group {

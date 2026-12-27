@@ -1,10 +1,11 @@
 {% extends "base.html" %}
-{% from "components/_macros.html" import page_header, empty_state with context %}
+{% from "components/_macros.html" import page_header, empty_state, pau_tag with context %}
+{% from "components/_icons.html" import tile %}
 
-{% block title %}Práctica guiada{% endblock %}
+{% block title %}Ejercicios{% endblock %}
 {% block content %}
 <section class="section-shell exercise-catalogue-page">
-    {{ page_header('Ejercicios', 'Práctica guiada', 'Elige qué habilidad quieres entrenar y entra con ese filtro ya aplicado.', 'fa-pen-ruler') }}
+    {{ page_header('Ejercicios', 'Elige qué habilidad quieres entrenar y entra con ese filtro ya aplicado.', icon_name='bank') }}
 
     <div class="action-row mb-4">
         <a href="{{ url_for('exercise_attempt_history') }}" class="btn btn-outline-primary"><i class="fas fa-clock-rotate-left me-1" aria-hidden="true"></i>Historial de intentos</a>
@@ -14,14 +15,13 @@
     {% if exercise_count and not has_active_filters %}
         {% for topic_title, groups in topic_groups %}
         <div class="section-heading exercise-type-heading">
-            <h2>{{ topic_title }}</h2>
+            <h2 class="topic-heading tone-{{ topic_tone(groups[0].topic) }}">{{ tile(groups[0].topic, topic_tone(groups[0].topic)) }}{{ topic_title }}</h2>
             <span class="section-heading-note">{{ groups|sum(attribute='count') }} ejercicios</span>
         </div>
         <div class="exercise-type-grid">
             {% for item in groups %}
             <a class="resource-card exercise-type-card" href="{{ url_for('homework', type=item.key) }}">
-                <div class="resource-meta"><span class="badge-soft badge-course">{{ item.course }}</span><span class="resource-icon"><i class="fas fa-shapes" aria-hidden="true"></i></span></div>
-                <div><h3 class="resource-card-title">{{ item.title }}</h3><p class="resource-card-copy">Una sesión guiada centrada en esta habilidad.</p></div>
+                <h3 class="resource-card-title">{{ item.title }}</h3>
                 <dl class="exercise-type-metrics">
                     <div><dt>Ejercicios</dt><dd>{{ item.count }}</dd></div>
                     <div><dt>Dificultad media</dt><dd>{{ item.average_difficulty }}/5</dd></div>
@@ -56,9 +56,9 @@
         {% set summary = attempt_summaries.get(exercise.id, {'status': 'new', 'label': 'Nuevo'}) %}
         {% set started_attempt = summary.started_attempt %}
         <article class="resource-card exercise-card exercise-card-{{ summary.status }}">
-            <div class="resource-meta"><div class="metadata-row exercise-badge-row"><span class="badge-soft badge-course">{{ exercise.course }}</span><span class="badge-soft badge-topic">{{ exercise.topic }}</span><span class="badge-soft badge-status-{{ summary.status }}">{{ summary.label }}</span></div><span class="resource-icon"><i class="fas fa-pen-to-square" aria-hidden="true"></i></span></div>
+            <div class="metadata-row exercise-badge-row"><span class="badge-soft badge-status-{{ summary.status }}">{{ summary.label }}</span>{{ pau_tag(exercise) }}</div>
             <div><h2 class="resource-card-title">{% if exercise_number(exercise) is not none %}<span class="exercise-number">{{ exercise_number(exercise) }}.</span> {% endif %}{{ exercise.title }}</h2><p class="resource-card-copy">{{ exercise.concept }}</p></div>
-            <div class="metadata-row exercise-badge-row mt-auto"><span class="badge-soft badge-type">{{ exercise_type(exercise) }}</span><span class="badge-soft badge-difficulty-{{ exercise.difficulty }}">Dificultad {{ exercise.difficulty }}/5</span>{% if exercise_time(exercise) %}<span class="badge-soft badge-time">{{ exercise_time(exercise) }} min</span>{% endif %}</div>
+            <div class="metadata-row exercise-badge-row mt-auto"><span class="badge-soft badge-topic">{{ exercise.topic|upper }}</span><span class="badge-soft badge-type">{{ exercise_type(exercise) }}</span><span class="badge-soft badge-difficulty-{{ exercise.difficulty }}">Dificultad {{ exercise.difficulty }}/5</span>{% if exercise_time(exercise) %}<span class="badge-soft badge-time">{{ exercise_time(exercise) }} min</span>{% endif %}</div>
             <div class="action-row pt-3">
                 {% if started_attempt %}<a href="{{ url_for('exercise_attempt_detail', exercise_id=exercise.id, attempt_id=started_attempt.id) }}" class="btn btn-primary">Continuar ejercicio</a>
                 {% else %}<form action="{{ url_for('start_exercise_attempt', exercise_id=exercise.id) }}" method="POST"><button type="submit" class="btn btn-primary">{% if summary.submitted_count %}Practicar de nuevo{% else %}Empezar ejercicio{% endif %}</button></form>{% if summary.latest_submitted_attempt %}<a href="{{ url_for('exercise_attempt_detail', exercise_id=exercise.id, attempt_id=summary.latest_submitted_attempt.id) }}" class="btn btn-outline-primary">Ver último intento</a>{% endif %}{% endif %}

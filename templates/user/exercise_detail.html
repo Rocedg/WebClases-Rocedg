@@ -1,27 +1,26 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import breadcrumbs, pau_tag with context %}
+{% from "components/_icons.html" import icon %}
 
 {% block title %}{{ exercise.title }}{% endblock %}
 
 {% block content %}
 <section class="section-shell exercise-detail-page{% if exercise.statement_source is defined %} exercise-pilot{% endif %}"{% if exercise.statement_source is not defined %} data-legacy-math{% endif %}>
-    <div class="panel-card exercise-workspace">
-        <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
-            <div>
-                <span class="eyebrow"><i class="fas fa-pen-to-square" aria-hidden="true"></i>Ejercicio guiado</span>
-                <h1 class="page-title fs-1">{% if exercise_number(exercise) is not none %}<span class="exercise-number">{{ exercise_number(exercise) }}.</span> {% endif %}{{ exercise.title }}</h1>
-                <p class="page-copy">{{ exercise.concept }}</p>
-            </div>
-            <div class="metadata-row exercise-badge-row align-items-start">
-                <span class="badge-soft badge-course">{{ exercise.course }}</span>
-                <span class="badge-soft badge-topic">{{ exercise.topic }}</span>
-                <span class="badge-soft badge-type">{{ exercise_type(exercise) }}</span>
-                <span class="badge-soft badge-difficulty-{{ exercise.difficulty }}">Dificultad {{ exercise.difficulty }}/5</span>
-                {% if exercise_time(exercise) %}
-                <span class="badge-soft badge-time">Tiempo estimado {{ exercise_time(exercise) }} min</span>
-                {% endif %}
-            </div>
+    <header class="page-hero">
+        {{ breadcrumbs([
+            ('Ejercicios', url_for('homework')),
+            (topic_title(exercise), url_for('homework', topic=exercise.topic)),
+            (exercise_type(exercise), None)
+        ]) }}
+        <h1 class="page-title page-title-long">{% if exercise_number(exercise) is not none %}{{ exercise_number(exercise) }}. {% endif %}{{ exercise.title }}</h1>
+        <div class="metadata-row mt-3">
+            {{ pau_tag(exercise) }}
+            <span>Dificultad {{ exercise.difficulty }}/5</span>
+            {% if exercise_time(exercise) %}<span>Tiempo estimado: {{ exercise_time(exercise) }} min</span>{% endif %}
         </div>
+    </header>
 
+    <div class="exercise-workspace">
         {% if request.args.get('saved') %}
         <div class="alert alert-success">Borrador guardado.</div>
         {% endif %}
@@ -31,9 +30,7 @@
 
         <div class="exercise-main-grid">
             <section class="exercise-statement-panel" aria-labelledby="exercise-statement-title">
-                <div class="section-heading">
-                    <h2 id="exercise-statement-title">Enunciado</h2>
-                </div>
+                <h2 class="visually-hidden" id="exercise-statement-title">Enunciado</h2>
 
                 {% if exercise.statement_source is defined %}
                 <div class="exercise-statement exercise-source">
@@ -71,27 +68,20 @@
 
             <section class="exercise-response-panel" aria-labelledby="exercise-response-title">
                 {% if not attempt %}
-                <div class="section-heading">
-                    <h2 id="exercise-response-title">Vista previa</h2>
-                    <span class="section-heading-note">Enlace directo</span>
-                </div>
-                <p class="resource-card-copy">
-                    Este enlace directo permite revisar el enunciado sin crear un intento. Para trabajar el ejercicio, empieza con el boton.
-                </p>
-                <form action="{{ url_for('start_exercise_attempt', exercise_id=exercise.id) }}" method="POST">
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-play me-1" aria-hidden="true"></i>Empezar ejercicio
-                    </button>
+                <form class="exercise-form" action="{{ url_for('start_exercise_attempt', exercise_id=exercise.id) }}" method="POST">
+                    <h2 class="exercise-form-title" id="exercise-response-title">Tu respuesta</h2>
+                    <p class="mb-0">Lee el enunciado con calma. Cuando empieces, aquí saldrán las casillas para responder y podrás guardar un borrador.</p>
+                    <button type="submit" class="btn btn-primary btn-lg">Empezar ejercicio</button>
                 </form>
                 {% elif attempt.status == 'started' %}
-                <form method="POST" data-exercise-timer-form>
+                <form class="exercise-form" method="POST" data-exercise-timer-form>
                     <input type="hidden" name="timer_duration_seconds" value="{{ attempt.active_duration_seconds or 0 }}" data-timer-duration-input>
                     <input type="hidden" name="timer_enabled" value="{{ '1' if attempt.timer_enabled else '0' }}" data-timer-enabled-input>
                     <input type="hidden" name="timer_paused" value="{{ '1' if attempt.timer_paused else '0' }}" data-timer-paused-input>
 
                     <div class="section-heading">
-                        <h2 id="exercise-response-title">Intento en progreso</h2>
-                        <span class="section-heading-note">Borrador #{{ attempt.id }}</span>
+                        <h2 class="exercise-form-title" id="exercise-response-title">Tu respuesta</h2>
+                        <span class="section-heading-note">Intento #{{ attempt.id }}</span>
                     </div>
 
                     <div
@@ -103,13 +93,12 @@
                         data-paused="{{ '1' if attempt.timer_paused else '0' }}"
                     >
                         <div>
-                            <span class="exercise-timer-label">Cronometro</span>
+                            <span class="exercise-timer-label">Cronómetro</span>
                             <strong data-timer-display>00:00</strong>
-                            <p class="resource-card-copy mb-0">Registra solo tiempo activo de trabajo.</p>
                         </div>
                         <div class="action-row">
-                            <button type="button" class="btn btn-outline-primary btn-sm" data-timer-toggle aria-label="Pausar cronometro">Pausar</button>
-                            <button type="button" class="btn btn-outline-primary btn-sm" data-timer-disable aria-label="Desactivar cronometro">Desactivar</button>
+                            <button type="button" class="btn btn-outline-primary btn-sm" data-timer-toggle aria-label="Pausar cronómetro">Pausar</button>
+                            <button type="button" class="btn btn-outline-primary btn-sm" data-timer-disable aria-label="Desactivar cronómetro">Desactivar</button>
                         </div>
                         <div class="visually-hidden" aria-live="polite" data-timer-live></div>
                     </div>
@@ -125,70 +114,79 @@
                     </details>
                     {% endif %}
 
-                    {% for field in fields %}
+                    {% for group in fields|groupby_part %}
+                    {% if group.part %}<h3 class="exercise-part-title">Apartado {{ group.part }}</h3>{% endif %}
+                    {% for field in group.fields %}
                     {% set response = responses.get(field.id) %}
-                    <div class="quiz-question exercise-field">
-                        <label class="form-label fw-semibold" for="response_{{ field.id }}">{% if field.part %}({{ field.part }}) {% endif %}{{ field.label }}</label>
-                        {% if field.prompt %}
-                        <p class="resource-card-copy">{{ field.prompt }}</p>
-                        {% endif %}
-
+                    {% set help = response_help(field) %}
+                    <div class="exercise-field">
                         {% if field.type == 'single_choice' and field.options %}
-                        <div class="d-grid gap-2">
-                            {% for option in field.options %}
-                            <div class="form-check">
-                                <input
-                                    class="form-check-input"
-                                    type="radio"
-                                    name="response_{{ field.id }}"
-                                    id="response_{{ field.id }}_{{ option.id }}"
-                                    value="{{ option.id }}"
-                                    {% if response and response.raw_value == option.id %}checked{% endif %}
-                                >
-                                <label class="form-check-label" for="response_{{ field.id }}_{{ option.id }}">{{ option.label }}</label>
+                        <fieldset>
+                            <legend class="form-label fw-semibold">{{ field.label }}</legend>
+                            {% if field.prompt %}<p>{{ field.prompt }}</p>{% endif %}
+                            <div class="d-grid gap-2">
+                                {% for option in field.options %}
+                                <label class="exercise-option" for="response_{{ field.id }}_{{ option.id }}">
+                                    <input
+                                        class="form-check-input"
+                                        type="radio"
+                                        name="response_{{ field.id }}"
+                                        id="response_{{ field.id }}_{{ option.id }}"
+                                        value="{{ option.id }}"
+                                        {% if response and response.raw_value == option.id %}checked{% endif %}
+                                    >
+                                    <span>{{ option.label }}</span>
+                                </label>
+                                {% endfor %}
                             </div>
-                            {% endfor %}
-                        </div>
-                        {% elif field.type in ['numeric', 'unit_expression', 'vector', 'function', 'short_text'] %}
-                        {% set value_text, chosen_unit = split_value_and_unit(response.raw_value if response else '', field.unit_options or []) %}
-                        <div class="input-group">
-                            <input
-                                type="text"
-                                class="form-control"
-                                id="response_{{ field.id }}"
-                                name="response_{{ field.id }}"
-                                value="{{ value_text }}"
-                                placeholder="{{ response_placeholder(field) }}"
-                                aria-describedby="exercise-format-notes{% if field.unit and not field.unit_options %} unit_{{ field.id }}{% endif %}"
-                            >
+                        </fieldset>
+                        {% else %}
+                        <label class="form-label fw-semibold" for="response_{{ field.id }}">{{ field.label }}</label>
+                        {% if field.prompt %}<p>{{ field.prompt }}</p>{% endif %}
+                        <div class="exercise-answer">
+                            <div class="exercise-answer-box">
+                                {% if field.type in ['numeric', 'unit_expression', 'vector', 'function', 'short_text'] %}
+                                {% set value_text, chosen_unit = split_value_and_unit(response.raw_value if response else '', field.unit_options or []) %}
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="response_{{ field.id }}"
+                                    name="response_{{ field.id }}"
+                                    value="{{ value_text }}"
+                                    autocomplete="off"
+                                    {% if field.unit and not field.unit_options %}aria-describedby="unit_{{ field.id }}"{% endif %}
+                                >
+                                {% else %}
+                                <textarea
+                                    class="form-control"
+                                    id="response_{{ field.id }}"
+                                    name="response_{{ field.id }}"
+                                    rows="5"
+                                >{{ response.raw_value if response else '' }}</textarea>
+                                {% endif %}
+                                {% if help %}
+                                <button type="button" class="exercise-help-button" data-bs-toggle="collapse"
+                                        data-bs-target="#help_{{ field.id }}" aria-controls="help_{{ field.id }}"
+                                        aria-expanded="false" aria-label="Cómo se escribe">{{ icon('info', 22, 4) }}</button>
+                                {% endif %}
+                            </div>
                             {% if field.unit_options %}
                             <select class="form-select exercise-unit-select" name="unit_{{ field.id }}" aria-label="Unidad">
                                 {% for unit in field.unit_options %}
                                 <option value="{{ unit }}"{% if unit == (chosen_unit or field.unit) %} selected{% endif %}>{{ unit }}</option>
                                 {% endfor %}
                             </select>
-                            {% elif field.unit %}<span class="input-group-text" id="unit_{{ field.id }}">{{ field.unit }}</span>{% endif %}
+                            {% elif field.unit %}<span class="exercise-unit" id="unit_{{ field.id }}">{{ field.unit }}</span>{% endif %}
                         </div>
-                        {% else %}
-                        <textarea
-                            class="form-control"
-                            id="response_{{ field.id }}"
-                            name="response_{{ field.id }}"
-                            rows="5"
-                            placeholder="{{ response_placeholder(field) }}"
-                            aria-describedby="exercise-format-notes"
-                        >{{ response.raw_value if response else '' }}</textarea>
+                        {% if help %}
+                        <div class="collapse" id="help_{{ field.id }}">
+                            <p class="exercise-help">{% for line in help %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+                        </div>
+                        {% endif %}
                         {% endif %}
                     </div>
                     {% endfor %}
-
-                    {% set format_notes = response_format_notes(fields) %}
-                    {% if format_notes %}
-                    <section class="exercise-format-notes" id="exercise-format-notes" aria-labelledby="format-title">
-                        <h3 id="format-title" class="fs-6">Indicaciones de formato</h3>
-                        <ul>{% for note in format_notes %}<li>{{ note }}</li>{% endfor %}</ul>
-                    </section>
-                    {% endif %}
+                    {% endfor %}
 
                     <div class="action-row justify-content-between mt-4">
                         <a href="{{ url_for('homework') }}" class="btn btn-outline-primary">
@@ -214,11 +212,11 @@
                 <div class="metric-grid progress-metrics mb-4">
                     <article class="metric-card">
                         <div>
-                            <span class="metric-card-label">{% if correction.provisional %}Autocorreccion parcial{% else %}Autocorregido{% endif %}</span>
+                            <span class="metric-card-label">{% if correction.provisional %}Autocorrección parcial{% else %}Autocorregido{% endif %}</span>
                             <strong>{{ correction.correct }} correcta{% if correction.correct != 1 %}s{% endif %}</strong>
                             <span class="metric-card-note">
                                 {% if correction.provisional %}
-                                {{ correction.pending }} pendiente{% if correction.pending != 1 %}s{% endif %} de revision
+                                {{ correction.pending }} pendiente{% if correction.pending != 1 %}s{% endif %} de revisión
                                 {% else %}
                                 {{ correction.corrected }} campo{% if correction.corrected != 1 %}s{% endif %} corregido{% if correction.corrected != 1 %}s{% endif %}
                                 {% endif %}
@@ -231,7 +229,7 @@
                         <div>
                             <span class="metric-card-label">Tiempo activo</span>
                             <strong>{{ format_duration(attempt.active_duration_seconds) }}</strong>
-                            <span class="metric-card-note">Cronometro del intento</span>
+                            <span class="metric-card-note">Cronómetro del intento</span>
                         </div>
                         <span class="metric-icon"><i class="fas fa-stopwatch" aria-hidden="true"></i></span>
                     </article>
@@ -240,7 +238,7 @@
 
                 {% for field in fields %}
                 {% set response = responses.get(field.id) %}
-                <article class="quiz-question exercise-field">
+                <article class="exercise-field exercise-result">
                     <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
                         <div>
                             <h3 class="resource-card-title fs-5">{% if field.part %}({{ field.part }}) {% endif %}{{ field.label }}</h3>
@@ -250,7 +248,7 @@
                         <span class="badge-soft badge-status-{{ response.grading_status }}">
                             {% if response.grading_status == 'correct' %}Correcto
                             {% elif response.grading_status == 'incorrect' %}Incorrecto
-                            {% elif response.grading_status == 'pending_review' %}Pendiente de revision
+                            {% elif response.grading_status == 'pending_review' %}Pendiente de revisión
                             {% else %}Sin corregir{% endif %}
                         </span>
                         {% endif %}
@@ -288,7 +286,7 @@
                            class="btn btn-outline-primary"
                            target="_blank"
                            rel="noopener">
-                            <i class="fas fa-file-pdf me-1" aria-hidden="true"></i>Abrir solucion completa
+                            <i class="fas fa-file-pdf me-1" aria-hidden="true"></i>Abrir solución completa
                         </a>
                         {% endif %}
                         <form action="{{ url_for('start_exercise_attempt', exercise_id=exercise.id) }}" method="POST">

@@ -10,7 +10,7 @@ from app import app, load_exercise_catalogue
 from database import db
 from models import ExerciseAttempt
 from services.exercise_attempt_service import response_fields, start_or_resume_attempt, submit_attempt
-from services.exercise_presentation import exercise_number, render_exercise_source, response_format_notes
+from services.exercise_presentation import exercise_number, render_exercise_source, response_help
 
 
 PILOT_IDS = {'t0_v_018', 't0_c_020', 't1_r_004', 't1_g_011', 't2_h_001', 't2_c_001'}
@@ -78,8 +78,10 @@ def test_pilot_submit_corrects_all_fields_and_reveals_solution_only_afterwards(e
         assert str(render_exercise_source(exercise['solution_source'])) not in html
         for secret in ['expected_value', 'expected_components', 'correct_option_id', 'accepted_forms']:
             assert secret not in html
-    assert active.count('Indicaciones de formato') == 1
-    assert 'placeholder=' in active
+    # The example lives inside the (i) of each written answer; the box itself is empty.
+    written = [f for f in response_fields(exercise) if f['type'] != 'single_choice']
+    assert active.count('Cómo se escribe') == len(written)
+    assert 'placeholder=' not in active
     assert 'Ver pista' not in active
     if exercise_id == 't0_c_020':
         for leaked in ['5.143', '14.286', '-1.286', '15.571', '36/7', '109/7']:
@@ -113,12 +115,12 @@ def test_vector_grading_checks_order_count_and_numeric_syntax(value, correct):
         assert result.grading_status == ('correct' if correct else 'incorrect')
 
 
-def test_format_notes_are_deduplicated_and_follow_actual_types():
-    fields = [{'type': 'numeric'}, {'type': 'numeric'}, {'type': 'vector'}]
-    notes = response_format_notes(fields)
-    assert len(notes) == 2
-    assert not any('Funciones:' in note for note in notes)
-    assert any('Funciones:' in note for note in response_format_notes([{'type': 'open_text', 'response_kind': 'function'}]))
+def test_answer_help_follows_the_type_of_each_answer():
+    assert response_help({'type': 'single_choice'}) == []
+    assert 'Ejemplo: (1,5; -2)' in response_help({'type': 'vector'})
+    assert 'Ejemplo: 2*x^2 + 1' in response_help({'type': 'function', 'variable': 'x'})
+    assert any('^' in line for line in response_help({'type': 'open_text', 'response_kind': 'function'}))
+    assert any('unidad' in line for line in response_help({'type': 'numeric', 'unit_options': ['m', 'km']}))
 
 
 def test_private_content_is_not_a_public_json_endpoint_and_legacy_html_compatibility_remains():

@@ -5,12 +5,7 @@
 
 {% block content %}
 <section class="section-shell">
-    {{ page_header(
-        'PAU',
-        'Información PAU',
-        'Recursos y resúmenes disponibles para preparar la prueba sin perder de vista el material de clase.',
-        'fa-compass'
-    ) }}
+    {{ page_header('Resúmenes y formularios', 'Material corto para repasar antes de un examen.', icon_name='sheet', tone='green') }}
 
     <section class="section-block">
         <div class="access-grid compact-access-grid">
@@ -36,7 +31,6 @@
     <section class="section-block">
         <div class="course-heading">
             <div>
-                <span class="eyebrow mb-1"><i class="fas fa-bookmark" aria-hidden="true"></i>Repaso rápido</span>
                 <h2>Resúmenes de temas</h2>
             </div>
             <span class="badge-soft">{{ y1_summaries|length + y2_summaries|length }} resúmenes</span>
@@ -62,7 +56,7 @@
             <div class="row row-cols-1 row-cols-lg-2 g-4">
                 {% for summary in y2_summaries %}
                 <div class="col">
-                    {{ pdf_card(summary, 'beige', 'fa-bookmark', 'Resumen', 'summary_pdf') }}
+                    {{ pdf_card(summary, 'primary', 'fa-bookmark', 'Resumen', 'summary_pdf') }}
                 </div>
                 {% else %}
                 <div class="col">

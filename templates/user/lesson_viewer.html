@@ -1,26 +1,16 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import breadcrumbs with context %}
 
 {% block title %}{{ lesson.title }}{% endblock %}
 
 {% block content %}
 <section class="section-shell lesson-viewer-page">
-    <header class="lesson-study-header">
-        <a href="{{ url_for('topics') }}" class="lesson-back-link">
-            <i class="fas fa-arrow-left" aria-hidden="true"></i>
-            Volver a Apuntes
-        </a>
-
-        <div class="lesson-heading-copy">
-            <h1 class="lesson-study-title">{{ lesson.title }}</h1>
-            <p>{{ lesson.subtitle or lesson.description }}</p>
-        </div>
-
-        <div class="metadata-row lesson-chip-row" aria-label="Datos de la lección">
+    <header class="page-hero mb-0">
+        {{ breadcrumbs([('Apuntes', url_for('topics')), (lesson.category or lesson.title, None)]) }}
+        <h1 class="page-title page-title-long">{{ lesson.title }}</h1>
+        <p class="page-copy">{{ lesson.subtitle or lesson.description }}</p>
+        <div class="metadata-row mt-3" aria-label="Datos de la lección">
             <span class="badge-soft">{{ lesson.course or '1º Bachillerato' }}</span>
-            {% if lesson.category %}
-            <span class="badge-soft">{{ lesson.category }}</span>
-            {% endif %}
-            <span class="badge-soft">{{ lesson.format or 'PDF' }}</span>
             <span class="badge-soft" data-pdf-page-total hidden></span>
         </div>
     </header>

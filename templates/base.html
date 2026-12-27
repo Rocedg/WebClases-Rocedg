@@ -1,10 +1,11 @@
+{% from "components/_icons.html" import icon %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Web Clases Rocedg{% endblock %}</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Kalam:wght@400&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
@@ -15,15 +16,8 @@
         <nav class="navbar navbar-expand-lg site-nav" aria-label="Navegación principal">
             <div class="container nav-container">
                 <a class="navbar-brand brand-mark" href="{{ url_for('home') }}">
-                    <span class="brand-logo-frame" aria-hidden="true">
-                        <img src="{{ url_for('static', filename='images/brand/web-clases-rocedg-logo.png') }}"
-                             alt=""
-                             class="brand-logo">
-                    </span>
-                    <span class="brand-copy">
-                        <span class="brand-title">Web Clases Rocedg</span>
-                        <span class="brand-subtitle">Física</span>
-                    </span>
+                    <img src="{{ url_for('static', filename='images/brand/logo-tinta.png') }}" alt="" class="brand-logo">
+                    Web Clases Rocedg
                 </a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -33,19 +27,14 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="mainNav">
-                    <ul class="navbar-nav site-nav-list mx-lg-auto">
-                        <li class="nav-item">
-                            <a class="nav-link {% if request.endpoint == 'home' %}active{% endif %}"
-                               href="{{ url_for('home') }}">
-                                <span>Inicio</span>
-                            </a>
-                        </li>
+                    <ul class="navbar-nav site-nav-list">
                         {% for item in nav_items %}
                         {% if not item.teacher_only or session.role == 'teacher' %}
                         <li class="nav-item">
                             <a class="nav-link {% if request.endpoint == item.endpoint %}active{% endif %}"
+                               {% if request.endpoint == item.endpoint %}aria-current="page"{% endif %}
                                href="{{ url_for(item.endpoint) }}">
-                                <span>{{ item.label }}</span>
+                                {{ icon(item.icon, 20, 3.4) }}{{ item.label }}
                             </a>
                         </li>
                         {% endif %}
@@ -54,19 +43,10 @@
 
                     <div class="nav-user mt-3 mt-lg-0">
                         {% if session.username %}
-                        <a class="nav-account nav-account-link" href="{{ url_for('account_password') }}">
-                            <span class="nav-account-icon"><i class="fas fa-user-circle" aria-hidden="true"></i></span>
-                            <span>
-                                <strong>{{ session.username }}</strong>
-                                {% if session.role %}
-                                <small>{{ role_labels.get(session.role, session.role) }}</small>
-                                {% endif %}
-                            </span>
-                        </a>
-                        <a class="nav-logout" href="{{ url_for('logout') }}">Salir</a>
+                        <a href="{{ url_for('account_password') }}">{{ icon('user', 20, 3.4) }}{{ session.username }}</a>
+                        <a href="{{ url_for('logout') }}">Salir</a>
                         {% else %}
-                        <a href="{{ url_for('login') }}" class="btn btn-primary nav-login">
-                            <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
+                        <a href="{{ url_for('login') }}" class="btn btn-primary">
                             Iniciar sesión
                         </a>
                         {% endif %}
@@ -89,13 +69,9 @@
         </main>
 
         <footer class="site-footer">
-            <div class="container">
-                <div class="footer-card">
-                    <div>
-                        <p class="footer-eyebrow">Web Clases Rocedg</p>
-                        <h2>Recursos para estudiar Bachillerato</h2>
-                        <p class="mb-0">Hecho por Edgar Roca</p>
-                    </div>
+            <div class="container footer-container">
+                <div class="footer-row">
+                    <span><strong>Web Clases Rocedg</strong><br>Hecho por Edgar Roca</span>
                     <div class="footer-contact">
                         <a href="mailto:edgar.roca2005@gmail.com">edgar.roca2005@gmail.com</a>
                         <a href="tel:+34693762252">+34 693 76 22 52</a>

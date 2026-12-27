@@ -1,12 +1,10 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import page_header with context %}
 
 {% block title %}Mi progreso{% endblock %}
 {% block content %}
-<section class="section-shell progress-page progress-dashboard">
-    <header class="progress-dashboard-header">
-        <div><span class="eyebrow">Actividad guardada</span><h1>Mi progreso</h1><p>Tu actividad real en apuntes, ejercicios y cuestionarios.</p></div>
-        <div class="progress-user-badge"><span>{{ session.username[:1]|upper }}</span><div><strong>{{ session.username }}</strong><small>1.º Bachillerato</small></div></div>
-    </header>
+<section class="section-shell progress-page">
+    {{ page_header('Mi progreso', 'Tu actividad en apuntes, ejercicios y cuestionarios.', icon_name='prog') }}
 
     <div class="metric-grid progress-metrics">
         <article class="metric-card"><div><span class="metric-card-label">Ejercicios completados</span><strong>{{ snapshot.completed_exercise_count }}</strong><span class="metric-card-note">{{ snapshot.exercise_attempt_count }} intentos guardados</span></div><span class="metric-icon"><i class="fas fa-circle-check" aria-hidden="true"></i></span></article>

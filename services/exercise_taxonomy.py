@@ -23,6 +23,19 @@ TOPIC_TITLES = {
     "t16": "T16 · Óptica",
 }
 
+# Colour of each block of topics; the colours are the .tone-* classes of tokens.css.
+TOPIC_TONES = {
+    "t0": "grey",
+    "t1": "green", "t2": "green",
+    "t3": "orange", "t4": "orange",
+    "t5": "purple", "t6": "purple",
+    "t7": "blue",
+    "t8": "green", "t9": "green",
+    "t10": "orange", "t11": "orange", "t12": "orange",
+    "t13": "purple", "t14": "purple", "t15": "purple",
+    "t16": "ochre",
+}
+
 LEGACY_TYPE_TITLES = {
     "units": "Unidades y análisis dimensional",
     "vectors": "Vectores y operaciones",
@@ -45,6 +58,10 @@ def exercise_topic_key(exercise):
 def exercise_topic_title(exercise):
     topic = exercise_topic_key(exercise)
     return TOPIC_TITLES.get(topic, topic)
+
+
+def topic_tone(topic):
+    return TOPIC_TONES.get(str(topic), "grey")
 
 
 def exercise_type_title(exercise):

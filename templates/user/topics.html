@@ -5,17 +5,11 @@
 
 {% block content %}
 <section class="section-shell">
-    {{ page_header(
-        'Apuntes',
-        'Biblioteca de apuntes de Bachillerato',
-        'Lecciones propias de Física organizadas por temas para estudiar y repasar.',
-        'fa-book-open'
-    ) }}
+    {{ page_header('Apuntes', 'Lecciones propias de Física, ordenadas por temas para estudiar y repasar.', icon_name='notes', tone='green') }}
 
     <section class="section-block">
         <div class="course-heading">
             <div>
-                <span class="eyebrow mb-1"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Primer curso</span>
                 <h2>Primero de Bachillerato</h2>
             </div>
             <span class="badge-soft">{{ lessons|length }} apunte{% if lessons|length != 1 %}s{% endif %}</span>
@@ -48,7 +42,6 @@
     <section class="section-block">
         <div class="course-heading">
             <div>
-                <span class="eyebrow mb-1"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Segundo curso</span>
                 <h2>Segundo de Bachillerato</h2>
             </div>
             <span class="badge-soft">{{ y2_lessons|length }} apunte{% if y2_lessons|length != 1 %}s{% endif %}</span>

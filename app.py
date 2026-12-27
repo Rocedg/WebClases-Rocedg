@@ -21,9 +21,19 @@ from models import (
     UserTopicProgress,
     utc_now,
 )
-from services.exercise_presentation import exercise_number, expected_answer_text, render_exercise_source, response_format_notes, response_placeholder
+from services.exercise_presentation import exercise_number, expected_answer_text, group_fields_by_part, render_exercise_source, response_help
 from services.exercise_bank_loader import load_topic_banks
+from services.exercise_taxonomy import (
+    build_exercise_type_summaries,
+    exercise_topic_title,
+    exercise_type_key,
+    exercise_type_title,
+    group_by_topic,
+    topic_sort_key,
+    topic_tone,
+)
 from services.exercise_units import split_value_and_unit
+from services.pau_exam import pau_label
 from services.activity_service import (
     get_user_activity_snapshot,
     mark_exercise_worked,
@@ -70,12 +80,15 @@ from services.account_service import (
 
 app = Flask(__name__)
 app.jinja_env.filters['exercise_source'] = render_exercise_source
+app.jinja_env.filters['groupby_part'] = group_fields_by_part
 app.jinja_env.globals.update(
     exercise_number=exercise_number,
     expected_answer_text=expected_answer_text,
     split_value_and_unit=split_value_and_unit,
-    response_format_notes=response_format_notes,
-    response_placeholder=response_placeholder,
+    response_help=response_help,
+    pau_label=pau_label,
+    topic_title=exercise_topic_title,
+    topic_tone=topic_tone,
 )
 secret_key = os.environ.get("SECRET_KEY")
 if not secret_key and __name__ == "__main__":
@@ -109,31 +122,31 @@ NAV_ITEMS = [
         'endpoint': 'topics',
         'label': 'Apuntes',
         'description': 'Lecciones en PDF',
-        'icon': 'fa-book-open'
+        'icon': 'notes'
     },
     {
         'endpoint': 'homework',
         'label': 'Ejercicios',
         'description': 'Práctica guiada por tipos',
-        'icon': 'fa-pen-ruler'
+        'icon': 'bank'
     },
     {
         'endpoint': 'exams',
         'label': 'Exámenes',
         'description': 'Simulacros y correcciones',
-        'icon': 'fa-file-circle-check'
+        'icon': 'exam'
     },
     {
         'endpoint': 'progress',
         'label': 'Progreso',
         'description': 'Ruta recomendada y refuerzo',
-        'icon': 'fa-chart-line'
+        'icon': 'prog'
     },
     {
         'endpoint': 'teacher',
-        'label': 'Panel',
+        'label': 'Panel del profesor',
         'description': 'Seguimiento de alumnos',
-        'icon': 'fa-chart-line',
+        'icon': 'panel',
         'teacher_only': True,
     }
 ]
@@ -224,14 +237,6 @@ def load_exercise_index():
     return load_json_file(content_path('exercises/index.json'), {'exercises': []})
 
 
-from services.exercise_taxonomy import (
-    build_exercise_type_summaries,
-    exercise_topic_title,
-    exercise_type_key,
-    exercise_type_title,
-    group_by_topic,
-    topic_sort_key,
-)
 
 
 def exercise_bank_paths():

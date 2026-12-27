@@ -1,12 +1,31 @@
-{% macro page_header(eyebrow, title, copy, icon='fa-atom') %}
-<header class="page-hero mb-4">
-    <span class="eyebrow">
-        <i class="fas {{ icon }}" aria-hidden="true"></i>
-        {{ eyebrow }}
-    </span>
-    <h1 class="page-title">{{ title }}</h1>
-    <p class="page-copy">{{ copy }}</p>
+{% from "components/_icons.html" import tile %}
+{# Header of every page. crumbs: list of (text, link), the last one without link. #}
+{% macro page_header(title, copy='', crumbs=[], icon_name=None, tone='blue') %}
+<header class="page-hero">
+    <div class="page-hero-row">
+        <div>
+            {{ breadcrumbs(crumbs) }}
+            <h1 class="page-title">{{ title }}</h1>
+            {% if copy %}<p class="page-copy">{{ copy }}</p>{% endif %}
+            {% if caller %}{{ caller() }}{% endif %}
+        </div>
+        {% if icon_name %}{{ tile(icon_name, tone, large=true) }}{% endif %}
+    </div>
 </header>
+{% endmacro %}
+
+{% macro breadcrumbs(crumbs) %}
+{% if crumbs %}
+<nav class="breadcrumbs" aria-label="Ruta">
+    {% for text, href in crumbs %}{% if href %}<span><a href="{{ href }}">{{ text }}</a></span>{% else %}<span>{{ text }}</span>{% endif %}{% endfor %}
+</nav>
+{% endif %}
+{% endmacro %}
+
+{# Year, sitting and series of an exercise taken from a real exam. #}
+{% macro pau_tag(exercise) %}
+{% set label = pau_label(exercise) %}
+{% if label %}<span class="badge-pau">{{ label }}</span>{% endif %}
 {% endmacro %}
 
 {% macro pdf_card(item, tone='primary', icon='fa-file-pdf', badge='PDF', resource_type=None, open_href=None, open_label='Abrir PDF', open_icon='fa-file-pdf', open_in_new_tab=true, download_label='Descargar') %}
@@ -17,7 +36,7 @@
 <article class="resource-card d-flex flex-column">
     <div class="resource-meta">
         <span class="badge-soft">{{ item.type|default(badge) }}</span>
-        <span class="resource-icon {% if tone == 'beige' %}resource-icon-beige{% endif %}">
+        <span class="resource-icon">
             <i class="fas {{ icon }}" aria-hidden="true"></i>
         </span>
     </div>

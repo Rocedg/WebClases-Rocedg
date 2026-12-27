@@ -1,47 +1,63 @@
+/* Every colour, font and radius of the website. The other files only use these variables. */
 :root {
-    --font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color-scheme: light;
 
-    --color-bg: #F8FAFC;
-    --color-surface: #FFFFFF;
-    --color-surface-soft: #EFF6FF;
-    --color-text: #0F172A;
-    --color-muted: #64748B;
-    --color-primary: #2563EB;
-    --color-primary-hover: #1D4ED8;
-    --color-success: #10B981;
-    --color-warning: #F59E0B;
-    --color-error: #EF4444;
-    --color-border: #E2E8F0;
-    --color-border-strong: #CBD5E1;
+    --font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
+    --font-heading: "Lexend", "Segoe UI", system-ui, sans-serif;
+    --font-hand: "Kalam", cursive;
 
-    --beige-color: #F4EFE2;
-    --beige-deep: #D8D0BA;
+    --background: #ffffff;
+    --surface: #ffffff;
+    --surface-soft: #f3f6ff;
+    --surface-footer: #1b2a6b;
+    --paper-line: #e6ecfb;
+    --border: #d5dcf0;
+    --border-strong: #1b2a6b;
 
-    --shadow-soft: 0 10px 28px rgba(15, 23, 42, 0.06);
-    --shadow-card: 0 8px 20px rgba(15, 23, 42, 0.04);
+    --text-main: #1a2038;
+    --muted: #545c78;
+    --heading: #1b2a6b;
+    --link: #2447c5;
 
-    --radius-lg: 16px;
+    --primary-color: #1b2a6b;
+    --primary-hover: #2447c5;
+    --primary-contrast: #ffffff;
+    --focus: #2447c5;
+
+    /* Only for the menu entry of the page you are on. */
+    --selected: #fff1b0;
+    --selected-text: #1b2a6b;
+
+    /* Exams and PAU labels. */
+    --pau-soft: #fbe4ea;
+
+    /* States: done, in progress, to repeat, not started. */
+    --done: #0b6b66;
+    --done-soft: #dff3ea;
+    --started-soft: #dbe5ff;
+    --repeat: #9a4a00;
+    --repeat-soft: #ffe6c7;
+    --wrong: #a3123f;
+    --wrong-soft: #fbe4ea;
+    --neutral-soft: #eef1fa;
+
+    --drawing-line: #1b2a6b;
+    --drawing-fill: #ffefa6;
+    --drawing-speed: #c22f2f;
+    --drawing-force: #0b6b66;
+
+    --shadow-sheet: 0 6px 24px rgba(27, 42, 107, 0.14);
+
+    --radius-lg: 14px;
     --radius-md: 12px;
-    --radius-sm: 8px;
-
-    --background: var(--color-bg);
-    --surface: var(--color-surface);
-    --surface-soft: var(--color-surface-soft);
-    --text-main: var(--color-text);
-    --text-muted: var(--color-muted);
-    --primary-color: var(--color-primary);
-    --primary-hover: var(--color-primary-hover);
-    --primary-soft: var(--color-surface-soft);
-    --success: var(--color-success);
-    --warning: var(--color-warning);
-    --error: var(--color-error);
-    --border: var(--color-border);
-    --border-strong: var(--color-border-strong);
-    --primary-deep: var(--color-primary);
-    --ink: var(--color-text);
-    --muted: var(--color-muted);
-    --light-color: var(--color-bg);
-    --gray-bg: var(--color-bg);
-    --surface-soft-transparent: rgba(239, 246, 255, 0.75);
-    --border-soft: rgba(15, 23, 42, 0.06);
+    --radius-sm: 10px;
 }
+
+/* One colour per block of topics: --tone for lines and titles, --tile behind its icon. */
+.tone-blue { --tone: #2447c5; --tile: #2447c5; --tile-icon: #ffffff; }
+.tone-green { --tone: #0b6b66; --tile: #0b6b66; --tile-icon: #ffffff; }
+.tone-orange { --tone: #b3400e; --tile: #b3400e; --tile-icon: #ffffff; }
+.tone-purple { --tone: #8a2a86; --tile: #8a2a86; --tile-icon: #ffffff; }
+.tone-ochre { --tone: #7d5600; --tile: #7d5600; --tile-icon: #ffffff; }
+.tone-grey { --tone: #4a5573; --tile: #4a5573; --tile-icon: #ffffff; }
+.tone-pau { --tone: #a3123f; --tile: #a3123f; --tile-icon: #ffffff; }

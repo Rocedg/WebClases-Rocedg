@@ -35,6 +35,6 @@ def test_practice_page_lists_the_topics_in_course_order():
     with client.session_transaction() as session:
         session["username"], session["role"] = "Guest", "student"
     page = client.get("/homework").get_data(as_text=True)
-    shown = [int(number) for number in re.findall(r"<h2>T(\d+) ·", page)]
+    shown = [int(number) for number in re.findall(r"</span>T(\d+) ·", page)]
     assert shown == sorted(shown)
     assert len(shown) == 17
