@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "components/_macros.html" import page_header with context %}
+{% from "components/_icons.html" import tile %}
+
+{% block title %}Banco de preguntas{% endblock %}
+
+{% block content %}
+<section class="section-shell">
+    {% call page_header(
+        'Banco de preguntas',
+        exercise_count ~ ' ejercicios de Física de ' ~ course_names[course] ~ ', ordenados por temas. ' ~ pau_count ~ ' salieron en la PAU de Cataluña.',
+        icon_name='bank'
+    ) %}
+    <form class="search-row" method="GET" action="{{ url_for('homework') }}" role="search">
+        <label class="visually-hidden" for="bank-search">Buscar un ejercicio</label>
+        <input class="form-control" id="bank-search" type="search" name="q" placeholder="Busca: péndulo, satélite, lente…" required>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+    {% endcall %}
+
+    <div class="topic-blocks">
+        {% for block, tone, block_topics in blocks %}
+        <section class="topic-block tone-{{ tone }}" style="--topics: {{ block_topics|length }}">
+            <h2>{{ block }}</h2>
+            <div class="topic-grid">
+                {% for key in block_topics if key in topics %}
+                {% set item = topics[key] %}
+                <a class="topic-card" href="{{ url_for('homework', topic=key) }}">
+                    <span class="topic-card-head">
+                        {{ tile(key, tone) }}
+                        <span><span class="topic-code">{{ key|upper }}</span> <strong>{{ topic_name(key) }}</strong></span>
+                    </span>
+                    <span class="topic-card-copy">{{ item.sections|join(', ') }}</span>
+                    <span class="topic-card-count">
+                        <span>{{ item.own }} propios{% if item.pau %} y {{ item.pau }} de la PAU{% endif %}</span>
+                        <span>{% if item.done %}Hechos: {{ item.done }}{% else %}Sin empezar{% endif %}</span>
+                    </span>
+                    <span class="progress-track"><span class="progress-fill" style="width: {{ (100 * item.done / item.count)|round(1) }}%"></span></span>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

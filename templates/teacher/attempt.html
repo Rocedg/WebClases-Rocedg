@@ -5,7 +5,7 @@
 
 {% block content %}
 <section class="section-shell">
-    {{ page_header('Alumno · ' ~ username, exercise.title, 'Respuesta enviada e información de corrección.', 'fa-eye') }}
+    {{ page_header(exercise.title, 'Respuesta enviada e información de corrección.', [('Panel del profesor', url_for('teacher')), (username, url_for('teacher_student', username=username)), ('Intento', None)]) }}
     <div class="d-flex justify-content-between align-items-center gap-3 mb-4">
         <a href="{{ url_for('teacher_student', username=username) }}" class="btn btn-outline-primary"><i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Volver al alumno</a>
         <span class="badge-soft">Intento #{{ attempt.id }} · {{ attempt.status }}</span>

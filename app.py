@@ -21,9 +21,33 @@ from models import (
     UserTopicProgress,
     utc_now,
 )
-from services.exercise_presentation import exercise_number, expected_answer_text, render_exercise_source, response_format_notes, response_placeholder
+from services.exercise_presentation import exercise_number, expected_answer_text, group_fields_by_part, render_exercise_source, response_help
 from services.exercise_bank_loader import load_topic_banks
+from services.exam_catalogue import (
+    EXAM_MINUTES,
+    build_exams,
+    exam_progress,
+    exam_rule,
+    exam_slug,
+    loose_years,
+    question_and_answer,
+)
+from services.exercise_taxonomy import (
+    COURSE_BLOCKS,
+    COURSE_NAMES,
+    build_topic_summaries,
+    exercise_topic_title,
+    exercise_type_key,
+    exercise_type_title,
+    is_pau,
+    topic_course,
+    topic_name,
+    topic_sort_key,
+    topic_tone,
+)
 from services.exercise_units import split_value_and_unit
+from services.pau_exam import pau_label
+from services.question_bank import STATE_LABELS, exercise_state, filter_exercises, filter_groups, read_filters
 from services.activity_service import (
     get_user_activity_snapshot,
     mark_exercise_worked,
@@ -70,12 +94,22 @@ from services.account_service import (
 
 app = Flask(__name__)
 app.jinja_env.filters['exercise_source'] = render_exercise_source
+app.jinja_env.filters['groupby_part'] = group_fields_by_part
 app.jinja_env.globals.update(
     exercise_number=exercise_number,
     expected_answer_text=expected_answer_text,
     split_value_and_unit=split_value_and_unit,
-    response_format_notes=response_format_notes,
-    response_placeholder=response_placeholder,
+    response_help=response_help,
+    pau_label=pau_label,
+    topic_title=exercise_topic_title,
+    topic_tone=topic_tone,
+    topic_name=topic_name,
+    exercise_type_key=exercise_type_key,
+    exam_slug=exam_slug,
+    exercise_state=exercise_state,
+    is_pau=is_pau,
+    state_labels=STATE_LABELS,
+    course_names=COURSE_NAMES,
 )
 secret_key = os.environ.get("SECRET_KEY")
 if not secret_key and __name__ == "__main__":
@@ -109,34 +143,47 @@ NAV_ITEMS = [
         'endpoint': 'topics',
         'label': 'Apuntes',
         'description': 'Lecciones en PDF',
-        'icon': 'fa-book-open'
+        'icon': 'notes'
     },
     {
         'endpoint': 'homework',
-        'label': 'Ejercicios',
-        'description': 'Práctica guiada por tipos',
-        'icon': 'fa-pen-ruler'
+        'label': 'Banco de preguntas',
+        'description': 'Ejercicios por temas',
+        'icon': 'bank'
     },
     {
         'endpoint': 'exams',
         'label': 'Exámenes',
         'description': 'Simulacros y correcciones',
-        'icon': 'fa-file-circle-check'
+        'icon': 'exam'
     },
     {
         'endpoint': 'progress',
-        'label': 'Progreso',
+        'label': 'Mi progreso',
         'description': 'Ruta recomendada y refuerzo',
-        'icon': 'fa-chart-line'
+        'icon': 'prog'
     },
     {
         'endpoint': 'teacher',
         'label': 'Panel',
         'description': 'Seguimiento de alumnos',
-        'icon': 'fa-chart-line',
+        'icon': 'panel',
         'teacher_only': True,
     }
 ]
+
+
+def current_course():
+    """Course shown in the bank, notes and exams: the one chosen, else the one last practised."""
+    if session.get('course') not in COURSE_BLOCKS:
+        state = UserStudyState.query.filter_by(username=current_username()).one_or_none()
+        session['course'] = (state and topic_course(state.last_exercise_topic)) or '1bach'
+    return session['course']
+
+
+def exercise_timer_wanted():
+    """The timer is off unless the student turns it on in Ajustes. The choice lives in the browser."""
+    return request.cookies.get('exercise_timer') == '1'
 
 
 def login_required(f):
@@ -224,14 +271,6 @@ def load_exercise_index():
     return load_json_file(content_path('exercises/index.json'), {'exercises': []})
 
 
-from services.exercise_taxonomy import (
-    build_exercise_type_summaries,
-    exercise_topic_title,
-    exercise_type_key,
-    exercise_type_title,
-    group_by_topic,
-    topic_sort_key,
-)
 
 
 def exercise_bank_paths():
@@ -434,6 +473,11 @@ def lesson_topic_key(lesson):
     return prefix if prefix in {f't{number}' for number in range(17)} else None
 
 
+def course_items(items, course):
+    """Lessons, summaries or exam PDFs of a course; their files say 'y1' or 'y2'."""
+    return [item for item in items if item.get('year') == {'1bach': 'y1', '2bach': 'y2'}[course]]
+
+
 def find_by_id(items, item_id):
     item_id = str(item_id)
     return next((item for item in items if str(item.get('id')) == item_id), None)
@@ -495,90 +539,6 @@ def exercise_time(exercise):
 
 def exercise_type(exercise):
     return exercise_type_title(exercise)
-
-
-def exercise_status_filter(summary):
-    return summary.get('status', 'new')
-
-
-def exercise_filter_options(exercises):
-    topics = {}
-    type_groups = {}
-    for summary in build_exercise_type_summaries(exercises, {}):
-        topic_key = summary['topic']
-        group = type_groups.setdefault(
-            topic_key,
-            {
-                'title': summary['topic_title'],
-                'types': [],
-            },
-        )
-        group['types'].append((summary['key'], summary['title']))
-
-    for exercise in exercises:
-        topics.setdefault(str(exercise.get('topic')), exercise_topic_title(exercise))
-    return {
-        'courses': sorted({exercise.get('course') for exercise in exercises if exercise.get('course')}),
-        'topics': sorted(topics.items(), key=lambda item: topic_sort_key(item[0])),
-        'types': [
-            (group['title'], group['types'])
-            for group in type_groups.values()
-        ],
-        'difficulties': sorted({str(exercise.get('difficulty')) for exercise in exercises if exercise.get('difficulty')}),
-        'statuses': [
-            ('new', 'Nuevo'),
-            ('started', 'En progreso'),
-            ('completed', 'Completado'),
-        ],
-    }
-
-
-def selected_exercise_filters(args):
-    return {
-        'course': args.get('course', '').strip(),
-        'topic': args.get('topic', '').strip(),
-        'type': args.get('type', '').strip(),
-        'difficulty': args.get('difficulty', '').strip(),
-        'status': args.get('status', '').strip(),
-        'q': args.get('q', '').strip(),
-    }
-
-
-def filter_exercises(exercises, attempt_summaries, filters):
-    filtered = []
-    search = filters.get('q', '').casefold()
-
-    for exercise in exercises:
-        exercise_id = str(exercise.get('id'))
-        summary = attempt_summaries.get(exercise_id, {'status': 'new'})
-
-        if filters.get('course') and exercise.get('course') != filters['course']:
-            continue
-        if filters.get('topic') and exercise.get('topic') != filters['topic']:
-            continue
-        if filters.get('type') and filters['type'] not in {exercise_type_key(exercise), exercise_type(exercise)}:
-            continue
-        if filters.get('difficulty') and str(exercise.get('difficulty')) != filters['difficulty']:
-            continue
-        if filters.get('status') and exercise_status_filter(summary) != filters['status']:
-            continue
-        if search:
-            searchable = ' '.join(
-                str(value or '')
-                for value in [
-                    exercise.get('title'),
-                    exercise.get('concept'),
-                    exercise.get('subtype'),
-                    exercise.get('topic'),
-                    exercise_type(exercise),
-                ]
-            ).casefold()
-            if search not in searchable:
-                continue
-
-        filtered.append(exercise)
-
-    return filtered
 
 
 def public_static_exists(path):
@@ -694,9 +654,21 @@ def pop_quiz_start_time(quiz_id):
 
 @app.context_processor
 def inject_layout_context():
+    # Pages that belong to a section of the menu keep that section marked.
+    nav_section = {
+        'lesson_viewer': 'topics',
+        'exercise_detail': 'homework',
+        'exercise_attempt_detail': 'homework',
+        'exam_detail': 'exams',
+        'exercise_attempt_history': 'progress',
+    }.get(request.endpoint, request.endpoint)
+    if (request.endpoint or '').startswith('teacher'):
+        nav_section = 'teacher'
     return {
         'asset_url': asset_url,
         'nav_items': NAV_ITEMS,
+        'nav_section': nav_section,
+        'current_course': current_course() if session.get('username') else None,
         'role_labels': ROLE_LABELS,
         'public_static_exists': public_static_exists,
         'format_duration': format_duration,
@@ -778,24 +750,47 @@ def regrade_exercise_attempts_command(apply_changes):
 
 @app.route('/')
 def home():
-    topics_data = load_topics()
-    lessons_data = load_lessons()
-    exercise_data = load_exercise_catalogue()
-    exams_data = load_exams()
-    summaries_data = load_summaries()
-    stats = {
-        'topics': len(topics_data['topics']),
-        'lessons': len([lesson for lesson in lessons_data['lessons'] if lesson.get('year') == 'y1']),
-        'exercises': len(exercise_data['exercises']),
-        'exams': len(exams_data['exams']),
-        'summaries': len(summaries_data['summaries'])
-    }
-
+    course = current_course() if current_username() else '1bach'
+    exercises = [
+        exercise for exercise in load_exercise_catalogue()['exercises']
+        if topic_course(exercise.get('topic')) == course
+    ]
+    snapshot = get_user_activity_snapshot(current_username(), exercises=exercises)
+    weak_topics = sorted(
+        (item for item in snapshot['topic_progress'] if item['accuracy'] is not None and item['accuracy'] < 70),
+        key=lambda item: item['accuracy'],
+    )[:3]
     return render_template(
         'home.html',
-        recent_lessons=[lesson for lesson in lessons_data['lessons'] if lesson.get('year') == 'y1'][:3],
-        stats=stats
+        course=course,
+        lesson_count=len(course_items(load_lessons()['lessons'], course)),
+        exercise_count=len(exercises),
+        exam_count=len(build_exams(exercises)),
+        study_state=snapshot['study_state'],
+        weak_topics=weak_topics,
     )
+
+
+@app.route('/course/<course>')
+@login_required
+def choose_course(course):
+    if course not in COURSE_BLOCKS:
+        return render_template('errors/404.html'), 404
+    session['course'] = course
+    # Back to the same section; a topic or an exam belongs to one course only.
+    section = request.args.get('section')
+    return redirect(url_for(section if section in {'topics', 'homework', 'exams', 'progress'} else 'home'))
+
+
+@app.route('/settings', methods=['GET', 'POST'])
+@login_required
+def settings():
+    if request.method == 'POST':
+        response = redirect(url_for('settings', saved='1'))
+        wanted = '1' if request.form.get('exercise_timer') else '0'
+        response.set_cookie('exercise_timer', wanted, max_age=365 * 24 * 3600, samesite='Lax')
+        return response
+    return render_template('user/settings.html', exercise_timer=exercise_timer_wanted())
 
 
 @app.route('/login', methods=['GET', 'POST'])
@@ -1032,9 +1027,11 @@ def logout():
 @app.route('/topics')
 @login_required
 def topics():
-    lessons_data = load_lessons()
-    y1_lessons = [lesson for lesson in lessons_data['lessons'] if lesson.get('year') == 'y1']
-    y2_lessons = [lesson for lesson in lessons_data['lessons'] if lesson.get('year') == 'y2']
+    course = current_course()
+    lessons = {lesson_topic_key(item): item for item in course_items(load_lessons()['lessons'], course)}
+    summaries = {}
+    for summary in course_items(load_summaries()['summaries'], course):
+        summaries.setdefault(summary.get('topic'), []).append(summary)
     record_activity_event(
         current_username(),
         'topics_page_view',
@@ -1044,8 +1041,10 @@ def topics():
     )
     return render_template(
         'user/topics.html',
-        lessons=y1_lessons,
-        y2_lessons=y2_lessons
+        course=course,
+        blocks=COURSE_BLOCKS[course],
+        lessons=lessons,
+        summaries=summaries,
     )
 
 
@@ -1107,22 +1106,38 @@ def lesson_pdf_source(lesson_id):
 @login_required
 def homework():
     exercises = load_exercise_catalogue().get('exercises', [])
+    filters = read_filters(request.args)
+    course = topic_course(filters['topic']) or current_course()
+    session['course'] = course
     attempt_summaries = get_catalogue_attempt_summaries(current_username(), exercises)
-    filters = selected_exercise_filters(request.args)
-    filtered_exercises = filter_exercises(exercises, attempt_summaries, filters)
-    type_summaries = build_exercise_type_summaries(exercises, attempt_summaries)
-    selected_type = next((item for item in type_summaries if item['key'] == filters['type']), None)
+
+    if not any(filters.values()):
+        course_exercises = [e for e in exercises if topic_course(e.get('topic')) == course]
+        return render_template(
+            'user/bank.html',
+            course=course,
+            blocks=COURSE_BLOCKS[course],
+            topics=build_topic_summaries(course_exercises, attempt_summaries),
+            exercise_count=len(course_exercises),
+            pau_count=sum(is_pau(e) for e in course_exercises),
+        )
+
+    topic = filters['topic']
+    topic_exercises = [e for e in exercises if e.get('topic') == topic]
+    if topic and not topic_exercises:
+        return render_template('errors/404.html'), 404
+    found = filter_exercises(exercises, attempt_summaries, filters, course)
     return render_template(
-        'user/homework.html',
-        exercises=filtered_exercises,
-        exercise_count=len(exercises),
+        'user/topic_exercises.html',
+        course=course,
+        topic=topic,
+        filters=filters,
+        filter_groups=filter_groups(topic_exercises, filters, course) if topic else [],
+        exercises=found,
         attempt_summaries=attempt_summaries,
-        filter_options=exercise_filter_options(exercises),
-        selected_filters=filters,
-        has_active_filters=any(filters.values()),
-        topic_groups=group_by_topic(type_summaries),
-        selected_type=selected_type,
-        exercise_time=exercise_time,
+        topic_summary=build_topic_summaries(topic_exercises, attempt_summaries).get(topic),
+        lesson=next((item for item in load_lessons()['lessons'] if lesson_topic_key(item) == topic), None),
+        summaries=[item for item in load_summaries()['summaries'] if item.get('topic') == topic],
         exercise_type=exercise_type,
     )
 
@@ -1147,6 +1162,7 @@ def exercise_detail(exercise_id):
         field_results={},
         next_exercise=None,
         next_attempt_summary=None,
+        attempt_summary=get_catalogue_attempt_summaries(current_username(), [exercise]).get(str(exercise_id)),
         solution_pdf_available=public_static_exists(exercise.get('solution_pdf')),
         exercise_time=exercise_time,
         exercise_type=exercise_type,
@@ -1160,7 +1176,7 @@ def start_exercise_attempt(exercise_id):
     if not exercise:
         return render_template('errors/404.html'), 404
 
-    attempt, _ = start_or_resume_attempt(current_username(), exercise)
+    attempt, _ = start_or_resume_attempt(current_username(), exercise, timer_enabled=exercise_timer_wanted())
     return redirect(url_for('exercise_attempt_detail', exercise_id=exercise_id, attempt_id=attempt.id))
 
 
@@ -1198,6 +1214,7 @@ def exercise_attempt_detail(exercise_id, attempt_id):
         field_results=field_map(exercise),
         next_exercise=next_exercise,
         next_attempt_summary=next_summary,
+        timer_wanted=exercise_timer_wanted(),
         solution_pdf_available=public_static_exists(exercise.get('solution_pdf')),
         exercise_time=exercise_time,
         exercise_type=exercise_type,
@@ -1471,29 +1488,77 @@ def progress():
         current_username(),
         exercises=load_exercise_catalogue().get('exercises', []),
     )
-    return render_template('user/progress.html', snapshot=snapshot)
+    course = current_course()
+    return render_template(
+        'user/progress.html',
+        snapshot=snapshot,
+        course=course,
+        topic_progress=[item for item in snapshot['topic_progress'] if topic_course(item['key']) == course],
+    )
 
 
 @app.route('/miscellaneous')
 @login_required
 def miscellaneous():
-    summaries_data = load_summaries()
-    y1_summaries = [s for s in summaries_data['summaries'] if s.get('year') == 'y1']
-    y2_summaries = [s for s in summaries_data['summaries'] if s.get('year') == 'y2']
-    return render_template(
-        'user/miscellaneous.html',
-        y1_summaries=y1_summaries,
-        y2_summaries=y2_summaries
-    )
+    # The summaries now sit next to their lesson; old links still work.
+    return redirect(url_for('topics'))
 
 
 @app.route('/exams')
 @login_required
 def exams():
-    exams_data = load_exams()
-    y1_exams = [e for e in exams_data['exams'] if e.get('year') == 'y1']
-    y2_exams = [e for e in exams_data['exams'] if e.get('year') == 'y2']
-    return render_template('user/exams.html', y1_exams=y1_exams, y2_exams=y2_exams)
+    course = current_course()
+    exercises = [e for e in load_exercise_catalogue()['exercises'] if topic_course(e.get('topic')) == course]
+    attempt_summaries = get_catalogue_attempt_summaries(current_username(), exercises)
+    exam_list = build_exams(exercises)
+    years = {}
+    for exam in exam_list:
+        exam['done'] = exam_progress(exam, attempt_summaries)
+        years.setdefault(exam['year'], []).append(exam)
+    return render_template(
+        'user/exams.html',
+        course=course,
+        years=years,
+        loose_years=loose_years(exercises),
+        mock_exams=course_items(load_exams()['exams'], course),
+    )
+
+
+def find_exam(slug):
+    return next((exam for exam in build_exams(load_exercise_catalogue()['exercises']) if exam['slug'] == slug), None)
+
+
+@app.route('/exams/<slug>')
+@login_required
+def exam_detail(slug):
+    exam = find_exam(slug)
+    if not exam:
+        return render_template('errors/404.html'), 404
+    attempt_summaries = get_catalogue_attempt_summaries(current_username(), exam['exercises'])
+    return render_template(
+        'user/exam_detail.html',
+        exam=exam,
+        rule=exam_rule(exam),
+        minutes=EXAM_MINUTES,
+        done=exam_progress(exam, attempt_summaries),
+        attempt_summaries=attempt_summaries,
+    )
+
+
+@app.route('/exams/<slug>/print/<document>')
+@login_required
+def exam_print(slug, document):
+    exam = find_exam(slug)
+    if not exam or document not in {'exam', 'solutions'}:
+        return render_template('errors/404.html'), 404
+    return render_template(
+        'user/exam_print.html',
+        exam=exam,
+        rule=exam_rule(exam),
+        minutes=EXAM_MINUTES,
+        with_solutions=document == 'solutions',
+        question_and_answer=question_and_answer,
+    )
 
 
 @app.errorhandler(403)

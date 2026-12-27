@@ -1,48 +1,65 @@
 {% extends "base.html" %}
-{% block title %}Panel de estudio{% endblock %}
+{% from "components/_icons.html" import icon, orbit_sketch, tile %}
+{% block title %}Web Clases Rocedg{% endblock %}
 
 {% block content %}
-<section class="dashboard-shell">
-    <header class="dashboard-hero">
-        <div class="dashboard-hero-content">
-            <span class="eyebrow dashboard-eyebrow"><i class="fas fa-circle" aria-hidden="true"></i> 1.º BACHILLERATO</span>
-            <h1 class="dashboard-title">{% if session.username %}Hola, {{ session.username }}{% else %}Bienvenido a Web Clases Rocedg{% endif %}</h1>
-            <p class="dashboard-copy">Repasa cada tema con su lección y practica después con ejercicios guiados y autocorregibles.</p>
-        </div>
-        <div class="dashboard-hero-actions">
-            <a href="{{ url_for('topics') }}" class="btn btn-primary btn-lg">Continuar estudiando <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="{{ url_for('homework') }}" class="btn btn-soft btn-lg">Elegir práctica</a>
+<section class="section-shell">
+    <header class="page-hero">
+        <div class="page-hero-row">
+            <div>
+                <h1 class="page-title">{% if session.username %}Hola, {{ session.username }}{% else %}Física de Bachillerato{% endif %}</h1>
+                {% if study_state and study_state.last_exercise_id %}
+                <p class="page-copy">Lo último que hiciste fue «{{ study_state.last_exercise_title }}», de {{ topic_name(study_state.last_exercise_topic) }}.</p>
+                <div class="action-row mt-4">
+                    <a href="{{ url_for('exercise_detail', exercise_id=study_state.last_exercise_id) }}" class="btn btn-primary btn-lg">Seguir con ese ejercicio</a>
+                    <a href="{{ url_for('homework', topic=study_state.last_exercise_topic) }}" class="btn btn-soft btn-lg">Ver el tema</a>
+                </div>
+                {% else %}
+                <p class="page-copy">Repasa cada tema con su lección y practica después con ejercicios que se corrigen solos.</p>
+                <div class="action-row mt-4">
+                    <a href="{{ url_for('homework') }}" class="btn btn-primary btn-lg">Elegir un tema</a>
+                    <a href="{{ url_for('topics') }}" class="btn btn-soft btn-lg">Ver los apuntes</a>
+                </div>
+                {% endif %}
+            </div>
+            {{ orbit_sketch() }}
         </div>
     </header>
 
-    <div class="metric-grid">
-        <article class="metric-card"><div><span class="metric-card-label">Lecciones disponibles</span><strong>{{ stats.lessons }}</strong><span class="metric-card-note">Temario de 1.º</span></div><span class="metric-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span></article>
-        <article class="metric-card"><div><span class="metric-card-label">Ejercicios disponibles</span><strong>{{ stats.exercises }}</strong><span class="metric-card-note">Práctica estructurada</span></div><span class="metric-icon"><i class="fas fa-pen-ruler" aria-hidden="true"></i></span></article>
-        <article class="metric-card"><div><span class="metric-card-label">Materiales de apoyo</span><strong>{{ stats.summaries }}</strong><span class="metric-card-note">Resúmenes y fórmulas</span></div><span class="metric-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></span></article>
-        <article class="metric-card"><div><span class="metric-card-label">Seguimiento</span><strong>Real</strong><span class="metric-card-note">Visitas, intentos y tiempo activo</span></div><span class="metric-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span></article>
-    </div>
-
-    <section class="dashboard-section">
-        <div class="section-heading"><h2>Accesos directos</h2></div>
-        <div class="access-grid">
-            <a href="{{ url_for('topics') }}" class="action-card"><span class="resource-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span><h3>Estudiar teoría</h3><p>Apuntes propios organizados por tema.</p><span>Consultar apuntes</span></a>
-            <a href="{{ url_for('homework') }}" class="action-card"><span class="resource-icon"><i class="fas fa-pen-ruler" aria-hidden="true"></i></span><h3>Practicar ejercicios</h3><p>Problemas guiados por tipos y dificultad.</p><span>Abrir ejercicios</span></a>
-            <a href="{{ url_for('progress') }}" class="action-card"><span class="resource-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span><h3>Mi progreso</h3><p>Consulta tu actividad y retoma el último tema trabajado.</p><span>Ver progreso</span></a>
-            <a href="{{ url_for('miscellaneous') }}" class="action-card"><span class="resource-icon"><i class="fas fa-folder-open" aria-hidden="true"></i></span><h3>Material de apoyo</h3><p>Resúmenes y formularios disponibles.</p><span>Ver materiales</span></a>
+    <section class="home-section">
+        <h2>¿Qué toca hoy?</h2>
+        <div class="door-grid">
+            <a class="door tone-green" href="{{ url_for('topics') }}">
+                {{ icon('notes', 44, 2.6) }}
+                <strong>Apuntes</strong>
+                <span>Quiero entender el tema</span>
+                <span class="door-note">{{ lesson_count }} lecciones de {{ course_names[course] }}</span>
+            </a>
+            <a class="door tone-blue" href="{{ url_for('homework') }}">
+                {{ icon('bank', 44, 2.6) }}
+                <strong>Banco de preguntas</strong>
+                <span>Quiero practicar por temas</span>
+                <span class="door-note">{{ exercise_count }} ejercicios, por tema y dificultad</span>
+            </a>
+            <a class="door tone-pau" href="{{ url_for('exams') }}">
+                {{ icon('exam', 44, 2.6) }}
+                <strong>Exámenes</strong>
+                <span>Quiero practicar para la PAU</span>
+                <span class="door-note">{% if exam_count %}{{ exam_count }} exámenes completos, desde 2021{% else %}Simulacros y ejercicios de la PAU{% endif %}</span>
+            </a>
         </div>
     </section>
 
-    {% if recent_lessons %}
-    <section class="dashboard-section">
-        <div class="section-heading"><h2>Empieza por una lección</h2><span class="section-heading-note">Teoría y práctica conectadas</span></div>
-        <div class="recommended-grid">
-            {% for lesson in recent_lessons %}
-            <article class="recommended-card">
-                <div class="recommended-meta"><span class="badge-soft">{{ lesson.category }}</span><span><i class="fas fa-file-pdf" aria-hidden="true"></i>{{ lesson.pages }} páginas</span></div>
-                <h3>{{ lesson.title }}</h3>
-                <p>{{ lesson.description }}</p>
-                <a href="{{ url_for('lesson_viewer', lesson_id=lesson.id) }}" class="btn btn-soft">Abrir lección</a>
-            </article>
+    {% if weak_topics %}
+    <section class="home-section">
+        <h2>Para reforzar</h2>
+        <div class="exercise-list">
+            {% for item in weak_topics %}
+            <a class="exercise-row" href="{{ url_for('homework', topic=item.key) }}">
+                {{ tile(item.key, topic_tone(item.key)) }}
+                <span class="exercise-row-title"><strong>{{ topic_name(item.key) }}</strong><span>Has acertado el {{ item.accuracy }} % de lo corregido</span></span>
+                <span>Practicar</span>
+            </a>
             {% endfor %}
         </div>
     </section>

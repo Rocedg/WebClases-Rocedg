@@ -6,7 +6,8 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
-from app import exercise_filter_options, load_exercise_catalogue
+from app import load_exercise_catalogue
+from services.question_bank import filter_groups, read_filters
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,25 +90,18 @@ def test_exercise_catalogue_loads_t0_t1_and_t2_as_separate_banks():
         assert all(exercise["id"].startswith(f"{topic}_") for exercise in topic_exercises)
 
 
-def test_exercise_type_filter_follows_topic_and_lesson_order():
-    exercises = load_exercise_catalogue()["exercises"]
-
-    grouped_types = exercise_filter_options(exercises)["types"]
-    flattened = [
-        (topic_title, type_key)
-        for topic_title, topic_types in grouped_types
-        for type_key, _ in topic_types
-    ]
-
-    t0_keys = [type_key for topic_title, type_key in flattened if topic_title.startswith("T0 ·")]
-    assert t0_keys == [
+def test_section_buttons_follow_the_lesson_order():
+    topic = [e for e in load_exercise_catalogue()["exercises"] if e["topic"] == "t0"]
+    groups = {name: options for _, name, options in filter_groups(topic, read_filters({"topic": "t0"}), "1bach")}
+    assert [value for value, _ in groups["type"]] == [
+        "",
         "1bach:t0:units",
         "1bach:t0:vectors",
         "1bach:t0:measurement",
         "1bach:t0:calculus_graphs",
     ]
-    first_t1 = next(index for index, (_, type_key) in enumerate(flattened) if ":t1:" in type_key)
-    assert all(":t0:" in type_key for _, type_key in flattened[:first_t1])
+    # T0 has no PAU exercises, so there is nothing to choose between.
+    assert "origin" not in groups
 
 
 def test_first_year_exercises_have_uniform_origin():

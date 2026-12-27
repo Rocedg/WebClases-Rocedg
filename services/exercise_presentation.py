@@ -43,35 +43,40 @@ def render_exercise_source(source):
     return Markup('').join(html)
 
 
-def response_format_notes(fields):
-    types = {field['type'] for field in fields}
-    kinds = {field.get('response_kind') for field in fields}
-    notes = []
-    if 'numeric' in types or 'vector' in types:
-        notes.append('Números: usa coma o punto decimal, fracciones como 2/3 o notación científica como 1.20e-3. Si la unidad aparece al lado, escribe solo el número.')
-    if any(field.get('unit_options') for field in fields):
-        notes.append('Unidades: ya está puesta la del ejercicio. Si te resulta más cómoda otra, cámbiala en la lista y escribe el número en esa unidad.')
-    if 'vector' in types or 'vector' in kinds:
-        notes.append('Vectores: escribe las componentes en orden (x; y), separadas por punto y coma; por ejemplo (1,5; -2).')
-    if 'function' in types or 'function' in kinds:
-        notes.append('Funciones: usa la variable indicada, * para multiplicar y ^ para potencias; por ejemplo 2*t^2 + 1.')
-    if 'unit_expression' in types:
-        notes.append('Unidades: Puedes usar espacios, * o / y exponentes, por ejemplo kg*m/s^2. Si se piden unidades básicas, usa kg, m y s.')
-    if 'single_choice' in types:
-        notes.append('Selección: marca una única opción por pregunta.')
-    if any(f['type'] == 'short_text' and not f.get('response_kind') for f in fields):
-        notes.append('Texto corto: escribe únicamente el término solicitado.')
-    return notes
+def group_fields_by_part(fields):
+    """Answer fields together by part of the statement: [{'part': 'a', 'fields': [...]}]."""
+    groups = []
+    for field in fields:
+        part = field.get('part')
+        if not groups or groups[-1]['part'] != part:
+            groups.append({'part': part, 'fields': []})
+        groups[-1]['fields'].append(field)
+    return groups
 
 
-def response_placeholder(field):
-    if field.get('placeholder'):
-        return field['placeholder']
-    if field['type'] == 'vector' or field.get('response_kind') == 'vector':
-        return 'Ej.: (1,5; -2)'
-    if field['type'] == 'function' or field.get('response_kind') == 'function':
-        return 'Ej.: 2*t^2 + 1'
-    return {'numeric': 'Ej.: 1,25', 'unit_expression': 'Ej.: kg*m/s^2'}.get(field['type'], 'Escribe tu respuesta')
+def response_help(field):
+    """Lines shown by the (i) of a written answer: how to write it, with an example."""
+    kinds = (field['type'], field.get('response_kind'))
+    if 'single_choice' in kinds:
+        return []
+    if 'vector' in kinds:
+        lines = ['Escribe las componentes en orden, separadas por punto y coma.', 'Ejemplo: (1,5; -2)']
+    elif 'function' in kinds:
+        variable = field.get('variable') or 't'
+        lines = ['Usa * para multiplicar y ^ para las potencias.', f'Ejemplo: 2*{variable}^2 + 1']
+    elif field['type'] == 'numeric':
+        lines = ['Escribe solo el número, con coma o con punto. También vale una fracción, como 2/3.',
+                 'Para potencias de diez usa la e: 1,5e8 es 1,5·10⁸.']
+    elif field['type'] == 'unit_expression':
+        lines = ['Usa *, / y exponentes. Si se piden unidades básicas, escribe kg, m y s.',
+                 'Ejemplo: kg*m/s^2']
+    elif field['type'] == 'short_text':
+        lines = ['Escribe únicamente la palabra o el término que se pide.']
+    else:
+        return []
+    if field.get('unit_options'):
+        lines.append('Puedes cambiar la unidad en la lista y escribir el número en esa unidad.')
+    return lines
 
 
 def _format_number(value):

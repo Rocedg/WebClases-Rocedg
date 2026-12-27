@@ -1,8 +1,5 @@
 """Small compatibility layer for human-readable exercise taxonomy."""
 
-from collections import OrderedDict
-
-
 TOPIC_TITLES = {
     "t0": "T0 · Herramientas para empezar Física",
     "t1": "T1 · Movimiento rectilíneo",
@@ -21,6 +18,27 @@ TOPIC_TITLES = {
     "t14": "T14 · Física cuántica",
     "t15": "T15 · Física nuclear",
     "t16": "T16 · Óptica",
+}
+
+# Blocks of topics of each course: name, colour (.tone-* of tokens.css) and topics.
+COURSE_BLOCKS = {
+    "1bach": [
+        ("Herramientas", "grey", ["t0"]),
+        ("Cinemática", "green", ["t1", "t2"]),
+        ("Dinámica", "orange", ["t3", "t4"]),
+        ("Energía y choques", "purple", ["t5", "t6"]),
+    ],
+    "2bach": [
+        ("Gravitación", "blue", ["t7"]),
+        ("Ondas y sonido", "green", ["t8", "t9"]),
+        ("Electromagnetismo", "orange", ["t10", "t11", "t12"]),
+        ("Física moderna", "purple", ["t13", "t14", "t15"]),
+        ("Óptica", "ochre", ["t16"]),
+    ],
+}
+COURSE_NAMES = {"1bach": "1.º Bachillerato", "2bach": "2.º Bachillerato"}
+TOPIC_TONES = {
+    topic: tone for blocks in COURSE_BLOCKS.values() for _, tone, topics in blocks for topic in topics
 }
 
 LEGACY_TYPE_TITLES = {
@@ -45,6 +63,27 @@ def exercise_topic_key(exercise):
 def exercise_topic_title(exercise):
     topic = exercise_topic_key(exercise)
     return TOPIC_TITLES.get(topic, topic)
+
+
+def topic_course(topic):
+    """'1bach' for T0-T6, '2bach' for T7-T16, None for anything else."""
+    for course, blocks in COURSE_BLOCKS.items():
+        if any(topic in topics for _, _, topics in blocks):
+            return course
+    return None
+
+
+def topic_name(topic):
+    """Name of a topic without its number: "Gravitación"."""
+    return TOPIC_TITLES.get(topic, topic).split(" · ", 1)[-1]
+
+
+def is_pau(exercise):
+    return bool((exercise.get("origin") or {}).get("exam"))
+
+
+def topic_tone(topic):
+    return TOPIC_TONES.get(str(topic), "grey")
 
 
 def exercise_type_title(exercise):
@@ -72,53 +111,19 @@ def exercise_type_key(exercise):
     return f"{course}:{topic}:{family}"
 
 
-def build_exercise_type_summaries(exercises, attempt_summaries):
-    grouped = OrderedDict()
+def build_topic_summaries(exercises, attempt_summaries):
+    """{topic: exercises, own and PAU ones, how many are done, names of its sections}."""
+    topics = {}
     for exercise in exercises:
-        key = exercise_type_key(exercise)
-        group = grouped.setdefault(
-            key,
-            {
-                "key": key,
-                "title": exercise_type_title(exercise),
-                "topic": exercise_topic_key(exercise),
-                "topic_title": exercise_topic_title(exercise),
-                "course": exercise.get("course"),
-                "count": 0,
-                "difficulty_total": 0.0,
-                "estimated_minutes": 0,
-                "completed": 0,
-                "started": 0,
-            },
+        topic = topics.setdefault(
+            exercise_topic_key(exercise),
+            {"count": 0, "own": 0, "pau": 0, "done": 0, "sections": []},
         )
-        group["count"] += 1
-        try:
-            group["difficulty_total"] += float(exercise.get("difficulty") or 0)
-        except (TypeError, ValueError):
-            pass
-        try:
-            group["estimated_minutes"] += int(
-                exercise.get("estimated_time_min") or exercise.get("estimated_minutes") or 0
-            )
-        except (TypeError, ValueError):
-            pass
-
-        status = attempt_summaries.get(str(exercise.get("id")), {}).get("status", "new")
-        if status == "completed":
-            group["completed"] += 1
-        elif status == "started":
-            group["started"] += 1
-
-    for group in grouped.values():
-        group["average_difficulty"] = round(group["difficulty_total"] / group["count"], 1)
-        del group["difficulty_total"]
-
-    return list(grouped.values())
-
-
-def group_by_topic(type_summaries):
-    """List of (topic title, its exercise types), in course order: T2 before T10."""
-    groups = {}
-    for summary in sorted(type_summaries, key=lambda item: topic_sort_key(item["topic"])):
-        groups.setdefault(summary["topic_title"], []).append(summary)
-    return list(groups.items())
+        topic["count"] += 1
+        topic["pau" if is_pau(exercise) else "own"] += 1
+        if attempt_summaries.get(str(exercise.get("id")), {}).get("submitted_count"):
+            topic["done"] += 1
+        section = exercise_type_title(exercise)
+        if not is_pau(exercise) and section not in topic["sections"]:
+            topic["sections"].append(section)
+    return topics

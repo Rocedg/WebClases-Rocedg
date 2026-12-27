@@ -1,47 +1,123 @@
+/* Every colour, font and radius of the website. The other files only use these variables. */
 :root {
-    --font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color-scheme: light;
 
-    --color-bg: #F8FAFC;
-    --color-surface: #FFFFFF;
-    --color-surface-soft: #EFF6FF;
-    --color-text: #0F172A;
-    --color-muted: #64748B;
-    --color-primary: #2563EB;
-    --color-primary-hover: #1D4ED8;
-    --color-success: #10B981;
-    --color-warning: #F59E0B;
-    --color-error: #EF4444;
-    --color-border: #E2E8F0;
-    --color-border-strong: #CBD5E1;
+    --font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
+    --font-heading: "Lexend", "Segoe UI", system-ui, sans-serif;
+    --font-hand: "Kalam", cursive;
 
-    --beige-color: #F4EFE2;
-    --beige-deep: #D8D0BA;
+    --background: #ffffff;
+    --surface: #ffffff;
+    --surface-soft: #f3f6ff;
+    --surface-footer: #1b2a6b;
+    --paper-line: #e6ecfb;
+    --border: #d5dcf0;
+    --border-strong: #1b2a6b;
 
-    --shadow-soft: 0 10px 28px rgba(15, 23, 42, 0.06);
-    --shadow-card: 0 8px 20px rgba(15, 23, 42, 0.04);
+    --text-main: #1a2038;
+    --muted: #545c78;
+    --heading: #1b2a6b;
+    --link: #2447c5;
 
-    --radius-lg: 16px;
+    --primary-color: #1b2a6b;
+    --primary-hover: #2447c5;
+    --primary-contrast: #ffffff;
+    --focus: #2447c5;
+
+    /* Only for the menu entry of the page you are on. */
+    --selected: #fff1b0;
+    --selected-text: #1b2a6b;
+
+    /* Exams and PAU labels. */
+    --pau-soft: #fbe4ea;
+
+    /* States: done, in progress, to repeat, not started. */
+    --done: #0b6b66;
+    --done-soft: #dff3ea;
+    --started-soft: #dbe5ff;
+    --repeat: #9a4a00;
+    --repeat-soft: #ffe6c7;
+    --wrong: #a3123f;
+    --wrong-soft: #fbe4ea;
+    --neutral-soft: #eef1fa;
+
+    --help: #1b2a6b;
+    --figure-background: transparent;
+
+    --drawing-line: #1b2a6b;
+    --drawing-fill: #ffefa6;
+    --drawing-speed: #c22f2f;
+    --drawing-force: #0b6b66;
+
+    --shadow-sheet: 0 6px 24px rgba(27, 42, 107, 0.14);
+
+    --radius-lg: 14px;
     --radius-md: 12px;
-    --radius-sm: 8px;
-
-    --background: var(--color-bg);
-    --surface: var(--color-surface);
-    --surface-soft: var(--color-surface-soft);
-    --text-main: var(--color-text);
-    --text-muted: var(--color-muted);
-    --primary-color: var(--color-primary);
-    --primary-hover: var(--color-primary-hover);
-    --primary-soft: var(--color-surface-soft);
-    --success: var(--color-success);
-    --warning: var(--color-warning);
-    --error: var(--color-error);
-    --border: var(--color-border);
-    --border-strong: var(--color-border-strong);
-    --primary-deep: var(--color-primary);
-    --ink: var(--color-text);
-    --muted: var(--color-muted);
-    --light-color: var(--color-bg);
-    --gray-bg: var(--color-bg);
-    --surface-soft-transparent: rgba(239, 246, 255, 0.75);
-    --border-soft: rgba(15, 23, 42, 0.06);
+    --radius-sm: 10px;
 }
+
+/* One colour per block of topics: --tone for lines and titles, --tile behind its icon. */
+.tone-blue { --tone: #2447c5; --tile: #2447c5; --tile-icon: #ffffff; }
+.tone-green { --tone: #0b6b66; --tile: #0b6b66; --tile-icon: #ffffff; }
+.tone-orange { --tone: #b3400e; --tile: #b3400e; --tile-icon: #ffffff; }
+.tone-purple { --tone: #8a2a86; --tile: #8a2a86; --tile-icon: #ffffff; }
+.tone-ochre { --tone: #7d5600; --tile: #7d5600; --tile-icon: #ffffff; }
+.tone-grey { --tone: #4a5573; --tile: #4a5573; --tile-icon: #ffffff; }
+.tone-pau { --tone: #a3123f; --tile: #a3123f; --tile-icon: #ffffff; }
+
+/* Dark mode: navy page with its own muted colours, because the vivid ones of light mode
+   shine too much on it. templates/base.html decides when it applies. */
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #0f1530;
+    --surface: #18203f;
+    --surface-soft: #141b3a;
+    --surface-footer: #0a0f22;
+    --paper-line: #1a2346;
+    --border: #34406e;
+    --border-strong: #7f8fc9;
+
+    --text-main: #e8ecfb;
+    --muted: #aab3d2;
+    --heading: #c3d0ff;
+    --link: #a5b8f5;
+
+    --primary-color: #4a62c4;
+    --primary-hover: #5a73d6;
+    --focus: #8fa8ff;
+
+    --selected: #4b4730;
+    --selected-text: #f3e8b5;
+    --pau-soft: #472740;
+
+    --done: #8fcfc6;
+    --done-soft: #1d443f;
+    --started-soft: #2c3d7d;
+    --repeat: #e6ab88;
+    --repeat-soft: #4f3a2a;
+    --wrong: #e8a3b4;
+    --wrong-soft: #472740;
+    --neutral-soft: #262f55;
+
+    --help: #2f4192;
+    --door-text: #e8ecfb;
+
+    --drawing-line: #c3d0ff;
+    --drawing-fill: #8a8254;
+    --drawing-speed: #eb9a94;
+    --drawing-force: #8fcfc6;
+
+    /* The figures of the exercises are drawn for a light background. */
+    --figure-background: #f1f4ff;
+
+    --shadow-sheet: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+[data-bs-theme="dark"] .tone-blue { --tone: #a5b8f5; --tile: #202e63; --tile-icon: #a5b8f5; --door-border: #3d4f91; }
+[data-bs-theme="dark"] .tone-green { --tone: #8fcfc6; --tile: #17363f; --tile-icon: #8fcfc6; --door-border: #2f5c63; }
+[data-bs-theme="dark"] .tone-orange { --tone: #e6ab88; --tile: #3c2a32; --tile-icon: #e6ab88; --door-border: #6b4a48; }
+[data-bs-theme="dark"] .tone-purple { --tone: #d2a9d6; --tile: #33274f; --tile-icon: #d2a9d6; --door-border: #574377; }
+[data-bs-theme="dark"] .tone-ochre { --tone: #d8c284; --tile: #35302f; --tile-icon: #d8c284; --door-border: #5e5647; }
+[data-bs-theme="dark"] .tone-grey { --tone: #b4bdd6; --tile: #262f4d; --tile-icon: #b4bdd6; --door-border: #444f73; }
+[data-bs-theme="dark"] .tone-pau { --tone: #e8a3b4; --tile: #402439; --tile-icon: #e8a3b4; --door-border: #6f4058; }

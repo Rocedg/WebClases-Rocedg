@@ -34,7 +34,10 @@ def test_practice_page_lists_the_topics_in_course_order():
     client = flask_app.test_client()
     with client.session_transaction() as session:
         session["username"], session["role"] = "Guest", "student"
-    page = client.get("/homework").get_data(as_text=True)
-    shown = [int(number) for number in re.findall(r"<h2>T(\d+) ·", page)]
+    page = "".join(
+        client.get(f"/course/{course}?section=homework", follow_redirects=True).get_data(as_text=True)
+        for course in ("1bach", "2bach")
+    )
+    shown = [int(number) for number in re.findall(r'class="topic-code">T(\d+)<', page)]
     assert shown == sorted(shown)
     assert len(shown) == 17

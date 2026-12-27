@@ -40,3 +40,14 @@ def parse_exam_reference(reference: str) -> dict[str, Any] | None:
         "option": match["option"],
         "part": match["part"] or match["part_in_brackets"],
     }
+
+
+SITTING_NAMES = {"juny": "junio", "setembre": "septiembre"}
+
+
+def pau_label(exercise: dict[str, Any]) -> str | None:
+    """Short text of the exam an exercise comes from: "PAU junio 2026, serie 1"."""
+    exam = (exercise.get("origin") or {}).get("exam")
+    if not exam:
+        return None
+    return f"PAU {SITTING_NAMES[exam['sitting']]} {exam['year']}, serie {exam['series']}"

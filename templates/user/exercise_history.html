@@ -5,12 +5,7 @@
 
 {% block content %}
 <section class="section-shell">
-    {{ page_header(
-        'Practica',
-        'Historial de intentos',
-        'Tus borradores y entregas de ejercicios guiados.',
-        'fa-clock-rotate-left'
-    ) }}
+    {{ page_header('Historial de intentos', 'Tus borradores y entregas de ejercicios guiados.', [('Mi progreso', url_for('progress')), ('Historial de intentos', None)], 'prog') }}
 
     {% if attempts %}
     <div class="progress-block-list">

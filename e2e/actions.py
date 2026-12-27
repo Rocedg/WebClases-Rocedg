@@ -33,7 +33,7 @@ def submit(page):
 
 
 def results(page):
-    """The mark of each field, in order: Correcto, Incorrecto or Pendiente de revision."""
+    """The mark of each field, in order: Correcto, Incorrecto or Pendiente de revisión."""
     return page.locator(".exercise-field [class*=badge-status-]").all_inner_texts()
 
 

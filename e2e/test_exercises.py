@@ -11,7 +11,7 @@ from services.exercise_attempt_service import response_fields
 from services.exercise_units import FIXED_UNIT_TOPICS, conversion_factor
 from site_content import exercises, find_field, practice_sample, topics
 
-RIGHT, WRONG, PENDING = "Correcto", "Incorrecto", "Pendiente de revision"
+RIGHT, WRONG, PENDING = "Correcto", "Incorrecto", "Pendiente de revisión"
 
 
 def exercise_id(exercise):
@@ -27,7 +27,7 @@ def test_right_and_wrong_answers(student_page, screenshot, exercise):
     answer_exercise(page, exercise, correct_answer)
     submit(page)
     assert results(page) == [RIGHT if automatic else PENDING for automatic in graded]
-    page.get_by_text("Ver solucion guiada").click()
+    page.get_by_text("Ver solución guiada").click()
     problems = layout_problems(page)
     screenshot(page, f"ejercicios/{exercise['id']}-bien-ordenador")
     assert not problems
@@ -96,6 +96,26 @@ def test_draft_keeps_the_answers(student_page):
     assert student_page.locator(f'[name="response_{field["id"]}"]').input_value() == "12,5"
 
 
+def test_help_floats_while_the_mouse_is_on_the_icon(student_page):
+    exercise, _ = numeric_exercise()
+    start_exercise(student_page, exercise)
+    icon = student_page.get_by_role("button", name="Cómo se escribe").first
+    text = student_page.get_by_role("tooltip").first
+    height = "document.documentElement.scrollHeight"
+    before = student_page.evaluate(height)
+    assert not text.is_visible()
+    icon.hover()
+    assert not text.is_visible()  # A mouse that just passes by does not open it.
+    student_page.mouse.move(0, 0)
+    student_page.wait_for_timeout(600)
+    assert not text.is_visible()
+    icon.hover()
+    text.wait_for()
+    assert student_page.evaluate(height) == before  # Nothing moves: it floats.
+    student_page.mouse.move(0, 0)
+    assert not text.is_visible()
+
+
 def exercise_with_unit_choice():
     exercise, field = find_field(
         lambda exercise, field: field["type"] == "numeric"
@@ -160,8 +180,12 @@ def test_every_exercise_looks_right(teacher_page, topic):
 
 def test_timer_does_not_spoil_handing_in(student_page):
     """The timer once sent a later time while the form was on its way, and the answers were lost."""
+    student_page.goto("/settings")
+    with student_page.expect_navigation():
+        student_page.get_by_role("switch", name="Cronómetro en los ejercicios").check()
     exercise, field = numeric_exercise()
     start_exercise(student_page, exercise)
+    student_page.get_by_text("Cronómetro", exact=True).wait_for()
     answer_field(student_page, field, correct_answer(field))
     # The clock advances just after pressing the button and the form is slow to arrive.
     student_page.evaluate(

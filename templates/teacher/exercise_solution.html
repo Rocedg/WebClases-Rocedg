@@ -5,12 +5,7 @@
 
 {% block content %}
 <section class="section-shell exercise-detail-page{% if exercise.statement_source is defined %} exercise-pilot{% endif %}"{% if exercise.statement_source is not defined %} data-legacy-math{% endif %}>
-    {{ page_header(
-        topic_label ~ (' · Nº ' ~ exercise_number(exercise) if exercise_number(exercise) is not none else ''),
-        exercise.title,
-        exercise.block or exercise.concept or '',
-        'fa-key'
-    ) }}
+    {{ page_header(((exercise_number(exercise) ~ '. ') if exercise_number(exercise) is not none else '') ~ exercise.title, exercise.block or exercise.concept or '', [('Panel del profesor', url_for('teacher')), ('Soluciones', url_for('teacher_exercises', topic=exercise.topic)), (topic_label, None)]) }}
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <a href="{{ url_for('teacher_exercises', topic=exercise.topic) }}" class="btn btn-outline-primary"><i class="fas fa-list me-1" aria-hidden="true"></i>Lista del tema</a>
@@ -56,7 +51,7 @@
     <section class="panel-card exercise-workspace mt-4">
         <div class="section-heading"><h2>Respuestas esperadas</h2></div>
         {% for field in fields %}
-        <article class="quiz-question exercise-field">
+        <article class="exercise-result">
             <h3 class="resource-card-title fs-5">{% if field.part %}({{ field.part }}) {% endif %}{{ field.label }}</h3>
             {% if field.type == 'single_choice' and field.options %}
             <ul class="mb-0">

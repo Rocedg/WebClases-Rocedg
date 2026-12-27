@@ -51,8 +51,10 @@ roots. No compatibility symlinks or duplicate runtime loaders are used.
 1. `/homework` loads the catalogue with `load_exercise_catalogue()` in
    `app.py`, which reads every topic through
    `services/exercise_bank_loader.py` (manifest `_topic.json` plus block
-   files) and drops `retired` exercises and anything that is not `1bach`.
-   `draft` is not filtered. Attempt summaries per exercise come from
+   files) and drops `retired` exercises. `draft` is not filtered. Without
+   filters it shows the topics of the chosen course (`user/bank.html`); with
+   them, a list (`user/topic_exercises.html`). The filters live in the address
+   and are applied by `services/question_bank.py`. Attempt summaries per exercise come from
    `exercise_attempt_service.get_catalogue_attempt_summaries()` and are grouped
    by `services/exercise_taxonomy.py`.
 2. `/exercise/<id>` renders `templates/user/exercise_detail.html`. The statement
@@ -68,6 +70,17 @@ roots. No compatibility symlinks or duplicate runtime loaders are used.
    (`/teacher…`) read those study states, activity events and the stored
    attempts.
 
+The course (1.º or 2.º) is kept in the session: `/course/<course>` sets it, and
+until then it is the course of the last exercise practised. The exercise timer
+is off unless the student turns it on in `/settings`; the choice is a cookie.
+
+## Request flow: whole exams
+
+`/exams`, `/exams/<year>-<sitting>-<series>` and its `/print/exam` and
+`/print/solutions` build each exam from the exercises that share it in
+`origin.exam` (`services/exam_catalogue.py`). Nothing else is stored. The exam
+countdown (`static/js/exam-timer.js`) lives only in the browser.
+
 The JSON format and grading rules are documented in
 `docs/exercise-bank-format.md`; the authoring steps in
 `docs/exercise-workflow.md`.
@@ -80,6 +93,8 @@ The JSON format and grading rules are documented in
 | `exercise_attempt_service.py` | Attempts, drafts, submission, grading, regrading, history. |
 | `exercise_presentation.py` | Exercise number and safe rendering of statement/solution text. |
 | `exercise_taxonomy.py` | Topic and exercise-type titles and catalogue summaries. |
+| `question_bank.py` | Filters of the question bank and state of each exercise. |
+| `exam_catalogue.py` | Whole PAU exams and their printed versions. |
 | `activity_service.py` | Activity events, study state, progress snapshot. |
 | `account_service.py` | Login, account creation, password changes, activation. |
 

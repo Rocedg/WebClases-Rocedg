@@ -1,17 +1,17 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import page_header with context %}
 
 {% block title %}Mi progreso{% endblock %}
 {% block content %}
-<section class="section-shell progress-page progress-dashboard">
-    <header class="progress-dashboard-header">
-        <div><span class="eyebrow">Actividad guardada</span><h1>Mi progreso</h1><p>Tu actividad real en apuntes, ejercicios y cuestionarios.</p></div>
-        <div class="progress-user-badge"><span>{{ session.username[:1]|upper }}</span><div><strong>{{ session.username }}</strong><small>1.º Bachillerato</small></div></div>
-    </header>
+<section class="section-shell progress-page">
+    {{ page_header('Mi progreso', 'Tu actividad en apuntes, ejercicios y cuestionarios.', icon_name='prog') }}
+
+    <div class="action-row"><a href="{{ url_for('exercise_attempt_history') }}" class="btn btn-soft">Historial de intentos</a></div>
 
     <div class="metric-grid progress-metrics">
         <article class="metric-card"><div><span class="metric-card-label">Ejercicios completados</span><strong>{{ snapshot.completed_exercise_count }}</strong><span class="metric-card-note">{{ snapshot.exercise_attempt_count }} intentos guardados</span></div><span class="metric-icon"><i class="fas fa-circle-check" aria-hidden="true"></i></span></article>
         <article class="metric-card"><div><span class="metric-card-label">Acierto corregido</span><strong>{% if snapshot.exercise_accuracy is not none %}{{ snapshot.exercise_accuracy }}%{% else %}Sin datos{% endif %}</strong><span class="metric-card-note">Solo respuestas autocorregidas</span></div><span class="metric-icon"><i class="fas fa-bullseye" aria-hidden="true"></i></span></article>
-        <article class="metric-card"><div><span class="metric-card-label">Tiempo activo</span><strong>{{ format_duration(snapshot.total_active_seconds) }}</strong><span class="metric-card-note">Medido dentro de ejercicios</span></div><span class="metric-icon"><i class="fas fa-stopwatch" aria-hidden="true"></i></span></article>
+        <article class="metric-card"><div><span class="metric-card-label">Tiempo activo</span><strong>{{ format_duration(snapshot.total_active_seconds) }}</strong><span class="metric-card-note">Solo cuenta con el cronómetro encendido</span></div><span class="metric-icon"><i class="fas fa-stopwatch" aria-hidden="true"></i></span></article>
     </div>
 
     {% set state = snapshot.study_state %}
@@ -33,9 +33,9 @@
 
     <div class="progress-layout">
         <section class="panel-card progress-panel">
-            <div class="section-heading"><h2>Actividad por temas</h2><span class="section-heading-note">Completados sobre disponibles</span></div>
+            <div class="section-heading"><h2>Temas de {{ course_names[course] }}</h2><span class="section-heading-note">Completados sobre disponibles</span></div>
             <div class="topic-progress-list">
-                {% for item in snapshot.topic_progress %}
+                {% for item in topic_progress %}
                 <a class="topic-progress-row" href="{{ url_for('homework', topic=item.key) }}">
                     <div class="progress-block-heading"><h3>{{ item.title }}</h3><strong>{{ item.completed }}/{{ item.total }}</strong></div>
                     <div class="progress-track" aria-label="{{ item.completion_percentage }}% completado"><span class="progress-fill" style="width: {{ item.completion_percentage }}%"></span></div>

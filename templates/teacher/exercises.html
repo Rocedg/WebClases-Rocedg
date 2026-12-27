@@ -5,12 +5,7 @@
 
 {% block content %}
 <section class="section-shell">
-    {{ page_header(
-        'Panel del profesor',
-        'Soluciones de los ejercicios',
-        'Revisa el enunciado, las respuestas esperadas y la solución de cada ejercicio sin resolverlo.',
-        'fa-key'
-    ) }}
+    {{ page_header('Soluciones de los ejercicios', 'Revisa el enunciado, las respuestas esperadas y la solución de cada ejercicio sin resolverlo.', [('Panel del profesor', url_for('teacher')), ('Soluciones', None)], 'bank') }}
 
     <div class="d-flex flex-wrap justify-content-between gap-2 mb-4">
         <a href="{{ url_for('teacher') }}" class="btn btn-outline-primary"><i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Volver al panel</a>

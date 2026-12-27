@@ -120,8 +120,12 @@ def test_topics_page_lists_t0_lesson_after_login():
     assert b"/lesson/T0-introduccion" in response.data
     assert b"/resource/lesson_pdf/T0-introduccion/download" in response.data
     assert b"/resource/lesson_pdf/T0-introduccion/open" not in response.data
-    assert "Ver apunte".encode("utf-8") in response.data
-    assert "Segundo de Bachillerato".encode("utf-8") in response.data
+    assert "Lección".encode("utf-8") in response.data
+    # The summaries sit next to their lesson.
+    assert b"/resource/summary_pdf/3/open" in response.data
+    assert client.get("/miscellaneous").headers["Location"].endswith("/topics")
+
+    response = client.get("/course/2bach?section=topics", follow_redirects=True)
     assert b"/lesson/T7-gravitacion" in response.data
     assert b"/lesson/T8-mas-y-ondas" in response.data
     assert b"/lesson/T9-sonido" in response.data

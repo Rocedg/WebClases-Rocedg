@@ -1,12 +1,31 @@
-{% macro page_header(eyebrow, title, copy, icon='fa-atom') %}
-<header class="page-hero mb-4">
-    <span class="eyebrow">
-        <i class="fas {{ icon }}" aria-hidden="true"></i>
-        {{ eyebrow }}
-    </span>
-    <h1 class="page-title">{{ title }}</h1>
-    <p class="page-copy">{{ copy }}</p>
+{% from "components/_icons.html" import tile %}
+{# Header of every page. crumbs: list of (text, link), the last one without link. #}
+{% macro page_header(title, copy='', crumbs=[], icon_name=None, tone='blue') %}
+<header class="page-hero">
+    <div class="page-hero-row">
+        <div>
+            {{ breadcrumbs(crumbs) }}
+            <h1 class="page-title">{{ title }}</h1>
+            {% if copy %}<p class="page-copy">{{ copy }}</p>{% endif %}
+            {% if caller %}{{ caller() }}{% endif %}
+        </div>
+        {% if icon_name %}{{ tile(icon_name, tone, large=true) }}{% endif %}
+    </div>
 </header>
+{% endmacro %}
+
+{% macro breadcrumbs(crumbs) %}
+{% if crumbs %}
+<nav class="breadcrumbs" aria-label="Ruta">
+    {% for text, href in crumbs %}{% if href %}<span><a href="{{ href }}">{{ text }}</a></span>{% else %}<span>{{ text }}</span>{% endif %}{% endfor %}
+</nav>
+{% endif %}
+{% endmacro %}
+
+{# Year, sitting and series of an exercise taken from a real exam. #}
+{% macro pau_tag(exercise) %}
+{% set label = pau_label(exercise) %}
+{% if label %}<span class="badge-pau">{{ label }}</span>{% endif %}
 {% endmacro %}
 
 {% macro pdf_card(item, tone='primary', icon='fa-file-pdf', badge='PDF', resource_type=None, open_href=None, open_label='Abrir PDF', open_icon='fa-file-pdf', open_in_new_tab=true, download_label='Descargar') %}
@@ -17,7 +36,7 @@
 <article class="resource-card d-flex flex-column">
     <div class="resource-meta">
         <span class="badge-soft">{{ item.type|default(badge) }}</span>
-        <span class="resource-icon {% if tone == 'beige' %}resource-icon-beige{% endif %}">
+        <span class="resource-icon">
             <i class="fas {{ icon }}" aria-hidden="true"></i>
         </span>
     </div>
@@ -51,4 +70,27 @@
     <h2>{{ title }}</h2>
     <p>{{ copy }}</p>
 </div>
+{% endmacro %}
+
+{# One line of a list of exercises. The state is always written, never only a colour. #}
+{% macro exercise_row(exercise, summary=None, show_topic=false) %}
+{% set state = exercise_state(summary) %}
+<a class="exercise-row" href="{{ url_for('exercise_detail', exercise_id=exercise.id) }}">
+    <span class="exercise-row-number">{{ exercise_number(exercise) if exercise_number(exercise) is not none else '' }}</span>
+    <span class="exercise-row-title">
+        <strong>{{ exercise.title }}</strong>
+        <span>{% if show_topic %}{{ exercise.topic|upper }}, {{ topic_name(exercise.topic) }}{% else %}{{ exercise_type(exercise) }}{% endif %}</span>
+    </span>
+    {{ pau_tag(exercise) }}
+    {{ difficulty_dots(exercise.difficulty) }}
+    <span class="badge-soft badge-state-{{ state }}">{{ state_labels[state] }}</span>
+</a>
+{% endmacro %}
+
+{% macro difficulty_dots(level) %}
+{% if level %}
+<span class="difficulty-dots" role="img" aria-label="Dificultad {{ level }} de 5">
+    {% for step in range(1, 6) %}<span{% if step <= level|int %} class="is-on"{% endif %}></span>{% endfor %}
+</span>
+{% endif %}
 {% endmacro %}
