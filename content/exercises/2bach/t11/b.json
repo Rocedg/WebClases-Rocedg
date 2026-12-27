@@ -2,7 +2,7 @@
   "exercises": [
     {
       "id": "t11_b_001",
-      "number": 5,
+      "number": 12,
       "version": 1,
       "title": "La tensión entre las alas de un avión",
       "course": "2bach",
@@ -87,8 +87,327 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t11_b_005",
+      "number": 13,
+      "version": 1,
+      "title": "Una barra sobre dos carriles",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Conductores en movimiento",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 1,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "e",
+          "label": "Fuerza electromotriz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.6,
+          "unit": "V",
+          "tolerance": 0.006,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "i",
+          "label": "Corriente",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5,
+          "unit": "A",
+          "tolerance": 0.015,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Fuerza",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.18,
+          "unit": "N",
+          "tolerance": 0.0018,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "La fuerza va…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "en sentido contrario al movimiento"
+            },
+            {
+              "id": "b",
+              "label": "a lo largo de la barra"
+            },
+            {
+              "id": "c",
+              "label": "en el sentido del movimiento"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "b",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Calcular la tensión, la corriente y la fuerza en una barra móvil.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Fácil: tres fórmulas dadas, en orden.",
+      "common_mistakes": [
+        "No pasar los centímetros a metros",
+        "Creer que la fuerza magnética ayuda al movimiento"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una barra de \\(20{,}0\\,\\mathrm{cm}\\) desliza a \\(5{,}00\\,\\mathrm{m/s}\\) sobre dos carriles unidos por una resistencia de \\(0{,}400\\,\\mathrm{\\Omega}\\). Hay un campo de \\(0{,}600\\,\\mathrm{T}\\) perpendicular al plano.\n\nEntre los extremos de la barra aparece \\(\\varepsilon=BLv\\). La corriente es \\(I=\\dfrac\\varepsilon R\\) y la fuerza del campo sobre la barra, \\(F=ILB\\).\n\n(a) Calcula la fuerza electromotriz.\n(b) Calcula la corriente.\n(c) Calcula la fuerza magnética.\n(d) La corriente inducida se opone a lo que la produce. Indica hacia dónde va esa fuerza.",
+      "solution_source": "(a) \\(\\varepsilon=0{,}600\\cdot0{,}200\\cdot5{,}00=0{,}600\\,\\mathrm{V}\\).\n(b) \\(I=\\dfrac{0{,}600}{0{,}400}=1{,}50\\,\\mathrm{A}\\).\n(c) \\(F=1{,}50\\cdot0{,}200\\cdot0{,}600=0{,}180\\,\\mathrm{N}\\).\n(d) Contra el movimiento. Para que no se frene hay que tirar de ella con \\(0{,}180\\,\\mathrm{N}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_b_006",
+      "number": 14,
+      "version": 1,
+      "title": "El precio de encender una bombilla",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Conductores en movimiento",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "p",
+          "label": "Potencia",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.92,
+          "unit": "W",
+          "tolerance": 0.0192,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "f",
+          "label": "Fuerza",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.48,
+          "unit": "N",
+          "tolerance": 0.0048,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "q",
+          "label": "Potencia al doble de velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.68,
+          "unit": "W",
+          "tolerance": 0.0768,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "z",
+          "label": "La fuerza es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el doble"
+            },
+            {
+              "id": "b",
+              "label": "la misma"
+            },
+            {
+              "id": "c",
+              "label": "cero"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "b",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar el trabajo mecánico con la energía eléctrica.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Cuestión PAU: balance de energía con una proporción final.",
+      "common_mistakes": [
+        "Creer que la energía eléctrica sale del imán",
+        "Suponer que la potencia es proporcional a la velocidad"
+      ],
+      "parts_count": 4,
+      "statement_source": "Al empujar una barra de \\(0{,}500\\,\\mathrm{m}\\) a \\(4{,}00\\,\\mathrm{m/s}\\) sobre dos carriles, en un campo perpendicular de \\(1{,}20\\,\\mathrm{T}\\), se enciende una bombilla de \\(3{,}00\\,\\mathrm{\\Omega}\\) que une los carriles. No hay rozamiento.\n\n(a) Calcula la potencia de la bombilla.\n(b) Calcula la fuerza con la que hay que empujar.\n(c) Calcula la potencia si se empuja al doble de velocidad.\n(d) Se funde la bombilla y se abre el circuito. Indica la fuerza necesaria para mantener la velocidad.",
+      "solution_source": "(a) \\(\\varepsilon=BLv=2{,}40\\,\\mathrm{V}\\) y \\(P=\\dfrac{\\varepsilon^2}R=\\dfrac{2{,}40^2}{3{,}00}=1{,}92\\,\\mathrm{W}\\).\n(b) Toda esa potencia la pone quien empuja: \\(F=\\dfrac Pv=0{,}480\\,\\mathrm{N}\\). Con \\(F=ILB\\) sale lo mismo.\n(c) \\(\\varepsilon\\) se duplica y la potencia, que va con el cuadrado, se multiplica por 4: \\(7{,}68\\,\\mathrm{W}\\).\n(d) Hay tensión, pero no corriente: el campo no frena. La fuerza es cero.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
+      "id": "t11_b_007",
+      "number": 15,
+      "version": 1,
+      "title": "Una espira cruza una zona con campo",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Conductores en movimiento",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "t",
+          "label": "Duración de la entrada",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.0,
+          "unit": "s",
+          "tolerance": 0.05,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "e",
+          "label": "Fuerza electromotriz",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.0016,
+          "unit": "V",
+          "tolerance": 1.6e-05,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "u",
+          "label": "Tiempo dentro",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 7.5,
+          "unit": "s",
+          "tolerance": 0.075,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "g",
+          "label": "La corriente es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "constante al entrar, nula dentro y opuesta al salir"
+            },
+            {
+              "id": "b",
+              "label": "constante todo el tiempo que está dentro"
+            },
+            {
+              "id": "c",
+              "label": "constante al entrar y al salir, con el mismo sentido"
+            },
+            {
+              "id": "d",
+              "label": "nula al entrar, constante dentro y nula al salir"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_b_007.svg",
+          "alt": "Espira cuadrada de 10,0 cm de lado que se mueve hacia la derecha, hacia una zona de 25,0 cm de ancho con campo magnético que entra en el papel."
+        }
+      ],
+      "tags": [
+        "t11",
+        "b",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Reconocer la gráfica de la corriente de una espira que atraviesa un campo.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Cuestión PAU: hay que traducir un movimiento a una gráfica por tramos.",
+      "common_mistakes": [
+        "Creer que hay corriente mientras la espira está dentro",
+        "No invertir el signo al salir"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una espira cuadrada de \\(10{,}0\\,\\mathrm{cm}\\) de lado se mueve a \\(2{,}00\\,\\mathrm{cm/s}\\) hacia una zona de \\(25{,}0\\,\\mathrm{cm}\\) de anchura con un campo uniforme de \\(0{,}800\\,\\mathrm{T}\\), perpendicular a la espira.\n\n(a) Calcula cuánto dura la entrada.\n(b) Calcula la fuerza electromotriz mientras entra.\n(c) Calcula durante cuánto tiempo está la espira entera dentro del campo.\n(d) Elige cómo es la corriente a lo largo del recorrido.",
+      "solution_source": "(a) Avanza un lado completo: \\(\\dfrac{10{,}0}{2{,}00}=5{,}00\\,\\mathrm{s}\\).\n(b) \\(\\varepsilon=BLv=0{,}800\\cdot0{,}100\\cdot0{,}0200=1{,}60\\times10^{-3}\\,\\mathrm{V}\\).\n(c) Desde que entra del todo hasta que empieza a salir avanza \\(25{,}0-10{,}0=15{,}0\\,\\mathrm{cm}\\): \\(7{,}50\\,\\mathrm{s}\\).\n(d) Al entrar el flujo aumenta y al salir disminuye: corrientes opuestas. Dentro no cambia.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t11_b_002",
-      "number": 6,
+      "number": 16,
       "version": 1,
       "title": "Una vagoneta que frena con un campo",
       "course": "2bach",
@@ -195,8 +514,111 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t11_b_008",
+      "number": 17,
+      "version": 1,
+      "title": "Medir la sangre con un imán",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Conductores en movimiento",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Velocidad",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.3,
+          "unit": "m/s",
+          "tolerance": 0.003,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "q",
+          "label": "Caudal",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.4823,
+          "unit": "cm³/s",
+          "tolerance": 0.0848,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "s",
+          "label": "Porque la fuerza magnética…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "acelera la sangre"
+            },
+            {
+              "id": "b",
+              "label": "tiene sentidos opuestos sobre cargas de distinto signo"
+            },
+            {
+              "id": "c",
+              "label": "solo actúa sobre los iones positivos"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "e",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 135.0,
+          "unit": "µV",
+          "tolerance": 1.35,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        }
+      ],
+      "assets": [],
+      "tags": [
+        "t11",
+        "b",
+        "original"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la fuerza electromotriz de movimiento a un líquido conductor.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Problema PAU: traslada la barra móvil a un fluido y encadena con el caudal.",
+      "common_mistakes": [
+        "Usar la longitud de la arteria en lugar del diámetro",
+        "Confundir el diámetro con el radio al calcular la sección"
+      ],
+      "parts_count": 4,
+      "statement_source": "La sangre contiene iones y conduce. Un caudalímetro aplica un campo de \\(50{,}0\\,\\mathrm{mT}\\) perpendicular a una arteria de \\(6{,}00\\,\\mathrm{mm}\\) de diámetro. Dos electrodos, a los lados opuestos de la arteria, miden \\(90{,}0\\,\\mathrm{\\mu{}V}\\).\n\n(a) Calcula la velocidad de la sangre.\n(b) Calcula el caudal, en centímetros cúbicos por segundo.\n(c) Indica por qué se separan los iones positivos de los negativos.\n(d) Más adelante la arteria se estrecha hasta \\(4{,}00\\,\\mathrm{mm}\\) de diámetro, con el mismo caudal. Calcula la tensión que se mediría allí, en microvoltios.",
+      "solution_source": "(a) El líquido es como una barra de longitud igual al diámetro: \\(\\varepsilon=vBd\\) y \\(v=\\dfrac{9{,}00\\times10^{-5}}{0{,}0500\\cdot6{,}00\\times10^{-3}}=0{,}300\\,\\mathrm{m/s}\\).\n(b) Sección por velocidad: \\(\\pi\\,(3{,}00\\times10^{-3})^2\\cdot0{,}300=8{,}48\\times10^{-6}\\,\\mathrm{m^3/s}=8{,}48\\,\\mathrm{cm^3/s}\\).\n(c) \\(\\vec F=q\\,\\vec v\\times\\vec B\\) tiene sentidos opuestos para cargas de distinto signo.\n(d) La velocidad crece como \\(\\dfrac1{d^2}\\), y \\(\\varepsilon=vBd\\) crece como \\(\\dfrac1d\\): \\(90{,}0\\cdot\\dfrac{6{,}00}{4{,}00}=135\\,\\mathrm{\\mu{}V}\\).",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t11_b_003",
-      "number": 7,
+      "number": 18,
       "version": 1,
       "title": "Una barra que cae entre dos carriles",
       "course": "2bach",
@@ -303,8 +725,129 @@
       "solution_reference": "Elaboración propia y revisión matemática."
     },
     {
+      "id": "t11_b_009",
+      "number": 19,
+      "version": 1,
+      "title": "Un tren empujado por una pila",
+      "course": "2bach",
+      "topic": "t11",
+      "concept": "Inducción electromagnética",
+      "block": "Conductores en movimiento",
+      "family": "b",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 18,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos. Redondea a tres cifras significativas.",
+      "response_fields": [
+        {
+          "id": "i",
+          "label": "Corriente inicial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.0,
+          "unit": "A",
+          "tolerance": 0.03,
+          "significant_figures": 3,
+          "part": "a",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "a",
+          "label": "Aceleración inicial",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 11.25,
+          "unit": "m/s²",
+          "tolerance": 0.113,
+          "significant_figures": 3,
+          "part": "b",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "j",
+          "label": "Corriente a 4,00 m/s",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.8,
+          "unit": "A",
+          "tolerance": 0.018,
+          "significant_figures": 3,
+          "part": "c",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "v",
+          "label": "Velocidad máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10.0,
+          "unit": "m/s",
+          "tolerance": 0.1,
+          "significant_figures": 3,
+          "part": "d",
+          "rounding": "Tres cifras significativas; conservar precisión intermedia."
+        },
+        {
+          "id": "z",
+          "label": "La corriente es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "cero"
+            },
+            {
+              "id": "b",
+              "label": "máxima"
+            },
+            {
+              "id": "c",
+              "label": "la mitad de la inicial"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "e"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/2bach/t11/assets/t11_b_009.svg",
+          "alt": "Dos carriles paralelos vistos desde arriba, conectados por la izquierda a una pila. Una barra apoyada en ellos se mueve hacia la derecha. El campo magnético entra en el papel."
+        }
+      ],
+      "tags": [
+        "t11",
+        "b",
+        "original",
+        "diagrama"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Ampliación de los ejercicios propios de 2.º a 30 por tema (2026-12-27)",
+        "batch": "ampliacion_2bach_30",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Estudiar una barra que hace de motor y de generador a la vez.",
+      "prerequisites": [
+        "Lección T11"
+      ],
+      "difficulty_reason": "Difícil, por encima de la PAU: hay que sumar la tensión de la pila y la inducida, que se oponen.",
+      "common_mistakes": [
+        "Olvidar la fuerza electromotriz inducida",
+        "Creer que la barra acelera sin límite"
+      ],
+      "parts_count": 5,
+      "statement_source": "Dos carriles horizontales sin rozamiento están conectados a una pila de \\(1{,}50\\,\\mathrm{V}\\). Encima hay una barra de \\(40{,}0\\,\\mathrm{g}\\) y \\(0{,}250\\,\\mathrm{m}\\) de longitud. La resistencia total es de \\(0{,}500\\,\\mathrm{\\Omega}\\). Un campo de \\(0{,}600\\,\\mathrm{T}\\) es perpendicular al plano. La barra parte del reposo.\n\n(a) Calcula la corriente al cerrar el circuito.\n(b) Calcula la aceleración inicial de la barra.\n(c) Al moverse, la barra genera una tensión opuesta a la de la pila. Calcula la corriente cuando va a \\(4{,}00\\,\\mathrm{m/s}\\).\n(d) Calcula la velocidad máxima que puede alcanzar.\n(e) Indica la corriente cuando se mueve a esa velocidad.",
+      "solution_source": "(a) La barra está quieta: \\(I=\\dfrac{1{,}50}{0{,}500}=3{,}00\\,\\mathrm{A}\\).\n(b) \\(F=ILB=3{,}00\\cdot0{,}250\\cdot0{,}600=0{,}450\\,\\mathrm{N}\\) y \\(a=\\dfrac{0{,}450}{0{,}0400}=11{,}2\\,\\mathrm{m/s^2}\\).\n(c) \\(\\varepsilon=BLv=0{,}600\\,\\mathrm{V}\\). \\(I=\\dfrac{1{,}50-0{,}600}{0{,}500}=1{,}80\\,\\mathrm{A}\\).\n(d) Acelera hasta que la tensión inducida iguala a la de la pila: \\(v=\\dfrac{1{,}50}{BL}=10{,}0\\,\\mathrm{m/s}\\).\n(e) Las dos tensiones se compensan: no hay corriente ni fuerza, y la velocidad es constante. Un motor sin carga consume muy poco por esta razón.",
+      "solution_reference": "Elaboración propia y revisión matemática."
+    },
+    {
       "id": "t11_b_004",
-      "number": 8,
+      "number": 20,
       "version": 1,
       "title": "Un radio de bicicleta que gira en un campo",
       "course": "2bach",
