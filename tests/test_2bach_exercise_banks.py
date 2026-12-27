@@ -28,9 +28,9 @@ def part_letters(text: str) -> list[str]:
 
 
 @pytest.mark.parametrize("topic", TOPICS)
-def test_bank_has_ten_exercises_covering_the_difficulty_scale(topic):
+def test_bank_has_thirty_exercises_covering_the_difficulty_scale(topic):
     exercises = own_exercises(topic)
-    assert sorted(exercise["number"] for exercise in exercises) == list(range(1, 11))
+    assert sorted(exercise["number"] for exercise in exercises) == list(range(1, 31))
     levels = Counter(exercise["difficulty"] for exercise in exercises)
     assert set(levels) == {1, 2, 3, 4, 5}
     assert all(exercise["course"] == "2bach" for exercise in exercises)
