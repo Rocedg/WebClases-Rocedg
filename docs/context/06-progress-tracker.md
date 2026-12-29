@@ -1,5 +1,9 @@
 # Progress Tracker
 
+## 2026-12-27 (PAU difficulty)
+
+- PAU difficulty audited in T1-T16: 79 of 303 exercises change level and get their own `difficulty_reason` (20 go from 3 to 4, 40 from 3 to 2, 6 from 2 to 3, 13 from 2 to 1). Before, every problem was 3 and every question 2. Approved by the teacher. Statements, answers and versions are unchanged. The levels come from reading the exercises, not from student results.
+
 ## 2026-12-27 (staging)
 
 - Branch `staging` joins every open pull request (13-36) for review. Fixed while joining: T7-T16 PAU exercises are renumbered from 31 because the own ones now use 1-30, exam fields filled for T8-T16, and the T5 checks cover only the 60 own exercises.
