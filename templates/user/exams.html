@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "components/_macros.html" import page_header, pdf_card, empty_state with context %}
+{% from "components/_macros.html" import page_header, pdf_card with context %}
 
 {% block title %}Exámenes{% endblock %}
 
@@ -24,7 +24,22 @@
         {% endfor %}
     </div>
     {% else %}
-    {{ page_header('Exámenes', 'La PAU es de 2.º, pero muchos de sus ejercicios ya se pueden hacer con lo que se estudia en 1.º.', icon_name='exam', tone='pau') }}
+    {{ page_header('Exámenes', 'Un simulacro para cerrar cada bloque y ejercicios de la PAU que ya se pueden hacer con lo que se estudia en 1.º.', icon_name='exam', tone='pau') }}
+    {% endif %}
+
+    {% if mock_exams %}
+    <h2 class="block-title">Simulacros</h2>
+    <p>Exámenes hechos por nosotros, con ejercicios que no están en el banco de preguntas. Hazlos cuando hayas terminado el bloque.</p>
+    <div class="exam-options">
+        {% for exam in mock_exams %}
+        <a class="exam-link" href="{{ url_for('exam_detail', slug=exam.slug) }}">
+            <span><strong>{{ exam.title }}</strong><span>{{ exam.description }}</span></span>
+            {% if exam.done %}
+            <span class="badge-soft badge-state-{{ 'completed' if exam.done == exam.to_answer else 'started' }}">{% if exam.done == exam.to_answer %}{{ exam.score|decimal_comma }} de 10{% else %}{{ exam.done }} de {{ exam.to_answer }}{% endif %}</span>
+            {% endif %}
+        </a>
+        {% endfor %}
+    </div>
     {% endif %}
 
     {% if loose_years %}
@@ -37,15 +52,13 @@
     </div>
     {% endif %}
 
+    {% if exam_pdfs %}
     <h2 class="block-title">Simulacros y correcciones en PDF</h2>
-    {% if mock_exams %}
     <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-        {% for exam in mock_exams %}
+        {% for exam in exam_pdfs %}
         <div class="col">{{ pdf_card(exam, 'primary', 'fa-file-alt', 'Examen', 'exam_pdf') }}</div>
         {% endfor %}
     </div>
-    {% else %}
-    {{ empty_state('Sin simulacros', 'Todavía no hay simulacros publicados para este curso.', 'fa-folder-open') }}
     {% endif %}
 </section>
 {% endblock %}

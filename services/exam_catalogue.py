@@ -1,11 +1,16 @@
-"""Whole PAU exams, put together from the exercises of the topic banks.
+"""Whole exams: the PAU ones, put together from the topic banks, and our mock exams.
 
-Nothing is stored: every exam is the list of exercises that share year, sitting
+Nothing is stored for the PAU: every exam is the list of exercises that share year, sitting
 and series in `origin.exam`. Only the exams from 2021 on are complete in the
 banks; older years have loose exercises.
+
+Each mock exam is a file of `content/exams/<course>/` with its own exercises, which
+are not in the question bank: the student should see them for the first time there.
 """
 
+import json
 import re
+from pathlib import Path
 
 from services.pau_exam import SITTING_NAMES
 
@@ -45,6 +50,8 @@ def build_exams(exercises):
             "sitting": data["sitting"],
             "special": data["special"],
             "series": data["series"],
+            "mock": False,
+            "minutes": EXAM_MINUTES,
             "title": f"{SITTING_NAMES[data['sitting']].capitalize()} {data['year']}, serie {data['series']}",
             "kind": _sitting_kind(data),
             "exercises": [],
@@ -52,6 +59,7 @@ def build_exams(exercises):
         exam["exercises"].append(exercise)
 
     for exam in exams.values():
+        exam["name"] = f"PAU {exam['title'].lower()}"
         exam["exercises"].sort(key=_position)
         questions = {}
         for exercise in exam["exercises"]:
@@ -71,6 +79,41 @@ def build_exams(exercises):
     )
 
 
+def load_mock_exams(folder):
+    """Mock exams of every course, in order, with the same shape as the ones of build_exams()."""
+    exams = [json.loads(path.read_text(encoding="utf-8")) for path in Path(folder).glob("*/*.json")]
+    for exam in exams:
+        exercises = [e for e in exam["exercises"] if e.get("status") != "retired"]
+        exam.update(
+            mock=True,
+            name=f"Simulacro: {exam['title']}",
+            kind=exam["description"],
+            exercises=exercises,
+            questions=[
+                {"number": e["number"], "points": e["points"], "choose": False, "exercises": [e]}
+                for e in exercises
+            ],
+            choose_four=False,
+            to_answer=len(exercises),
+        )
+    return sorted(exams, key=lambda exam: (exam["course"], exam["order"]))
+
+
+def mock_exam_score(exam, attempt_summaries):
+    """Points of the last submitted attempts, or None if nothing is submitted yet.
+
+    Each exercise gives its points in proportion to the correct answers, so it is only
+    a guide: the site cannot mark the working.
+    """
+    score = None
+    for exercise in exam["exercises"]:
+        attempt = attempt_summaries.get(str(exercise["id"]), {}).get("latest_submitted_attempt")
+        if attempt:
+            correct = sum(response.grading_status == "correct" for response in attempt.responses)
+            score = (score or 0) + exercise["points"] * correct / len(exercise["response_fields"])
+    return score
+
+
 def _sitting_kind(data):
     if data["special"]:
         return "Tribunal especial"
@@ -79,6 +122,8 @@ def _sitting_kind(data):
 
 def exam_rule(exam):
     """What the student has to answer, as the front page of the exam says."""
+    if exam["mock"]:
+        return f"{len(exam['questions'])} ejercicios, 10 puntos en total."
     if exam["choose_four"]:
         return f"Elige cuatro de los {len(exam['questions'])} problemas. Cada uno vale 2,5 puntos."
     choices = [question["number"] for question in exam["questions"] if question["choose"]]

@@ -1,5 +1,10 @@
 # Progress Tracker
 
+## 2026-12-31
+
+- Mock exams for 1.º on `/exams`: kinematics, dynamics, energy and momentum, and a final one. Each is a file in `content/exams/1bach/` with 5 new exercises (20 in total, all `draft`) that stay out of the question bank. One short question in each exam is about definitions and algebra or calculus (Edgar's request). They reuse the PAU exam pages: timer, printed exam and solutions, automatic correction, plus a guide score out of 10.
+- The handwritten kinematics mock exam and its correction are removed: the correction had wrong results in problems 2 and 4.
+
 ## 2026-12-27 (staging)
 
 - Branch `staging` joins every open pull request (13-36) for review. Fixed while joining: T7-T16 PAU exercises are renumbered from 31 because the own ones now use 1-30, exam fields filled for T8-T16, and the T5 checks cover only the 60 own exercises.

@@ -1,0 +1,549 @@
+{
+  "slug": "simulacro-energia",
+  "order": 3,
+  "course": "1bach",
+  "title": "Energía y momento lineal",
+  "description": "Trabajo, energía, impulso y choques",
+  "topics": [
+    "t5",
+    "t6"
+  ],
+  "minutes": 90,
+  "exercises": [
+    {
+      "id": "sim1_energia_1",
+      "number": 1,
+      "version": 1,
+      "points": 1.5,
+      "title": "El trabajo como integral",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Trabajo de una fuerza variable",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "def",
+          "label": "Una fuerza es conservativa si…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "su trabajo entre dos puntos no depende del camino"
+            },
+            {
+              "id": "b",
+              "label": "su valor es constante"
+            },
+            {
+              "id": "c",
+              "label": "nunca hace trabajo"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "Wx",
+          "label": "Trabajo \\(W(x)\\)",
+          "type": "function",
+          "required": true,
+          "variable": "x",
+          "canonical_expression": "6*x^2-x^3",
+          "accepted_forms": [],
+          "prompt": "Escribe la expresión usando * para multiplicar y ^ para las potencias.",
+          "unit": "J",
+          "part": "b"
+        },
+        {
+          "id": "W",
+          "label": "Trabajo hasta 4 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 32,
+          "unit": "J",
+          "tolerance": 0.32,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez en 4 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4,
+          "unit": "m/s",
+          "tolerance": 0.04,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_energia_1.svg",
+          "alt": "Gráfica de la fuerza frente a la posición: una parábola que sale de cero, tiene el máximo en 2 m con 12 N y vuelve a cero en 4 m."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "energia",
+        "t5"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Definir fuerza conservativa y calcular un trabajo integrando.",
+      "difficulty_reason": "Cuestión de nivel PAU: una definición y una integral de polinomio.",
+      "common_mistakes": [
+        "Multiplicar la fuerza final por la distancia",
+        "Derivar en vez de integrar"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una partícula de \\(4\\,\\mathrm{kg}\\) parte del reposo en \\(x=0\\) y se mueve sobre el eje \\(x\\). La única fuerza que hace trabajo es \\(F(x)=12x-3x^2\\), en unidades del SI.\n\n(a) ¿Qué es una fuerza conservativa?\n(b) Integra para obtener el trabajo \\(W(x)\\) que hace la fuerza desde el origen hasta la posición \\(x\\).\n(c) Calcula el trabajo entre \\(x=0\\) y \\(x=4\\,\\mathrm{m}\\), y la rapidez de la partícula en \\(x=4\\,\\mathrm{m}\\).",
+      "solution_source": "(a) Aquella cuyo trabajo entre dos puntos no depende del camino, solo del punto inicial y del final. El peso y la fuerza de un muelle lo son; el rozamiento, no.\n(b) \\(W(x)=\\displaystyle\\int_0^x(12s-3s^2)\\,ds\\) \\(=6x^2-x^3\\).\n(c) \\(W(4)=6\\cdot16-64\\) \\(=32\\,\\mathrm{J}\\). Es el área bajo la gráfica. El trabajo total es la variación de energía cinética: \\(32=\\tfrac12\\cdot4\\,v^2\\), y \\(v=\\sqrt{16}\\) \\(=4\\,\\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    },
+    {
+      "id": "sim1_energia_2",
+      "number": 2,
+      "version": 1,
+      "points": 1.5,
+      "title": "El golpe de la raqueta",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Impulso",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "I",
+          "label": "Impulso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3,
+          "unit": "N·s",
+          "tolerance": 0.03,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez de salida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 30,
+          "unit": "m/s",
+          "tolerance": 0.3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "F",
+          "label": "Fuerza media",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 150,
+          "unit": "N",
+          "tolerance": 1.5,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_energia_2.svg",
+          "alt": "Gráfica fuerza-tiempo del golpe de una raqueta: un triángulo que empieza en 0, llega a 600 N a los 5 ms y vuelve a 0 a los 10 ms."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "energia",
+        "t6"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Leer un impulso como área y aplicarlo con signos.",
+      "difficulty_reason": "Cuestión de nivel PAU: un área y un cambio de sentido.",
+      "common_mistakes": [
+        "Olvidar el signo de la velocidad de llegada",
+        "Dejar el tiempo en milisegundos"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una pelota de tenis de \\(60\\,\\mathrm{g}\\) llega a la raqueta a \\(20\\,\\mathrm{m/s}\\) y sale en sentido contrario. La gráfica muestra la fuerza de la raqueta durante el golpe. Desprecia las demás fuerzas.\n\n(a) Calcula el impulso que recibe la pelota.\n(b) ¿Con qué rapidez sale?\n(c) Si el mismo impulso se repartiera en el doble de tiempo, ¿cuál sería la fuerza media?",
+      "solution_source": "(a) El impulso es el área bajo la gráfica: \\(I=\\tfrac12\\cdot0{,}010\\cdot600\\) \\(=3\\,\\mathrm{N\\cdot s}\\). El tiempo va en segundos.\n(b) Tomamos positivo el sentido de salida, así que la pelota llega con \\(-20\\,\\mathrm{m/s}\\). De \\(I=mv-mv_0\\) sale \\(v=v_0+\\dfrac{I}{m}\\) \\(=-20+\\dfrac{3}{0{,}060}\\) \\(=-20+50\\) \\(=30\\,\\mathrm{m/s}\\).\n(c) \\(F_{\\mathrm{med}}=\\dfrac{I}{\\Delta t}\\) \\(=\\dfrac{3}{0{,}020}\\) \\(=150\\,\\mathrm{N}\\), la mitad que antes. Por eso alargar un golpe reduce la fuerza.",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    },
+    {
+      "id": "sim1_energia_3",
+      "number": 3,
+      "version": 1,
+      "points": 2.5,
+      "title": "Ida y vuelta con un muelle",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Balance de energía por etapas",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "v1",
+          "label": "Rapidez al pie de la rampa",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5.424942396,
+          "unit": "m/s",
+          "tolerance": 0.054,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "W",
+          "label": "Energía que se pierde",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.81,
+          "unit": "J",
+          "tolerance": 0.098,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "v2",
+          "label": "Rapidez al salir del tramo rugoso",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4.4294469181,
+          "unit": "m/s",
+          "tolerance": 0.044,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "x",
+          "label": "Compresión máxima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.3132091953,
+          "unit": "m",
+          "tolerance": 0.0031,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "h",
+          "label": "Altura a la que sube",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.5,
+          "unit": "m",
+          "tolerance": 0.005,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_energia_3.svg",
+          "alt": "Un bloque de 2 kg a 1,5 m de altura en una rampa curva lisa; después, un tramo rugoso de 2 m y un muelle fijado a la pared."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "energia",
+        "t5"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Hacer un balance de energía por etapas con rozamiento y muelle.",
+      "difficulty_reason": "Problema de nivel PAU con cuatro etapas encadenadas.",
+      "common_mistakes": [
+        "Descontar el rozamiento solo una vez",
+        "Usar fuerzas constantes con el muelle"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un bloque de \\(2\\,\\mathrm{kg}\\) se suelta desde el reposo a \\(1{,}5\\,\\mathrm{m}\\) de altura en una rampa curva sin rozamiento. Al llegar abajo cruza un tramo horizontal rugoso de \\(2\\,\\mathrm{m}\\), con \\(\\mu_k=0{,}25\\). Después, en suelo liso, choca con un muelle de \\(k=400\\,\\mathrm{N/m}\\) que lo devuelve por donde vino. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Con qué rapidez llega al pie de la rampa?\n(b) ¿Cuánta energía mecánica se pierde al cruzar el tramo rugoso, y con qué rapidez sale de él?\n(c) ¿Cuánto se comprime el muelle como máximo?\n(d) A la vuelta cruza otra vez el tramo rugoso. ¿Hasta qué altura sube por la rampa?",
+      "solution_source": "(a) Sin rozamiento se conserva la energía: \\(mgh=\\tfrac12mv^2\\) y \\(v=\\sqrt{2\\cdot9{,}81\\cdot1{,}5}\\) \\(=5{,}42\\,\\mathrm{m/s}\\).\n(b) La pérdida es el trabajo del rozamiento: \\(\\mu_kmgd=0{,}25\\cdot2\\cdot9{,}81\\cdot2\\) \\(=9{,}81\\,\\mathrm{J}\\). El bloque llevaba \\(mgh=29{,}43\\,\\mathrm{J}\\) y le quedan \\(19{,}62\\,\\mathrm{J}\\). De \\(\\tfrac12\\cdot2\\,v^2=19{,}62\\) sale \\(v=4{,}43\\,\\mathrm{m/s}\\).\n(c) Toda esa energía pasa al muelle: \\(\\tfrac12\\cdot400\\,x^2=19{,}62\\), y \\(x=0{,}313\\,\\mathrm{m}\\), unos \\(31\\,\\mathrm{cm}\\).\n(d) El muelle devuelve los \\(19{,}62\\,\\mathrm{J}\\) y el segundo cruce se lleva otros \\(9{,}81\\,\\mathrm{J}\\). Quedan \\(9{,}81\\,\\mathrm{J}\\), y \\(h=\\dfrac{9{,}81}{2\\cdot9{,}81}\\) \\(=0{,}5\\,\\mathrm{m}\\).\n\nCada cruce cuesta lo mismo que \\(0{,}5\\,\\mathrm{m}\\) de altura: en el tercero, el bloque se quedaría parado justo al final del tramo.",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    },
+    {
+      "id": "sim1_energia_4",
+      "number": 4,
+      "version": 1,
+      "points": 2.5,
+      "title": "Curling: sacar la piedra rival",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Choque en una dimensión",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "vB",
+          "label": "Velocidad de B",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.1,
+          "unit": "m/s",
+          "tolerance": 0.021,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "Q",
+          "label": "Energía cinética que se pierde",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15.96,
+          "unit": "J",
+          "tolerance": 0.3,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "e",
+          "label": "Coeficiente de restitución",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.68,
+          "unit": "",
+          "tolerance": 0.0068,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "tipo",
+          "label": "El choque es…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "elástico"
+            },
+            {
+              "id": "b",
+              "label": "inelástico, pero no perfectamente inelástico"
+            },
+            {
+              "id": "c",
+              "label": "perfectamente inelástico"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "Distancia hasta pararse",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 11.2385321101,
+          "unit": "m",
+          "tolerance": 0.11,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_energia_4.svg",
+          "alt": "Piedras de curling de 19 kg. Antes del choque, A va a 2,5 m/s y B está parada. Después, A sigue a 0,4 m/s y B sale hacia la derecha."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "energia",
+        "t6"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Aplicar la conservación del momento y medir la pérdida de energía.",
+      "difficulty_reason": "Problema de nivel PAU: choque y frenada posterior.",
+      "common_mistakes": [
+        "Suponer que se conserva la energía cinética",
+        "Restar velocidades antes de elevar al cuadrado"
+      ],
+      "parts_count": 4,
+      "statement_source": "En una pista de curling, la piedra A se desliza a \\(2{,}5\\,\\mathrm{m/s}\\) y choca de frente con la piedra B, que está parada. Las dos tienen \\(19\\,\\mathrm{kg}\\). Tras el choque, A sigue en el mismo sentido a \\(0{,}4\\,\\mathrm{m/s}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Con qué velocidad sale B?\n(b) ¿Qué energía cinética se pierde en el choque?\n(c) Calcula el coeficiente de restitución. ¿Qué tipo de choque es?\n(d) El coeficiente de rozamiento cinético entre la piedra y el hielo es \\(0{,}020\\). ¿Qué distancia recorre B hasta pararse?",
+      "solution_source": "(a) El choque es muy breve y el impulso del rozamiento es despreciable: se conserva el momento. \\(19\\cdot2{,}5=19\\cdot0{,}4+19\\,v_B\\), y \\(v_B=2{,}1\\,\\mathrm{m/s}\\).\n(b) Antes: \\(\\tfrac12\\cdot19\\cdot2{,}5^2=59{,}4\\,\\mathrm{J}\\). Después: \\(\\tfrac12\\cdot19\\,(0{,}4^2+2{,}1^2)=43{,}4\\,\\mathrm{J}\\). Se pierden \\(16{,}0\\,\\mathrm{J}\\).\n(c) \\(e=\\dfrac{v_B-v_A}{u_A-u_B}\\) \\(=\\dfrac{2{,}1-0{,}4}{2{,}5}\\) \\(=0{,}68\\). Está entre \\(0\\) y \\(1\\): es un choque inelástico, pero no perfectamente inelástico, porque no quedan unidas.\n(d) Al deslizar solo la frena el rozamiento: \\(\\mu_kmgd=\\tfrac12mv_B^2\\). La masa se simplifica: \\(d=\\dfrac{2{,}1^2}{2\\cdot0{,}020\\cdot9{,}81}\\) \\(=11{,}2\\,\\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    },
+    {
+      "id": "sim1_energia_5",
+      "number": 5,
+      "version": 1,
+      "points": 2,
+      "title": "Rescate en el trapecio",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Energía, choque y tensión",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Rapidez antes de recogerla",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 9.9045444115,
+          "unit": "m/s",
+          "tolerance": 0.099,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "T",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1545.075,
+          "unit": "N",
+          "tolerance": 15.0,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "h",
+          "label": "Altura a la que suben",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.7013888889,
+          "unit": "m",
+          "tolerance": 0.017,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "llegan",
+          "label": "¿Llegan a la plataforma?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Sí"
+            },
+            {
+              "id": "b",
+              "label": "No"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        },
+        {
+          "id": "porque",
+          "label": "No se puede porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la tensión hace trabajo al bajar"
+            },
+            {
+              "id": "b",
+              "label": "en la recogida se pierde energía mecánica"
+            },
+            {
+              "id": "c",
+              "label": "la masa no se conserva"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_energia_5.svg",
+          "alt": "Un acróbata de 70 kg se balancea en una cuerda de 8 m. Baja 5 m y, en el punto más bajo, recoge a una compañera de 50 kg."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "energia",
+        "t6"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Separar un proceso en etapas y elegir la ley de cada una.",
+      "difficulty_reason": "Por encima de la PAU: junta energía, momento y dinámica circular.",
+      "common_mistakes": [
+        "Conservar la energía durante la recogida",
+        "Olvidar el peso al calcular la tensión"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un acróbata de \\(70\\,\\mathrm{kg}\\) se suelta desde el reposo, agarrado a una cuerda tensa de \\(8\\,\\mathrm{m}\\). Baja \\(5\\,\\mathrm{m}\\) y, en el punto más bajo, recoge a su compañera de \\(50\\,\\mathrm{kg}\\), que estaba quieta. Siguen juntos en la misma cuerda. Trátalos como puntos y desprecia el rozamiento con el aire. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la rapidez del acróbata justo antes de recogerla.\n(b) ¿Qué tensión soporta la cuerda en ese instante?\n(c) ¿Hasta qué altura \\(h\\) suben juntos? ¿Llegan a una plataforma situada \\(1{,}5\\,\\mathrm{m}\\) por encima del punto más bajo?\n(d) ¿Por qué no se puede igualar la energía del principio con la del final?",
+      "solution_source": "Son tres etapas y en cada una vale una ley distinta: bajada (energía), recogida (momento) y subida (energía).\n\n(a) \\(m_1gH=\\tfrac12m_1v^2\\), luego \\(v=\\sqrt{2\\cdot9{,}81\\cdot5}\\) \\(=9{,}90\\,\\mathrm{m/s}\\).\n(b) En el punto más bajo, la resultante apunta hacia el centro: \\(T-m_1g=\\dfrac{m_1v^2}{L}\\). Entonces \\(T=70\\left(9{,}81+\\dfrac{98{,}1}{8}\\right)\\) \\(=1545\\,\\mathrm{N}\\), más del doble de su peso.\n(c) En la recogida se conserva el momento horizontal: \\(70\\cdot9{,}905=120\\,u\\), y \\(u=5{,}78\\,\\mathrm{m/s}\\). Después se conserva la energía: \\(h=\\dfrac{u^2}{2g}\\) \\(=1{,}70\\,\\mathrm{m}\\). Es más de \\(1{,}5\\,\\mathrm{m}\\): llegan.\n(d) Porque la recogida es un choque perfectamente inelástico y en él se pierde energía mecánica. Si se igualaran las energías saldría \\(h=\\dfrac{70\\cdot5}{120}\\) \\(=2{,}92\\,\\mathrm{m}\\), que es demasiado.",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    }
+  ]
+}

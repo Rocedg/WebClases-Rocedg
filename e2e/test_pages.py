@@ -20,6 +20,8 @@ STUDENT_PAGES = {
     "examen": "/exams/2026-junio-1",
     "examen-imprimir": "/exams/2026-junio-1/print/exam",
     "examen-soluciones": "/exams/2024-junio-1/print/solutions",
+    "simulacro": "/exams/simulacro-cinematica",
+    "simulacro-soluciones": "/exams/simulacro-final/print/solutions",
     "ajustes": "/settings",
     "progreso": "/progress",
     "historial": "/practice/history",

@@ -2,7 +2,7 @@
 {% from "components/_macros.html" import breadcrumbs, difficulty_dots with context %}
 {% from "components/_icons.html" import icon, tile %}
 
-{% block title %}PAU {{ exam.title }}{% endblock %}
+{% block title %}{{ exam.name }}{% endblock %}
 
 {% block content %}
 <section class="section-shell">
@@ -10,18 +10,19 @@
         <div class="page-hero-row">
             <div>
                 {{ breadcrumbs([('Exámenes', url_for('exams')), (exam.title, None)]) }}
-                <h1 class="page-title">PAU {{ exam.title|lower }}</h1>
-                <p class="page-copy">Física, Cataluña. {{ exam.kind }}. {{ rule }}</p>
+                <h1 class="page-title">{{ exam.name }}</h1>
+                <p class="page-copy">{% if not exam.mock %}Física, Cataluña. {% endif %}{{ exam.kind }}. {{ rule }}</p>
                 <div class="action-row mt-4">
                     <a class="btn btn-soft" href="{{ url_for('exam_print', slug=exam.slug, document='exam') }}">{{ icon('print', 22) }}Imprimir examen</a>
                     <a class="btn btn-soft" href="{{ url_for('exam_print', slug=exam.slug, document='solutions') }}">{{ icon('print', 22) }}Imprimir soluciones</a>
                 </div>
             </div>
-            <div class="exam-timer-card" data-exam-timer-switch data-title="PAU {{ exam.title|lower }}" data-slug="{{ exam.slug }}" data-minutes="{{ minutes }}">
+            <div class="exam-timer-card" data-exam-timer-switch data-title="{{ exam.name }}" data-slug="{{ exam.slug }}" data-minutes="{{ minutes }}">
                 <strong>{{ done }} de {{ exam.to_answer }} ejercicios hechos</strong>
+                {% if score is not none %}<span>Nota orientativa: {{ score|decimal_comma }} de 10. Cuenta las respuestas correctas de tu última entrega, no el desarrollo.</span>{% endif %}
                 <div class="form-check form-switch">
                     <input class="form-check-input" type="checkbox" role="switch" id="exam-timer" data-exam-timer-input>
-                    <label class="form-check-label" for="exam-timer"><strong>Con cronómetro</strong><br>Una cuenta atrás de 1 h 30 min, como el día del examen. Te acompaña mientras pasas de un ejercicio a otro.</label>
+                    <label class="form-check-label" for="exam-timer"><strong>Con cronómetro</strong><br>Una cuenta atrás de {{ minutes // 60 }} h {{ minutes % 60 }} min, como el día del examen. Te acompaña mientras pasas de un ejercicio a otro.</label>
                 </div>
             </div>
         </div>
@@ -31,12 +32,12 @@
     <section class="exam-question">
         <div>
             <h2>{{ 'Problema' if exam.choose_four else 'Ejercicio' }} {{ question.number }}</h2>
-            {% if question.choose %}<span>Elige A o B</span>{% endif %}
+            {% if question.choose %}<span>Elige A o B</span>{% elif question.points %}<span>{{ question.points|decimal_comma }} puntos</span>{% endif %}
         </div>
         <div class="exam-options">
             {% for exercise in question.exercises %}
             {% set state = exercise_state(attempt_summaries.get(exercise.id)) %}
-            {% set data = exercise.origin.exam %}
+            {% set data = exercise.origin.exam or {} %}
             <a class="exam-link" href="{{ url_for('exercise_detail', exercise_id=exercise.id) }}">
                 {{ tile(exercise.topic, topic_tone(exercise.topic)) }}
                 <span>

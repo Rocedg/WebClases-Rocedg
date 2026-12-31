@@ -417,11 +417,26 @@ def validate_data_index(root: Path, topic_ids: set[str], result: ValidationResul
         result.warnings.append(f"content/exercises/index.json has exercises not present in content/: {', '.join(extra_in_index)}")
 
 
+def validate_mock_exams(root: Path, result: ValidationResult) -> None:
+    """Mock exams: each file has its own exercises, and their points add up to 10."""
+    seen_ids: set[str] = set()
+    for path in sorted((root / "content" / "exams").glob("*/*.json")):
+        exam = load_json(path, result)
+        if not isinstance(exam, dict) or not isinstance(exam.get("exercises"), list):
+            result.errors.append(f"{relative_path(path, root)}: exercises must be a list.")
+            continue
+        for exercise in exam["exercises"]:
+            validate_exercise(exercise, path, root, seen_ids, result)
+        if sum(exercise.get("points", 0) for exercise in exam["exercises"]) != 10:
+            result.errors.append(f"{relative_path(path, root)}: the points must add up to 10.")
+
+
 def validate_all(root: Path | None = None) -> ValidationResult:
     root = root or repo_root()
     result = ValidationResult()
     _, topic_ids = load_topic_exercises(root, result)
     validate_data_index(root, topic_ids, result)
+    validate_mock_exams(root, result)
     return result
 
 

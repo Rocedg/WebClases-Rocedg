@@ -7,14 +7,19 @@
 {% block content %}
 <section class="section-shell exercise-detail-page{% if exercise.statement_source is defined %} exercise-pilot{% endif %}"{% if exercise.statement_source is not defined %} data-legacy-math{% endif %}>
     <header class="page-hero">
+        {% if mock_exam %}
+        {{ breadcrumbs([('Exámenes', url_for('exams')), (mock_exam.name, url_for('exam_detail', slug=mock_exam.slug)), ('Ejercicio ' ~ exercise.number, None)]) }}
+        {% else %}
         {{ breadcrumbs([
             ('Banco de preguntas', url_for('homework')),
             (topic_name(exercise.topic), url_for('homework', topic=exercise.topic)),
             (exercise_type(exercise), url_for('homework', type=exercise_type_key(exercise)))
         ]) }}
+        {% endif %}
         <h1 class="page-title page-title-long">{% if exercise_number(exercise) is not none %}{{ exercise_number(exercise) }}. {% endif %}{{ exercise.title }}</h1>
         <div class="metadata-row mt-3">
             {% if exam_slug(exercise) %}<a class="pau-link" href="{{ url_for('exam_detail', slug=exam_slug(exercise)) }}">{{ pau_tag(exercise) }} Ver el examen entero</a>{% else %}{{ pau_tag(exercise) }}{% endif %}
+            {% if mock_exam %}<span>{{ exercise.points|decimal_comma }} puntos</span>{% endif %}
             <span>Dificultad {{ exercise.difficulty }}/5</span>
             {% if exercise_time(exercise) %}<span>Tiempo estimado: {{ exercise_time(exercise) }} min</span>{% endif %}
         </div>
@@ -190,8 +195,8 @@
                     {% endfor %}
 
                     <div class="action-row justify-content-between mt-4">
-                        <a href="{{ url_for('homework', topic=exercise.topic) }}" class="btn btn-outline-primary">
-                            <i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Volver al tema
+                        <a href="{{ url_for('exam_detail', slug=mock_exam.slug) if mock_exam else url_for('homework', topic=exercise.topic) }}" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Volver al {{ 'simulacro' if mock_exam else 'tema' }}
                         </a>
                         <div class="action-row">
                             <button type="submit" formaction="{{ url_for('save_exercise_draft', exercise_id=exercise.id, attempt_id=attempt.id) }}" class="btn btn-outline-primary">
@@ -278,9 +283,15 @@
                 {% endif %}
 
                 <div class="exercise-submitted-actions mt-4">
+                    {% if mock_exam %}
+                    <a href="{{ url_for('exam_detail', slug=mock_exam.slug) }}" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Volver al simulacro
+                    </a>
+                    {% else %}
                     <a href="{{ url_for('exercise_attempt_history') }}" class="btn btn-outline-primary">
                         <i class="fas fa-clock-rotate-left me-1" aria-hidden="true"></i>Ver historial
                     </a>
+                    {% endif %}
                     <div class="action-row">
                         {% if solution_pdf_available %}
                         <a href="{{ url_for('tracked_resource', resource_type='exercise_solution_pdf', resource_id=exercise.id, action='open') }}"
