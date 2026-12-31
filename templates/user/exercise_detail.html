@@ -264,6 +264,7 @@
                 {% if exercise.solution_source is defined %}
                 <details class="exercise-disclosure exercise-solution exercise-source mt-4">
                     <summary><i class="fas fa-route me-1" aria-hidden="true"></i>Ver solución guiada</summary>
+                    {% include 'components/solution_figures.html' %}
                     {{ exercise.solution_source|exercise_source }}
                 </details>
                 {% elif exercise.solution and exercise.solution.summary_steps %}

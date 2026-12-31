@@ -1,0 +1,11 @@
+{# Drawings of the solution. Include only where the solution itself is shown. #}
+{% if exercise.solution_assets %}
+<div class="exercise-assets my-3">
+    {% for asset in exercise.solution_assets if public_static_exists(asset.path) %}
+    <figure class="exercise-figure">
+        <img src="{{ asset_url(asset.path) }}" alt="{{ asset.alt }}">
+        {% if asset.description %}<figcaption>{{ asset.description }}</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+</div>
+{% endif %}

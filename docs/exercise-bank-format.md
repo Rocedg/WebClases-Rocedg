@@ -113,6 +113,7 @@ Ejemplo recortado (`t1_u_001`):
 | `origin` | sí | Procedencia: `kind`, `reference` y `source` (ver abajo). |
 | `status` | sí | `draft`, `active` o `retired` (ver abajo). |
 | `learning_objective`, `prerequisites`, `difficulty_reason`, `common_mistakes`, `parts_count` | recomendados | Metadatos didácticos. Hoy la web no los muestra. |
+| `solution_assets` | no | Dibujos de la solución: lista de `{path, alt, description}`. Se ven encima de la solución, solo después de entregar, y en las soluciones impresas. Mismo formato SVG que `assets`. |
 | `solution_reference` | no | Documento del que sale la solución, si lo hay. |
 
 ## Campos de respuesta (`response_fields`)
