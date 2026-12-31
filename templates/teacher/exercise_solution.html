@@ -71,7 +71,7 @@
     <section class="panel-card exercise-workspace mt-4">
         <div class="section-heading"><h2>Solución guiada</h2></div>
         {% if exercise.solution_source is defined %}
-        <div class="exercise-solution exercise-source">{{ exercise.solution_source|exercise_source }}</div>
+        <div class="exercise-solution exercise-source">{% include 'components/solution_figures.html' %}{{ exercise.solution_source|exercise_source }}</div>
         {% elif exercise.solution and exercise.solution.summary_steps %}
         <ol data-legacy-math>
             {% for step in exercise.solution.summary_steps %}<li>{{ step }}</li>{% endfor %}

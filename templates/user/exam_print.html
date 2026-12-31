@@ -1,6 +1,6 @@
 {# Exam or solutions as a document: our own exercises put together. The browser prints it or saves it as PDF. #}
 {% set name = 'Soluciones' if with_solutions else 'Examen' %}
-{% macro figures(exercise) %}{% for asset in exercise.assets or [] %}<img class="figure" src="{{ asset_url(asset.path) }}" alt="{{ asset.alt or '' }}">{% endfor %}{% endmacro %}
+{% macro figures(assets) %}{% for asset in assets or [] %}<img class="figure" src="{{ asset_url(asset.path) }}" alt="{{ asset.alt or '' }}">{% endfor %}{% endmacro %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -34,17 +34,18 @@
             <h3>{% if data.option %}Opción {{ data.option }}. {% elif data.part %}Apartado {{ data.part }}. {% endif %}{{ exercise.title }}</h3>
             {% set pairs = question_and_answer(exercise) if with_solutions else none %}
             {% if not with_solutions %}
-            {{ exercise.statement_source|exercise_source }}{{ figures(exercise) }}
+            {{ exercise.statement_source|exercise_source }}{{ figures(exercise.assets) }}
             {% elif pairs %}
-            <div class="question">{{ pairs.intro|exercise_source }}{{ figures(exercise) }}</div>
+            <div class="question">{{ pairs.intro|exercise_source }}{{ figures(exercise.assets) }}</div>
+            {{ figures(exercise.solution_assets) }}
             {{ pairs.solution_intro|exercise_source }}
             {% for letter, text, answer in pairs.parts %}
             <div class="question part"><strong>{{ letter }})</strong><div>{{ text|exercise_source }}</div></div>
             <div class="answer">{% for line in answer.splitlines() if line.strip() %}{{ line|exercise_source }}{% endfor %}</div>
             {% endfor %}
             {% else %}
-            <div class="question">{{ exercise.statement_source|exercise_source }}{{ figures(exercise) }}</div>
-            <div class="answer">{{ exercise.solution_source|exercise_source }}</div>
+            <div class="question">{{ exercise.statement_source|exercise_source }}{{ figures(exercise.assets) }}</div>
+            <div class="answer">{{ figures(exercise.solution_assets) }}{{ exercise.solution_source|exercise_source }}</div>
             {% endif %}
         </section>
         {% endfor %}

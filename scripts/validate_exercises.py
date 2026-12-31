@@ -185,6 +185,19 @@ def validate_assets_list(exercise: dict[str, Any], exercise_id: str, root: Path,
             result.warnings.append(f"asset file does not exist yet for {exercise_id}: {asset_path}")
 
 
+def validate_solution_assets(exercise: dict[str, Any], exercise_id: str, root: Path, result: ValidationResult) -> None:
+    """Optional drawings shown with the solution, only after submitting."""
+    assets = exercise.get("solution_assets", [])
+    if not isinstance(assets, list):
+        result.errors.append(f"{exercise_id}: solution_assets must be a list.")
+        return
+    for asset in assets:
+        if not isinstance(asset, dict) or not all(is_non_empty_string(asset.get(key)) for key in ("path", "alt")):
+            result.errors.append(f"{exercise_id}: every solution asset needs path and alt.")
+        elif not (root / asset["path"]).exists():
+            result.errors.append(f"{exercise_id}: solution asset does not exist: {asset['path']}")
+
+
 def is_lightweight_exercise(exercise: dict[str, Any]) -> bool:
     return "response_mode" in exercise and ("statement" in exercise or "statement_source" in exercise)
 
@@ -261,6 +274,7 @@ def validate_lightweight_exercise(
         result.errors.append(f"{exercise_id}: status is required.")
 
     validate_assets_list(exercise, exercise_id, root, result)
+    validate_solution_assets(exercise, exercise_id, root, result)
 
 
 def validate_exercise(
@@ -322,6 +336,7 @@ def validate_exercise(
         validate_path_field(exercise, exercise_id, field_name, root, result)
 
     validate_assets_list(exercise, exercise_id, root, result)
+    validate_solution_assets(exercise, exercise_id, root, result)
 
 
 def load_topic_exercises(root: Path, result: ValidationResult) -> tuple[list[dict[str, Any]], set[str]]:
