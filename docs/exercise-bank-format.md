@@ -234,6 +234,22 @@ todavía no lo usa.
   y avisa de las referencias que no entiende (por ejemplo, si falta la sèrie).
 - `validate_exercises.py` da error si `exam` y `reference` no coinciden.
 
+## Simulacros (`content/exams/<curso>/*.json`)
+
+Cada simulacro es un archivo con sus propios ejercicios. No están en los bancos,
+así que no salen en el banco de preguntas ni cuentan en el progreso por tema: el
+alumno los ve por primera vez en el examen.
+
+- Del examen: `slug` (dirección, `/exams/<slug>`), `order`, `course`, `title`,
+  `description`, `topics`, `minutes` y `exercises`.
+- Cada ejercicio usa el formato de este documento y añade `points`. Los puntos
+  de un simulacro suman 10 (lo comprueba `validate_exercises.py`).
+- `id`: `sim1_<simulacro>_<número>`. `topic` es el tema principal del ejercicio.
+- Formato de 1.º (acordado con Edgar el 31/12/2026): 2 cuestiones cortas (1,5
+  cada una), 2 problemas de nivel PAU (2,5) y 1 de cierre algo más difícil (2)
+  que junta temas. Solo lo que sale en las lecciones.
+- `tests/test_mock_exams.py` recalcula todas las respuestas.
+
 ## `status`
 
 | Valor | Qué significa hoy |

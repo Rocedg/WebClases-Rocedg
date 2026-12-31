@@ -1,0 +1,507 @@
+{
+  "slug": "simulacro-final",
+  "order": 4,
+  "course": "1bach",
+  "title": "Final de 1.º",
+  "description": "Todo el curso",
+  "topics": [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6"
+  ],
+  "minutes": 90,
+  "exercises": [
+    {
+      "id": "sim1_final_1",
+      "number": 1,
+      "version": 1,
+      "points": 1.5,
+      "title": "En lo más alto",
+      "course": "1bach",
+      "topic": "t2",
+      "concept": "Tiro oblicuo y energía cinética",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "a",
+          "label": "La aceleración en P…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "es cero"
+            },
+            {
+              "id": "b",
+              "label": "vale g, hacia abajo"
+            },
+            {
+              "id": "c",
+              "label": "es horizontal"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez en P",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 5,
+          "unit": "m/s",
+          "tolerance": 0.05,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "K",
+          "label": "Porcentaje de energía cinética",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 25,
+          "unit": "%",
+          "tolerance": 0.25,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_final_1.svg",
+          "alt": "Balón lanzado a 10 m/s y 60 grados. En el punto más alto de la parábola, P, la velocidad es horizontal."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "final",
+        "t2"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar el punto más alto de un tiro con su energía.",
+      "difficulty_reason": "Cuestión de nivel PAU: un concepto y dos cuentas cortas.",
+      "common_mistakes": [
+        "Decir que la velocidad o la aceleración son cero en P",
+        "Comparar rapideces en vez de energías"
+      ],
+      "parts_count": 3,
+      "statement_source": "Lanzas un balón a \\(10\\,\\mathrm{m/s}\\) con un ángulo de \\(60^\\circ\\) sobre la horizontal. No hay rozamiento con el aire. Fíjate en el punto más alto, P.\n\n(a) ¿Cuánto vale la aceleración del balón en P?\n(b) ¿Con qué rapidez pasa por P?\n(c) ¿Qué porcentaje de su energía cinética inicial conserva en P?",
+      "solution_source": "(a) Vale \\(g\\) y apunta hacia abajo, como en todo el vuelo: la única fuerza es el peso. En P solo se anula \\(v_y\\).\n(b) Queda la componente horizontal, que no cambia: \\(v_x=10\\cos60^\\circ=5\\,\\mathrm{m/s}\\).\n(c) \\(\\dfrac{K_P}{K_0}=\\dfrac{\\tfrac12m\\cdot5^2}{\\tfrac12m\\cdot10^2}=0{,}25\\): el \\(25\\,\\%\\). El resto se ha convertido en energía potencial.",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    },
+    {
+      "id": "sim1_final_2",
+      "number": 2,
+      "version": 1,
+      "points": 1.5,
+      "title": "Abrir el paracaídas",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Segunda ley de Newton",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "F",
+          "label": "Fuerza del aire",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 784.8,
+          "unit": "N",
+          "tolerance": 7.8,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "a",
+          "label": "Módulo de la aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15.19,
+          "unit": "m/s²",
+          "tolerance": 0.15,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "mueve",
+          "label": "Se mueve…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "hacia abajo, frenando"
+            },
+            {
+              "id": "b",
+              "label": "hacia arriba"
+            },
+            {
+              "id": "c",
+              "label": "está parada"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_final_2.svg",
+          "alt": "Un paracaidista de 80 kg con el paracaídas recién abierto. La fuerza del aire apunta hacia arriba y el peso hacia abajo."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "final",
+        "t3"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Relacionar fuerza resultante, aceleración y sentido del movimiento.",
+      "difficulty_reason": "Cuestión de nivel PAU: equilibrio y segunda ley.",
+      "common_mistakes": [
+        "Pensar que a velocidad constante gana el peso",
+        "Confundir el sentido de la aceleración con el del movimiento"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una paracaidista de \\(80\\,\\mathrm{kg}\\), con su equipo, cae en vertical a velocidad constante. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Qué fuerza hace el aire sobre ella?\n(b) Abre el paracaídas y, por un instante, la fuerza del aire sube a \\(2000\\,\\mathrm{N}\\). Calcula el módulo de su aceleración.\n(c) En ese instante, ¿hacia dónde se mueve?",
+      "solution_source": "(a) Con velocidad constante la aceleración es cero y la resultante también. El aire iguala al peso: \\(F=80\\cdot9{,}81=785\\,\\mathrm{N}\\), hacia arriba.\n(b) \\(a=\\dfrac{2000-784{,}8}{80}=15{,}2\\,\\mathrm{m/s^2}\\), hacia arriba.\n(c) Hacia abajo, cada vez más despacio. La aceleración indica cómo cambia la velocidad, no hacia dónde se mueve: abrir el paracaídas no la hace subir.",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    },
+    {
+      "id": "sim1_final_3",
+      "number": 3,
+      "version": 1,
+      "points": 2.5,
+      "title": "Frenar antes de la curva",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Frenada y curva plana",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "vmax",
+          "label": "Velocidad máxima en la curva",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20.2982757888,
+          "unit": "m/s",
+          "tolerance": 0.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Velocidad al entrar en la curva",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 15,
+          "unit": "m/s",
+          "tolerance": 0.15,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "t",
+          "label": "Tiempo de frenada",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2,
+          "unit": "s",
+          "tolerance": 0.02,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "f",
+          "label": "Fuerza de rozamiento lateral",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 4875,
+          "unit": "N",
+          "tolerance": 49.0,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "derrapa",
+          "label": "¿Derrapa?",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Sí"
+            },
+            {
+              "id": "b",
+              "label": "No"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_final_3.svg",
+          "alt": "Vista desde arriba: un coche a 25 m/s, 40 m antes de una curva plana de 60 m de radio."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "final",
+        "t4"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Unir cinemática y dinámica circular en una misma situación.",
+      "difficulty_reason": "Problema de nivel PAU: dos temas, un paso por apartado.",
+      "common_mistakes": [
+        "Usar siempre el rozamiento máximo",
+        "Olvidar que en la curva la aceleración apunta al centro"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un coche de \\(1300\\,\\mathrm{kg}\\) circula a \\(25\\,\\mathrm{m/s}\\) y le faltan \\(40\\,\\mathrm{m}\\) para entrar en una curva plana de \\(60\\,\\mathrm{m}\\) de radio. El coeficiente de rozamiento estático entre las ruedas y el asfalto es \\(\\mu_s=0{,}70\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Cuál es la velocidad máxima para tomar la curva sin derrapar?\n(b) El conductor frena con una deceleración constante de \\(5\\,\\mathrm{m/s^2}\\) durante esos \\(40\\,\\mathrm{m}\\). ¿Con qué velocidad entra en la curva y cuánto tiempo ha frenado?\n(c) Toma la curva a esa velocidad. ¿Qué fuerza de rozamiento lateral actúa? ¿Derrapa?",
+      "solution_source": "(a) En una curva plana, el rozamiento es la única fuerza hacia el centro: \\(\\mu_smg=\\dfrac{mv^2}{R}\\) en el límite. Entonces \\(v=\\sqrt{\\mu_sgR}=\\sqrt{0{,}70\\cdot9{,}81\\cdot60}=20{,}3\\,\\mathrm{m/s}\\), unos \\(73\\,\\mathrm{km/h}\\). A \\(25\\,\\mathrm{m/s}\\) se saldría.\n(b) \\(v^2=25^2-2\\cdot5\\cdot40=225\\), así que \\(v=15\\,\\mathrm{m/s}\\). El tiempo es \\(t=\\dfrac{25-15}{5}=2\\,\\mathrm{s}\\).\n(c) \\(f=\\dfrac{mv^2}{R}=\\dfrac{1300\\cdot15^2}{60}=4875\\,\\mathrm{N}\\). El máximo posible es \\(\\mu_smg=8927\\,\\mathrm{N}\\). Necesita menos del máximo: no derrapa.",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    },
+    {
+      "id": "sim1_final_4",
+      "number": 4,
+      "version": 1,
+      "points": 2.5,
+      "title": "Subir un puerto en bici",
+      "course": "1bach",
+      "topic": "t5",
+      "concept": "Trabajo, energía y potencia",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "h",
+          "label": "Altura que gana",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 180,
+          "unit": "m",
+          "tolerance": 1.8,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "W",
+          "label": "Trabajo de la ciclista",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 168435.0,
+          "unit": "J",
+          "tolerance": 1700.0,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "P",
+          "label": "Potencia media",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 280.725,
+          "unit": "W",
+          "tolerance": 2.8,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez tras bajar 100 m",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 10.5223571504,
+          "unit": "m/s",
+          "tolerance": 0.11,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_final_4.svg",
+          "alt": "Ciclista que sube una carretera con una pendiente del 6 por ciento: 6 m de altura por cada 100 m recorridos."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "final",
+        "t5"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Hacer un balance de trabajo y energía con rozamiento.",
+      "difficulty_reason": "Problema de nivel PAU: balance de energía en dos tramos.",
+      "common_mistakes": [
+        "Olvidar el trabajo contra el rozamiento",
+        "Usar los metros recorridos como altura"
+      ],
+      "parts_count": 4,
+      "statement_source": "Una ciclista sube una carretera con una pendiente del \\(6\\,\\%\\): por cada \\(100\\,\\mathrm{m}\\) recorridos gana \\(6\\,\\mathrm{m}\\) de altura. Con la bici suma \\(75\\,\\mathrm{kg}\\). Va a \\(5\\,\\mathrm{m/s}\\) constantes durante \\(10\\) minutos. El aire y la rodadura la frenan con una fuerza total constante de \\(12\\,\\mathrm{N}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Cuántos metros de altura gana?\n(b) Calcula el trabajo que hace la ciclista durante la subida.\n(c) ¿Qué potencia media desarrolla?\n(d) Arriba da la vuelta y se deja caer sin pedalear, con una rapidez inicial de \\(5\\,\\mathrm{m/s}\\). Con la misma fuerza de \\(12\\,\\mathrm{N}\\) en contra, ¿qué rapidez tiene tras recorrer \\(100\\,\\mathrm{m}\\)?",
+      "solution_source": "(a) Recorre \\(d=5\\cdot600=3000\\,\\mathrm{m}\\) y gana \\(h=0{,}06\\cdot3000=180\\,\\mathrm{m}\\).\n(b) La energía cinética no cambia. Su trabajo aumenta la energía potencial y compensa el rozamiento: \\(W=mgh+fd=75\\cdot9{,}81\\cdot180+12\\cdot3000=132\\,435+36\\,000=168\\,435\\,\\mathrm{J}\\), unos \\(168\\,\\mathrm{kJ}\\).\n(c) \\(P=\\dfrac{168\\,435}{600}=281\\,\\mathrm{W}\\).\n(d) Baja \\(6\\,\\mathrm{m}\\): \\(\\tfrac12mv^2=\\tfrac12mv_0^2+mgh'-fd'\\). Con números, \\(\\tfrac12\\cdot75\\,v^2=937{,}5+4414{,}5-1200=4152\\,\\mathrm{J}\\), y \\(v=10{,}5\\,\\mathrm{m/s}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    },
+    {
+      "id": "sim1_final_5",
+      "number": 5,
+      "version": 1,
+      "points": 2,
+      "title": "Rampa, choque y caída",
+      "course": "1bach",
+      "topic": "t6",
+      "concept": "Energía, choque y tiro horizontal",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "v",
+          "label": "Rapidez de A antes del choque",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3.9618177646,
+          "unit": "m/s",
+          "tolerance": 0.04,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "u",
+          "label": "Rapidez con la que salen juntos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.3770906588,
+          "unit": "m/s",
+          "tolerance": 0.024,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "x",
+          "label": "Distancia a la que caen juntos",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.0733126292,
+          "unit": "m",
+          "tolerance": 0.011,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "xB",
+          "label": "Distancia a la que cae B con choque elástico",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 2.1466252584,
+          "unit": "m",
+          "tolerance": 0.021,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_final_5.svg",
+          "alt": "Un carrito A de 0,3 kg baja por una rampa de 0,8 m hasta una mesa de 1 m de altura. En el borde espera un carrito B de 0,2 kg."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "final",
+        "t6"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Encadenar energía, momento y tiro horizontal.",
+      "difficulty_reason": "Por encima de la PAU: tres temas seguidos y un choque elástico.",
+      "common_mistakes": [
+        "Conservar la energía en el choque en que se enganchan",
+        "Usar la altura de la rampa para el tiempo de caída"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un carrito A de \\(0{,}3\\,\\mathrm{kg}\\) se suelta desde el reposo en lo alto de una rampa de \\(0{,}8\\,\\mathrm{m}\\), sin rozamiento. Al final, en el borde de una mesa de \\(1\\,\\mathrm{m}\\) de altura, choca con un carrito B de \\(0{,}2\\,\\mathrm{kg}\\) que está parado. Quedan enganchados y caen juntos al suelo. Trátalos como puntos. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Con qué rapidez llega A al choque?\n(b) ¿Con qué rapidez salen juntos de la mesa?\n(c) ¿A qué distancia horizontal del borde caen?\n(d) Repites la prueba con parachoques elásticos y los carritos ya no se enganchan. ¿A qué distancia cae ahora B?",
+      "solution_source": "(a) Energía: \\(v=\\sqrt{2\\cdot9{,}81\\cdot0{,}8}=3{,}96\\,\\mathrm{m/s}\\).\n(b) Momento: \\(0{,}3\\cdot3{,}962=0{,}5\\,u\\), y \\(u=2{,}38\\,\\mathrm{m/s}\\).\n(c) Tiro horizontal: la caída dura \\(t=\\sqrt{\\dfrac{2\\cdot1}{9{,}81}}=0{,}4515\\,\\mathrm{s}\\), y \\(x=2{,}377\\cdot0{,}4515=1{,}07\\,\\mathrm{m}\\).\n(d) En un choque elástico se conservan el momento, \\(0{,}3v=0{,}3v_A+0{,}2v_B\\), y la velocidad relativa cambia de signo, \\(v_B-v_A=v\\). Al resolver, \\(v_B=\\dfrac{2\\cdot0{,}3}{0{,}5}\\,v=1{,}2v=4{,}75\\,\\mathrm{m/s}\\). El tiempo de caída es el mismo: \\(x_B=4{,}754\\cdot0{,}4515=2{,}15\\,\\mathrm{m}\\).\n\nEs justo el doble que antes. No es casualidad: si B está parado, un choque elástico le da siempre el doble de velocidad que uno en el que quedan unidos.",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    }
+  ]
+}

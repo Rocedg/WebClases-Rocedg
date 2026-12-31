@@ -24,12 +24,13 @@ from models import (
 from services.exercise_presentation import exercise_number, expected_answer_text, group_fields_by_part, render_exercise_source, response_help
 from services.exercise_bank_loader import load_topic_banks
 from services.exam_catalogue import (
-    EXAM_MINUTES,
     build_exams,
     exam_progress,
     exam_rule,
     exam_slug,
+    load_mock_exams,
     loose_years,
+    mock_exam_score,
     question_and_answer,
 )
 from services.exercise_taxonomy import (
@@ -94,6 +95,7 @@ from services.account_service import (
 
 app = Flask(__name__)
 app.jinja_env.filters['exercise_source'] = render_exercise_source
+app.jinja_env.filters['decimal_comma'] = lambda number: f'{number:.1f}'.removesuffix('.0').replace('.', ',')
 app.jinja_env.filters['groupby_part'] = group_fields_by_part
 app.jinja_env.globals.update(
     exercise_number=exercise_number,
@@ -312,6 +314,28 @@ def load_exercise_catalogue():
     return data
 
 
+def all_mock_exams():
+    return load_mock_exams(content_path('exams'))
+
+
+def load_all_exercises():
+    """The question bank plus the exercises of the mock exams.
+
+    Lists, counts and progress by topic use load_exercise_catalogue(), so the mock
+    exams do not appear there. Pages of one exercise or one attempt use this one.
+    """
+    return load_exercise_catalogue()['exercises'] + [
+        exercise for exam in all_mock_exams() for exercise in exam['exercises']
+    ]
+
+
+def mock_exam_of(exercise):
+    return next(
+        (exam for exam in all_mock_exams() if any(e['id'] == exercise.get('id') for e in exam['exercises'])),
+        None,
+    )
+
+
 def asset_url(path):
     if not path:
         return ''
@@ -506,7 +530,7 @@ def exercise_timer_values(form):
 def exercise_titles_by_id():
     titles = {
         str(exercise.get('id')): exercise.get('title')
-        for exercise in load_exercise_catalogue().get('exercises', [])
+        for exercise in load_all_exercises()
     }
     for _, data in load_topic_banks(Path(CONTENT_DIR) / 'exercises'):
         for exercise in data.get('exercises', []):
@@ -521,14 +545,14 @@ def exercise_titles_by_id():
 def exercise_numbers_by_id():
     return {
         str(exercise.get('id')): exercise_number(exercise)
-        for exercise in load_exercise_catalogue().get('exercises', [])
+        for exercise in load_all_exercises()
     }
 
 
 def active_exercise_ids():
     return {
         str(exercise.get('id'))
-        for exercise in load_exercise_catalogue().get('exercises', [])
+        for exercise in load_all_exercises()
         if exercise.get('id')
     }
 
@@ -602,7 +626,7 @@ def find_tracked_resource(resource_type, resource_id):
         }
         object_type = 'quiz'
     elif resource_type == 'exercise_solution_pdf':
-        exercise = find_by_id(load_exercise_catalogue().get('exercises', []), resource_id)
+        exercise = find_by_id(load_all_exercises(), resource_id)
         if not exercise:
             return None
         item = {
@@ -737,7 +761,7 @@ def regrade_exercise_attempts_command(apply_changes):
         ensure_database_schema()
         exercises = {
             str(exercise.get('id')): exercise
-            for exercise in load_exercise_catalogue().get('exercises', [])
+            for exercise in load_all_exercises()
             if exercise.get('id')
         }
         result = regrade_submitted_attempts(exercises, dry_run=not apply_changes)
@@ -766,6 +790,7 @@ def home():
         lesson_count=len(course_items(load_lessons()['lessons'], course)),
         exercise_count=len(exercises),
         exam_count=len(build_exams(exercises)),
+        mock_exam_count=sum(exam['course'] == course for exam in all_mock_exams()),
         study_state=snapshot['study_state'],
         weak_topics=weak_topics,
     )
@@ -891,7 +916,7 @@ def teacher_student_attempt(username, attempt_id):
         return render_template('errors/404.html'), 404
     if attempt.username != username:
         return render_template('errors/404.html'), 404
-    exercise = find_by_id(load_exercise_catalogue().get('exercises', []), attempt.exercise_id)
+    exercise = find_by_id(load_all_exercises(), attempt.exercise_id)
     if not exercise:
         return render_template('errors/404.html'), 404
     return render_template(
@@ -951,10 +976,11 @@ def teacher_exercises():
 @teacher_required
 def teacher_exercise_solution(exercise_id):
     grouped = exercises_by_topic()
-    exercise = find_by_id(load_exercise_catalogue().get('exercises', []), exercise_id)
+    exercise = find_by_id(load_all_exercises(), exercise_id)
     if not exercise:
         return render_template('errors/404.html'), 404
-    siblings = grouped.get(str(exercise.get('topic')), [])
+    mock_exam = mock_exam_of(exercise)
+    siblings = mock_exam['exercises'] if mock_exam else grouped.get(str(exercise.get('topic')), [])
     index = next((i for i, item in enumerate(siblings) if item.get('id') == exercise.get('id')), 0)
     return render_template(
         'teacher/exercise_solution.html',
@@ -1145,7 +1171,7 @@ def homework():
 @app.route('/exercise/<exercise_id>')
 @login_required
 def exercise_detail(exercise_id):
-    exercise = find_by_id(load_exercise_catalogue().get('exercises', []), exercise_id)
+    exercise = find_by_id(load_all_exercises(), exercise_id)
     if not exercise:
         return render_template('errors/404.html'), 404
 
@@ -1153,9 +1179,12 @@ def exercise_detail(exercise_id):
     if attempt:
         return redirect(url_for('exercise_attempt_detail', exercise_id=exercise_id, attempt_id=attempt.id))
 
+    mock_exam = mock_exam_of(exercise)
     return render_template(
         'user/exercise_detail.html',
         exercise=exercise,
+        mock_exam=mock_exam,
+        nav_section='exams' if mock_exam else 'homework',
         attempt=attempt,
         fields=response_fields(exercise),
         responses=response_map(attempt) if attempt else {},
@@ -1172,7 +1201,7 @@ def exercise_detail(exercise_id):
 @app.route('/exercise/<exercise_id>/start', methods=['POST'])
 @login_required
 def start_exercise_attempt(exercise_id):
-    exercise = find_by_id(load_exercise_catalogue().get('exercises', []), exercise_id)
+    exercise = find_by_id(load_all_exercises(), exercise_id)
     if not exercise:
         return render_template('errors/404.html'), 404
 
@@ -1183,8 +1212,7 @@ def start_exercise_attempt(exercise_id):
 @app.route('/exercise/<exercise_id>/attempt/<int:attempt_id>')
 @login_required
 def exercise_attempt_detail(exercise_id, attempt_id):
-    exercises = load_exercise_catalogue().get('exercises', [])
-    exercise = find_by_id(exercises, exercise_id)
+    exercise = find_by_id(load_all_exercises(), exercise_id)
     if not exercise:
         return render_template('errors/404.html'), 404
 
@@ -1200,7 +1228,14 @@ def exercise_attempt_detail(exercise_id, attempt_id):
 
     mark_exercise_worked(current_username(), exercise)
 
-    next_exercise = next_exercise_after(exercise, exercises) if attempt.status != 'started' else None
+    mock_exam = mock_exam_of(exercise)
+    if mock_exam:
+        next_exercise = next((e for e in mock_exam['exercises'] if e['number'] > exercise['number']), None)
+    else:
+        next_exercise = next_exercise_after(exercise, load_exercise_catalogue()['exercises'])
+
+    if attempt.status == 'started':
+        next_exercise = None
     next_summary = None
     if next_exercise:
         next_summary = get_catalogue_attempt_summaries(current_username(), [next_exercise]).get(str(next_exercise.get('id')))
@@ -1208,6 +1243,8 @@ def exercise_attempt_detail(exercise_id, attempt_id):
     return render_template(
         'user/exercise_detail.html',
         exercise=exercise,
+        mock_exam=mock_exam,
+        nav_section='exams' if mock_exam else 'homework',
         attempt=attempt,
         fields=response_fields(exercise),
         responses=response_map(attempt),
@@ -1224,7 +1261,7 @@ def exercise_attempt_detail(exercise_id, attempt_id):
 @app.route('/exercise/<exercise_id>/attempt/<int:attempt_id>/draft', methods=['POST'])
 @login_required
 def save_exercise_draft(exercise_id, attempt_id):
-    exercise = find_by_id(load_exercise_catalogue().get('exercises', []), exercise_id)
+    exercise = find_by_id(load_all_exercises(), exercise_id)
     if not exercise:
         return render_template('errors/404.html'), 404
 
@@ -1250,7 +1287,7 @@ def save_exercise_draft(exercise_id, attempt_id):
 @app.route('/exercise/<exercise_id>/attempt/<int:attempt_id>/submit', methods=['POST'])
 @login_required
 def submit_exercise_attempt(exercise_id, attempt_id):
-    exercise = find_by_id(load_exercise_catalogue().get('exercises', []), exercise_id)
+    exercise = find_by_id(load_all_exercises(), exercise_id)
     if not exercise:
         return render_template('errors/404.html'), 404
 
@@ -1271,7 +1308,7 @@ def submit_exercise_attempt(exercise_id, attempt_id):
 @app.route('/exercise/<exercise_id>/attempt/<int:attempt_id>/timer', methods=['POST'])
 @login_required
 def sync_exercise_attempt_timer(exercise_id, attempt_id):
-    exercise = find_by_id(load_exercise_catalogue().get('exercises', []), exercise_id)
+    exercise = find_by_id(load_all_exercises(), exercise_id)
     if not exercise:
         return jsonify({'ok': False, 'error': 'not_found'}), 404
 
@@ -1515,17 +1552,25 @@ def exams():
     for exam in exam_list:
         exam['done'] = exam_progress(exam, attempt_summaries)
         years.setdefault(exam['year'], []).append(exam)
+    mock_exams = [exam for exam in all_mock_exams() if exam['course'] == course]
+    mock_exercises = [exercise for exam in mock_exams for exercise in exam['exercises']]
+    mock_summaries = get_catalogue_attempt_summaries(current_username(), mock_exercises)
+    for exam in mock_exams:
+        exam['done'] = exam_progress(exam, mock_summaries)
+        exam['score'] = mock_exam_score(exam, mock_summaries)
     return render_template(
         'user/exams.html',
         course=course,
         years=years,
         loose_years=loose_years(exercises),
-        mock_exams=course_items(load_exams()['exams'], course),
+        mock_exams=mock_exams,
+        exam_pdfs=course_items(load_exams()['exams'], course),
     )
 
 
 def find_exam(slug):
-    return next((exam for exam in build_exams(load_exercise_catalogue()['exercises']) if exam['slug'] == slug), None)
+    exam_list = all_mock_exams() + build_exams(load_exercise_catalogue()['exercises'])
+    return next((exam for exam in exam_list if exam['slug'] == slug), None)
 
 
 @app.route('/exams/<slug>')
@@ -1539,8 +1584,9 @@ def exam_detail(slug):
         'user/exam_detail.html',
         exam=exam,
         rule=exam_rule(exam),
-        minutes=EXAM_MINUTES,
+        minutes=exam['minutes'],
         done=exam_progress(exam, attempt_summaries),
+        score=mock_exam_score(exam, attempt_summaries) if exam['mock'] else None,
         attempt_summaries=attempt_summaries,
     )
 
@@ -1555,7 +1601,7 @@ def exam_print(slug, document):
         'user/exam_print.html',
         exam=exam,
         rule=exam_rule(exam),
-        minutes=EXAM_MINUTES,
+        minutes=exam['minutes'],
         with_solutions=document == 'solutions',
         question_and_answer=question_and_answer,
     )

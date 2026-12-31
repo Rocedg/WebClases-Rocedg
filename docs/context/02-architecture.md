@@ -24,7 +24,8 @@ contains activity and exercise logic. Local persistence remains
 | Exercise LaTeX templates | `content/exercises/latex/` | Generated PDFs under `static/exercises/` |
 | Exercise summary index | `content/exercises/index.json` (generated) | Loaded by Flask, not served statically |
 | Quizzes | `content/exercises/quizzes.json` | Existing `static/pdfs/quizzes/` |
-| Exams | `content/exams/exams.json` | Existing `static/pdfs/examenes/` |
+| Exam PDFs | `content/exams/exams.json` | Existing `static/pdfs/examenes/` |
+| Mock exams | `content/exams/<course>/*.json`, one file per exam with its own exercises | `/exams/<slug>`, `static/exercises/<course>/simulacros/` |
 
 The full exercise catalogue is loaded from topic JSON, with the generated index
 as a fallback. The current 1bach banks live in `content/exercises/1bach/t0/`

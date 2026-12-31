@@ -45,7 +45,7 @@
                 {{ icon('exam', 44, 2.6) }}
                 <strong>Exámenes</strong>
                 <span>Quiero practicar para la PAU</span>
-                <span class="door-note">{% if exam_count %}{{ exam_count }} exámenes completos, desde 2021{% else %}Simulacros y ejercicios de la PAU{% endif %}</span>
+                <span class="door-note">{% if exam_count %}{{ exam_count }} exámenes completos, desde 2021{% elif mock_exam_count %}{{ mock_exam_count }} simulacros y ejercicios de la PAU{% else %}Simulacros y ejercicios de la PAU{% endif %}</span>
             </a>
         </div>
     </section>

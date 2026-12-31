@@ -1,0 +1,547 @@
+{
+  "slug": "simulacro-dinamica",
+  "order": 2,
+  "course": "1bach",
+  "title": "Dinámica",
+  "description": "Leyes de Newton, rozamiento, curvas y muelles",
+  "topics": [
+    "t3",
+    "t4"
+  ],
+  "minutes": 90,
+  "exercises": [
+    {
+      "id": "sim1_dinamica_1",
+      "number": 1,
+      "version": 1,
+      "points": 1.5,
+      "title": "El camión y el coche",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Tercera ley de Newton",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "mayor",
+          "label": "Recibe una fuerza mayor…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el camión"
+            },
+            {
+              "id": "b",
+              "label": "el coche"
+            },
+            {
+              "id": "c",
+              "label": "ninguno: son iguales"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "a"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración del coche",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 20,
+          "unit": "m/s²",
+          "tolerance": 0.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "porque",
+          "label": "No se anulan porque…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "la del camión es mayor"
+            },
+            {
+              "id": "b",
+              "label": "actúan sobre cuerpos distintos"
+            },
+            {
+              "id": "c",
+              "label": "no ocurren a la vez"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_dinamica_1.svg",
+          "alt": "Un camión de 12 000 kg y un coche de 1200 kg chocan de frente."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "dinamica",
+        "t3"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Distinguir fuerza y aceleración en una pareja de acción y reacción.",
+      "difficulty_reason": "Cuestión de nivel PAU: un concepto y una cuenta.",
+      "common_mistakes": [
+        "Dar más fuerza al cuerpo de más masa",
+        "Sumar una acción con su reacción"
+      ],
+      "parts_count": 3,
+      "statement_source": "Un camión de \\(12\\,000\\,\\mathrm{kg}\\) y un coche de \\(1200\\,\\mathrm{kg}\\) chocan de frente. Durante el choque, la fuerza entre ellos es mucho mayor que cualquier otra fuerza horizontal.\n\n(a) ¿Cuál de los dos recibe una fuerza mayor?\n(b) En cierto instante, la aceleración del camión tiene un módulo de \\(2\\,\\mathrm{m/s^2}\\). ¿Cuál es el módulo de la del coche?\n(c) Las dos fuerzas son iguales y opuestas. ¿Por qué no se anulan?",
+      "solution_source": "(a) Ninguno: son una pareja de acción y reacción, con el mismo módulo y sentidos opuestos.\n(b) La fuerza sobre el camión es \\(F=12\\,000\\cdot2=24\\,000\\,\\mathrm{N}\\). El coche recibe la misma: \\(a=\\dfrac{24\\,000}{1200}=20\\,\\mathrm{m/s^2}\\). Con diez veces menos masa, sufre diez veces más aceleración, y por eso sale peor parado.\n(c) Porque actúan sobre cuerpos distintos: una sobre el camión y otra sobre el coche. Solo se suman las fuerzas que actúan sobre un mismo cuerpo.",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    },
+    {
+      "id": "sim1_dinamica_2",
+      "number": 2,
+      "version": 1,
+      "points": 1.5,
+      "title": "Pesar con un muelle",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Ley de Hooke",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 2,
+      "estimated_minutes": 8,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "k",
+          "label": "Constante elástica",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 125,
+          "unit": "N/m",
+          "tolerance": 1.2,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "m",
+          "label": "Masa del objeto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.6371049949,
+          "unit": "kg",
+          "tolerance": 0.0064,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "luna",
+          "label": "En la Luna, el muelle se alarga…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "menos de 5 cm"
+            },
+            {
+              "id": "b",
+              "label": "5 cm"
+            },
+            {
+              "id": "c",
+              "label": "más de 5 cm"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_dinamica_2.svg",
+          "alt": "Gráfica de la fuerza sobre un muelle frente a su alargamiento: una recta por el origen que pasa por 8 cm y 10 N."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "dinamica",
+        "t4"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Obtener k de una gráfica y usar el equilibrio de un muelle.",
+      "difficulty_reason": "Cuestión de nivel PAU: una pendiente y un equilibrio.",
+      "common_mistakes": [
+        "Dejar el alargamiento en centímetros",
+        "Confundir masa y peso"
+      ],
+      "parts_count": 3,
+      "statement_source": "La gráfica muestra la fuerza que hay que hacer para alargar un muelle. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Calcula la constante elástica del muelle, en \\(\\mathrm{N/m}\\).\n(b) Cuelgas un objeto y, en equilibrio, el muelle se alarga \\(5\\,\\mathrm{cm}\\). ¿Qué masa tiene?\n(c) Si repites la medida en la Luna con el mismo objeto, ¿cuánto se alarga el muelle?",
+      "solution_source": "(a) La constante es la pendiente, con el alargamiento en metros: \\(k=\\dfrac{10}{0{,}08}=125\\,\\mathrm{N/m}\\).\n(b) En equilibrio, la fuerza del muelle iguala al peso: \\(kx=mg\\). Entonces \\(m=\\dfrac{125\\cdot0{,}05}{9{,}81}=0{,}637\\,\\mathrm{kg}\\).\n(c) Menos de \\(5\\,\\mathrm{cm}\\). La masa es la misma, pero en la Luna pesa menos. El muelle mide el peso, no la masa.",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    },
+    {
+      "id": "sim1_dinamica_3",
+      "number": 3,
+      "version": 1,
+      "points": 2.5,
+      "title": "El contrapeso de la rampa",
+      "course": "1bach",
+      "topic": "t3",
+      "concept": "Cuerpos enlazados en un plano inclinado",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "sentido",
+          "label": "El saco…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "sube por la rampa"
+            },
+            {
+              "id": "b",
+              "label": "baja por la rampa"
+            },
+            {
+              "id": "c",
+              "label": "se queda quieto"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.981,
+          "unit": "m/s²",
+          "tolerance": 0.0098,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "T",
+          "label": "Tensión",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 35.316,
+          "unit": "N",
+          "tolerance": 0.35,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez de B al llegar al suelo",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.5344054223,
+          "unit": "m/s",
+          "tolerance": 0.015,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "d",
+          "label": "Distancia que sigue subiendo A",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0.24,
+          "unit": "m",
+          "tolerance": 0.0024,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_dinamica_3.svg",
+          "alt": "Un saco A de 6 kg sobre una rampa lisa de 30 grados, unido por una cuerda y una polea a un contrapeso B de 4 kg que cuelga a 1,2 m del suelo."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "dinamica",
+        "t3"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Plantear la segunda ley en dos cuerpos unidos por una cuerda.",
+      "difficulty_reason": "Problema de nivel PAU con una segunda etapa.",
+      "common_mistakes": [
+        "Tomar la tensión igual al peso de B",
+        "Seguir usando la misma aceleración cuando la cuerda se afloja"
+      ],
+      "parts_count": 4,
+      "statement_source": "Un saco A de \\(6\\,\\mathrm{kg}\\) descansa sobre una rampa lisa, sin rozamiento, de \\(30^\\circ\\). Una cuerda ligera pasa por una polea ideal y lo une a un contrapeso B de \\(4\\,\\mathrm{kg}\\), que cuelga a \\(1{,}2\\,\\mathrm{m}\\) del suelo. El sistema se suelta desde el reposo. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Hacia dónde se mueve el saco? Razónalo comparando las fuerzas.\n(b) Calcula la aceleración del sistema y la tensión de la cuerda.\n(c) ¿Con qué rapidez llega B al suelo?\n(d) Cuando B toca el suelo, la cuerda se afloja. ¿Cuánto sigue subiendo A por la rampa hasta pararse?",
+      "solution_source": "(a) El peso de B tira con \\(4\\cdot9{,}81=39{,}2\\,\\mathrm{N}\\). La componente del peso de A a lo largo de la rampa es \\(6\\cdot9{,}81\\cdot\\mathrm{sen}\\,30^\\circ=29{,}4\\,\\mathrm{N}\\). Gana B: el saco sube.\n(b) Tomamos como positivo el sentido del movimiento. Cuerpo B: \\(4g-T=4a\\). Cuerpo A: \\(T-6g\\,\\mathrm{sen}\\,30^\\circ=6a\\). Al sumar, \\(4g-3g=10a\\), y queda \\(a=\\dfrac{g}{10}=0{,}981\\,\\mathrm{m/s^2}\\). La tensión es \\(T=4(g-a)=4\\,(9{,}81-0{,}981)=35{,}3\\,\\mathrm{N}\\). Es menor que el peso de B, como debe ser, porque B acelera hacia abajo.\n(c) \\(v=\\sqrt{2a\\,\\Delta x}=\\sqrt{2\\cdot0{,}981\\cdot1{,}2}=1{,}53\\,\\mathrm{m/s}\\).\n(d) Sin tensión, solo frena a A la componente de su peso: \\(a'=-g\\,\\mathrm{sen}\\,30^\\circ=-4{,}905\\,\\mathrm{m/s^2}\\). Hasta pararse recorre \\(d=\\dfrac{v^2}{2\\cdot4{,}905}=\\dfrac{2{,}354}{9{,}81}=0{,}240\\,\\mathrm{m}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    },
+    {
+      "id": "sim1_dinamica_4",
+      "number": 4,
+      "version": 1,
+      "points": 2.5,
+      "title": "Subir la lavadora al camión",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Rozamiento en un plano inclinado",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 3,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "quieta",
+          "label": "La lavadora…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "se queda quieta"
+            },
+            {
+              "id": "b",
+              "label": "resbala hacia abajo"
+            }
+          ],
+          "correct_option_id": "a",
+          "part": "a"
+        },
+        {
+          "id": "f",
+          "label": "Fuerza de rozamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 165.8354059071,
+          "unit": "N",
+          "tolerance": 1.7,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "a"
+        },
+        {
+          "id": "F",
+          "label": "Fuerza para empezar a subir",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 343.6529937236,
+          "unit": "N",
+          "tolerance": 3.4,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "a",
+          "label": "Aceleración al subir",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 1.4923070655,
+          "unit": "m/s²",
+          "tolerance": 0.03,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_dinamica_4.svg",
+          "alt": "Una lavadora de 40 kg sobre la rampa de un camión, inclinada 25 grados. Una persona la empuja hacia arriba, en paralelo a la rampa."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "dinamica",
+        "t4"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Distinguir rozamiento estático y cinético en una rampa.",
+      "difficulty_reason": "Problema de nivel PAU: tres situaciones del mismo plano inclinado.",
+      "common_mistakes": [
+        "Usar siempre el rozamiento estático máximo",
+        "No cambiar el sentido del rozamiento al empujar hacia arriba"
+      ],
+      "parts_count": 3,
+      "statement_source": "Una lavadora de \\(40\\,\\mathrm{kg}\\) está apoyada en la rampa de un camión de mudanzas, inclinada \\(25^\\circ\\). Los coeficientes de rozamiento entre las dos son \\(\\mu_s=0{,}50\\) y \\(\\mu_k=0{,}35\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) Si nadie la sujeta, ¿se queda quieta o resbala? Calcula la fuerza de rozamiento que actúa.\n(b) ¿Qué fuerza mínima, paralela a la rampa, hay que superar para que empiece a subir?\n(c) Ya en movimiento, la empujan hacia arriba con \\(350\\,\\mathrm{N}\\) paralelos a la rampa. ¿Con qué aceleración sube?",
+      "solution_source": "Peso: \\(mg=392{,}4\\,\\mathrm{N}\\). Componente a lo largo de la rampa: \\(mg\\,\\mathrm{sen}\\,25^\\circ=166\\,\\mathrm{N}\\). Normal: \\(N=mg\\cos25^\\circ=356\\,\\mathrm{N}\\).\n\n(a) El rozamiento estático puede llegar hasta \\(\\mu_sN=0{,}50\\cdot355{,}6=178\\,\\mathrm{N}\\). Para que no resbale basta con \\(166\\,\\mathrm{N}\\), que es menos. Se queda quieta y el rozamiento vale \\(166\\,\\mathrm{N}\\) hacia arriba de la rampa: solo lo necesario, no el máximo.\n(b) Ahora el movimiento sería hacia arriba y el rozamiento apunta hacia abajo. En el límite: \\(F=mg\\,\\mathrm{sen}\\,25^\\circ+\\mu_sN=165{,}8+177{,}8=344\\,\\mathrm{N}\\).\n(c) Ya desliza, así que el rozamiento es el cinético: \\(f_k=0{,}35\\cdot355{,}6=124\\,\\mathrm{N}\\). Entonces \\(a=\\dfrac{350-165{,}8-124{,}5}{40}=1{,}49\\,\\mathrm{m/s^2}\\).",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    },
+    {
+      "id": "sim1_dinamica_5",
+      "number": 5,
+      "version": 1,
+      "points": 2,
+      "title": "Pegados a la pared",
+      "course": "1bach",
+      "topic": "t4",
+      "concept": "Dinámica circular con rozamiento",
+      "block": "Simulacros",
+      "family": "sim",
+      "subtype": "multi_step",
+      "difficulty": 4,
+      "estimated_minutes": 20,
+      "response_mode": "structured",
+      "response_prompt": "Responde los apartados en sus campos.",
+      "response_fields": [
+        {
+          "id": "fuerza",
+          "label": "La hace girar…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "el rozamiento"
+            },
+            {
+              "id": "b",
+              "label": "la normal de la pared"
+            },
+            {
+              "id": "c",
+              "label": "el peso"
+            },
+            {
+              "id": "d",
+              "label": "una fuerza hacia fuera"
+            }
+          ],
+          "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "v",
+          "label": "Rapidez mínima",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8.5775870733,
+          "unit": "m/s",
+          "tolerance": 0.086,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "b"
+        },
+        {
+          "id": "rpm",
+          "label": "Vueltas por minuto",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 27.3033076503,
+          "unit": "rpm",
+          "tolerance": 0.27,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "masa",
+          "label": "Con el doble de masa…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "necesita ir más deprisa"
+            },
+            {
+              "id": "b",
+              "label": "puede ir más despacio"
+            },
+            {
+              "id": "c",
+              "label": "necesita la misma rapidez"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "d"
+        }
+      ],
+      "assets": [
+        {
+          "path": "static/exercises/1bach/simulacros/sim1_dinamica_5.svg",
+          "alt": "Atracción de feria: un cilindro de 3 m de radio gira alrededor de su eje vertical con una persona apoyada en la pared interior."
+        }
+      ],
+      "tags": [
+        "simulacro",
+        "dinamica",
+        "t4"
+      ],
+      "origin": {
+        "kind": "original_teacher_bank",
+        "reference": null,
+        "source": "Simulacros de 1.º (2026-12-31)",
+        "adaptation_note": "Enunciado, datos, solución y diagrama propios."
+      },
+      "status": "draft",
+      "learning_objective": "Combinar la dinámica del giro con el rozamiento estático.",
+      "difficulty_reason": "Por encima de la PAU: el rozamiento sostiene el peso y la normal hace girar.",
+      "common_mistakes": [
+        "Creer que el rozamiento apunta al centro",
+        "Inventar una fuerza hacia fuera"
+      ],
+      "parts_count": 4,
+      "statement_source": "En una atracción de feria, la gente se apoya en la pared interior de un cilindro de \\(3\\,\\mathrm{m}\\) de radio que gira alrededor de su eje vertical. Cuando gira bastante deprisa, el suelo baja y nadie cae. El coeficiente de rozamiento estático entre la ropa y la pared es \\(\\mu_s=0{,}40\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Qué fuerza hace que la persona gire en círculo?\n(b) Calcula la rapidez mínima de la persona para que no resbale.\n(c) ¿Cuántas vueltas por minuto da entonces el cilindro?\n(d) ¿Necesita ir más deprisa una persona con el doble de masa?",
+      "solution_source": "Sobre la persona actúan tres fuerzas: el peso hacia abajo, la normal de la pared hacia el eje y el rozamiento hacia arriba.\n\n(a) La normal: es la única fuerza que apunta hacia el centro. No existe ninguna fuerza que empuje hacia fuera.\n(b) Hacia el centro, \\(N=\\dfrac{mv^2}{R}\\). En vertical no hay aceleración, así que \\(f=mg\\). No resbala si \\(mg\\le\\mu_sN=\\mu_s\\dfrac{mv^2}{R}\\). En el límite, \\(v=\\sqrt{\\dfrac{gR}{\\mu_s}}=\\sqrt{\\dfrac{9{,}81\\cdot3}{0{,}40}}=8{,}58\\,\\mathrm{m/s}\\).\n(c) \\(\\omega=\\dfrac{v}{R}=2{,}86\\,\\mathrm{rad/s}\\). En un minuto gira \\(60\\,\\omega\\) radianes, que son \\(\\dfrac{60\\cdot2{,}859}{2\\pi}=27{,}3\\,\\mathrm{rpm}\\).\n(d) No. La masa se simplifica en la condición: con el doble de masa, el peso se duplica, pero también la normal y el rozamiento.",
+      "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
+    }
+  ]
+}

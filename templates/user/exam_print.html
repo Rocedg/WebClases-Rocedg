@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ name }} PAU {{ exam.title|lower }}</title>
+    <title>{{ name }}. {{ exam.name }}</title>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/exam-print.css') }}">
@@ -20,16 +20,16 @@
         <header>
             <img src="{{ url_for('static', filename='images/brand/logo-tinta.png') }}" alt="">
             <div>
-                <h1>{{ name }}: PAU de Física, {{ exam.title|lower }}</h1>
-                <p>Cataluña. {{ exam.kind }}. {% if with_solutions %}Cada pregunta, con su solución debajo.{% else %}{{ rule }} Tiempo: {{ minutes // 60 }} h {{ minutes % 60 }} min.{% endif %}</p>
+                <h1>{% if exam.mock %}{{ exam.name }}{% if with_solutions %} (soluciones){% endif %}{% else %}{{ name }}: PAU de Física, {{ exam.title|lower }}{% endif %}</h1>
+                <p>{% if exam.mock %}Física, {{ course_names[exam.course] }}{% else %}Cataluña{% endif %}. {{ exam.kind }}. {% if with_solutions %}Cada pregunta, con su solución debajo.{% else %}{{ rule }} Tiempo: {{ minutes // 60 }} h {{ minutes % 60 }} min.{% endif %}</p>
             </div>
         </header>
         {% if not with_solutions %}<p class="name-line">Nombre: <span></span> Fecha: <span class="date"></span></p>{% endif %}
 
         {% for question in exam.questions %}
-        <h2>{{ 'Problema' if exam.choose_four else 'Ejercicio' }} {{ question.number }}{% if question.choose %} <small>Elige una opción, A o B</small>{% endif %}</h2>
+        <h2>{{ 'Problema' if exam.choose_four else 'Ejercicio' }} {{ question.number }}{% if question.choose %} <small>Elige una opción, A o B</small>{% elif question.points %} <small>{{ question.points|decimal_comma }} puntos</small>{% endif %}</h2>
         {% for exercise in question.exercises %}
-        {% set data = exercise.origin.exam %}
+        {% set data = exercise.origin.exam or {} %}
         <section class="{{ 'solution' if with_solutions else 'statement' }}">
             <h3>{% if data.option %}Opción {{ data.option }}. {% elif data.part %}Apartado {{ data.part }}. {% endif %}{{ exercise.title }}</h3>
             {% set pairs = question_and_answer(exercise) if with_solutions else none %}
