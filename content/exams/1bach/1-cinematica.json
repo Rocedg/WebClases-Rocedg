@@ -112,7 +112,7 @@
       ],
       "parts_count": 3,
       "statement_source": "Un ascensor sube desde la planta baja. La gráfica muestra su velocidad, positiva hacia arriba, hasta que se detiene.\n\n(a) Calcula la aceleración en el primer tramo y en el último.\n(b) ¿Cuántos metros ha subido en total?\n(c) ¿Qué hace el ascensor entre \\(t=7\\,\\mathrm{s}\\) y \\(t=10\\,\\mathrm{s}\\)?",
-      "solution_source": "La gráfica es \\(v(t)\\): su pendiente es la aceleración y el área que encierra es el desplazamiento.\n\n(a) Primer tramo: \\(a_1=\\dfrac{3-0}{2-0}=1{,}5\\,\\mathrm{m/s^2}\\). Último tramo: \\(a_3=\\dfrac{0-3}{10-7}=-1\\,\\mathrm{m/s^2}\\).\n(b) Sumamos las áreas de un triángulo, un rectángulo y otro triángulo: \\(\\Delta x=\\tfrac12\\cdot2\\cdot3+5\\cdot3+\\tfrac12\\cdot3\\cdot3=3+15+4{,}5=22{,}5\\,\\mathrm{m}\\).\n(c) La velocidad sigue siendo positiva, así que todavía sube, pero cada vez más despacio: sube frenando. Bajar exigiría una velocidad negativa, por debajo del eje.",
+      "solution_source": "La gráfica es \\(v(t)\\): su pendiente es la aceleración y el área que encierra es el desplazamiento.\n\n(a) Primer tramo: \\(a_1=\\dfrac{3-0}{2-0}\\) \\(=1{,}5\\,\\mathrm{m/s^2}\\). Último tramo: \\(a_3=\\dfrac{0-3}{10-7}\\) \\(=-1\\,\\mathrm{m/s^2}\\).\n(b) Sumamos las áreas de un triángulo, un rectángulo y otro triángulo: \\(\\Delta x=\\tfrac12\\cdot2\\cdot3+5\\cdot3+\\tfrac12\\cdot3\\cdot3\\) \\(=3+15+4{,}5\\) \\(=22{,}5\\,\\mathrm{m}\\).\n(c) La velocidad sigue siendo positiva, así que todavía sube, pero cada vez más despacio: sube frenando. Bajar exigiría una velocidad negativa, por debajo del eje.",
       "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
     },
     {
@@ -120,10 +120,10 @@
       "number": 2,
       "version": 1,
       "points": 1.5,
-      "title": "Dos llaves desde el balcón",
+      "title": "Definir y derivar",
       "course": "1bach",
-      "topic": "t2",
-      "concept": "Composición de movimientos",
+      "topic": "t1",
+      "concept": "Velocidad y aceleración como derivadas",
       "block": "Simulacros",
       "family": "sim",
       "subtype": "multi_step",
@@ -133,72 +133,105 @@
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "antes",
-          "label": "Llega antes al suelo…",
+          "id": "def",
+          "label": "La velocidad instantánea es…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
               "id": "a",
-              "label": "la llave A"
+              "label": "el desplazamiento dividido entre el tiempo total"
             },
             {
               "id": "b",
-              "label": "la llave B"
+              "label": "la derivada de la posición respecto al tiempo"
             },
             {
               "id": "c",
-              "label": "ninguna: llegan a la vez"
-            }
-          ],
-          "correct_option_id": "c",
-          "part": "a"
-        },
-        {
-          "id": "rapida",
-          "label": "Llega con más rapidez…",
-          "type": "single_choice",
-          "required": true,
-          "options": [
-            {
-              "id": "a",
-              "label": "la llave A"
-            },
-            {
-              "id": "b",
-              "label": "la llave B"
-            },
-            {
-              "id": "c",
-              "label": "ninguna: llegan igual de rápido"
+              "label": "la distancia recorrida dividida entre el tiempo"
             }
           ],
           "correct_option_id": "b",
+          "part": "a"
+        },
+        {
+          "id": "vt",
+          "label": "Velocidad \\(v(t)\\)",
+          "type": "function",
+          "required": true,
+          "variable": "t",
+          "canonical_expression": "3*t^2-12*t+9",
+          "accepted_forms": [],
+          "prompt": "Escribe la expresión usando * para multiplicar y ^ para las potencias.",
+          "unit": "m/s",
           "part": "b"
         },
         {
-          "id": "t",
-          "label": "Tiempo de caída de A",
+          "id": "at",
+          "label": "Aceleración \\(a(t)\\)",
+          "type": "function",
+          "required": true,
+          "variable": "t",
+          "canonical_expression": "6*t-12",
+          "accepted_forms": [],
+          "prompt": "Escribe la expresión usando * para multiplicar y ^ para las potencias.",
+          "unit": "m/s²",
+          "part": "b"
+        },
+        {
+          "id": "t1",
+          "label": "Primer instante",
           "type": "numeric",
           "required": true,
-          "expected_value": 1.564123774,
+          "expected_value": 1,
           "unit": "s",
-          "tolerance": 0.016,
+          "tolerance": 0.01,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
           "part": "c"
-        }
-      ],
-      "assets": [
+        },
         {
-          "path": "static/exercises/1bach/simulacros/sim1_cinematica_2.svg",
-          "alt": "Balcón a 12 m de altura. Una llave cae en vertical y la otra sale en horizontal y describe una curva hasta el suelo."
+          "id": "t2",
+          "label": "Segundo instante",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 3,
+          "unit": "s",
+          "tolerance": 0.03,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "c"
+        },
+        {
+          "id": "dx",
+          "label": "Desplazamiento",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 0,
+          "unit": "m",
+          "tolerance": 0.01,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "d"
+        },
+        {
+          "id": "dist",
+          "label": "Distancia recorrida",
+          "type": "numeric",
+          "required": true,
+          "expected_value": 8,
+          "unit": "m",
+          "tolerance": 0.08,
+          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
+          "significant_figures": 3,
+          "part": "d"
         }
       ],
+      "assets": [],
       "tags": [
         "simulacro",
         "cinematica",
-        "t2"
+        "t1"
       ],
       "origin": {
         "kind": "original_teacher_bank",
@@ -207,15 +240,15 @@
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Separar el movimiento horizontal del vertical.",
-      "difficulty_reason": "Cuestión de nivel PAU: dos ideas y un cálculo corto.",
+      "learning_objective": "Definir la velocidad como derivada y distinguir desplazamiento y distancia.",
+      "difficulty_reason": "Cuestión de nivel PAU: una definición, dos derivadas y una ecuación de segundo grado.",
       "common_mistakes": [
-        "Creer que lanzar en horizontal retrasa la caída",
-        "Confundir llegar a la vez con llegar igual de rápido"
+        "Confundir velocidad media e instantánea",
+        "Dar por cero la distancia porque el desplazamiento es cero"
       ],
-      "parts_count": 3,
-      "statement_source": "Desde un balcón a \\(12\\,\\mathrm{m}\\) de altura, dejas caer una llave A. En ese mismo instante lanzas otra igual, B, en horizontal. No hay rozamiento con el aire. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Cuál llega antes al suelo?\n(b) ¿Cuál llega con más rapidez?\n(c) Calcula cuánto tarda en llegar la llave A.",
-      "solution_source": "(a) Llegan a la vez. En vertical, las dos salen de la misma altura, con \\(v_{0y}=0\\) y la misma aceleración \\(-g\\). Moverse en horizontal no cambia la caída.\n(b) Llega más rápida B. Las dos tienen la misma \\(v_y\\) al llegar, pero B conserva además su velocidad horizontal: \\(v_B=\\sqrt{v_0^2+v_y^2}\\), que es mayor que \\(v_A=\\lvert v_y\\rvert\\).\n(c) De \\(0=12-\\tfrac12gt^2\\) sale \\(t=\\sqrt{\\dfrac{2\\cdot12}{9{,}81}}=1{,}56\\,\\mathrm{s}\\). Es el tiempo de las dos.",
+      "parts_count": 4,
+      "statement_source": "La posición de una partícula que se mueve en línea recta es \\(x(t)=t^3-6t^2+9t\\), en unidades del SI y con \\(t\\ge0\\).\n\n(a) Define la velocidad instantánea.\n(b) Deriva para obtener \\(v(t)\\) y \\(a(t)\\).\n(c) ¿En qué dos instantes está parada?\n(d) Entre \\(t=0\\) y \\(t=3\\,\\mathrm{s}\\), calcula el desplazamiento y la distancia recorrida.",
+      "solution_source": "(a) Es la derivada de la posición respecto al tiempo: \\(v=\\dfrac{dx}{dt}\\). El cociente \\(\\Delta x/\\Delta t\\) en un intervalo es la velocidad media, y la distancia entre el tiempo, la rapidez media.\n(b) \\(v(t)=3t^2-12t+9\\) y \\(a(t)=6t-12\\).\n(c) \\(v=0\\) si \\(3t^2-12t+9=0\\). Al dividir entre 3, \\(t^2-4t+3=0\\), que es \\((t-1)(t-3)=0\\). Está parada en \\(t=1\\,\\mathrm{s}\\) y en \\(t=3\\,\\mathrm{s}\\).\n(d) \\(x(0)=0\\), \\(x(1)=4\\,\\mathrm{m}\\) y \\(x(3)=27-54+27\\) \\(=0\\). El desplazamiento es \\(\\Delta x=x(3)-x(0)\\) \\(=0\\). Pero ha ido hasta los \\(4\\,\\mathrm{m}\\) y ha vuelto: la distancia es \\(4+4=8\\,\\mathrm{m}\\).\n\nQue el desplazamiento sea cero no significa que no se haya movido.",
       "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
     },
     {
@@ -310,7 +343,7 @@
       ],
       "parts_count": 3,
       "statement_source": "En una carrera de relevos, la atleta que llega corre a \\(9\\,\\mathrm{m/s}\\) constantes. Su compañera espera parada y, cuando la ve a una distancia \\(d\\), arranca con aceleración constante de \\(3\\,\\mathrm{m/s^2}\\). Las dos corren en línea recta. Toma el origen en el punto donde espera la compañera y \\(t=0\\) en el instante en que arranca.\n\n(a) Si \\(d=12\\,\\mathrm{m}\\), ¿en qué instante la alcanza por primera vez, y a qué velocidad corre entonces la compañera?\n(b) Si \\(d=15\\,\\mathrm{m}\\), comprueba que no llega a alcanzarla. ¿Cuál es la distancia mínima entre las dos?\n(c) El relevo es perfecto si, en el momento de alcanzarla, las dos van a la misma velocidad. ¿Con qué distancia \\(d\\) hay que arrancar?",
-      "solution_source": "Las posiciones son \\(x_1=-d+9t\\) para la que llega y \\(x_2=\\tfrac12\\cdot3\\,t^2=1{,}5t^2\\) para la que sale.\n\n(a) Se encuentran si \\(x_1=x_2\\): \\(-12+9t=1{,}5t^2\\), es decir, \\(t^2-6t+8=0\\). Las soluciones son \\(t=2\\,\\mathrm{s}\\) y \\(t=4\\,\\mathrm{s}\\). La primera vez es a los \\(2\\,\\mathrm{s}\\), y entonces \\(v_2=3\\cdot2=6\\,\\mathrm{m/s}\\). Aún es más lenta que su compañera: el relevo sale brusco.\n(b) Con \\(d=15\\,\\mathrm{m}\\) queda \\(1{,}5t^2-9t+15=0\\), con discriminante \\(81-90=-9\\): no hay solución real y nunca la alcanza. La distancia entre ellas es \\(D(t)=15-9t+1{,}5t^2\\). Es mínima cuando \\(D'(t)=-9+3t=0\\), o sea, cuando las dos velocidades se igualan, en \\(t=3\\,\\mathrm{s}\\): \\(D=15-27+13{,}5=1{,}5\\,\\mathrm{m}\\).\n(c) Las velocidades son iguales en \\(t=9/3=3\\,\\mathrm{s}\\). En ese tiempo la primera recorre \\(27\\,\\mathrm{m}\\) y la segunda \\(13{,}5\\,\\mathrm{m}\\), así que \\(d=27-13{,}5=13{,}5\\,\\mathrm{m}\\). Es el caso límite entre los dos anteriores: con menos distancia la alcanza demasiado pronto y con más no la alcanza.",
+      "solution_source": "Las posiciones son \\(x_1=-d+9t\\) para la que llega y \\(x_2=\\tfrac12\\cdot3\\,t^2\\) \\(=1{,}5t^2\\) para la que sale.\n\n(a) Se encuentran si \\(x_1=x_2\\): \\(-12+9t=1{,}5t^2\\), es decir, \\(t^2-6t+8=0\\). Las soluciones son \\(t=2\\,\\mathrm{s}\\) y \\(t=4\\,\\mathrm{s}\\). La primera vez es a los \\(2\\,\\mathrm{s}\\), y entonces \\(v_2=3\\cdot2\\) \\(=6\\,\\mathrm{m/s}\\). Aún es más lenta que su compañera: el relevo sale brusco.\n(b) Con \\(d=15\\,\\mathrm{m}\\) queda \\(1{,}5t^2-9t+15=0\\), con discriminante \\(81-90=-9\\): no hay solución real y nunca la alcanza. La distancia entre ellas es \\(D(t)=15-9t+1{,}5t^2\\). Es mínima cuando \\(D'(t)=-9+3t\\) \\(=0\\), o sea, cuando las dos velocidades se igualan, en \\(t=3\\,\\mathrm{s}\\): \\(D=15-27+13{,}5\\) \\(=1{,}5\\,\\mathrm{m}\\).\n(c) Las velocidades son iguales en \\(t=9/3\\) \\(=3\\,\\mathrm{s}\\). En ese tiempo la primera recorre \\(27\\,\\mathrm{m}\\) y la segunda \\(13{,}5\\,\\mathrm{m}\\), así que \\(d=27-13{,}5\\) \\(=13{,}5\\,\\mathrm{m}\\). Es el caso límite entre los dos anteriores: con menos distancia la alcanza demasiado pronto y con más no la alcanza.",
       "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
     },
     {
@@ -453,7 +486,7 @@
       ],
       "parts_count": 4,
       "statement_source": "Una bombera apunta la manguera con un ángulo de \\(60^\\circ\\) sobre la horizontal. El agua sale a \\(20\\,\\mathrm{m/s}\\) desde \\(1{,}5\\,\\mathrm{m}\\) de altura. La fachada en llamas está a \\(20\\,\\mathrm{m}\\) y la ventana ocupa desde los \\(16\\,\\mathrm{m}\\) hasta los \\(17\\,\\mathrm{m}\\) de altura. No hay rozamiento con el aire. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Cuánto tarda el agua en llegar a la fachada?\n(b) ¿A qué altura llega? ¿Entra por la ventana?\n(c) Calcula el módulo de la velocidad con la que llega y el ángulo que forma con la horizontal. ¿Está subiendo o bajando?\n(d) ¿Cuál es la altura máxima del chorro?",
-      "solution_source": "Componentes de la velocidad inicial: \\(v_{0x}=20\\cos60^\\circ=10\\,\\mathrm{m/s}\\) y \\(v_{0y}=20\\,\\mathrm{sen}\\,60^\\circ=17{,}3\\,\\mathrm{m/s}\\).\n\n(a) En horizontal, la velocidad es constante: \\(t=\\dfrac{20}{10}=2\\,\\mathrm{s}\\).\n(b) \\(y=1{,}5+17{,}32\\cdot2-\\tfrac12\\cdot9{,}81\\cdot2^2=16{,}5\\,\\mathrm{m}\\). Está entre \\(16\\) y \\(17\\,\\mathrm{m}\\): entra por la ventana.\n(c) \\(v_y=17{,}32-9{,}81\\cdot2=-2{,}30\\,\\mathrm{m/s}\\). Es negativa: el agua ya está bajando. El módulo es \\(v=\\sqrt{10^2+2{,}30^2}=10{,}3\\,\\mathrm{m/s}\\) y el ángulo, \\(\\arctan\\dfrac{2{,}30}{10}=12{,}9^\\circ\\) por debajo de la horizontal.\n(d) En lo más alto \\(v_y=0\\), y entonces \\(h=1{,}5+\\dfrac{v_{0y}^2}{2g}=1{,}5+\\dfrac{300}{19{,}62}=16{,}8\\,\\mathrm{m}\\). Llega a la fachada poco después de pasar por ahí.",
+      "solution_source": "Componentes de la velocidad inicial: \\(v_{0x}=20\\cos60^\\circ\\) \\(=10\\,\\mathrm{m/s}\\) y \\(v_{0y}=20\\,\\mathrm{sen}\\,60^\\circ\\) \\(=17{,}3\\,\\mathrm{m/s}\\).\n\n(a) En horizontal, la velocidad es constante: \\(t=\\dfrac{20}{10}\\) \\(=2\\,\\mathrm{s}\\).\n(b) \\(y=1{,}5+17{,}32\\cdot2-\\tfrac12\\cdot9{,}81\\cdot2^2\\) \\(=16{,}5\\,\\mathrm{m}\\). Está entre \\(16\\) y \\(17\\,\\mathrm{m}\\): entra por la ventana.\n(c) \\(v_y=17{,}32-9{,}81\\cdot2\\) \\(=-2{,}30\\,\\mathrm{m/s}\\). Es negativa: el agua ya está bajando. El módulo es \\(v=\\sqrt{10^2+2{,}30^2}\\) \\(=10{,}3\\,\\mathrm{m/s}\\) y el ángulo, \\(\\arctan\\dfrac{2{,}30}{10}=12{,}9^\\circ\\) por debajo de la horizontal.\n(d) En lo más alto \\(v_y=0\\), y entonces \\(h=1{,}5+\\dfrac{v_{0y}^2}{2g}\\) \\(=1{,}5+\\dfrac{300}{19{,}62}\\) \\(=16{,}8\\,\\mathrm{m}\\). Llega a la fachada poco después de pasar por ahí.",
       "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
     },
     {
@@ -548,7 +581,7 @@
       ],
       "parts_count": 3,
       "statement_source": "Una lanzadora de martillo empieza a girar desde el reposo con aceleración angular constante. La bola describe un círculo de \\(1{,}8\\,\\mathrm{m}\\) de radio y a los \\(4\\,\\mathrm{s}\\) alcanza una velocidad angular de \\(14\\,\\mathrm{rad/s}\\). En ese instante la suelta. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Cuántas vueltas ha dado antes de soltarla?\n(b) Calcula la rapidez de la bola y su aceleración normal justo antes de soltarla.\n(c) La bola sale a \\(45^\\circ\\) sobre la horizontal, desde \\(1{,}6\\,\\mathrm{m}\\) de altura. Sin rozamiento con el aire, ¿a qué distancia horizontal cae?",
-      "solution_source": "(a) \\(\\alpha=\\dfrac{14}{4}=3{,}5\\,\\mathrm{rad/s^2}\\). El ángulo girado es \\(\\varphi=\\tfrac12\\alpha t^2=\\tfrac12\\cdot3{,}5\\cdot4^2=28\\,\\mathrm{rad}\\), que son \\(\\dfrac{28}{2\\pi}=4{,}46\\) vueltas.\n(b) \\(v=\\omega R=14\\cdot1{,}8=25{,}2\\,\\mathrm{m/s}\\). La aceleración normal es \\(a_n=\\dfrac{v^2}{R}=\\omega^2R=14^2\\cdot1{,}8=353\\,\\mathrm{m/s^2}\\), unas 36 veces \\(g\\).\n(c) Al soltarla ya no hay nada que la haga girar: sale por la tangente con \\(25{,}2\\,\\mathrm{m/s}\\). Sus componentes son \\(v_{0x}=v_{0y}=25{,}2\\cos45^\\circ=17{,}8\\,\\mathrm{m/s}\\). Llega al suelo cuando \\(0=1{,}6+17{,}82\\,t-4{,}905t^2\\). La solución positiva es \\(t=3{,}72\\,\\mathrm{s}\\), y la distancia, \\(x=17{,}82\\cdot3{,}721=66{,}3\\,\\mathrm{m}\\).\n\nLa clave es encadenar los dos movimientos: la velocidad con la que acaba el giro es la inicial del tiro.",
+      "solution_source": "(a) \\(\\alpha=\\dfrac{14}{4}\\) \\(=3{,}5\\,\\mathrm{rad/s^2}\\). El ángulo girado es \\(\\varphi=\\tfrac12\\alpha t^2\\) \\(=\\tfrac12\\cdot3{,}5\\cdot4^2\\) \\(=28\\,\\mathrm{rad}\\), que son \\(\\dfrac{28}{2\\pi}=4{,}46\\) vueltas.\n(b) \\(v=\\omega R\\) \\(=14\\cdot1{,}8\\) \\(=25{,}2\\,\\mathrm{m/s}\\). La aceleración normal es \\(a_n=\\dfrac{v^2}{R}\\) \\(=\\omega^2R\\) \\(=14^2\\cdot1{,}8\\) \\(=353\\,\\mathrm{m/s^2}\\), unas 36 veces \\(g\\).\n(c) Al soltarla ya no hay nada que la haga girar: sale por la tangente con \\(25{,}2\\,\\mathrm{m/s}\\). Sus componentes son \\(v_{0x}=v_{0y}\\) \\(=25{,}2\\cos45^\\circ\\) \\(=17{,}8\\,\\mathrm{m/s}\\). Llega al suelo cuando \\(0=1{,}6+17{,}82\\,t-4{,}905t^2\\). La solución positiva es \\(t=3{,}72\\,\\mathrm{s}\\), y la distancia, \\(x=17{,}82\\cdot3{,}721\\) \\(=66{,}3\\,\\mathrm{m}\\).\n\nLa clave es encadenar los dos movimientos: la velocidad con la que acaba el giro es la inicial del tiro.",
       "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
     }
   ]

@@ -2,7 +2,7 @@
 
 ## 2026-12-31
 
-- Mock exams for 1.º on `/exams`: kinematics, dynamics, energy and momentum, and a final one. Each is a file in `content/exams/1bach/` with 5 new exercises (20 in total, all `draft`) that stay out of the question bank. They reuse the PAU exam pages: timer, printed exam and solutions, automatic correction, plus a guide score out of 10.
+- Mock exams for 1.º on `/exams`: kinematics, dynamics, energy and momentum, and a final one. Each is a file in `content/exams/1bach/` with 5 new exercises (20 in total, all `draft`) that stay out of the question bank. One short question in each exam is about definitions and algebra or calculus (Edgar's request). They reuse the PAU exam pages: timer, printed exam and solutions, automatic correction, plus a guide score out of 10.
 - The handwritten kinematics mock exam and its correction are removed: the correction had wrong results in problems 2 and 4.
 
 ## 2026-12-27 (staging)

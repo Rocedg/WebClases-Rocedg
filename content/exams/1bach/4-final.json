@@ -19,10 +19,10 @@
       "number": 1,
       "version": 1,
       "points": 1.5,
-      "title": "En lo más alto",
+      "title": "Energía y momento, con letras",
       "course": "1bach",
-      "topic": "t2",
-      "concept": "Tiro oblicuo y energía cinética",
+      "topic": "t6",
+      "concept": "Definiciones, unidades y relación entre magnitudes",
       "block": "Simulacros",
       "family": "sim",
       "subtype": "multi_step",
@@ -32,62 +32,77 @@
       "response_prompt": "Responde los apartados en sus campos.",
       "response_fields": [
         {
-          "id": "a",
-          "label": "La aceleración en P…",
+          "id": "vec",
+          "label": "Son vectores…",
           "type": "single_choice",
           "required": true,
           "options": [
             {
               "id": "a",
-              "label": "es cero"
+              "label": "la energía, el trabajo y la potencia"
             },
             {
               "id": "b",
-              "label": "vale g, hacia abajo"
+              "label": "el momento lineal, la fuerza y la aceleración"
             },
             {
               "id": "c",
-              "label": "es horizontal"
+              "label": "el momento lineal, la fuerza y la energía"
             }
           ],
           "correct_option_id": "b",
           "part": "a"
         },
         {
-          "id": "v",
-          "label": "Rapidez en P",
-          "type": "numeric",
+          "id": "julio",
+          "label": "El julio, en unidades básicas",
+          "type": "unit_expression",
+          "unit_system": "base_si",
           "required": true,
-          "expected_value": 5,
-          "unit": "m/s",
-          "tolerance": 0.05,
-          "rounding": "Tres cifras significativas; conservar precisión intermedia.",
-          "significant_figures": 3,
+          "expected_value": "kg m^2 s^-2",
+          "accepted_forms": [],
           "part": "b"
         },
         {
           "id": "K",
-          "label": "Porcentaje de energía cinética",
+          "label": "\\(K\\) es igual a…",
+          "type": "single_choice",
+          "required": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "\\(p/(2m)\\)"
+            },
+            {
+              "id": "b",
+              "label": "\\(mp^2/2\\)"
+            },
+            {
+              "id": "c",
+              "label": "\\(p^2/(2m)\\)"
+            }
+          ],
+          "correct_option_id": "c",
+          "part": "c"
+        },
+        {
+          "id": "razon",
+          "label": "Cociente \\(K_1/K_2\\)",
           "type": "numeric",
           "required": true,
-          "expected_value": 25,
-          "unit": "%",
-          "tolerance": 0.25,
+          "expected_value": 3,
+          "unit": "",
+          "tolerance": 0.03,
           "rounding": "Tres cifras significativas; conservar precisión intermedia.",
           "significant_figures": 3,
-          "part": "c"
+          "part": "d"
         }
       ],
-      "assets": [
-        {
-          "path": "static/exercises/1bach/simulacros/sim1_final_1.svg",
-          "alt": "Balón lanzado a 10 m/s y 60 grados. En el punto más alto de la parábola, P, la velocidad es horizontal."
-        }
-      ],
+      "assets": [],
       "tags": [
         "simulacro",
         "final",
-        "t2"
+        "t6"
       ],
       "origin": {
         "kind": "original_teacher_bank",
@@ -96,15 +111,15 @@
         "adaptation_note": "Enunciado, datos, solución y diagrama propios."
       },
       "status": "draft",
-      "learning_objective": "Relacionar el punto más alto de un tiro con su energía.",
-      "difficulty_reason": "Cuestión de nivel PAU: un concepto y dos cuentas cortas.",
+      "learning_objective": "Manejar definiciones, unidades y relaciones entre magnitudes sin números.",
+      "difficulty_reason": "Cuestión de nivel PAU: definiciones y álgebra corta.",
       "common_mistakes": [
-        "Decir que la velocidad o la aceleración son cero en P",
-        "Comparar rapideces en vez de energías"
+        "Tratar la energía como un vector",
+        "Pensar que con el mismo momento hay la misma energía"
       ],
-      "parts_count": 3,
-      "statement_source": "Lanzas un balón a \\(10\\,\\mathrm{m/s}\\) con un ángulo de \\(60^\\circ\\) sobre la horizontal. No hay rozamiento con el aire. Fíjate en el punto más alto, P.\n\n(a) ¿Cuánto vale la aceleración del balón en P?\n(b) ¿Con qué rapidez pasa por P?\n(c) ¿Qué porcentaje de su energía cinética inicial conserva en P?",
-      "solution_source": "(a) Vale \\(g\\) y apunta hacia abajo, como en todo el vuelo: la única fuerza es el peso. En P solo se anula \\(v_y\\).\n(b) Queda la componente horizontal, que no cambia: \\(v_x=10\\cos60^\\circ=5\\,\\mathrm{m/s}\\).\n(c) \\(\\dfrac{K_P}{K_0}=\\dfrac{\\tfrac12m\\cdot5^2}{\\tfrac12m\\cdot10^2}=0{,}25\\): el \\(25\\,\\%\\). El resto se ha convertido en energía potencial.",
+      "parts_count": 4,
+      "statement_source": "Una partícula de masa \\(m\\) se mueve con rapidez \\(v\\). Su momento lineal tiene módulo \\(p\\) y su energía cinética es \\(K\\). En esta cuestión casi todo se hace con letras.\n\n(a) ¿Cuáles de estas magnitudes son vectores: momento lineal, energía, fuerza, trabajo, aceleración y potencia?\n(b) Escribe el julio en unidades básicas del SI.\n(c) ¿Cuál es la expresión de \\(K\\) en función de \\(p\\) y \\(m\\)?\n(d) Dos partículas tienen el mismo \\(p\\), pero la masa de la segunda es el triple. ¿Cuánto vale \\(K_1/K_2\\)?",
+      "solution_source": "(a) El momento lineal, la fuerza y la aceleración tienen dirección y sentido. La energía, el trabajo y la potencia son escalares, aunque puedan ser negativos.\n(b) De \\(K=\\tfrac12mv^2\\): \\(1\\,\\mathrm{J}\\) es \\(1\\,\\mathrm{kg\\cdot m^2/s^2}\\). El factor \\(\\tfrac12\\) no tiene unidades.\n(c) Como \\(p=mv\\), \\(v=\\dfrac{p}{m}\\). Al sustituir, \\(K=\\dfrac12m\\left(\\dfrac{p}{m}\\right)^2\\) \\(=\\dfrac{p^2}{2m}\\).\n(d) Con el mismo \\(p\\), la energía cinética es inversamente proporcional a la masa: \\(\\dfrac{K_1}{K_2}=\\dfrac{m_2}{m_1}\\) \\(=3\\). La más ligera tiene más energía, porque va más deprisa.",
       "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
     },
     {
@@ -197,7 +212,7 @@
       ],
       "parts_count": 3,
       "statement_source": "Una paracaidista de \\(80\\,\\mathrm{kg}\\), con su equipo, cae en vertical a velocidad constante. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Qué fuerza hace el aire sobre ella?\n(b) Abre el paracaídas y, por un instante, la fuerza del aire sube a \\(2000\\,\\mathrm{N}\\). Calcula el módulo de su aceleración.\n(c) En ese instante, ¿hacia dónde se mueve?",
-      "solution_source": "(a) Con velocidad constante la aceleración es cero y la resultante también. El aire iguala al peso: \\(F=80\\cdot9{,}81=785\\,\\mathrm{N}\\), hacia arriba.\n(b) \\(a=\\dfrac{2000-784{,}8}{80}=15{,}2\\,\\mathrm{m/s^2}\\), hacia arriba.\n(c) Hacia abajo, cada vez más despacio. La aceleración indica cómo cambia la velocidad, no hacia dónde se mueve: abrir el paracaídas no la hace subir.",
+      "solution_source": "(a) Con velocidad constante la aceleración es cero y la resultante también. El aire iguala al peso: \\(F=80\\cdot9{,}81\\) \\(=785\\,\\mathrm{N}\\), hacia arriba.\n(b) \\(a=\\dfrac{2000-784{,}8}{80}\\) \\(=15{,}2\\,\\mathrm{m/s^2}\\), hacia arriba.\n(c) Hacia abajo, cada vez más despacio. La aceleración indica cómo cambia la velocidad, no hacia dónde se mueve: abrir el paracaídas no la hace subir.",
       "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
     },
     {
@@ -310,7 +325,7 @@
       ],
       "parts_count": 3,
       "statement_source": "Un coche de \\(1300\\,\\mathrm{kg}\\) circula a \\(25\\,\\mathrm{m/s}\\) y le faltan \\(40\\,\\mathrm{m}\\) para entrar en una curva plana de \\(60\\,\\mathrm{m}\\) de radio. El coeficiente de rozamiento estático entre las ruedas y el asfalto es \\(\\mu_s=0{,}70\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Cuál es la velocidad máxima para tomar la curva sin derrapar?\n(b) El conductor frena con una deceleración constante de \\(5\\,\\mathrm{m/s^2}\\) durante esos \\(40\\,\\mathrm{m}\\). ¿Con qué velocidad entra en la curva y cuánto tiempo ha frenado?\n(c) Toma la curva a esa velocidad. ¿Qué fuerza de rozamiento lateral actúa? ¿Derrapa?",
-      "solution_source": "(a) En una curva plana, el rozamiento es la única fuerza hacia el centro: \\(\\mu_smg=\\dfrac{mv^2}{R}\\) en el límite. Entonces \\(v=\\sqrt{\\mu_sgR}=\\sqrt{0{,}70\\cdot9{,}81\\cdot60}=20{,}3\\,\\mathrm{m/s}\\), unos \\(73\\,\\mathrm{km/h}\\). A \\(25\\,\\mathrm{m/s}\\) se saldría.\n(b) \\(v^2=25^2-2\\cdot5\\cdot40=225\\), así que \\(v=15\\,\\mathrm{m/s}\\). El tiempo es \\(t=\\dfrac{25-15}{5}=2\\,\\mathrm{s}\\).\n(c) \\(f=\\dfrac{mv^2}{R}=\\dfrac{1300\\cdot15^2}{60}=4875\\,\\mathrm{N}\\). El máximo posible es \\(\\mu_smg=8927\\,\\mathrm{N}\\). Necesita menos del máximo: no derrapa.",
+      "solution_source": "(a) En una curva plana, el rozamiento es la única fuerza hacia el centro: \\(\\mu_smg=\\dfrac{mv^2}{R}\\) en el límite. Entonces \\(v=\\sqrt{\\mu_sgR}\\) \\(=\\sqrt{0{,}70\\cdot9{,}81\\cdot60}\\) \\(=20{,}3\\,\\mathrm{m/s}\\), unos \\(73\\,\\mathrm{km/h}\\). A \\(25\\,\\mathrm{m/s}\\) se saldría.\n(b) \\(v^2=25^2-2\\cdot5\\cdot40\\) \\(=225\\), así que \\(v=15\\,\\mathrm{m/s}\\). El tiempo es \\(t=\\dfrac{25-15}{5}\\) \\(=2\\,\\mathrm{s}\\).\n(c) \\(f=\\dfrac{mv^2}{R}\\) \\(=\\dfrac{1300\\cdot15^2}{60}\\) \\(=4875\\,\\mathrm{N}\\). El máximo posible es \\(\\mu_smg=8927\\,\\mathrm{N}\\). Necesita menos del máximo: no derrapa.",
       "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
     },
     {
@@ -405,7 +420,7 @@
       ],
       "parts_count": 4,
       "statement_source": "Una ciclista sube una carretera con una pendiente del \\(6\\,\\%\\): por cada \\(100\\,\\mathrm{m}\\) recorridos gana \\(6\\,\\mathrm{m}\\) de altura. Con la bici suma \\(75\\,\\mathrm{kg}\\). Va a \\(5\\,\\mathrm{m/s}\\) constantes durante \\(10\\) minutos. El aire y la rodadura la frenan con una fuerza total constante de \\(12\\,\\mathrm{N}\\). Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Cuántos metros de altura gana?\n(b) Calcula el trabajo que hace la ciclista durante la subida.\n(c) ¿Qué potencia media desarrolla?\n(d) Arriba da la vuelta y se deja caer sin pedalear, con una rapidez inicial de \\(5\\,\\mathrm{m/s}\\). Con la misma fuerza de \\(12\\,\\mathrm{N}\\) en contra, ¿qué rapidez tiene tras recorrer \\(100\\,\\mathrm{m}\\)?",
-      "solution_source": "(a) Recorre \\(d=5\\cdot600=3000\\,\\mathrm{m}\\) y gana \\(h=0{,}06\\cdot3000=180\\,\\mathrm{m}\\).\n(b) La energía cinética no cambia. Su trabajo aumenta la energía potencial y compensa el rozamiento: \\(W=mgh+fd=75\\cdot9{,}81\\cdot180+12\\cdot3000=132\\,435+36\\,000=168\\,435\\,\\mathrm{J}\\), unos \\(168\\,\\mathrm{kJ}\\).\n(c) \\(P=\\dfrac{168\\,435}{600}=281\\,\\mathrm{W}\\).\n(d) Baja \\(6\\,\\mathrm{m}\\): \\(\\tfrac12mv^2=\\tfrac12mv_0^2+mgh'-fd'\\). Con números, \\(\\tfrac12\\cdot75\\,v^2=937{,}5+4414{,}5-1200=4152\\,\\mathrm{J}\\), y \\(v=10{,}5\\,\\mathrm{m/s}\\).",
+      "solution_source": "(a) Recorre \\(d=5\\cdot600\\) \\(=3000\\,\\mathrm{m}\\) y gana \\(h=0{,}06\\cdot3000\\) \\(=180\\,\\mathrm{m}\\).\n(b) La energía cinética no cambia. Su trabajo aumenta la energía potencial y compensa el rozamiento: \\(W=mgh+fd\\) \\(=75\\cdot9{,}81\\cdot180+12\\cdot3000\\) \\(=132\\,435+36\\,000\\) \\(=168\\,435\\,\\mathrm{J}\\), unos \\(168\\,\\mathrm{kJ}\\).\n(c) \\(P=\\dfrac{168\\,435}{600}\\) \\(=281\\,\\mathrm{W}\\).\n(d) Baja \\(6\\,\\mathrm{m}\\): \\(\\tfrac12mv^2=\\tfrac12mv_0^2+mgh'-fd'\\). Con números, \\(\\tfrac12\\cdot75\\,v^2=937{,}5+4414{,}5-1200\\) \\(=4152\\,\\mathrm{J}\\), y \\(v=10{,}5\\,\\mathrm{m/s}\\).",
       "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
     },
     {
@@ -500,7 +515,7 @@
       ],
       "parts_count": 4,
       "statement_source": "Un carrito A de \\(0{,}3\\,\\mathrm{kg}\\) se suelta desde el reposo en lo alto de una rampa de \\(0{,}8\\,\\mathrm{m}\\), sin rozamiento. Al final, en el borde de una mesa de \\(1\\,\\mathrm{m}\\) de altura, choca con un carrito B de \\(0{,}2\\,\\mathrm{kg}\\) que está parado. Quedan enganchados y caen juntos al suelo. Trátalos como puntos. Usa \\(g=9{,}81\\,\\mathrm{m/s^2}\\).\n\n(a) ¿Con qué rapidez llega A al choque?\n(b) ¿Con qué rapidez salen juntos de la mesa?\n(c) ¿A qué distancia horizontal del borde caen?\n(d) Repites la prueba con parachoques elásticos y los carritos ya no se enganchan. ¿A qué distancia cae ahora B?",
-      "solution_source": "(a) Energía: \\(v=\\sqrt{2\\cdot9{,}81\\cdot0{,}8}=3{,}96\\,\\mathrm{m/s}\\).\n(b) Momento: \\(0{,}3\\cdot3{,}962=0{,}5\\,u\\), y \\(u=2{,}38\\,\\mathrm{m/s}\\).\n(c) Tiro horizontal: la caída dura \\(t=\\sqrt{\\dfrac{2\\cdot1}{9{,}81}}=0{,}4515\\,\\mathrm{s}\\), y \\(x=2{,}377\\cdot0{,}4515=1{,}07\\,\\mathrm{m}\\).\n(d) En un choque elástico se conservan el momento, \\(0{,}3v=0{,}3v_A+0{,}2v_B\\), y la velocidad relativa cambia de signo, \\(v_B-v_A=v\\). Al resolver, \\(v_B=\\dfrac{2\\cdot0{,}3}{0{,}5}\\,v=1{,}2v=4{,}75\\,\\mathrm{m/s}\\). El tiempo de caída es el mismo: \\(x_B=4{,}754\\cdot0{,}4515=2{,}15\\,\\mathrm{m}\\).\n\nEs justo el doble que antes. No es casualidad: si B está parado, un choque elástico le da siempre el doble de velocidad que uno en el que quedan unidos.",
+      "solution_source": "(a) Energía: \\(v=\\sqrt{2\\cdot9{,}81\\cdot0{,}8}\\) \\(=3{,}96\\,\\mathrm{m/s}\\).\n(b) Momento: \\(0{,}3\\cdot3{,}962=0{,}5\\,u\\), y \\(u=2{,}38\\,\\mathrm{m/s}\\).\n(c) Tiro horizontal: la caída dura \\(t=\\sqrt{\\dfrac{2\\cdot1}{9{,}81}}\\) \\(=0{,}4515\\,\\mathrm{s}\\), y \\(x=2{,}377\\cdot0{,}4515\\) \\(=1{,}07\\,\\mathrm{m}\\).\n(d) En un choque elástico se conservan el momento, \\(0{,}3v=0{,}3v_A+0{,}2v_B\\), y la velocidad relativa cambia de signo, \\(v_B-v_A=v\\). Al resolver, \\(v_B=\\dfrac{2\\cdot0{,}3}{0{,}5}\\,v\\) \\(=1{,}2v\\) \\(=4{,}75\\,\\mathrm{m/s}\\). El tiempo de caída es el mismo: \\(x_B=4{,}754\\cdot0{,}4515\\) \\(=2{,}15\\,\\mathrm{m}\\).\n\nEs justo el doble que antes. No es casualidad: si B está parado, un choque elástico le da siempre el doble de velocidad que uno en el que quedan unidos.",
       "solution_reference": "Elaboración propia; resultados recalculados en tests/test_mock_exams.py."
     }
   ]

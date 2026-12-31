@@ -25,11 +25,13 @@ def answers():
     hose_t = slide(lambda t: t, lambda t: hose(t)[0] >= 20)
     hose_v = (20 * cos(radians(60)), 20 * sin(radians(60)) - G * hose_t)
     side = 25.2 / sqrt(2)
+    track = lambda t: t ** 3 - 6 * t ** 2 + 9 * t
     # Dynamics
     a = (4 * G - 6 * G * sin(radians(30))) / 10
     rotor = sqrt(G * 3 / 0.40)
     slope, normal = 40 * G * sin(radians(25)), 40 * G * cos(radians(25))
     # Energy and momentum
+    work = sum((12 * x - 3 * x * x) / 1000 for x in ((i + 0.5) / 1000 for i in range(4000)))
     left = 2 * G * 1.5 - 0.25 * 2 * G * 2
     swing = sqrt(2 * G * 5)
     # Final
@@ -37,7 +39,10 @@ def answers():
     fall = slide(lambda t: t, lambda t: 1 - G * t * t / 2 <= 0)
     return {
         "sim1_cinematica_1": {"a1": 3 / 2, "a3": -3 / 3, "dx": (10 + 5) / 2 * 3, "que": "b"},
-        "sim1_cinematica_2": {"antes": "c", "rapida": "b", "t": slide(lambda t: t, lambda t: 12 - G * t * t / 2 <= 0)},
+        "sim1_cinematica_2": {
+            "def": "b", "vt": "9+3*t^2-12*t", "at": "-12+6*t", "t1": 1, "t2": 3, "dx": 27 - 54 + 27,
+            "dist": sum(abs(track((i + 1) / 1000) - track(i / 1000)) for i in range(3000)),
+        },
         "sim1_cinematica_3": {
             "t": slide(lambda t: t, lambda t: -12 + 9 * t >= 1.5 * t * t),
             "v": 3 * slide(lambda t: t, lambda t: -12 + 9 * t >= 1.5 * t * t),
@@ -53,7 +58,9 @@ def answers():
             "n": 14 / 2 * 4 / (2 * pi), "v": 25.2, "an": 25.2 ** 2 / 1.8,
             "x": side * slide(lambda t: t, lambda t: 1.6 + side * t - G * t * t / 2 <= 0),
         },
-        "sim1_dinamica_1": {"mayor": "c", "a": 12000 * 2 / 1200, "porque": "b"},
+        "sim1_dinamica_1": {
+            "ley": "c", "a": ((6 + 2) / 2, (-2 + 8) / 2), "mod": hypot(6 + 2, -2 + 8) / 2, "F3": (-6 - 2, 2 - 8),
+        },
         "sim1_dinamica_2": {"k": 10 / 0.08, "m": 10 * 5 / 8 / G, "luna": "a"},
         "sim1_dinamica_3": {
             "sentido": "a", "a": a, "T": 6 * (a + G / 2), "v": sqrt(2 * a * 1.2),
@@ -64,7 +71,7 @@ def answers():
             "a": (350 - slope - 0.35 * normal) / 40,
         },
         "sim1_dinamica_5": {"fuerza": "b", "v": rotor, "rpm": 60 * rotor / (2 * pi * 3), "masa": "c"},
-        "sim1_energia_1": {"U": 65 * G * 12, "P": 65 * G * 12 / 20, "andar": "c"},
+        "sim1_energia_1": {"def": "a", "Wx": "x^2*(6-x)", "W": work, "v": sqrt(2 * work / 4)},
         "sim1_energia_2": {"I": 600 * 0.010 / 2, "v": 3 / 0.060 - 20, "F": 3 / 0.020},
         "sim1_energia_3": {
             "v1": sqrt(2 * G * 1.5), "W": 0.25 * 2 * G * 2, "v2": sqrt(left), "x": sqrt(2 * left / 400),
@@ -77,7 +84,7 @@ def answers():
         "sim1_energia_5": {
             "v": swing, "T": 70 * G + 70 * swing ** 2 / 8, "h": (70 / 120) ** 2 * 5, "llegan": "a", "porque": "b",
         },
-        "sim1_final_1": {"a": "b", "v": 10 * cos(radians(60)), "K": 100 * cos(radians(60)) ** 2},
+        "sim1_final_1": {"vec": "b", "julio": "kg*m^2/s^2", "K": "c", "razon": (1 / 1) / (1 / 3)},
         "sim1_final_2": {"F": 80 * G, "a": 2000 / 80 - G, "mueve": "a"},
         "sim1_final_3": {
             "vmax": sqrt(0.70 * G * 60), "v": sqrt(25 ** 2 - 2 * 5 * 40), "t": 2 * 40 / (25 + 15),
@@ -106,6 +113,12 @@ def three_figures(value):
     return f"{float(f'{value:.3g}')}".replace(".", ",")
 
 
+def written(answer):
+    if isinstance(answer, tuple):
+        return "(" + "; ".join(three_figures(part) for part in answer) + ")"
+    return answer if isinstance(answer, str) else three_figures(answer)
+
+
 def test_every_mock_exam_has_the_agreed_format():
     exams = all_mock_exams()
     assert [exam["slug"] for exam in exams] == [
@@ -131,6 +144,10 @@ def test_answers_and_text(exercise_id):
         field = fields[name]
         if field["type"] == "single_choice":
             assert field["correct_option_id"] == answer, name
+        elif field["type"] == "vector":
+            assert field["expected_components"] == list(answer), name
+        elif field["type"] in {"function", "unit_expression"}:
+            continue  # test_right_answers_score_ten submits these and the site compares them
         else:
             assert abs(answer - field["expected_value"]) <= abs(answer) * 1e-3, name
             assert abs(float(f"{answer:.3g}") - field["expected_value"]) <= field["tolerance"], name
@@ -140,7 +157,7 @@ def test_answers_and_text(exercise_id):
     assert not any(mark in text for mark in "<$«»")
 
 
-def test_pages_and_score(client):
+def test_exam_pages(client):
     exams = client.get("/course/1bach?section=exams", follow_redirects=True).get_data(as_text=True)
     assert 'href="/exams/simulacro-cinematica"' in exams
     exam = client.get("/exams/simulacro-cinematica").get_data(as_text=True)
@@ -148,27 +165,31 @@ def test_pages_and_score(client):
     assert 'class="answer"' not in client.get("/exams/simulacro-final/print/exam").get_data(as_text=True)
     assert 'class="answer"' in client.get("/exams/simulacro-final/print/solutions").get_data(as_text=True)
 
-    ids = [e for e in EXERCISES if e.startswith("sim1_cinematica")]
+
+@pytest.mark.parametrize("name", ["cinematica", "dinamica", "energia", "final"])
+def test_right_answers_score_ten(client, name):
+    slug = f"/exams/simulacro-{name}"
+    ids = [e for e in EXERCISES if e.startswith(f"sim1_{name}_")]
     for position, exercise_id in enumerate(ids):
         attempt = client.post(f"/exercise/{exercise_id}/start").headers["Location"]
         values = {
-            f"response_{name}": answer if isinstance(answer, str) else three_figures(answer)
+            f"response_{name}": written(answer)
             for name, answer in ANSWERS[exercise_id].items()
         }
         done = client.post(f"{attempt}/submit", data=values, follow_redirects=True).get_data(as_text=True)
         assert "Incorrecto" not in done and "Pendiente de revisión" not in done, exercise_id
-        assert 'href="/exams/simulacro-cinematica"' in done
+        assert f'href="{slug}"' in done
         following = ids[position + 1] if position + 1 < len(ids) else None
         assert ("Siguiente ejercicio" in done) == bool(following)
         if following:
             assert f'action="/exercise/{following}/start"' in done
         if position == 0:
-            page = client.get("/exams/simulacro-cinematica").get_data(as_text=True)
+            page = client.get(slug).get_data(as_text=True)
             assert "Nota orientativa: 1,5 de 10" in page
-    assert "Nota orientativa: 10 de 10" in client.get("/exams/simulacro-cinematica").get_data(as_text=True)
+    assert "Nota orientativa: 10 de 10" in client.get(slug).get_data(as_text=True)
     assert "10 de 10" in client.get("/exams").get_data(as_text=True)
-    assert "El relevo perfecto" in client.get("/practice/history").get_data(as_text=True)
-    assert 'href="/exercise/sim1_cinematica_5"' in client.get("/").get_data(as_text=True)
+    assert EXERCISES[ids[2]]["title"] in client.get("/practice/history").get_data(as_text=True)
+    assert f'href="/exercise/{ids[-1]}"' in client.get("/").get_data(as_text=True)
     assert client.get("/progress").status_code == 200
 
 

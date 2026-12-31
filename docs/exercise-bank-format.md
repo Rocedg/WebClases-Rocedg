@@ -246,7 +246,7 @@ alumno los ve por primera vez en el examen.
   de un simulacro suman 10 (lo comprueba `validate_exercises.py`).
 - `id`: `sim1_<simulacro>_<número>`. `topic` es el tema principal del ejercicio.
 - Formato de 1.º (acordado con Edgar el 31/12/2026): 2 cuestiones cortas (1,5
-  cada una), 2 problemas de nivel PAU (2,5) y 1 de cierre algo más difícil (2)
+  cada una; una de ellas, de definiciones y cálculo con letras o derivadas), 2 problemas de nivel PAU (2,5) y 1 de cierre algo más difícil (2)
   que junta temas. Solo lo que sale en las lecciones.
 - `tests/test_mock_exams.py` recalcula todas las respuestas.
 
